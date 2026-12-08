@@ -89,7 +89,7 @@ export type RulesSchema = {
 	'@morev/bem/no-unused-variables': RuleSetting<noUnusedVariables.PrimaryOption, noUnusedVariables.SecondaryOption>;
 
 	/**
-	 * Orders CSS and SCSS content while keeping BEM families together.
+	 * Orders CSS and SCSS content, keeping BEM families together by default.
 	 *
 	 * @see https://morevm.github.io/bem-stylelint-plugin/rules/order.html
 	 */

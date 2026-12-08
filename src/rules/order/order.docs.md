@@ -5,7 +5,7 @@ pageClass: bem-order-page
 
 # @morev/bem/order
 
-Orders CSS and SCSS content while keeping BEM entities together.
+Orders CSS and SCSS content. By default, related BEM selectors move together.
 
 ---
 
@@ -228,6 +228,7 @@ With no options, the rule uses the default sequences shown below.
 ```ts
 {
   '@morev/bem/order': [true, {
+    grouping: 'bem',
     order: [
       // Define local Sass values before anything reads them...
       'sass:variables',
@@ -428,11 +429,54 @@ $card-gap: 16px;
 
 ---
 
+### `grouping`
+
+By default, the rule groups related selectors into BEM families. \
+Set `grouping: false` to order each rule individually.
+
+```ts
+/**
+ * @default 'bem'
+ */
+type GroupingOption = 'bem' | false;
+```
+
+::: code-group
+
+```css [Before]
+/* .muted separates the link rules. */
+
+.link {}
+.muted {}
+.link:hover {}
+```
+
+```css [grouping: 'bem' (default)]
+/* .link and .link:hover form one group. */
+
+.link {}
+.link:hover {}
+.muted {}
+```
+
+```css [grouping: false]
+/* .link:hover stays below .muted. */
+
+.link {}
+.muted {}
+.link:hover {}
+```
+
+:::
+
 ### `order`
 
 Use `order` to choose what comes first at each level of the stylesheet,
 including inside selectors and BEM families.
 Set [`root.order`][root-option] only if you want a different order at the stylesheet level.
+An empty sequence (`[]`) applies each configured [category policy][categories-option]
+within that category's existing positions. With default [`grouping`][grouping-option],
+the selectors in a BEM family still move together.
 
 A **BEM family** is a group of selectors for the same block, element, or modifier.
 
@@ -1799,13 +1843,13 @@ can order them by name.
 
 ### `root`
 
-`root` lets you give the stylesheet its own order for whole selector families and at-rules.
+`root` lets you give the stylesheet its own order for selector rules or families and at-rules.
 
 If each SCSS file contains a single component and you nest everything inside its selector,
 [`order`][order-option] is usually all you need. It controls where declarations, media queries,
 states, and elements go inside `.card`. At the top level, `.card` is the only item to place.
 
-In flat CSS, `.card` and `.card:hover` move together as a family. In the diagram below,
+With default grouping in flat CSS, `.card` and `.card:hover` move together as a family. In the diagram below,
 `root.order` places the whole family before `@media print`, and `order` puts `.card` before `.card:hover`.
 
 ![root.order places families before @media. Within the .card family, order sorts the base, hover state, and title.][order-scopes-image]
@@ -2792,6 +2836,7 @@ If two selectors match the same element, moving one can change which style wins.
 [categories-option]: #categories
 [custom-sorting]: #custom-sorting
 [diagnostic-labels]: #diagnostic-labels
+[grouping-option]: #grouping
 [groups-option]: #groups
 [layer-statements]: https://www.w3.org/TR/css-cascade-5/#layer-statements
 [mdn-property-data]: https://github.com/mdn/data/blob/main/css/properties.json

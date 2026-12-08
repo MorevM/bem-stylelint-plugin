@@ -13,9 +13,40 @@ import {
 } from './utils';
 import type { AtRule, ChildNode, Container, Document, Root, Rule } from 'postcss';
 import type { OrderItem, OrderScopes, SelectorOrder } from './order.internal-types';
+import type { SecondaryOption } from './order.types';
 import type { OrderSpacingEdit } from './utils/create-order-spacing/create-order-spacing';
 
 class OrderSpacingError extends Error {}
+
+/**
+ * Describes a selector relative to the authored container that already owns its shared ancestors.
+ *
+ * @param   selector   Resolved selector of the authored node.
+ * @param   owner      Enclosing selector, if any.
+ * @param   grouping   Whether related rules move as one family.
+ *
+ * @returns            Family path or individual rule with its applicable category matchers.
+ */
+const getSiblingSelector = (
+	selector: SelectorOrder, owner: SelectorOrder | null | undefined, grouping: SecondaryOption['grouping'],
+) => {
+	const ancestors = owner?.path ?? [];
+	let shared = 0;
+	while (shared < ancestors.length && selector.path[shared]?.key === ancestors[shared].key) shared++;
+	const path = selector.path.slice(shared);
+	if (grouping !== false) return { ...selector, path };
+
+	const families = path.filter((family) => family.category !== 'rules').reverse();
+	const categories = families.length
+		? selector.categories.filter((category) => category !== 'base')
+		: selector.categories;
+	return {
+		...selector,
+		path: [],
+		categories: [...categories, ...families.map((family) => family.category)],
+		tokens: [...selector.tokens, ...path.map((family) => family.key)],
+	};
+};
 
 export default createRule({
 	name: 'order',
@@ -23,7 +54,7 @@ export default createRule({
 		category: 'Organization',
 		categoryOrder: 1,
 		isScssOnly: false,
-		description: 'Orders CSS and SCSS content while keeping BEM families together.',
+		description: 'Orders CSS and SCSS content, keeping BEM families together by default.',
 		deprecated: false,
 		fixable: true,
 	},
@@ -126,8 +157,8 @@ export default createRule({
 
 		let spacing: OrderSpacingEdit[] = [];
 
-		// Explain managed comparisons separately when ignored units retain their slots.
-		const hasScopedComparisons = scopes.hasIgnored && scopes.sequences.length > 0;
+		// Only describe comparisons within the slots each policy controls.
+		const hasScopedComparisons = scopes.sequences.length > 0 && (scopes.hasIgnored || config.isCategoryOnly(isRoot));
 		const sequences = hasScopedComparisons ? scopes.sequences : [{ items, sorted }];
 		const reported = new Set<ChildNode>();
 		const violations = sequences.flatMap((sequence) => {
@@ -279,14 +310,10 @@ export default createRule({
 					lastVariable = items.length;
 				}
 
-				// The inherited owner is already grouped; retain only the descendant family path.
-				let shared = 0;
-				while (own?.path[shared] && selector?.path[shared]?.key === own.path[shared].key) shared++;
-
 				items.push({
 					node,
 					nodes: [...leading, node],
-					selector: selector ? { ...selector, path: selector.path.slice(shared) } : undefined,
+					selector: selector ? getSiblingSelector(selector, own, secondary.grouping) : undefined,
 					atRuleMember,
 				});
 				leading.length = 0;
