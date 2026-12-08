@@ -1,0 +1,16 @@
+{
+	"representative": {
+		"input": "representative.scss",
+		"filename": "article.scss",
+		"warnings": [
+			"1:1-1:2 Expected file for card. (@morev/bem/match-file-name)"
+		]
+	},
+	"stress": {
+		"input": "stress.css",
+		"filename": "component-index.css",
+		"warnings": [
+			"258:1-258:2 Expected file for catalog. (@morev/bem/match-file-name)"
+		]
+	}
+}
