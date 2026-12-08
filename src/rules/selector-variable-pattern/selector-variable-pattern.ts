@@ -2,10 +2,9 @@ import { isNullish, isString } from '@morev/utils';
 import { resolveBemEntities } from '#modules/bem';
 import { getSassVariableRenameFix } from '#modules/postcss';
 import { createRule, extractSeparators, isSassSyntax, mergeMessages } from '#modules/rule-utils';
-import { parseSelectors } from '#modules/selectors';
+import { parseSelectors, resolveVariableDeclarations } from '#modules/selectors';
 import { toRegExp } from '#modules/shared';
 import { schema } from './selector-variable-pattern.schema';
-import { resolveVariableDeclarations } from './utils';
 import type { ResolvedSassDeclaration } from '#modules/postcss';
 import type { SelectorVariablePatternContext, SelectorVariablePatternOwner } from './selector-variable-pattern.types';
 

@@ -45,6 +45,21 @@ testRule({
 			`,
 		},
 		{
+			description: 'Accepts valid interpolated names without treating Sass numbers or dynamic values as selectors',
+			code: `
+				.banner {
+					$b: #{&};
+					$state: #{$b}--active;
+					$delay: .5s;
+					$dynamic: #{$unknown}--Active;
+
+					&__title {
+						#{$b}--active &, #{$state} & {}
+					}
+				}
+			`,
+		},
+		{
 			description: 'Does not throw on input with syntax errors',
 			code: `
 				.selector {
@@ -155,6 +170,72 @@ testRule({
 					endLine: 9, endColumn: 10,
 				},
 			],
+		},
+		{
+			description: 'Underlines the written modifier after an interpolated block',
+			code: `
+				.banner {
+				  $b: #{&};
+
+				  &__title {
+				    #{$b}--Active & { color: red; }
+				  }
+				}
+			`,
+			warnings: [{
+				message: messages.modifierName('Active', '.banner--Active', KEBAB_CASE_PATTERN),
+				line: 5, column: 12, endLine: 5, endColumn: 18,
+			}],
+		},
+		{
+			description: 'Keeps the original column after a CSS escape in the block name',
+			code: String.raw`.ban\6e er--Active {}`,
+			warnings: [{
+				message: messages.modifierName('Active', '.banner--Active', KEBAB_CASE_PATTERN),
+				line: 1, column: 13, endLine: 1, endColumn: 19,
+			}],
+		},
+		{
+			description: 'Underlines names in selector variable values, regardless of how often they are used',
+			code: `
+				.banner {
+				  $b: #{&};
+				  $title-active: #{$b}--Active;
+				  @media (color) {
+				    $unused: '#{ $b }__Title';
+				  }
+
+				  &__title {
+				    #{$title-active} & {}
+				    #{$title-active} &:hover {}
+				  }
+				}
+			`,
+			warnings: [
+				{
+					message: messages.modifierName('Active', '.banner--Active', KEBAB_CASE_PATTERN),
+					line: 3, column: 25, endLine: 3, endColumn: 31,
+				},
+				{
+					message: messages.element('Title', '.banner__Title', KEBAB_CASE_NUMERIC_PATTERN),
+					line: 5, column: 24, endLine: 5, endColumn: 29,
+				},
+			],
+		},
+		{
+			description: 'Keeps numeric variables available to selectors in a nested scope',
+			code: `
+				.banner {
+				  $step: 2;
+				  @media (color) {
+				    $state: .banner-#{$step}--Active;
+				  }
+				}
+			`,
+			warnings: [{
+				message: messages.modifierName('Active', '.banner-2--Active', KEBAB_CASE_PATTERN),
+				line: 4, column: 31, endLine: 4, endColumn: 37,
+			}],
 		},
 		{
 			description: 'Warns of a modifier name written out of pattern',

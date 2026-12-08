@@ -1,31 +1,30 @@
 import type { AtRule, Document, Node, Rule } from 'postcss';
-import type { BemEntity, BemEntityPart, EntityType } from '#modules/bem';
+import type { EntityType } from '#modules/bem';
 
 type Violation = {
-	rule: Rule | AtRule;
-	entityPart: BemEntityPart;
+	node: Rule | AtRule;
+	type: EntityType;
 	selector: string;
 	value: string;
-	message: string;
-	messageArgs: [string, ...any[]];
 };
 
 export const createViolationsRegistry = () => {
 	const violations: Violation[] = [];
 
 	const hasParentViolation = (
-		bemEntity: BemEntity,
-		entityType: EntityType,
-		entityPart: BemEntityPart,
+		node: Violation['node'],
+		selector: string,
+		type: EntityType,
+		value: string,
 	) => {
-		let current: Document | Node | undefined = bemEntity.rule;
+		let current: Document | Node | undefined = node;
 		while (current) {
 			// eslint-disable-next-line no-loop-func -- Trust me it's safe here
 			if (violations.some((violation) => {
-				return violation.rule === current
-					&& entityType === violation.entityPart.type
-					&& entityPart.value === violation.value
-					&& bemEntity.bemSelector.startsWith(violation.selector);
+				return violation.node === current
+					&& type === violation.type
+					&& value === violation.value
+					&& selector.startsWith(violation.selector);
 			})
 			) {
 				return true;

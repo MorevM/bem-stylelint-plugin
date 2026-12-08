@@ -1,9 +1,21 @@
-import { isEmpty, toArray } from '@morev/utils';
-import { BEM_ENTITIES, resolveBemEntities } from '#modules/bem';
-import { createRule, extractSeparators, mergeMessages } from '#modules/rule-utils';
+import { toArray } from '@morev/utils';
+import { BEM_ENTITIES, parseBemClassName } from '#modules/bem';
+import { getRuleContentMeta } from '#modules/postcss';
+import { createRule, extractSeparators, isSassSyntax, mergeMessages } from '#modules/rule-utils';
+import { parseSelectors, resolveNestedSelector } from '#modules/selectors';
 import { toRegExp } from '#modules/shared';
 import { schema } from './selector-pattern.schema';
-import { createMessage, createViolationsRegistry, normalizePattern } from './utils';
+import {
+	createMessage,
+	createViolationsRegistry,
+	getLiteralRange,
+	getPartSourceRange,
+	getRawClassRange,
+	getSelectorDeclarations,
+	normalizePattern,
+} from './utils';
+import type { AtRule, Declaration, Root, Rule } from 'postcss';
+import type { ClassName } from 'postcss-selector-parser';
 import type { ProcessedPattern } from './selector-pattern.types';
 
 export default createRule({
@@ -32,7 +44,7 @@ export default createRule({
 		},
 	},
 	schema,
-}, (primary, secondary, { report, messages: ruleMessages, root }) => {
+}, (primary, secondary, { report, messages: ruleMessages, root, result }) => {
 	// Normalize all configured patterns to internal RegExp format,
 	// resolve string wildcards and keywords like 'KEBAB_CASE'.
 	const patterns = {
@@ -51,55 +63,69 @@ export default createRule({
 
 	const { violations, hasParentViolation } = createViolationsRegistry();
 
-	root.walk((rule) => {
-		if (rule.type !== 'atrule' && rule.type !== 'rule') return;
-		if (rule.type === 'atrule' && rule.name !== 'at-root') return;
+	const checkClass = (
+		node: Rule | AtRule | Declaration,
+		classNode: ClassName,
+		getRange: (start: number, end: number) => [number, number] | undefined,
+	) => {
+		if (classNode.value.includes('#{')) return;
+		const parts = parseBemClassName(classNode.value, separators);
+		const block = parts?.block;
+		if (!parts || !block || ignoredBlocks.some((pattern) => block.value.search(pattern) !== -1)) return;
 
-		resolveBemEntities({ rule, separators }).forEach((bemEntity) => {
-			if (ignoredBlocks.some((pattern) => bemEntity.block.value.search(pattern) !== -1)) return;
+		const selector = `.${classNode.value}`;
+		const nameStart = classNode.sourceIndex + 1;
+		const rawName = classNode.toString().trimStart().slice(1);
+		for (const type of BEM_ENTITIES) {
+			const part = parts[type];
+			if (!part) continue;
+			const entityPatterns = patterns[type];
+			if (entityPatterns && entityPatterns.some((pattern) => part.value.search(pattern.regexp) !== -1)) continue;
 
-			BEM_ENTITIES.forEach((entityType) => {
-				const bemEntityPart = bemEntity[entityType];
-				if (!bemEntityPart) return;
+			const [start, end] = rawName.includes('\\')
+				? getRawClassRange(rawName, ...part.indices)
+				: part.indices;
+			const range = getRange(nameStart + start, nameStart + end);
+			if (!range) continue;
+			if (node.type !== 'decl') {
+				if (hasParentViolation(node, selector, type, part.value)) continue;
+				violations.push({ node, type, selector, value: part.value });
+			}
 
-				const bemEntityParts = toArray(bemEntityPart);
-				if (isEmpty(bemEntityParts)) return;
-
-				bemEntityParts.forEach((entityPart) => {
-					const entityPatterns = patterns[entityType];
-
-					// Special case: modifier values can be completely forbidden via `false`
-					const isDisallowedEntity = entityPatterns === false
-						&& entityType === 'modifierValue';
-
-					// Determine whether this entity violates the configured patterns
-					const shouldReport = isDisallowedEntity || (
-						entityPatterns
-						&& entityPatterns.every((pattern) => entityPart.value.search(pattern.regexp) === -1)
-						&& !hasParentViolation(bemEntity, entityType, entityPart)
-					);
-
-					shouldReport && violations.push({
-						rule,
-						entityPart,
-						selector: bemEntity.bemSelector,
-						value: entityPart.value,
-						// Intentionally loosened type for modifier values scenario (might be `false`)
-						message: messages[entityType](entityPart.value, bemEntity.bemSelector, entityPatterns as any),
-						messageArgs: [entityType, entityPart.value, bemEntity.bemSelector, entityPatterns as any],
-					});
-				});
+			report({
+				node,
+				index: range[0],
+				endIndex: range[1],
+				// Only the modifier-value message can receive `false` instead of patterns.
+				message: messages[type](part.value, selector, entityPatterns as ProcessedPattern[]),
+				messageArgs: [type, part.value, selector, entityPatterns],
 			});
-		});
-	});
+		}
+	};
 
-	violations.forEach(({ rule, entityPart, message, messageArgs }) => {
-		report({
-			node: rule,
-			index: entityPart.sourceRange?.[0] ?? 0,
-			endIndex: entityPart.sourceRange?.[1] ?? rule.toString().length,
-			message,
-			messageArgs,
-		});
+	const checkDeclarations = (owner: Root | Rule | AtRule) => {
+		for (const { declaration, classNode, literals, offset } of getSelectorDeclarations(owner)) {
+			checkClass(declaration, classNode, (start, end) => getLiteralRange(start, end, literals, offset));
+		}
+	};
+
+	const isSass = isSassSyntax(root, result);
+	if (isSass) checkDeclarations(root);
+	root.walk((rule) => {
+		if (rule.type !== 'rule' && rule.type !== 'atrule') return;
+		if (isSass) checkDeclarations(rule);
+		if (rule.type === 'atrule' && rule.name !== 'at-root') return;
+		const headerOffset = getRuleContentMeta(rule).offset;
+		for (const { resolved, replacements, offset } of resolveNestedSelector({ node: rule })) {
+			const visitClass = (node: ClassName) => {
+				checkClass(rule, node, (start, end) => getPartSourceRange(start, end, replacements, headerOffset + offset));
+			};
+			for (const nodes of parseSelectors(resolved)) {
+				for (const node of nodes) {
+					if (node.type === 'class') visitClass(node);
+					if (node.type === 'pseudo') node.walkClasses(visitClass);
+				}
+			}
+		}
 	});
 });

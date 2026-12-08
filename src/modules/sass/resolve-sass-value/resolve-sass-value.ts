@@ -4,25 +4,7 @@ import { normalizeSassMemberName } from '../normalize-sass-member-name/normalize
 import type { Node as ValueNode } from 'postcss-value-parser';
 import type { ResolvedSassValue, SassVariableBindings } from '../types';
 
-const SIMPLE_INTERPOLATION_REGEXP = /#{\s*(&|\$[\w-]+)\s*}/g;
-
-/**
- * Removes insignificant whitespace from simple Sass interpolations.
- *
- * This keeps `#{ $b }__link` in one parser word.
- * Resolution still happens after parsing.
- * Complex expressions remain unchanged and unsupported.
- *
- * @param   value   Sass value to normalize.
- *
- * @returns         Value with compact simple interpolations.
- */
-const normalizeSimpleInterpolations = (value: string) => {
-	return value.replaceAll(
-		SIMPLE_INTERPOLATION_REGEXP,
-		(_fullMatch, reference: string) => `#{${reference}}`,
-	);
-};
+const SIMPLE_INTERPOLATION_REGEXP = /#{\s*(?:&|\$[\w-]+)\s*}/g;
 
 /**
  * Resolves a word literal that may contain one or more Sass interpolations of the form `#{...}`.
@@ -33,13 +15,15 @@ const normalizeSimpleInterpolations = (value: string) => {
  * @example
  * resolveWordWithInterpolations('#{$b}__link', { '$b': '.block' }) // '.block__link'
  *
- * @param   word        A single word token value that may contain `#{...}` segments.
- * @param   variables   Map of known variables (including '&') to their concrete string values.
+ * @param   word          A single word token value that may contain `#{...}` segments.
+ * @param   sourceIndex   Start of the word in the authored value.
+ * @param   variables     Map of known variables (including '&') to their concrete string values.
  *
- * @returns             The word with all simple interpolations substituted, or null if any interpolation is unsupported.
+ * @returns               The word with all simple interpolations substituted, or null if any interpolation is unsupported.
  */
 const resolveWordWithInterpolations = (
 	word: string,
+	sourceIndex: number,
 	variables: SassVariableBindings,
 ): ResolvedSassValue | null => {
 	// Very narrow parser: allow only #{<single-token>} where token is `$var` or `&`
@@ -53,7 +37,7 @@ const resolveWordWithInterpolations = (
 	for (let m = re.exec(word); m; m = re.exec(word)) {
 		const literal = word.slice(lastIndex, m.index);
 		if (literal) {
-			literalRanges.push([out.length, out.length + literal.length]);
+			literalRanges.push([out.length, out.length + literal.length, sourceIndex + lastIndex]);
 			out += literal;
 		}
 		const inner = m[1].trim();
@@ -73,7 +57,7 @@ const resolveWordWithInterpolations = (
 
 	const trailingLiteral = word.slice(lastIndex);
 	if (trailingLiteral) {
-		literalRanges.push([out.length, out.length + trailingLiteral.length]);
+		literalRanges.push([out.length, out.length + trailingLiteral.length, sourceIndex + lastIndex]);
 		out += trailingLiteral;
 	}
 
@@ -92,47 +76,20 @@ const resolveWordWithInterpolations = (
  * @returns             Resolved string for the operand, or `null` if the operand is not statically resolvable.
  */
 const resolveOperand = (node: ValueNode, variables: SassVariableBindings): ResolvedSassValue | null => {
-	// Any function call => complex
-	if (node.type === 'function') return null;
-	// Quoted string literal
-	if (node.type === 'string') {
-		return node.value.includes('#{')
-			? resolveWordWithInterpolations(node.value, variables)
-			: { value: node.value, literalRanges: [[0, node.value.length]], reference: null };
-	}
-	// A "word" can be:
-	// - a bare literal: .block, __link, --active
-	// - a variable: $b
-	// - an ampersand: &
-	// - a word containing interpolations: #{$b}__link or #{&}--active
+	if (node.type !== 'string' && node.type !== 'word') return null;
 	if (node.type === 'word') {
-		// Plus sign is handled at the caller level
 		if (node.value === '+') return null;
-
-		// Pure variable or ampersand
 		if (node.value.startsWith('$') || node.value === '&') {
 			const value = variables[normalizeSassMemberName(node.value)];
 			return isNullish(value)
 				? null
-				: {
-					value,
-					literalRanges: [],
-					reference: node.value === '&' ? 'self' : 'variable',
-				};
+				: { value, literalRanges: [], reference: node.value === '&' ? 'self' : 'variable' };
 		}
-
-		// Word with possible interpolations like "#{$b}__link" or "#{&}--mod"
-		if (node.value.includes('#{')) {
-			return resolveWordWithInterpolations(node.value, variables);
-		}
-
-		// Bare word literal (treat as string chunk)
-		return { value: node.value, literalRanges: [[0, node.value.length]], reference: null };
 	}
-
-	// `div` (e.g. `/`, `,`) and other node types
-	// are not supported in "simple string" context
-	return null;
+	const sourceIndex = node.sourceIndex + (node.type === 'string' ? 1 : 0);
+	return node.value.includes('#{')
+		? resolveWordWithInterpolations(node.value, sourceIndex, variables)
+		: { value: node.value, literalRanges: [[0, node.value.length, sourceIndex]], reference: null };
 };
 
 /**
@@ -152,16 +109,9 @@ const normalizeTokens = (nodes: ValueNode[]): ValueNode[] => {
 
 	for (const node of nodes) {
 		if (node.type === 'word' && node.value.includes('+')) {
-			const parts = node.value.split('+');
-
-			for (let i = 0; i < parts.length; i++) {
-				const part = parts[i];
-				if (part) tokens.push({ ...node, value: part });
-				if (i < parts.length - 1) {
-					// @ts-expect-error -- We do not operate with indexes here,
-					// so the absence of `sourceIndex` is insignificant.
-					tokens.push({ type: 'word', value: '+' });
-				}
+			for (const match of node.value.matchAll(/[^+]+|\+/g)) {
+				const sourceIndex = node.sourceIndex + match.index;
+				tokens.push({ ...node, value: match[0], sourceIndex, sourceEndIndex: sourceIndex + match[0].length });
 			}
 			continue;
 		}
@@ -170,6 +120,20 @@ const normalizeTokens = (nodes: ValueNode[]): ValueNode[] => {
 	}
 
 	return tokens;
+};
+
+/**
+ * Joins resolved operands without losing the source offsets of their literal fragments.
+ *
+ * @param   result   Value assembled so far.
+ * @param   part     Next resolved operand.
+ */
+const appendOperand = (result: ResolvedSassValue, part: ResolvedSassValue) => {
+	const offset = result.value.length;
+	for (const [start, end, sourceIndex] of part.literalRanges) {
+		result.literalRanges.push([start + offset, end + offset, sourceIndex]);
+	}
+	result.value += part.value;
 };
 
 /**
@@ -202,42 +166,45 @@ export const resolveSassValueWithMeta = (
 			return [normalizeSassMemberName(name), variableValue];
 		}),
 	);
-	// Flat token stream, skip comments.
-	const normalizedValue = normalizeSimpleInterpolations(value);
-	const valueNodes = parseValue(normalizedValue).nodes
-		.filter((n) => n.type !== 'comment');
+	// Keep spaced interpolation in one parser word without moving any source offsets.
+	const masked = value.replaceAll(SIMPLE_INTERPOLATION_REGEXP, (match) => match.replaceAll(/\s/g, '_'));
+	const valueNodes = parseValue(masked).nodes.filter((node) => node.type !== 'comment');
+	if (masked !== value) {
+		for (const node of valueNodes) {
+			if (node.type !== 'word' && node.type !== 'string') continue;
+			const start = node.sourceIndex + (node.type === 'string' ? 1 : 0);
+			node.value = value.slice(start, start + node.value.length);
+		}
+	}
 	const tokens = normalizeTokens(valueNodes);
 	const hasExplicitConcatenation = tokens
 		.some((token) => token.type === 'word' && token.value === '+');
 
 	if (!hasExplicitConcatenation) {
 		let hasOperand = false;
-		let pendingSpace = '';
+		const pendingSpaces: ValueNode[] = [];
 		const result: ResolvedSassValue = { value: '', literalRanges: [], reference: null };
 
 		for (const token of tokens) {
 			if (token.type === 'space') {
-				if (hasOperand) pendingSpace += token.value;
+				if (hasOperand) pendingSpaces.push(token);
 				continue;
 			}
 			if (token.type === 'word' && ['-', '*', '%'].includes(token.value)) return null;
 
 			const part = resolveOperand(token, normalizedVariables);
 			if (part === null) return null;
-			if (pendingSpace) {
+			for (const space of pendingSpaces) {
 				result.literalRanges.push([
 					result.value.length,
-					result.value.length + pendingSpace.length,
+					result.value.length + space.value.length,
+					space.sourceIndex,
 				]);
-				result.value += pendingSpace;
-				pendingSpace = '';
+				result.value += space.value;
 			}
-			const offset = result.value.length;
-			result.value += part.value;
+			pendingSpaces.length = 0;
+			appendOperand(result, part);
 			result.reference = hasOperand ? null : part.reference;
-			result.literalRanges.push(
-				...part.literalRanges.map(([start, end]) => [start + offset, end + offset] as [number, number]),
-			);
 			hasOperand = true;
 		}
 
@@ -253,11 +220,7 @@ export const resolveSassValueWithMeta = (
 		if (isExpectingOperand) {
 			const part = resolveOperand(token, normalizedVariables);
 			if (part === null) return null;
-			const offset = acc.value.length;
-			acc.value += part.value;
-			acc.literalRanges.push(
-				...part.literalRanges.map(([start, end]) => [start + offset, end + offset] as [number, number]),
-			);
+			appendOperand(acc, part);
 			isExpectingOperand = false;
 			continue;
 		}

@@ -41,11 +41,38 @@ type ResolvedSassDeclaration = {
 };
 
 /**
- * Indexes direct variables and the number visible before each child of the stylesheet.
+ * Resolves the text as written so literal ranges include any intervening comments.
+ *
+ * @param   declaration   Sass variable declaration.
+ * @param   variables     Bindings visible at this point, including the owner selector if known.
+ *
+ * @returns               Declaration and its resolved value.
+ */
+const resolveDeclaration = (declaration: Declaration, variables: SassVariableBindings): ResolvedSassDeclaration => {
+	const raw = declaration.raws.value;
+	const source = raw?.value === declaration.value ? raw.raw : declaration.value;
+	return { declaration, resolved: resolveSassValueWithMeta(source, variables) };
+};
+
+/**
+ * Exposes a declaration under its written name and its Sass-equivalent name.
+ *
+ * @param   variables   Bindings to update.
+ * @param   entry       Resolved declaration.
+ */
+const setBinding = (variables: SassVariableBindings, entry: ResolvedSassDeclaration) => {
+	const name = entry.declaration.prop;
+	const value = entry.resolved?.value ?? null;
+	variables[name] = value;
+	variables[normalizeSassMemberName(name)] = value;
+};
+
+/**
+ * Indexes direct root variables and looks them up in source order during one rule inspection.
  *
  * @param   root   Stylesheet being inspected.
  *
- * @returns        Declarations in source order and the boundaries for partial lookups.
+ * @returns        Lookup of the declarations and bindings visible before a root child.
  */
 const indexRootDeclarations = (root: Root) => {
 	const declarations: Declaration[] = [];
@@ -54,7 +81,26 @@ const indexRootDeclarations = (root: Root) => {
 		countBefore.set(child, declarations.length);
 		if (isDeclaration(child) && isSimpleSassVariableName(child.prop)) declarations.push(child);
 	}
-	return { declarations, countBefore };
+	const resolved: ResolvedSassDeclaration[] = [];
+	let prefix = { declarations: [] as ResolvedSassDeclaration[], variables: {} as SassVariableBindings };
+	return (stopBefore?: ChildNode) => {
+		const count = stopBefore ? countBefore.get(stopBefore) ?? declarations.length : declarations.length;
+		if (count === prefix.declarations.length) return prefix;
+
+		// Copy the previous prefix so that a later assignment cannot change an earlier result.
+		const previous = count > prefix.declarations.length ? prefix : undefined;
+		const entries = previous?.declarations.slice() ?? [];
+		const variables = { ...previous?.variables };
+		for (let index = entries.length; index < count; index++) {
+			// A complete lookup may have resolved these declarations before a partial lookup.
+			if (index === resolved.length) resolved.push(resolveDeclaration(declarations[index], variables));
+			const entry = resolved[index];
+			entries.push(entry);
+			setBinding(variables, entry);
+		}
+		prefix = { declarations: entries, variables };
+		return prefix;
+	};
 };
 
 /**
@@ -62,9 +108,9 @@ const indexRootDeclarations = (root: Root) => {
  */
 type RootScope = {
 	/**
-	 * Direct declarations and their source-order boundaries.
+	 * Source-order lookup shared by children of this root.
 	 */
-	index?: ReturnType<typeof indexRootDeclarations>;
+	lookup?: ReturnType<typeof indexRootDeclarations>;
 
 	/**
 	 * Complete bindings used by selector interpolation.
@@ -106,37 +152,24 @@ const resolveSassDeclarations = (
 	node: Container,
 	options: Options = {},
 ) => {
-	const variables = { ...options.inheritedVariables };
-	const directVariables: SassVariableBindings = {};
-	const declarations: ResolvedSassDeclaration[] = [];
-
-	let children = node.nodes ?? [];
-	let { stopBefore } = options;
-	if (isRoot(node)) {
+	if (isRoot(node) && options.context === undefined && !options.inheritedVariables) {
 		const scope = rootScopes.get(node);
 		if (scope) {
-			scope.index ??= indexRootDeclarations(node);
-			children = scope.index.declarations;
-			stopBefore &&= children[scope.index.countBefore.get(stopBefore) ?? children.length];
+			scope.lookup ??= indexRootDeclarations(node);
+			return scope.lookup(options.stopBefore);
 		}
 	}
 
-	for (const child of children) {
-		if (child === stopBefore) break;
+	const variables: SassVariableBindings = { ...options.inheritedVariables, '&': options.context ?? null };
+	const directVariables: SassVariableBindings = {};
+	const declarations: ResolvedSassDeclaration[] = [];
+	for (const child of node.nodes ?? []) {
+		if (child === options.stopBefore) break;
 		if (!isDeclaration(child) || !isSimpleSassVariableName(child.prop)) continue;
-
-		const resolved = resolveSassValueWithMeta(child.value, {
-			...variables,
-			'&': options.context ?? null,
-		});
-		const canonicalName = normalizeSassMemberName(child.prop);
-		const value = resolved?.value ?? null;
-
-		variables[child.prop] = value;
-		variables[canonicalName] = value;
-		directVariables[child.prop] = value;
-		directVariables[canonicalName] = value;
-		declarations.push({ declaration: child, resolved });
+		const entry = resolveDeclaration(child, variables);
+		setBinding(variables, entry);
+		setBinding(directVariables, entry);
+		declarations.push(entry);
 	}
 
 	return { declarations, variables: directVariables };
