@@ -1,4 +1,5 @@
 import { isEmpty, rangesIntersection } from '@morev/utils';
+import { parseBemClassName } from '#modules/bem/utils/parse-bem-class-name/parse-bem-class-name';
 import type { AtRule, Rule } from 'postcss';
 import type { ClassName } from 'postcss-selector-parser';
 import type { BemEntity, BemEntityPart, EntityType } from '#modules/bem/types';
@@ -23,33 +24,6 @@ type Options = {
 	 * Custom separators used in BEM notation.
 	 */
 	separators: Separators;
-};
-
-/**
- * Maps `RegExp.exec()` result with named groups and indices
- * to a structured BEM entity representation.
- *
- * @param   exec   Result of `RegExp.exec()` with `d` and `groups` flags.
- *
- * @returns        Object with value and source indices for each BEM part.
- */
-const execToEntityParts = (exec: RegExpExecArray) => {
-	const { groups = {}, indices: { groups: groupIndices = {} } = {} } = exec;
-	const keys = ['block', 'element', 'modifierName', 'modifierValue'] as const;
-
-	type EntityParts = Record<
-		EntityType,
-		{ value: string; indices: [number, number] } | undefined
-	>;
-
-	return Object.fromEntries(
-		keys.map((key) => [
-			key,
-			groups[key] !== undefined
-				? { value: groups[key], indices: groupIndices[key] }
-				: undefined,
-		]),
-	) as EntityParts;
 };
 
 /**
@@ -83,18 +57,8 @@ export const parseBemEntities = (options: Options): Partial<BemEntity> | null =>
 		modifierValue: separators.modifierValue,
 	};
 
-	const bemRegExp = new RegExp(
-		`^(?<block>.+?)(?=${separators.element}|${separators.modifier}|$)`
-		+ `(?:${separators.element}(?<element>.+?)(?=${separators.modifier}|$))?`
-		+ `(?:${separators.modifier}(?<modifierName>.+?)(?=${separators.modifierValue}|$))?`
-		+ `(?:${separators.modifierValue}(?<modifierValue>.+))?`,
-		'd',
-	);
-
-	const exec = bemRegExp.exec(node.value);
-	if (!exec) return null;
-
-	const entityParts = execToEntityParts(exec);
+	const entityParts = parseBemClassName(node.value, separators);
+	if (!entityParts) return null;
 	const { sourceMatches } = node;
 
 	/**

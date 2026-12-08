@@ -164,7 +164,7 @@ describe(resolveSassValueWithMeta, () => {
 	it('Tracks only literal fragments authored by the current value', () => {
 		expect(resolveSassValueWithMeta(`#{$b}__it + 'em'`, vars)).toStrictEqual({
 			value: '.block__item',
-			literalRanges: [[6, 10], [10, 12]],
+			literalRanges: [[6, 10, 5], [10, 12, 13]],
 			reference: null,
 		});
 	});
@@ -180,7 +180,7 @@ describe(resolveSassValueWithMeta, () => {
 	it('Preserves whitespace concatenation and its literal provenance', () => {
 		expect(resolveSassValueWithMeta('.theme #{$b}__item', vars)).toStrictEqual({
 			value: '.theme .block__item',
-			literalRanges: [[0, 6], [6, 7], [13, 19]],
+			literalRanges: [[0, 6, 0], [6, 7, 6], [13, 19, 12]],
 			reference: null,
 		});
 	});

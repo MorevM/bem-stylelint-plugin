@@ -1,22 +1,29 @@
 import postcssScss from 'postcss-scss';
+import * as sass from '#modules/sass';
 import { getRootSassVariables, resolveSassDeclarations, withRootSassScope } from './resolve-sass-declarations';
 import type { Declaration, Rule } from 'postcss';
 
 describe(resolveSassDeclarations, () => {
-	it('Scans the root once for complete bindings and source-order lookups', () => {
+	it('Scans the root and resolves each declaration once across different source-order lookups', () => {
 		const root = postcssScss.parse('$name: first; .one {} $name: second; .two {}');
 		const [, firstRule, secondDeclaration, lastRule] = root.nodes;
 		const iterator = vi.spyOn(root.nodes, Symbol.iterator);
+		const resolveValue = vi.spyOn(sass, 'resolveSassValueWithMeta');
+		onTestFinished(() => resolveValue.mockRestore());
 
 		withRootSassScope(root, 'read', () => {
 			expect(getRootSassVariables(root).$name).toBe('second');
-			expect(resolveSassDeclarations(root, { stopBefore: firstRule }).variables.$name).toBe('first');
+
+			const first = resolveSassDeclarations(root, { stopBefore: firstRule });
+
 			expect(resolveSassDeclarations(root, { stopBefore: secondDeclaration }).variables.$name).toBe('first');
 			expect(resolveSassDeclarations(root, { stopBefore: lastRule }).variables.$name).toBe('second');
+			expect(first.variables.$name).toBe('first');
 			expect(getRootSassVariables(root).$name).toBe('second');
 		});
 
 		expect(iterator).toHaveBeenCalledTimes(1);
+		expect(resolveValue).toHaveBeenCalledTimes(2);
 	});
 
 	it('Reads changes during a fix, after the fix and after the rule returns', () => {
@@ -69,7 +76,7 @@ describe(resolveSassDeclarations, () => {
 			},
 			{
 				name: '$item',
-				resolved: { value: '.block__item', literalRanges: [[6, 12]], reference: null },
+				resolved: { value: '.block__item', literalRanges: [[6, 12, 5]], reference: null },
 			},
 		]);
 		expect(result.variables).not.toHaveProperty('$late');

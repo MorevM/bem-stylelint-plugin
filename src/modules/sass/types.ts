@@ -18,7 +18,7 @@ export type ResolvedSassValue = {
 	reference: 'self' | 'variable' | null;
 
 	/**
-	 * Ranges authored literally in the value being resolved.
+	 * Literal spans in the resolved value, paired with their start in the authored expression.
 	 */
-	literalRanges: Array<[number, number]>;
+	literalRanges: Array<[start: number, end: number, sourceIndex: number]>;
 };
