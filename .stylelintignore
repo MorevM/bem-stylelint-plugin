@@ -3,3 +3,7 @@ dist
 build
 coverage
 node_modules
+
+# Benchmark inputs and expected fixes contain deliberate rule violations.
+benchmarks/fixtures
+benchmarks/project
