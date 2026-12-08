@@ -1,0 +1,27 @@
+{
+	"representative": {
+		"input": "representative.scss",
+		"warnings": [
+			"4:2-4:8 Avoid margin on block .card (EXTERNAL_GEOMETRY). (@morev/bem/no-block-properties)",
+			"6:2-6:10 Avoid position on block .card (POSITIONING). (@morev/bem/no-block-properties)",
+			"7:2-7:11 Avoid isolation on block .card (STACKING). (@morev/bem/no-block-properties)",
+			"9:2-9:6 Avoid flex on block .card (CONTEXT_DEPENDENT). (@morev/bem/no-block-properties)",
+			"12:3-12:10 Avoid display on modifier .card_is-active (no preset). (@morev/bem/no-block-properties)",
+			"13:3-13:8 Avoid order on modifier .card_is-active (CONTEXT_DEPENDENT). (@morev/bem/no-block-properties)"
+		]
+	},
+	"stress": {
+		"input": "stress.css",
+		"warnings": [
+			"138:2-138:10 Avoid position on block .palette-1 (POSITIONING). (@morev/bem/no-block-properties)",
+			"139:2-139:11 Avoid isolation on block .palette-1 (STACKING). (@morev/bem/no-block-properties)",
+			"410:2-410:10 Avoid position on block .palette-3 (POSITIONING). (@morev/bem/no-block-properties)",
+			"411:2-411:11 Avoid isolation on block .palette-3 (STACKING). (@morev/bem/no-block-properties)",
+			"682:2-682:10 Avoid position on block .palette-5 (POSITIONING). (@morev/bem/no-block-properties)",
+			"683:2-683:11 Avoid isolation on block .palette-5 (STACKING). (@morev/bem/no-block-properties)",
+			"954:2-954:10 Avoid position on block .palette-7 (POSITIONING). (@morev/bem/no-block-properties)",
+			"955:2-955:11 Avoid isolation on block .palette-7 (STACKING). (@morev/bem/no-block-properties)",
+			"1089:24-1089:31 Avoid display on modifier .palette-1_is-active (no preset). (@morev/bem/no-block-properties)"
+		]
+	}
+}
