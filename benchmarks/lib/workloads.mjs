@@ -1,0 +1,65 @@
+import { readdirSync, readFileSync } from 'node:fs';
+import { join, posix, sep } from 'node:path';
+import { arrayUnique, deepEqual, isArray } from '@morev/utils';
+
+export const readJson = (file) => JSON.parse(readFileSync(file, 'utf8'));
+
+export function hasSameInputs(row, previous, changes) {
+	if (!previous) return false;
+	if (row.rule === 'project') {
+		return deepEqual(row.inputs, previous.inputs)
+			&& ['stylelint.config.json', ...row.inputs].every((file) => !changes.has(`benchmarks/project/${file}`));
+	}
+	return row.input === previous.input && row.filename === previous.filename && row.config === previous.config
+		&& !changes.has(`benchmarks/${row.input}`) && !changes.has(`benchmarks/${row.config}`);
+}
+
+export function loadWorkloads(root) {
+	const directory = join(root, 'benchmarks');
+	const manifests = readdirSync(join(directory, 'fixtures'), { recursive: true })
+		.map((path) => path.split(sep).join('/'))
+		.filter((path) => path.endsWith('/scenarios.json'))
+		.sort((a, b) => a.localeCompare(b, 'en'));
+
+	const workloads = [];
+	for (const path of manifests) {
+		const suite = posix.dirname(path);
+		const [rule] = suite.split('/');
+		const folder = `fixtures/${suite}`;
+		const manifest = `benchmarks/fixtures/${path}`;
+		const config = `${folder}/stylelint.config.mjs`;
+		const scenarios = readJson(join(root, manifest));
+		for (const [name, { input, filename = posix.basename(input), warnings, fixed }] of Object.entries(scenarios)) {
+			const inputPath = posix.join(folder, input);
+			const scenario = {
+				rule, filename, config, manifest, input: inputPath,
+				files: [`benchmarks/${inputPath}`, `benchmarks/${config}`],
+			};
+			const id = `${suite}/${name}`;
+			workloads.push({ ...scenario, id: `${id}/lint`, mode: 'lint', warnings });
+			if (fixed) {
+				const fixedPath = posix.join(folder, fixed);
+				workloads.push({
+					...scenario, id: `${id}/fix`, mode: 'fix', fixed: fixedPath,
+					files: [...scenario.files, `benchmarks/${fixedPath}`],
+				});
+			}
+		}
+	}
+
+	const project = join(directory, 'project');
+	const config = readJson(join(project, 'stylelint.config.json'));
+	const rules = arrayUnique([config, ...config.overrides ?? []].flatMap((scope) =>
+		Object.entries(scope.rules ?? {}).filter(([name, value]) =>
+			name.startsWith('@morev/bem/') && (isArray(value) ? value[0] : value) !== null)
+			.map(([name]) => name)));
+	const files = readdirSync(project).filter((file) => /\.(?:css|scss)$/u.test(file))
+		.sort((a, b) => a.localeCompare(b, 'en'));
+	for (const mode of ['warm', 'cli']) {
+		workloads.push({
+			id: `project/${mode}`, rule: 'project', mode, rules, inputs: files,
+			files: [...files, 'stylelint.config.json', 'expected.json'].map((file) => `benchmarks/project/${file}`),
+		});
+	}
+	return workloads;
+}
