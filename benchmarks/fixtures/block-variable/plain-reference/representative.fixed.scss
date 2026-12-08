@@ -1,0 +1,7 @@
+.tile {
+	$component: &;
+
+	&__title {
+		#{$component}--active & { color: teal; }
+	}
+}

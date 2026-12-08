@@ -1,0 +1,56 @@
+{
+	"representative": {
+		"input": "representative.scss",
+		"warnings": [
+			"2:2-2:19 Use & instead of #{&}. (@morev/bem/block-variable)"
+		],
+		"fixed": "representative.fixed.scss"
+	},
+	"stress": {
+		"input": "stress.scss",
+		"warnings": [
+			"3:2-3:16 Block reference variable \"$component\" is not the first declaration in selector \".tile\".\nPlace it at the top to keep a consistent structure across components. (@morev/bem/block-variable)",
+			"8:3-8:8 Hardcoded block name \".tile\" found inside a descendant selector.\nReplace it with the block reference variable \"#{$component}\" for consistency. (@morev/bem/block-variable)",
+			"9:3-9:8 Hardcoded block name \".tile\" found inside a descendant selector.\nReplace it with the block reference variable \"#{$component}\" for consistency. (@morev/bem/block-variable)",
+			"64:3-64:8 Hardcoded block name \".tile\" found inside a descendant selector.\nReplace it with the block reference variable \"#{$component}\" for consistency. (@morev/bem/block-variable)",
+			"65:3-65:8 Hardcoded block name \".tile\" found inside a descendant selector.\nReplace it with the block reference variable \"#{$component}\" for consistency. (@morev/bem/block-variable)",
+			"120:3-120:8 Hardcoded block name \".tile\" found inside a descendant selector.\nReplace it with the block reference variable \"#{$component}\" for consistency. (@morev/bem/block-variable)",
+			"121:3-121:8 Hardcoded block name \".tile\" found inside a descendant selector.\nReplace it with the block reference variable \"#{$component}\" for consistency. (@morev/bem/block-variable)",
+			"176:3-176:8 Hardcoded block name \".tile\" found inside a descendant selector.\nReplace it with the block reference variable \"#{$component}\" for consistency. (@morev/bem/block-variable)",
+			"177:3-177:8 Hardcoded block name \".tile\" found inside a descendant selector.\nReplace it with the block reference variable \"#{$component}\" for consistency. (@morev/bem/block-variable)",
+			"232:3-232:8 Hardcoded block name \".tile\" found inside a descendant selector.\nReplace it with the block reference variable \"#{$component}\" for consistency. (@morev/bem/block-variable)",
+			"233:3-233:8 Hardcoded block name \".tile\" found inside a descendant selector.\nReplace it with the block reference variable \"#{$component}\" for consistency. (@morev/bem/block-variable)",
+			"288:3-288:8 Hardcoded block name \".tile\" found inside a descendant selector.\nReplace it with the block reference variable \"#{$component}\" for consistency. (@morev/bem/block-variable)",
+			"289:3-289:8 Hardcoded block name \".tile\" found inside a descendant selector.\nReplace it with the block reference variable \"#{$component}\" for consistency. (@morev/bem/block-variable)",
+			"344:3-344:8 Hardcoded block name \".tile\" found inside a descendant selector.\nReplace it with the block reference variable \"#{$component}\" for consistency. (@morev/bem/block-variable)",
+			"345:3-345:8 Hardcoded block name \".tile\" found inside a descendant selector.\nReplace it with the block reference variable \"#{$component}\" for consistency. (@morev/bem/block-variable)",
+			"400:3-400:8 Hardcoded block name \".tile\" found inside a descendant selector.\nReplace it with the block reference variable \"#{$component}\" for consistency. (@morev/bem/block-variable)",
+			"401:3-401:8 Hardcoded block name \".tile\" found inside a descendant selector.\nReplace it with the block reference variable \"#{$component}\" for consistency. (@morev/bem/block-variable)",
+			"456:3-456:8 Hardcoded block name \".tile\" found inside a descendant selector.\nReplace it with the block reference variable \"#{$component}\" for consistency. (@morev/bem/block-variable)",
+			"457:3-457:8 Hardcoded block name \".tile\" found inside a descendant selector.\nReplace it with the block reference variable \"#{$component}\" for consistency. (@morev/bem/block-variable)",
+			"512:3-512:8 Hardcoded block name \".tile\" found inside a descendant selector.\nReplace it with the block reference variable \"#{$component}\" for consistency. (@morev/bem/block-variable)",
+			"513:3-513:8 Hardcoded block name \".tile\" found inside a descendant selector.\nReplace it with the block reference variable \"#{$component}\" for consistency. (@morev/bem/block-variable)",
+			"568:3-568:8 Hardcoded block name \".tile\" found inside a descendant selector.\nReplace it with the block reference variable \"#{$component}\" for consistency. (@morev/bem/block-variable)",
+			"569:3-569:8 Hardcoded block name \".tile\" found inside a descendant selector.\nReplace it with the block reference variable \"#{$component}\" for consistency. (@morev/bem/block-variable)",
+			"624:3-624:8 Hardcoded block name \".tile\" found inside a descendant selector.\nReplace it with the block reference variable \"#{$component}\" for consistency. (@morev/bem/block-variable)",
+			"625:3-625:8 Hardcoded block name \".tile\" found inside a descendant selector.\nReplace it with the block reference variable \"#{$component}\" for consistency. (@morev/bem/block-variable)",
+			"680:3-680:8 Hardcoded block name \".tile\" found inside a descendant selector.\nReplace it with the block reference variable \"#{$component}\" for consistency. (@morev/bem/block-variable)",
+			"681:3-681:8 Hardcoded block name \".tile\" found inside a descendant selector.\nReplace it with the block reference variable \"#{$component}\" for consistency. (@morev/bem/block-variable)",
+			"736:3-736:8 Hardcoded block name \".tile\" found inside a descendant selector.\nReplace it with the block reference variable \"#{$component}\" for consistency. (@morev/bem/block-variable)",
+			"737:3-737:8 Hardcoded block name \".tile\" found inside a descendant selector.\nReplace it with the block reference variable \"#{$component}\" for consistency. (@morev/bem/block-variable)",
+			"792:3-792:8 Hardcoded block name \".tile\" found inside a descendant selector.\nReplace it with the block reference variable \"#{$component}\" for consistency. (@morev/bem/block-variable)",
+			"793:3-793:8 Hardcoded block name \".tile\" found inside a descendant selector.\nReplace it with the block reference variable \"#{$component}\" for consistency. (@morev/bem/block-variable)",
+			"848:3-848:8 Hardcoded block name \".tile\" found inside a descendant selector.\nReplace it with the block reference variable \"#{$component}\" for consistency. (@morev/bem/block-variable)",
+			"849:3-849:8 Hardcoded block name \".tile\" found inside a descendant selector.\nReplace it with the block reference variable \"#{$component}\" for consistency. (@morev/bem/block-variable)",
+			"904:3-904:8 Hardcoded block name \".tile\" found inside a descendant selector.\nReplace it with the block reference variable \"#{$component}\" for consistency. (@morev/bem/block-variable)",
+			"905:3-905:8 Hardcoded block name \".tile\" found inside a descendant selector.\nReplace it with the block reference variable \"#{$component}\" for consistency. (@morev/bem/block-variable)",
+			"960:3-960:8 Hardcoded block name \".tile\" found inside a descendant selector.\nReplace it with the block reference variable \"#{$component}\" for consistency. (@morev/bem/block-variable)",
+			"961:3-961:8 Hardcoded block name \".tile\" found inside a descendant selector.\nReplace it with the block reference variable \"#{$component}\" for consistency. (@morev/bem/block-variable)",
+			"1016:3-1016:8 Hardcoded block name \".tile\" found inside a descendant selector.\nReplace it with the block reference variable \"#{$component}\" for consistency. (@morev/bem/block-variable)",
+			"1017:3-1017:8 Hardcoded block name \".tile\" found inside a descendant selector.\nReplace it with the block reference variable \"#{$component}\" for consistency. (@morev/bem/block-variable)",
+			"1072:3-1072:8 Hardcoded block name \".tile\" found inside a descendant selector.\nReplace it with the block reference variable \"#{$component}\" for consistency. (@morev/bem/block-variable)",
+			"1073:3-1073:8 Hardcoded block name \".tile\" found inside a descendant selector.\nReplace it with the block reference variable \"#{$component}\" for consistency. (@morev/bem/block-variable)"
+		],
+		"fixed": "stress.fixed.scss"
+	}
+}
