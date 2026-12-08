@@ -453,6 +453,7 @@ const prepareCategoryOrder = (override: CategoryOrder, category: OrderCategory) 
  * @throws  {Error}    If a property group is configured outside the declaration category.
  */
 const createOrderConfig = (options: SecondaryOption) => {
+	const overrides = options.categories ?? {};
 	const propertyOrders = new Map<PropertiesGroup, ReturnType<typeof prepareDeclarationOrder>>();
 	const sorters = new WeakMap<AtRuleMatcher | RuleMatcher | PropertiesGroup, PreparedOrderSorter>();
 
@@ -526,7 +527,12 @@ const createOrderConfig = (options: SecondaryOption) => {
 	 * @returns            Prepared priority slots for subsequent rank lookup.
 	 */
 	const expandOrder = (sequence: OrderSequence, scope: string) => {
-		const slots = sequence.flatMap((entry, index) => isArray(entry)
+		// With no structural priorities, configured categories share a rank and sort only their own slots.
+		const useCategorySlots = sequence.length === 0;
+		const priorities = useCategorySlots
+			? [tsObject.keys(overrides).filter((category) => !isUndefined(overrides[category]))]
+			: sequence;
+		const slots = priorities.flatMap((entry, index) => isArray(entry)
 			? [entry.flatMap((matcher, member) => expand(matcher, `${scope}.${index}.${member}`).flat())]
 			: expand(entry as OrderMatcher, `${scope}.${index}`));
 		const ranked = slots.flatMap((entries, rank) => entries.map((entry) => ({ entry, rank })));
@@ -570,7 +576,7 @@ const createOrderConfig = (options: SecondaryOption) => {
 				return coversMatcher(matcher, other) && !coversMatcher(other, matcher);
 			}));
 		};
-		return { slots, matchers, findObject };
+		return { slots, matchers, findObject, useCategorySlots };
 	};
 
 	const nestedOrder = expandOrder(options.order ?? DEFAULT_ORDER, 'order');
@@ -589,7 +595,6 @@ const createOrderConfig = (options: SecondaryOption) => {
 	const categoryOrders = new Map<OrderCategory, ReturnType<typeof prepareCategoryOrder>>();
 	const categorySpacing = new Map<OrderCategory, PreparedOrderSpacing>();
 	const categoryLabels = new Map<OrderCategory, string>();
-	const overrides = options.categories ?? {};
 	for (const category of tsObject.keys(overrides)) {
 		const override = overrides[category];
 		if (isUndefined(override)) continue;
@@ -637,7 +642,7 @@ const createOrderConfig = (options: SecondaryOption) => {
 	 * @returns                   Effective priorities with applicable sorting, spacing and diagnostic metadata.
 	 */
 	const getRank = (item: OrderItem, family?: Family, canMatchObjects = true, isRoot = false): OrderRank => {
-		const { slots: order, matchers, findObject } = isRoot ? rootOrder : nestedOrder;
+		const { slots: order, matchers, findObject, useCategorySlots } = isRoot ? rootOrder : nestedOrder;
 		const { node } = item;
 		const selector = family ? undefined : item.selector;
 		const selectorCategories = selector && getSelectorCategories(selector, isRoot);
@@ -655,11 +660,12 @@ const createOrderConfig = (options: SecondaryOption) => {
 		let selected = object?.entry;
 		let rank = object?.rank ?? -1;
 		const isPlaceholder = categories[0] === 'sass:placeholders';
-		const hasSpecificCategory = node.type === 'atrule' || isPlaceholder || Boolean(selector?.isList)
+		const hasSpecificCategory = useCategorySlots || options.grouping === false || node.type === 'atrule'
+			|| isPlaceholder || Boolean(selector?.isList)
 			|| Boolean(selectorCategories?.includes(PSEUDO_ELEMENT_STATES));
-		let specificCategories = item.atRuleMember
-			? [item.atRuleMember.category]
-			: hasSpecificCategory ? selectorCategories : undefined;
+		let specificCategories = hasSpecificCategory ? selectorCategories : undefined;
+		if (item.atRuleMember) specificCategories = [item.atRuleMember.category];
+		else if (useCategorySlots && family) specificCategories = [family.category];
 		if (selectorCategories?.includes('qualifiers') && matchers.has('qualifiers')) {
 			const hasNarrowQualifier = selectorCategories.some((candidate) => {
 				return candidate.startsWith('qualifiers:') && matchers.has(candidate);
@@ -710,7 +716,8 @@ const createOrderConfig = (options: SecondaryOption) => {
 			const unspecified = isRoot ? rootUnspecified : nestedUnspecified;
 
 			return {
-				outer: getUnspecifiedRank(unspecified.position, order.length), inner: 0, member: 0, category,
+				outer: useCategorySlots ? null : getUnspecifiedRank(unspecified.position, order.length),
+				inner: 0, member: 0, category,
 				spacing: unspecified.spacing, label: resolveLabel(undefined, unspecified.spacing.label, categoryLabel),
 			};
 		}
@@ -722,8 +729,10 @@ const createOrderConfig = (options: SecondaryOption) => {
 		if (!isString(selected.matcher)) {
 			const property = 'properties' in selected.matcher ? selected.matcher : undefined;
 			const inner = property && node.type === 'decl' ? propertyOrders.get(property)!(node.prop).rank : 0;
+			// A rule matcher can sort individual selectors with different BEM roles in one batch.
+			const isFlatRule = options.grouping === false && 'type' in selected.matcher && selected.matcher.type === 'rule';
 			return {
-				outer: rank, inner, member: 0, category,
+				outer: rank, inner, member: 0, category: isFlatRule ? 'rules' : category,
 				innerScope: property ? selected.scope : undefined,
 				sort: selected.sort, sortScope: selected.sort ? `${selected.scope}.sort` : undefined, group: selected.group,
 				label: resolveLabel(selected.matcher.label, outerSpacing.label, categoryLabel),
@@ -733,7 +742,8 @@ const createOrderConfig = (options: SecondaryOption) => {
 
 		category = getConfiguredCategory(category, item, categoryOrders);
 		const settings = categoryOrders.get(category);
-		const categoryOrder = settings?.order ?? DEFAULT_CATEGORY_ORDERS[category] ?? REMAINDER;
+		const categoryOrder = settings?.order
+			?? (useCategorySlots ? REMAINDER : DEFAULT_CATEGORY_ORDERS[category] ?? REMAINDER);
 		// Explicit category priorities apply only within the slots left to that category.
 		const innerScope = categoryOrder.length === 1 && categoryOrder[0] === '*' ? undefined : category;
 		const matchText = isQueryCategory(category) && node.type === 'atrule' && categoryOrder !== REMAINDER
@@ -794,7 +804,8 @@ const createOrderConfig = (options: SecondaryOption) => {
 		return categoryOrders.get(category)?.order ?? DEFAULT_CATEGORY_ORDERS[category] ?? REMAINDER;
 	};
 
-	return { getRank, getCategoryOrder, getSelectorCategories };
+	const isCategoryOnly = (isRoot: boolean) => (isRoot ? rootOrder : nestedOrder).useCategorySlots;
+	return { getRank, getCategoryOrder, getSelectorCategories, isCategoryOnly };
 };
 
 export { createOrderConfig, findOrderRank, isCategoryMatch };

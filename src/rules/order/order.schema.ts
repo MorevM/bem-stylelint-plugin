@@ -300,6 +300,7 @@ const vSelectorListOrder: v.GenericSchema<SelectorListOrder> = v.strictObject({
 export const schema = {
 	primary: v.literal(true) satisfies v.GenericSchema<PrimaryOption>,
 	secondary: v.optional(v.pipe(v.object({
+		grouping: v.optional(v.union([v.literal('bem'), v.literal(false)])),
 		order: v.optional(vOrderSequence),
 		unspecified: v.optional(vUnspecifiedOrderOptions),
 		root: v.optional(v.strictObject({

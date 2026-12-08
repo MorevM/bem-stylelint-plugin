@@ -637,9 +637,15 @@ export type PrimaryOption = true;
  */
 export type SecondaryOption = {
 	/**
+	 * Groups selectors into BEM families or orders each authored rule individually.
+	 *
+	 * @default 'bem'
+	 */
+	grouping?: 'bem' | false;
+
+	/**
 	 * Applies inside selectors and semantic families, and at stylesheet level unless `root.order` overrides it.
-	 * Inapplicable categories are skipped; peer families retain first-appearance order.
-	 * Pseudo-element variants stay in their pseudo-element family, including `&:hover::before`.
+	 * An empty sequence applies configured category policies within their existing slots.
 	 */
 	order?: OrderSequence;
 
@@ -656,7 +662,8 @@ export type SecondaryOption = {
 	 */
 	root?: {
 		/**
-		 * Positions whole selector families and at-rule wrappers.
+		 * Positions selector rules or families and at-rule wrappers.
+		 * An empty sequence applies configured category policies within their existing slots.
 		 *
 		 * @default The configured `order`, or the built-in stylesheet order if both are omitted.
 		 */

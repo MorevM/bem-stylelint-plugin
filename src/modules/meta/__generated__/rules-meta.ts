@@ -125,7 +125,7 @@ export const rulesMeta = [
 	{
 		id: '@morev/bem/order',
 		name: 'order',
-		description: 'Orders CSS and SCSS content while keeping BEM families together.',
+		description: 'Orders CSS and SCSS content, keeping BEM families together by default.',
 		category: 'Organization',
 		categoryOrder: 1,
 		isScssOnly: false,
