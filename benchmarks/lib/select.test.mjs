@@ -1,0 +1,68 @@
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { cpSync, mkdirSync, mkdtempSync, renameSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { dirname, join } from 'node:path';
+import { selectChanged } from './select.mjs';
+
+function write(root, file, text) {
+	mkdirSync(dirname(join(root, file)), { recursive: true });
+	writeFileSync(join(root, file), text);
+}
+
+describe('Benchmark selection', () => {
+	let directory;
+	let baseRoot;
+	let headRoot;
+	const helpers = 'src/modules/shared';
+	const workloads = [
+		{ id: 'card/lint', rule: 'card', files: ['benchmarks/fixtures/card/example.css'] },
+		{ id: 'menu/lint', rule: 'menu', files: ['benchmarks/fixtures/menu/example.css'] },
+		{ id: 'project/warm', rule: 'project', rules: ['@morev/bem/card'], files: [] },
+	];
+
+	const select = async (...paths) => {
+		const reasons = await selectChanged({ baseRoot, headRoot, paths, workloads, before: workloads });
+		return [...reasons.keys()];
+	};
+
+	beforeEach(() => {
+		directory = mkdtempSync(join(tmpdir(), 'bench-select-'));
+		baseRoot = join(directory, 'base');
+		headRoot = join(directory, 'head');
+		write(baseRoot, 'tsconfig.json', JSON.stringify({
+			compilerOptions: { paths: { '#shared': ['./src/modules/shared/index.ts'] } },
+		}));
+		write(baseRoot, 'src/index.ts', "export * from './rules';");
+		write(baseRoot, 'src/rules/index.ts', [
+			"export { default as card } from './card/card';",
+			"export { default as menu } from './menu/menu';",
+		].join('\n'));
+		for (const rule of ['card', 'menu']) {
+			write(baseRoot, `src/rules/${rule}/${rule}.ts`, `export { ${rule} as default } from '#shared';`);
+			write(baseRoot, `${helpers}/${rule}.ts`, `export const ${rule} = () => '${rule}';`);
+		}
+		write(baseRoot, `${helpers}/index.ts`, "export * from './card';\nexport * from './menu';");
+		cpSync(baseRoot, headRoot, { recursive: true });
+	});
+
+	afterEach(() => rmSync(directory, { recursive: true, force: true }));
+
+	it('Selects the consumer of a moved named re-export and its project', async () => {
+		renameSync(join(headRoot, helpers, 'card.ts'), join(headRoot, helpers, 'renamed.ts'));
+		write(headRoot, `${helpers}/index.ts`, "export * from './renamed';\nexport * from './menu';");
+
+		await expect(select(`${helpers}/card.ts`, `${helpers}/renamed.ts`, `${helpers}/index.ts`)).resolves
+			.toStrictEqual(['card/lint', 'project/warm']);
+	});
+
+	it('Skips type-only edits and selects only runtime and fixture consumers', async () => {
+		write(headRoot, `${helpers}/menu.ts`, "import type { Card } from './card';\nexport const menu = () => 'menu';");
+
+		await expect(select(`${helpers}/menu.ts`, 'README.md', 'src/menu.test.ts')).resolves.toStrictEqual([]);
+
+		write(headRoot, `${helpers}/menu.ts`, "export const menu = () => 'open-menu';");
+
+		await expect(select(`${helpers}/menu.ts`)).resolves.toStrictEqual(['menu/lint']);
+		await expect(select('benchmarks/fixtures/card/example.css')).resolves.toStrictEqual(['card/lint']);
+	});
+});
