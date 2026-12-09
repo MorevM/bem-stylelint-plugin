@@ -308,6 +308,20 @@ describe(resolveBemEntities, () => {
 	});
 
 	describe('Indices', () => {
+		it('Maps the element name after an interpolated selector to its literal suffix', () => {
+			const entities = resolveWith(`
+				.layout .product-card {
+					$b: #{&};
+					#{$b}__title {}
+				}
+			`, '#{$b}__title');
+
+			expect(entities).toHaveLength(1);
+			expect(entities[0].bemSelector).toBe('.product-card__title');
+			expect(entities[0].block.sourceRange).toBeUndefined();
+			expect(entities[0].element?.sourceRange).toStrictEqual([7, 12]);
+		});
+
 		it('Resolves proper indices with plain selector', () => {
 			const result = resolveWith(`
 				.block__element--modifier-name_modifier-value {}

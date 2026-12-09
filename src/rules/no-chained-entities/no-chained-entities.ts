@@ -1,3 +1,4 @@
+import { tsObject } from '@morev/utils';
 import { resolveBemChain } from '#modules/bem';
 import { getRuleContentMeta, isAtRule, isRule } from '#modules/postcss';
 import { createRule, extractSeparators, isSassSyntax, mergeMessages } from '#modules/rule-utils';
@@ -92,23 +93,29 @@ const collectRepeatingGroups = (
  * Converts repeating BEM entity groups into Violation objects
  * that can later be reported by the rule.
  *
- * @param   groups   Repeating groups collected from BEM chains.
+ * @param   groups       Repeating groups collected from BEM chains.
+ * @param   separators   BEM separators used in the current config.
  *
- * @returns          Flat list of violation objects.
+ * @returns              Flat list of violation objects.
  */
-const getViolationsFromGroups = (groups: RepeatingGroup[]): Violation[] => {
+const getViolationsFromGroups = (groups: RepeatingGroup[], separators: Separators): Violation[] => {
 	const seen = new Set<string>();
 	const violations: Violation[] = [];
+	const nestedSeparators = tsObject.values(separators).map((separator) => `&${separator}`);
 
 	for (const group of groups) {
 		const { repeating: [deepestEntity], nextPart } = group;
 		const { type, part } = deepestEntity;
 
-		// Prevent processing of incomplete input
-		// https://github.com/MorevM/bem-stylelint-plugin/issues/17
-		if (!deepestEntity.part.sourceRange) continue;
-
-		const [index, endIndex] = part.sourceRange ?? [0, 0];
+		if (!part.sourceRange) continue;
+		const [index, endIndex] = part.sourceRange;
+		const { raw } = getRuleContentMeta(deepestEntity.rule);
+		const fragment = raw.slice(index, endIndex);
+		// While typing, only word separators or the start of a configured BEM separator may be present.
+		if (
+			/^&[-_]+$/u.test(fragment)
+			|| nestedSeparators.some((separator) => separator.startsWith(fragment))
+		) continue;
 		const key = `${index}-${endIndex}-${part.selector}`;
 
 		// Prevent duplicate warnings for the same range
@@ -116,15 +123,7 @@ const getViolationsFromGroups = (groups: RepeatingGroup[]): Violation[] => {
 		if (seen.has(key)) continue;
 		seen.add(key);
 
-		const actual = (() => {
-			const { raw: source } = getRuleContentMeta(deepestEntity.rule);
-			const actual = source.slice(...deepestEntity.part.sourceRange);
-
-			if (actual.includes('&')) return actual;
-
-			// The only case with fully presented modifier value.
-			return `&${nextPart?.separator ?? ''}${actual}`;
-		})();
+		const actual = fragment.includes('&') ? fragment : `&${nextPart?.separator ?? ''}${fragment}`;
 
 		// `nextPart` will be `undefined` for the block itself, `.foo-block`
 		const expected = nextPart ? `&${part.selector}` : part.selector;
@@ -159,7 +158,7 @@ export default createRule({
 	const messages = mergeMessages(ruleMessages, secondary.messages);
 	const separators = extractSeparators(secondary.separators);
 	const repeatingGroups = collectRepeatingGroups(root, separators);
-	const violations = getViolationsFromGroups(repeatingGroups);
+	const violations = getViolationsFromGroups(repeatingGroups, separators);
 
 	violations.forEach((violation) => {
 		report({

@@ -88,17 +88,36 @@ testRule({
 			`,
 		},
 		{
-			description: 'Does not warn in case of incomplete input',
+			description: 'Ignores nesting suffixes that contain only a separator or its prefix',
 			code: `
 				.the-component {
 					&__element {
-						&- {}
+						&-, &_, &__ {}
+						&--theme { &-- {} }
 					}
 				}
 			`,
 		},
 	],
 	reject: [
+		{
+			description: 'Reports a split element name under an interpolated block selector',
+			code: `
+				.card {
+					$b: #{&};
+					#{$b}__element {
+						&-text { color: teal; }
+					}
+				}
+			`,
+			warnings: [
+				{
+					line: 4, column: 3,
+					endLine: 4, endColumn: 9,
+					message: messages.element('&-text', '&__element-text'),
+				},
+			],
+		},
 		{
 			description: 'Resolves chained SASS variables without losing source ranges',
 			code: `
@@ -335,6 +354,28 @@ testRule({
 					message: messages.element('&-val', '&__el-val'),
 				},
 			],
+		},
+	],
+});
+
+testRule({
+	description: 'Custom modifier separator',
+	config: [true, { separators: { modifier: '_mod_' } }],
+	reject: [
+		{
+			description: 'Reports the completed name in a list containing a partial separator',
+			code: `
+				.card {
+					&__title {
+						&_mo, &_more {}
+					}
+				}
+			`,
+			warnings: [{
+				line: 3, column: 9,
+				endLine: 3, endColumn: 15,
+				message: messages.element('&_more', '&__title_more'),
+			}],
 		},
 	],
 });

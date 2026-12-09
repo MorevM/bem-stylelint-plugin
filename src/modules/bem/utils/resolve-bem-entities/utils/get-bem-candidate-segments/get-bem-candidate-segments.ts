@@ -3,13 +3,9 @@ import type parser from 'postcss-selector-parser';
 
 /**
  * Creates a buffer to accumulate nodes between combinators.
- * On flush, it returns current buffer if it has at least one `.class`.
- * If no class node is found, returns `null`.
+ * A class can appear literally or be supplied by a Sass interpolation.
  *
- * @returns
- *    An object with:
- *    * `push(node)`: adds a node to the current buffer;
- *    * `flush()`: returns the full buffer if it contains a `.class`, or `null` otherwise (also clears the buffer).
+ * @returns   Methods to append nodes and flush the current candidate segment.
  */
 const createCandidateStore = () => {
 	let buffer: parser.Node[] = [];
@@ -17,15 +13,11 @@ const createCandidateStore = () => {
 	const push = (node: parser.Node) => { buffer.push(node); };
 
 	const flush = (): parser.Node[] | null => {
-		const classIndex = buffer.findIndex((node) => node.type === 'class');
-		if (classIndex === -1) {
-			buffer = [];
-			return null;
-		}
-
-		const segment = [...buffer];
+		const segment = buffer;
 		buffer = [];
-		return segment;
+		const hasCandidate = segment.some((node) =>
+			node.type === 'class' || (node.type === 'tag' && node.value.startsWith('#{')));
+		return hasCandidate ? segment : null;
 	};
 
 	return { push, flush };
@@ -35,7 +27,7 @@ const createCandidateStore = () => {
  * Splits a flat selector node list into segments that are potential BEM candidates.
  *
  * A segment is:
- * - any node sequence between combinators that includes at least one class;
+ * - a compound that includes a class or a possible interpolated class;
  * - a nesting selector followed by tag/class/attribute/id/pseudo nodes.
  *
  * Example: \

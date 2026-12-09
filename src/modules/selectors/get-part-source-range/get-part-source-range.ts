@@ -1,4 +1,4 @@
-import type { ResolvedSelectorReplacement } from '#modules/selectors';
+import type { ResolvedSelectorReplacement } from '../types';
 
 /**
  * Converts indices in the decoded class name to offsets in its CSS spelling.

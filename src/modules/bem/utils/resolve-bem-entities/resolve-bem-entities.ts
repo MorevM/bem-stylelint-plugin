@@ -1,7 +1,7 @@
 import { arrayUnique, assert, isUndefined } from '@morev/utils';
 import { Rule } from 'postcss';
-import { isPseudoElementNode } from '#modules/postcss';
-import { parseSelectors, resolveNestedSelector } from '#modules/selectors';
+import { getRuleContentMeta, isPseudoElementNode } from '#modules/postcss';
+import { resolveNestedSelector } from '#modules/selectors';
 import { getResolvedBemSegments, parseBemEntities } from './utils';
 import type parser from 'postcss-selector-parser';
 import type { BemEntity } from '#modules/bem/types';
@@ -161,32 +161,18 @@ export const resolveBemEntities = (options: Options) => {
 	// create a dummy `Rule` node for parsing context.
 	const rule = 'rule' in options ? options.rule : new Rule();
 	const seenSelectors = new Set<string>();
+	const headerOffset = getRuleContentMeta(rule).offset;
 
 	const allBemEntities = resolveNestedSelector({ source: options.source, node: rule })
-		.reduce<BemEntity[]>((acc, {
-			source: matchedSelector,
-			resolved: resolvedSelector,
-			offset: sourceOffset,
-			parent: sourceParent,
-		}) => {
+		.reduce<BemEntity[]>((acc, selector) => {
+			const { source, resolved, offset, parent, replacements } = selector;
 			// Entity extraction does not consume lexical ownership.
 			// Repeated emitted inputs must not duplicate entities or downstream BEM chains.
-			const selectorKey = JSON.stringify([matchedSelector, resolvedSelector, sourceOffset, sourceParent]);
+			const selectorKey = JSON.stringify([source, resolved, offset, parent]);
 			if (seenSelectors.has(selectorKey)) return acc;
 			seenSelectors.add(selectorKey);
 
-			// `resolveNestedSelector` splits selectors by `,` internally,
-			// so it's safe to take the first one directly.
-			const sourceSelectorNodes = parseSelectors(matchedSelector)[0];
-			const resolvedSelectorNodes = parseSelectors(resolvedSelector)[0];
-
-			const bemNodes = getResolvedBemSegments(
-				sourceSelectorNodes,
-				resolvedSelectorNodes,
-				rule,
-				sourceOffset,
-				sourceParent,
-			);
+			const bemNodes = getResolvedBemSegments(selector);
 
 			const pseudoStore = createPseudoStore();
 
@@ -229,7 +215,9 @@ export const resolveBemEntities = (options: Options) => {
 					[parentPseudo, parentBemEntity] = pseudoStore.getParents(node, processedBemEntities);
 
 					if (node.type === 'class') {
-						const maybeBemEntity = parseBemEntities({ node, rule, separators });
+						const maybeBemEntity = parseBemEntities({
+							node, rule, separators, replacements, offset: headerOffset + offset,
+						});
 						// Technically impossible scenario, used solely for TS type narrowing.
 						if (!maybeBemEntity) continue;
 
