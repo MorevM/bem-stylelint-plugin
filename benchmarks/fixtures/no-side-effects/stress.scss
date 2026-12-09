@@ -49,10 +49,10 @@
 	}
 
 	&__body-3 {
-		> span { color: teal; }
-		.vendor-icon { fill: currentColor; }
-		.widget-icon { stroke: navy; }
-		.Theme-icon { color: teal; }
+		>span { color: teal; }
+		> * { padding: 4px; }
+		[aria-label="Open panel"] { cursor: pointer; }
+		span, .badge { color: navy; }
 		&--wide {
 			#{$b}--expanded & { display: grid; }
 		}
@@ -162,10 +162,10 @@
 	}
 
 	&__body-11 {
-		> span { color: teal; }
-		.vendor-icon { fill: currentColor; }
-		.widget-icon { stroke: navy; }
-		.Theme-icon { color: teal; }
+		[title="a  b"] { color: teal; }
+		[title="a b"] { color: navy; }
+		.badge & { display: flex; }
+		+ .badge { margin-inline-start: 4px; }
 		&--wide {
 			#{$b}--expanded & { display: grid; }
 		}
@@ -275,10 +275,8 @@
 	}
 
 	&__body-19 {
-		> span { color: teal; }
-		.vendor-icon { fill: currentColor; }
-		.widget-icon { stroke: navy; }
-		.Theme-icon { color: teal; }
+		[aria-label="Close panel"], [aria-expanded="true"] { font-weight: bold; }
+		> div span { color: gray; }
 		&--wide {
 			#{$b}--expanded & { display: grid; }
 		}
@@ -394,6 +392,10 @@
 		.Theme-icon { color: teal; }
 		&--wide {
 			#{$b}--expanded & { display: grid; }
+			.panel-tabs__tab:hover { color: teal; }
+			@media (width > 800px) {
+				.toolbar__action { display: block; }
+			}
 		}
 	}
 
@@ -501,10 +503,10 @@
 	}
 
 	&__body-35 {
-		> span { color: teal; }
-		.vendor-icon { fill: currentColor; }
-		.widget-icon { stroke: navy; }
-		.Theme-icon { color: teal; }
+		>span { color: teal; }
+		> * { padding: 4px; }
+		[aria-label="Open panel"] { cursor: pointer; }
+		span, .badge { color: navy; }
 		&--wide {
 			#{$b}--expanded & { display: grid; }
 		}
@@ -614,10 +616,10 @@
 	}
 
 	&__body-43 {
-		> span { color: teal; }
-		.vendor-icon { fill: currentColor; }
-		.widget-icon { stroke: navy; }
-		.Theme-icon { color: teal; }
+		[title="a  b"] { color: teal; }
+		[title="a b"] { color: navy; }
+		.badge & { display: flex; }
+		+ .badge { margin-inline-start: 4px; }
 		&--wide {
 			#{$b}--expanded & { display: grid; }
 		}
@@ -727,10 +729,8 @@
 	}
 
 	&__body-51 {
-		> span { color: teal; }
-		.vendor-icon { fill: currentColor; }
-		.widget-icon { stroke: navy; }
-		.Theme-icon { color: teal; }
+		[aria-label="Close panel"], [aria-expanded="true"] { font-weight: bold; }
+		> div span { color: gray; }
 		&--wide {
 			#{$b}--expanded & { display: grid; }
 		}
@@ -846,6 +846,10 @@
 		.Theme-icon { color: teal; }
 		&--wide {
 			#{$b}--expanded & { display: grid; }
+			.panel-tabs__tab:hover { color: teal; }
+			@media (width > 800px) {
+				.toolbar__action { display: block; }
+			}
 		}
 	}
 
@@ -904,4 +908,10 @@
 			#{$b}--expanded & { display: grid; }
 		}
 	}
+}
+
+.badge { color: gray; }
+
+@media print {
+	button { display: none; }
 }

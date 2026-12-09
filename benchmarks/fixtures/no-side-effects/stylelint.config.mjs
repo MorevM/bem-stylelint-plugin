@@ -4,7 +4,15 @@ export default {
 	rules: {
 		'@morev/bem/no-side-effects': [true, {
 			separators: { element: '__' },
-			ignore: ['> span', '> \\*', '.vendor-*', /^\.widget-/u, '/^\\.theme-/i', '[title="a  b"]'],
+			ignore: [
+				'> span',
+				'> \\*',
+				'.vendor-*',
+				/^\.widget-/u,
+				'/^\\.theme-/i',
+				'[title="a  b"]',
+				'[aria-label="*"]',
+			],
 			messages: { rejected: (selector) => `Unexpected external selector ${selector}.` },
 		}],
 	},

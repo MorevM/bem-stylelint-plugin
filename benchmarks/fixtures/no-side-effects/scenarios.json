@@ -3,20 +3,41 @@
 		"input": "representative.scss",
 		"warnings": [
 			"9:3-9:13 Unexpected external selector > div span. (@morev/bem/no-side-effects)",
-			"14:3-14:16 Unexpected external selector [title=\"a b\"]. (@morev/bem/no-side-effects)"
+			"10:3-10:7 Unexpected external selector span. (@morev/bem/no-side-effects)",
+			"15:3-15:16 Unexpected external selector [title=\"a b\"]. (@morev/bem/no-side-effects)",
+			"19:2-19:8 Unexpected external selector .badge. (@morev/bem/no-side-effects)",
+			"22:1-22:7 Unexpected external selector .badge. (@morev/bem/no-side-effects)"
 		]
 	},
 	"stress": {
 		"input": "stress.scss",
 		"warnings": [
 			"13:3-13:7 Unexpected external selector > em. (@morev/bem/no-side-effects)",
+			"55:3-55:7 Unexpected external selector span. (@morev/bem/no-side-effects)",
+			"55:9-55:15 Unexpected external selector .badge. (@morev/bem/no-side-effects)",
 			"126:3-126:7 Unexpected external selector > em. (@morev/bem/no-side-effects)",
+			"166:3-166:16 Unexpected external selector [title=\"a b\"]. (@morev/bem/no-side-effects)",
+			"168:3-168:11 Unexpected external selector + .badge. (@morev/bem/no-side-effects)",
 			"239:3-239:7 Unexpected external selector > em. (@morev/bem/no-side-effects)",
-			"352:3-352:7 Unexpected external selector > em. (@morev/bem/no-side-effects)",
-			"465:3-465:7 Unexpected external selector > em. (@morev/bem/no-side-effects)",
-			"578:3-578:7 Unexpected external selector > em. (@morev/bem/no-side-effects)",
-			"691:3-691:7 Unexpected external selector > em. (@morev/bem/no-side-effects)",
-			"804:3-804:7 Unexpected external selector > em. (@morev/bem/no-side-effects)"
+			"278:31-278:53 Unexpected external selector [aria-expanded=\"true\"]. (@morev/bem/no-side-effects)",
+			"279:3-279:13 Unexpected external selector > div span. (@morev/bem/no-side-effects)",
+			"350:3-350:7 Unexpected external selector > em. (@morev/bem/no-side-effects)",
+			"395:4-395:20 Unexpected external selector .panel-tabs__tab. (@morev/bem/no-side-effects)",
+			"397:5-397:21 Unexpected external selector .toolbar__action. (@morev/bem/no-side-effects)",
+			"467:3-467:7 Unexpected external selector > em. (@morev/bem/no-side-effects)",
+			"509:3-509:7 Unexpected external selector span. (@morev/bem/no-side-effects)",
+			"509:9-509:15 Unexpected external selector .badge. (@morev/bem/no-side-effects)",
+			"580:3-580:7 Unexpected external selector > em. (@morev/bem/no-side-effects)",
+			"620:3-620:16 Unexpected external selector [title=\"a b\"]. (@morev/bem/no-side-effects)",
+			"622:3-622:11 Unexpected external selector + .badge. (@morev/bem/no-side-effects)",
+			"693:3-693:7 Unexpected external selector > em. (@morev/bem/no-side-effects)",
+			"732:31-732:53 Unexpected external selector [aria-expanded=\"true\"]. (@morev/bem/no-side-effects)",
+			"733:3-733:13 Unexpected external selector > div span. (@morev/bem/no-side-effects)",
+			"804:3-804:7 Unexpected external selector > em. (@morev/bem/no-side-effects)",
+			"849:4-849:20 Unexpected external selector .panel-tabs__tab. (@morev/bem/no-side-effects)",
+			"851:5-851:21 Unexpected external selector .toolbar__action. (@morev/bem/no-side-effects)",
+			"913:1-913:7 Unexpected external selector .badge. (@morev/bem/no-side-effects)",
+			"916:2-916:8 Unexpected external selector button. (@morev/bem/no-side-effects)"
 		]
 	}
 }
