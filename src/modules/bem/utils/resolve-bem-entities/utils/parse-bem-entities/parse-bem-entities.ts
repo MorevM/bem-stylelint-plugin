@@ -1,9 +1,9 @@
-import { isEmpty, rangesIntersection } from '@morev/utils';
 import { parseBemClassName } from '#modules/bem/utils/parse-bem-class-name/parse-bem-class-name';
+import { getPartSourceRange, getRawClassRange } from '#modules/selectors';
 import type { AtRule, Rule } from 'postcss';
 import type { ClassName } from 'postcss-selector-parser';
 import type { BemEntity, BemEntityPart, EntityType } from '#modules/bem/types';
-import type { BemNode } from '#modules/bem/utils/resolve-bem-entities/resolve-bem-entities.types';
+import type { ResolvedSelectorReplacement } from '#modules/selectors';
 import type { Separators } from '#modules/shared';
 
 /**
@@ -13,7 +13,17 @@ type Options = {
 	/**
 	 * Selector node representing the class.
 	 */
-	node: BemNode<ClassName>;
+	node: ClassName;
+
+	/**
+	 * Transformations from the authored selector branch to its resolved text.
+	 */
+	replacements: ResolvedSelectorReplacement[];
+
+	/**
+	 * Start of the selector branch within the rule header.
+	 */
+	offset: number;
 
 	/**
 	 * PostCSS rule or at-rule that contains the selector.
@@ -27,21 +37,6 @@ type Options = {
 };
 
 /**
- * Replaces a substring within a string by pipe (`|`) characters
- * to visually and functionally "consume" that segment.
- *
- * @param   value   The original string.
- * @param   start   Start index of the segment to mask.
- * @param   end     End index (exclusive) of the segment to mask.
- *
- * @returns         New string with the specified segment replaced by `|`.
- */
-const consumeSubstring = (value: string, start: number, end: number): string => {
-	const length = end - start;
-	return value.slice(0, start) + '|'.repeat(length) + value.slice(end);
-};
-
-/**
  * Extracts BEM entity parts from a class selector node using configured separators.
  *
  * @param   options   Parsing context, including node, rule, separators, and source offset.
@@ -49,7 +44,7 @@ const consumeSubstring = (value: string, start: number, end: number): string => 
  * @returns           Parsed BEM entity or `null` if the class doesn't match the BEM pattern.
  */
 export const parseBemEntities = (options: Options): Partial<BemEntity> | null => {
-	const { node, rule, separators } = options;
+	const { node, rule, separators, replacements, offset } = options;
 	const separatorsMap: Record<EntityType, string> = {
 		block: '.',
 		element: separators.element,
@@ -59,7 +54,8 @@ export const parseBemEntities = (options: Options): Partial<BemEntity> | null =>
 
 	const entityParts = parseBemClassName(node.value, separators);
 	if (!entityParts) return null;
-	const { sourceMatches } = node;
+	const rawName = node.toString().trimStart().slice(1);
+	const nameStart = node.sourceIndex + 1;
 
 	/**
 	 * Resolves and enriches metadata for a specific BEM part.
@@ -72,47 +68,9 @@ export const parseBemEntities = (options: Options): Partial<BemEntity> | null =>
 	const resolveEntityPart = (type: EntityType): BemEntityPart | undefined => {
 		if (!entityParts[type]) return;
 
-		const { value, indices: [partStart, partEnd] } = entityParts[type];
-
-		// Find the source match that overlaps with this part.
-		const matchIndex = sourceMatches.findIndex((match) => {
-			return !match.value.includes('&')
-				&& !isEmpty(rangesIntersection([[partStart, partEnd], match.resolvedRange]));
-		});
-		const match = matchIndex === -1 ? null : sourceMatches[matchIndex];
-
-		const sourceRange = (() => {
-			if (!match) return;
-
-			const partIndex = match.value.indexOf(value);
-
-			// Partial match: value not found directly,
-			// use previous match for offset fallback
-			if (partIndex === -1) {
-				const prevMatch = sourceMatches[matchIndex - 1]?.value.includes('&')
-					? sourceMatches[matchIndex - 1]
-					: null;
-
-				const start = prevMatch?.sourceRange[0] ?? match.sourceRange[0];
-				const end = Math.min(match.sourceRange[1], partEnd - match.resolvedRange[0] + match.sourceRange[0]);
-
-				// Intentionally mutate `match.value` to mask used characters
-				// in cases like `.block__foo--foo`
-				match.value = consumeSubstring(match.value, 0, end);
-
-				return [start + match.offset, end + match.offset] as [number, number];
-			}
-
-			// Full match: straightforward offset calculation
-			const start = match.sourceRange[0] + partIndex;
-			const end = start + value.length;
-			match.value = consumeSubstring(match.value, partIndex, partIndex + value.length);
-
-			return [
-				start + match.offset,
-				end + match.offset,
-			] as [number, number];
-		})();
+		const { value, indices } = entityParts[type];
+		const [start, end] = rawName.includes('\\') ? getRawClassRange(rawName, ...indices) : indices;
+		const sourceRange = getPartSourceRange(nameStart + start, nameStart + end, replacements, offset);
 
 		const separator = separatorsMap[type];
 		const selector = `${separator}${value}`;

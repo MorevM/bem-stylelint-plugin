@@ -100,6 +100,24 @@ testRule({
 	],
 	reject: [
 		{
+			description: 'Reports a split element name under an interpolated block selector',
+			code: `
+				.card {
+					$b: #{&};
+					#{$b}__element {
+						&-text { color: teal; }
+					}
+				}
+			`,
+			warnings: [
+				{
+					line: 4, column: 3,
+					endLine: 4, endColumn: 9,
+					message: messages.element('&-text', '&__element-text'),
+				},
+			],
+		},
+		{
 			description: 'Resolves chained SASS variables without losing source ranges',
 			code: `
 				.the-component {
