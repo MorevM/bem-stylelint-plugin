@@ -1,0 +1,93 @@
+/* Shared form controls come before individual rules. */
+button,
+input,
+select {
+	color: inherit;
+	font: inherit;
+}
+
+.toolbar {
+	--toolbar-color: navy;
+	--toolbar-gap: 8px;
+
+	display: flex;
+	gap: var(--toolbar-gap);
+	padding: 12px;
+
+	color: var(--toolbar-color);
+	background-color: white;
+	text-align: start;
+
+	@media (width >= 640px) {
+		gap: 12px;
+	}
+
+	@media (width >= 960px) {
+		gap: 16px;
+	}
+
+	@media (width >= 48em) {
+		justify-content: space-between;
+	}
+
+	@media (width >= 72ch) {
+		max-inline-size: 80ch;
+	}
+
+	/* Non-numeric queries follow the width breakpoints. */
+	@media (orientation: portrait) {
+		flex-direction: column;
+	}
+
+	@container sidebar (width >= 320px) {
+		flex-wrap: wrap;
+	}
+
+	&:active,
+	&:focus-visible,
+	&:hover {
+		color: teal;
+	}
+
+	&:focus-within {
+		outline: 2px solid currentColor;
+	}
+
+	& > button {
+		padding: 4px;
+	}
+
+	&[aria-busy='true'] {
+		cursor: progress;
+	}
+
+	@supports (text-wrap: balance) {
+		text-wrap: balance;
+	}
+}
+
+.toolbar-note {
+	display: block;
+	font-size: 14px;
+}
+
+.toolbar:empty {
+	display: none;
+}
+
+/* A single button keeps its ordinary rule position. */
+button {
+	cursor: pointer;
+}
+
+@media print {
+	.toolbar {
+		display: none;
+	}
+}
+
+@supports (display: grid) {
+	.toolbar-panel {
+		display: grid;
+	}
+}

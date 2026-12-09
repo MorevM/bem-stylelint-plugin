@@ -1,0 +1,115 @@
+// Last at the root, after print.
+@media (prefers-contrast: more) {
+	.card {
+		border-color: currentColor;
+	}
+}
+// First at the root.
+@mixin focus-ring($color) {
+	outline: 2px solid $color;
+}
+@media print {
+	.card {
+		break-inside: avoid;
+	}
+} // Immediately after .card.
+
+.card {
+	$b: #{&};
+	color: var(--card-color); // After the layout group.
+	$gap: 8px; // With $b, before the custom properties.
+	--card-color: navy;
+
+	--card-surface: white;
+	padding: $gap; // Third layout property.
+
+	gap: $gap;
+	background-color: var(--card-surface);
+	display: grid; // First layout property.
+	&--theme_dark:focus-visible {
+		outline-offset: 2px;
+	} // Immediately after &--theme_dark.
+	&__title-icon-path {
+		stroke: currentColor;
+	}
+	&__caption-text {
+		line-height: 1.4;
+	}
+	&__title-text {
+		text-wrap: balance;
+	}
+	&__title {
+		--title-color: teal;
+
+		color: var(--title-color);
+		// The sidebar context follows the card's own compact state.
+		.sidebar--collapsed & {
+			display: none;
+		}
+		// Internal context follows the qualifiers.
+		#{$b}--compact & {
+			letter-spacing: .02em;
+		}
+		// ID qualifiers follow attribute qualifiers.
+		&#page-title {
+			scroll-margin-block-start: 16px;
+		}
+		&[lang='de'] {
+			hyphens: auto;
+		}
+		&.is-current {
+			font-weight: 700;
+		}
+		&:focus-within,
+		&:focus-visible,
+		&:hover /* Second branch. */,
+		&:active {
+			text-decoration: underline;
+			@include focus-ring(currentColor); // Before text-decoration.
+		}
+		&:empty {
+			visibility: hidden;
+		}
+		// Link titles precede shared pseudo-classes.
+		@at-root a#{&} {
+			text-underline-offset: .15em;
+		}
+		&--tone_muted {
+			opacity: .8;
+		}
+		@media (width >= 64em) {
+			letter-spacing: .01em;
+		}
+		@media (width >= 1024px) {
+			font-size: 24px;
+		}
+		// The wildcard places ch between px and em.
+		@media (width >= 90ch) {
+			text-wrap: balance;
+		}
+		@media (width >= 48em) {
+			line-height: 1.25;
+		}
+		// The smallest px breakpoint comes first.
+		@media (width >= 720px) {
+			font-size: 20px;
+		}
+	}
+	&--compact {
+		padding: $gap;
+
+	}
+	// Alphabetical order puts caption and caption-text before title.
+	&__caption {
+		font-size: 14px;
+	}
+	&--theme_light {
+		color-scheme: light;
+	}
+	&__title-icon {
+		inline-size: 16px;
+	}
+	&--theme_dark {
+		color-scheme: dark;
+	}
+}

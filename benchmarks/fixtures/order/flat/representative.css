@@ -1,0 +1,76 @@
+@media print {
+	.toolbar {
+		display: none;
+	}
+}
+.toolbar {
+	text-align: start;
+	--toolbar-gap: 8px;
+	& > button {
+		padding: 4px;
+	}
+	@container sidebar (width >= 320px) {
+		flex-wrap: wrap;
+	}
+	&:focus-within {
+		outline: 2px solid currentColor;
+	}
+	padding: 12px;
+	color: var(--toolbar-color);
+	/* Non-numeric queries follow the width breakpoints. */
+	@media (orientation: portrait) {
+		flex-direction: column;
+	}
+	--toolbar-color: navy;
+	&:hover,
+	&:focus-visible,
+	&:active {
+		color: teal;
+	}
+	@media (width >= 72ch) {
+		max-inline-size: 80ch;
+	}
+	background-color: white;
+	gap: var(--toolbar-gap);
+
+	display: flex;
+	@media (width >= 48em) {
+		justify-content: space-between;
+	}
+	&[aria-busy='true'] {
+		cursor: progress;
+	}
+	@supports (text-wrap: balance) {
+		text-wrap: balance;
+	}
+	@media (width >= 960px) {
+		gap: 16px;
+	}
+	@media (width >= 640px) {
+		gap: 12px;
+	}
+}
+@supports (display: grid) {
+	.toolbar-panel {
+		display: grid;
+	}
+}
+.toolbar-note {
+	font-size: 14px;
+
+	display: block;
+}
+.toolbar:empty {
+	display: none;
+}
+/* Shared form controls come before individual rules. */
+button,
+input,
+select {
+	font: inherit;
+	color: inherit;
+}
+/* A single button keeps its ordinary rule position. */
+button {
+	cursor: pointer;
+}
