@@ -1,0 +1,22 @@
+{
+	"representative": {
+		"input": "representative.scss",
+		"warnings": [
+			"9:3-9:13 Unexpected external selector > div span. (@morev/bem/no-side-effects)",
+			"14:3-14:16 Unexpected external selector [title=\"a b\"]. (@morev/bem/no-side-effects)"
+		]
+	},
+	"stress": {
+		"input": "stress.scss",
+		"warnings": [
+			"13:3-13:7 Unexpected external selector > em. (@morev/bem/no-side-effects)",
+			"126:3-126:7 Unexpected external selector > em. (@morev/bem/no-side-effects)",
+			"239:3-239:7 Unexpected external selector > em. (@morev/bem/no-side-effects)",
+			"352:3-352:7 Unexpected external selector > em. (@morev/bem/no-side-effects)",
+			"465:3-465:7 Unexpected external selector > em. (@morev/bem/no-side-effects)",
+			"578:3-578:7 Unexpected external selector > em. (@morev/bem/no-side-effects)",
+			"691:3-691:7 Unexpected external selector > em. (@morev/bem/no-side-effects)",
+			"804:3-804:7 Unexpected external selector > em. (@morev/bem/no-side-effects)"
+		]
+	}
+}

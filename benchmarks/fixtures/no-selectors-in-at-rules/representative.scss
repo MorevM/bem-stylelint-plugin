@@ -1,0 +1,19 @@
+@supports selector(*) {
+	.card { display: grid; }
+}
+
+@supports selector(.badge) {
+	.badge { display: block; }
+}
+
+@supports (display: grid) {
+	.panel { display: grid; }
+}
+
+@custom-layout theme-dark {
+	.toolbar { color: white; }
+}
+
+@media print {
+	.report { color: black; }
+}
