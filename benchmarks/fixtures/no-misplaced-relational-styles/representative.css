@@ -1,0 +1,13 @@
+.card { display: grid; }
+
+.card__title:hover + .card__caption { font-weight: bold; }
+
+.card__title {
+	&:focus-visible + .card__caption { text-decoration: underline; }
+}
+
+.card__caption {
+	color: navy;
+
+	.card__title:hover + & { color: teal; }
+}
