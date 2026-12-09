@@ -3,7 +3,7 @@ import { getBemBlock, resolveBemEntities } from '#modules/bem';
 import { isSelectorOwnerNode } from '#modules/postcss';
 import { createRule, extractSeparators, mergeMessages } from '#modules/rule-utils';
 import { resolveSelectorNodes } from '#modules/selectors';
-import { toRegExp } from '#modules/shared';
+import { createPatternMatcher, normalizeSelectorWhitespace } from '#modules/shared';
 import { schema } from './no-side-effects.schema';
 import { createViolationsRegistry, trimBoundaryNodes } from './utils';
 
@@ -31,10 +31,8 @@ export default createRule({
 
 	const messages = mergeMessages(ruleMessages, secondary.messages);
 
-	const normalizedIgnore = secondary.ignore
-		.map((item) => toRegExp(item, { allowWildcard: true }));
-
-	const { getViolations, addViolation } = createViolationsRegistry(normalizedIgnore);
+	const isIgnored = createPatternMatcher(secondary.ignore, normalizeSelectorWhitespace);
+	const { getViolations, addViolation } = createViolationsRegistry(isIgnored);
 
 	root.walk((node) => {
 		// Do not check the block itself

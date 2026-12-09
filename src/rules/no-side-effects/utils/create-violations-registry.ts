@@ -36,13 +36,13 @@ type Violation = {
  * - Skips adding a violation if the selector matches any of the provided ignore patterns.
  * - Calculates `index` and `endIndex` based on the original source ranges of resolved nodes.
  *
- * @param   ignoredPatterns   Array of regular expressions for selectors to ignore.
+ * @param   isIgnored   Checks whether the configured patterns allow a resolved selector.
  *
- * @returns                   An object with:
- *                            - `getViolations`: Returns all recorded violations.
- *                            - `addViolation`: Attempts to add a violation for the given node/selector.
+ * @returns             An object with:
+ *                      - `getViolations`: Returns all recorded violations.
+ *                      - `addViolation`: Attempts to add a violation for the given node/selector.
  */
-export const createViolationsRegistry = (ignoredPatterns: RegExp[]) => {
+export const createViolationsRegistry = (isIgnored: (selector: string) => boolean) => {
 	const violations: Violation[] = [];
 	const seenBySelector = new Map<string, WeakSet<postcss.Node>>();
 
@@ -76,7 +76,7 @@ export const createViolationsRegistry = (ignoredPatterns: RegExp[]) => {
 		// Unknown or complex interpolations cannot be analyzed reliably.
 		if (selector.includes('#{')) return;
 
-		if (ignoredPatterns.some((pattern) => selector.search(pattern) !== -1)) return;
+		if (isIgnored(selector)) return;
 		// Skip if any ancestor node has already reported this selector -
 		// prevents duplicate violations from nested contexts.
 		if (hasAncestorWithSameSelector(node, selector)) return;

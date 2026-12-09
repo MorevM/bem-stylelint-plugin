@@ -3,7 +3,7 @@ import { resolveBemSelectorTarget } from '#modules/bem';
 import { isSelectorOwnerNode } from '#modules/postcss';
 import { createRule, extractSeparators, isSassSyntax, mergeMessages } from '#modules/rule-utils';
 import { getResolvedNodesSourceRange, resolveSelectorNodes, selectorNodesToString } from '#modules/selectors';
-import { toRegExp } from '#modules/shared';
+import { createPatternMatcher, normalizeSelectorWhitespace } from '#modules/shared';
 import { schema } from './no-detached-entities.schema';
 import { createDeclarationContexts } from './utils/create-declaration-contexts';
 import { createNestingContext } from './utils/create-nesting-context';
@@ -74,13 +74,11 @@ export default createRule({
 }, (primary, secondary, { report, messages: ruleMessages, result, root }) => {
 	const messages = mergeMessages(ruleMessages, secondary.messages);
 	const separators = extractSeparators(secondary.separators);
-	const ignoredTargets = secondary.ignore
-		.map((pattern) => toRegExp(pattern, { allowWildcard: true }));
+	const isIgnored = createPatternMatcher(secondary.ignore, normalizeSelectorWhitespace);
 
 	const isSass = isSassSyntax(root, result);
 	// Defer ownership checks until all declarations and shared ancestors are known.
 	const pendingReports: Array<() => void> = [];
-	const isIgnored = (selector: string) => ignoredTargets.some((pattern) => selector.search(pattern) !== -1);
 
 	const getDeclarationContext = createDeclarationContexts();
 	const nestingContexts = new Map<DeclarationContext, ReturnType<typeof createNestingContext>>();
