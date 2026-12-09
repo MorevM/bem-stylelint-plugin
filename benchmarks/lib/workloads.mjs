@@ -29,7 +29,8 @@ export function loadWorkloads(root) {
 		const manifest = `benchmarks/fixtures/${path}`;
 		const config = `${folder}/stylelint.config.mjs`;
 		const scenarios = readJson(join(root, manifest));
-		for (const [name, { input, filename = posix.basename(input), warnings, fixed }] of Object.entries(scenarios)) {
+		for (const [name, definition] of Object.entries(scenarios)) {
+			const { input, filename = posix.basename(input), warnings, fixed, fixedWarnings = [] } = definition;
 			const inputPath = posix.join(folder, input);
 			const scenario = {
 				rule, filename, config, manifest, input: inputPath,
@@ -40,7 +41,7 @@ export function loadWorkloads(root) {
 			if (fixed) {
 				const fixedPath = posix.join(folder, fixed);
 				workloads.push({
-					...scenario, id: `${id}/fix`, mode: 'fix', fixed: fixedPath,
+					...scenario, id: `${id}/fix`, mode: 'fix', fixed: fixedPath, warnings: fixedWarnings,
 					files: [...scenario.files, `benchmarks/${fixedPath}`],
 				});
 			}

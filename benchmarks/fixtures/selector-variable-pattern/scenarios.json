@@ -1,0 +1,63 @@
+{
+	"representative": {
+		"input": "representative.scss",
+		"fixed": "representative.fixed.scss",
+		"warnings": [
+			"3:2-3:6 Expected title for .card__title, found ref. (@morev/bem/selector-variable-pattern)",
+			"4:2-4:11 Expected title-selected for .card__title--selected, found selected. (@morev/bem/selector-variable-pattern)",
+			"5:2-5:8 Expected /^state-/u for .card__title--tone_muted, found muted. (@morev/bem/selector-variable-pattern)",
+			"9:3-9:9 Expected local-title for .card__title, found title. (@morev/bem/selector-variable-pattern)",
+			"11:3-11:9 Expected local-icon for .card__icon, found glyph. (@morev/bem/selector-variable-pattern)"
+		],
+		"fixedWarnings": [
+			"5:2-5:8 Expected /^state-/u for .card__title--tone_muted, found muted. (@morev/bem/selector-variable-pattern)",
+			"11:3-11:9 Expected local-icon for .card__icon, found glyph. (@morev/bem/selector-variable-pattern)"
+		]
+	},
+	"stress": {
+		"input": "stress.scss",
+		"warnings": [
+			"198:2-198:12 Expected title-0 for .tile-0__title-0, found heading-0. (@morev/bem/selector-variable-pattern)",
+			"199:2-199:9 Expected title-0-active for .tile-0__title-0--active, found tone-0. (@morev/bem/selector-variable-pattern)",
+			"206:3-206:17 Expected local-title-0 for .tile-0__title-0, found heading-ref-0. (@morev/bem/selector-variable-pattern)",
+			"277:2-277:14 Expected title-4 for .tile-4__title-4, found heading-ref. (@morev/bem/selector-variable-pattern)",
+			"353:2-353:12 Expected title-8 for .tile-8__title-8, found heading-8. (@morev/bem/selector-variable-pattern)",
+			"354:2-354:9 Expected title-8-active for .tile-8__title-8--active, found tone-8. (@morev/bem/selector-variable-pattern)",
+			"508:2-508:13 Expected title-16 for .tile-16__title-16, found heading-16. (@morev/bem/selector-variable-pattern)",
+			"509:2-509:10 Expected title-16-active for .tile-16__title-16--active, found tone-16. (@morev/bem/selector-variable-pattern)",
+			"624:2-624:8 Expected /^state-/u for .tile-22__title-22--tone_muted, found muted. (@morev/bem/selector-variable-pattern)",
+			"661:2-661:13 Expected title-24 for .tile-24__title-24, found heading-24. (@morev/bem/selector-variable-pattern)",
+			"662:2-662:10 Expected title-24-active for .tile-24__title-24--active, found tone-24. (@morev/bem/selector-variable-pattern)",
+			"802:3-802:18 Expected local-title-31 for .tile-31__title-31, found heading-ref-31. (@morev/bem/selector-variable-pattern)",
+			"816:2-816:13 Expected title-32 for .tile-32__title-32, found heading-32. (@morev/bem/selector-variable-pattern)",
+			"817:2-817:10 Expected title-32-active for .tile-32__title-32--active, found tone-32. (@morev/bem/selector-variable-pattern)",
+			"968:2-968:13 Expected title-40 for .tile-40__title-40, found heading-40. (@morev/bem/selector-variable-pattern)",
+			"969:2-969:10 Expected title-40-active for .tile-40__title-40--active, found tone-40. (@morev/bem/selector-variable-pattern)",
+			"1090:3-1090:10 Expected local-title-46-bold for .tile-46__title-46--bold, found weight. (@morev/bem/selector-variable-pattern)",
+			"1129:2-1129:13 Expected title-48 for .tile-48__title-48, found heading-48. (@morev/bem/selector-variable-pattern)",
+			"1130:2-1130:10 Expected title-48-active for .tile-48__title-48--active, found tone-48. (@morev/bem/selector-variable-pattern)",
+			"1281:2-1281:13 Expected title-56 for .tile-56__title-56, found heading-56. (@morev/bem/selector-variable-pattern)",
+			"1282:2-1282:10 Expected title-56-active for .tile-56__title-56--active, found tone-56. (@morev/bem/selector-variable-pattern)",
+			"1422:3-1422:18 Expected local-title-63-active for .tile-63__title-63--active, found heading-ref-63. (@morev/bem/selector-variable-pattern)",
+			"1436:2-1436:13 Expected title-64 for .tile-64__title-64, found heading-64. (@morev/bem/selector-variable-pattern)",
+			"1437:2-1437:10 Expected title-64-active for .tile-64__title-64--active, found tone-64. (@morev/bem/selector-variable-pattern)",
+			"1554:2-1554:10 Expected pi for .tile-70__pi, found formula. (@morev/bem/selector-variable-pattern)",
+			"1590:2-1590:13 Expected title-72 for .tile-72__title-72, found heading-72. (@morev/bem/selector-variable-pattern)",
+			"1591:2-1591:10 Expected title-72-active for .tile-72__title-72--active, found tone-72. (@morev/bem/selector-variable-pattern)",
+			"1745:2-1745:13 Expected title-80 for .tile-80__title-80, found heading-80. (@morev/bem/selector-variable-pattern)",
+			"1746:2-1746:10 Expected title-80-active for .tile-80__title-80--active, found tone-80. (@morev/bem/selector-variable-pattern)",
+			"1897:2-1897:13 Expected title-88 for .tile-88__title-88, found heading-88. (@morev/bem/selector-variable-pattern)",
+			"1898:2-1898:10 Expected title-88-active for .tile-88__title-88--active, found tone-88. (@morev/bem/selector-variable-pattern)",
+			"1954:2-1954:14 Expected title-91 for .tile-91__title-91, found heading-ref. (@morev/bem/selector-variable-pattern)",
+			"2038:3-2038:18 Expected local-title-95-tone-muted for .tile-95__title-95--tone_muted, found heading-ref-95. (@morev/bem/selector-variable-pattern)"
+		],
+		"fixed": "stress.fixed.scss",
+		"fixedWarnings": [
+			"277:2-277:14 Expected title-4 for .tile-4__title-4, found heading-ref. (@morev/bem/selector-variable-pattern)",
+			"624:2-624:8 Expected /^state-/u for .tile-22__title-22--tone_muted, found muted. (@morev/bem/selector-variable-pattern)",
+			"1090:3-1090:10 Expected local-title-46-bold for .tile-46__title-46--bold, found weight. (@morev/bem/selector-variable-pattern)",
+			"1554:2-1554:10 Expected pi for .tile-70__pi, found formula. (@morev/bem/selector-variable-pattern)",
+			"1954:2-1954:14 Expected title-91 for .tile-91__title-91, found heading-ref. (@morev/bem/selector-variable-pattern)"
+		]
+	}
+}

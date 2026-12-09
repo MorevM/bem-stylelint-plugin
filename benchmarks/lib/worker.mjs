@@ -49,18 +49,19 @@ function measurement(row, revision, fixtures) {
 	const expected = shouldFix && readFileSync(join(fixtures, row.fixed), 'utf8');
 	if (shouldFix) assert.notEqual(expected, code, `Expected a real edit in ${row.id}`);
 	const ruleConfig = join(cwd, row.config);
+	const expectedDiagnostics = { [basename(row.filename)]: row.warnings };
 	const options = {
 		cwd, code, codeFilename: join(dirname(ruleConfig), row.filename), fix: shouldFix, configFile: ruleConfig,
 	};
 	return {
 		run: () => stylelint.lint(options),
 		verify: async ({ results, code: output }) => {
-			assert.deepEqual(diagnostics(results), { [basename(row.filename)]: shouldFix ? [] : row.warnings });
+			assert.deepEqual(diagnostics(results), expectedDiagnostics);
 			if (!shouldFix) return;
 			assert.equal(output, expected);
 			const repeated = await stylelint.lint({ ...options, code: output });
 			assert.equal(repeated.code, output, 'Second fix changed the stylesheet');
-			assert.deepEqual(diagnostics(repeated.results), { [basename(row.filename)]: [] });
+			assert.deepEqual(diagnostics(repeated.results), expectedDiagnostics);
 		},
 	};
 }
