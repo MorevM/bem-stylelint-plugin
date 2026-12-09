@@ -38,12 +38,22 @@ type ReadonlyRuleSetting<Rule, HiddenOption extends PropertyKey> =
 			: Rule;
 
 /**
+ * Gives configured options a single contextual tuple so hover can resolve their schema JSDoc.
+ */
+type RuleSettingForInput<Setting, Input> = [Input] extends [readonly [unknown, unknown]]
+	? Extract<Setting, readonly [unknown, unknown]>
+	: Setting;
+
+/**
  * Type accepted by `defineRules`, keyed by all rule names known to the plugin.
  */
-type DefineRulesInput<Globals extends PluginGlobals = EmptyInput> = {
-	readonly [RuleName in keyof RulesSchema]?: ReadonlyRuleSetting<
-		RulesSchema[RuleName],
-		RuleName extends RulesWithGlobalSeparators<Globals> ? 'separators' : never
+type DefineRulesInput<Globals extends PluginGlobals = EmptyInput, Rules extends object = EmptyInput> = {
+	readonly [RuleName in keyof RulesSchema]?: RuleSettingForInput<
+		ReadonlyRuleSetting<
+			RulesSchema[RuleName],
+			RuleName extends RulesWithGlobalSeparators<Globals> ? 'separators' : never
+		>,
+		RuleName extends keyof Rules ? Rules[RuleName] : unknown
 	>;
 };
 
@@ -63,7 +73,7 @@ type SecondaryOptionKeys<Rule> = Rule extends readonly [unknown, infer Secondary
  * Checking inferred keys also catches conflicts in options passed through variables.
  */
 type ExactRulesInput<Rules extends object, Globals extends PluginGlobals> =
-	DefineRulesInput<Globals> & Rules & {
+	DefineRulesInput<Globals, Rules> & Rules & {
 		readonly [RuleName in keyof Rules]: RuleName extends RulesWithGlobalSeparators<Globals>
 			? 'separators' extends SecondaryOptionKeys<Rules[RuleName]> ? readonly [unknown, { separators: never }] : unknown
 			: RuleName extends keyof RulesSchema ? unknown : never;
