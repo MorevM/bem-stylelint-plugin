@@ -380,6 +380,23 @@ describe(createDefineRules, () => {
 			expect(completions).toStrictEqual(expect.arrayContaining(['rejected']));
 		}, autocompleteTestTimeoutMs);
 
+		it('Shows schema documentation when hovering over a configured option', () => {
+			const info = getTypeScriptQuickInfo(`
+				import { createDefineRules } from './src/create-define-rules';
+
+				const defineRules = createDefineRules();
+				defineRules({
+					'@morev/bem/selector-pattern': [true, {
+						${typeScriptCompletionMarker}ignoreBlocks: ['ThirdParty'],
+					}],
+				});
+			`);
+
+			expect(ts.displayPartsToString(info?.documentation)).toContain('Block names to ignore completely');
+			expect(info?.tags?.filter((tag) => tag.name === 'example')).toHaveLength(2);
+			expect(ts.displayPartsToString(info?.tags?.find((tag) => tag.name === 'default')?.text)).toBe('[]');
+		}, autocompleteTestTimeoutMs);
+
 		it('Preserves ignore documentation and default', () => {
 			const details = getTypeScriptCompletionDetails(createSideEffectsSource(typeScriptCompletionMarker), 'ignore');
 
