@@ -13,6 +13,8 @@
   For a rename, add references that the fixer must update throughout the file.
 - For options that match patterns, include inputs that match early in the list,
   match a later pattern, and miss every pattern. Repeat those cases under load.
+- When a fixture defines a custom message, use the callback's full signature
+  and include information from every argument in the diagnostic.
 - Combine compatible options in one config. Add a separate config when a setting
   selects a different algorithm.
 - Keep each config's input stylesheets in its own directory tree so the editor
