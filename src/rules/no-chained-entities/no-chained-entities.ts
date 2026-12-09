@@ -104,11 +104,12 @@ const getViolationsFromGroups = (groups: RepeatingGroup[]): Violation[] => {
 		const { repeating: [deepestEntity], nextPart } = group;
 		const { type, part } = deepestEntity;
 
-		// Prevent processing of incomplete input
-		// https://github.com/MorevM/bem-stylelint-plugin/issues/17
-		if (!deepestEntity.part.sourceRange) continue;
-
-		const [index, endIndex] = part.sourceRange ?? [0, 0];
+		if (!part.sourceRange) continue;
+		const [index, endIndex] = part.sourceRange;
+		const { raw } = getRuleContentMeta(deepestEntity.rule);
+		const fragment = raw.slice(index, endIndex);
+		// A lone hyphen after `&` can be a modifier separator still being typed (issue #17).
+		if (fragment === '&-') continue;
 		const key = `${index}-${endIndex}-${part.selector}`;
 
 		// Prevent duplicate warnings for the same range
@@ -116,15 +117,7 @@ const getViolationsFromGroups = (groups: RepeatingGroup[]): Violation[] => {
 		if (seen.has(key)) continue;
 		seen.add(key);
 
-		const actual = (() => {
-			const { raw: source } = getRuleContentMeta(deepestEntity.rule);
-			const actual = source.slice(...deepestEntity.part.sourceRange);
-
-			if (actual.includes('&')) return actual;
-
-			// The only case with fully presented modifier value.
-			return `&${nextPart?.separator ?? ''}${actual}`;
-		})();
+		const actual = fragment.includes('&') ? fragment : `&${nextPart?.separator ?? ''}${fragment}`;
 
 		// `nextPart` will be `undefined` for the block itself, `.foo-block`
 		const expected = nextPart ? `&${part.selector}` : part.selector;
