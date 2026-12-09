@@ -909,7 +909,7 @@ testRule({
 
 testRule({
 	description: 'Canonical target exclusions',
-	config: [true, { ignore: ['.block__legacy', '.vendor-*', /^\.block__ignored/] }],
+	config: [true, { ignore: [' .block__legacy ', '.vendor-*', /^\.block__ignored/] }],
 	accept: [
 		{
 			description: 'Matches exact targets, wildcards, and regular expressions while retaining ignored owners',

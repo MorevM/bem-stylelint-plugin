@@ -449,6 +449,48 @@ testRule({
 	],
 });
 
+testRule({
+	description: 'Formatting and literal asterisks in parameter patterns',
+	config: [true, {
+		ignore: {
+			'supports': ['selector(\\*)', 'selector(.a :hover)', 'selector([title="a  b"])'],
+			'med*': ['screen  and (min-width: 40em)', '(width >= 40em)', /^print {2}and /u, '/^speech {2}and /u'],
+		},
+	}],
+	reject: [{
+		description: 'Preserves the universal selector, descendant combinator, and quoted attribute value',
+		code: `
+			@supports selector(*) { .ok {} }
+			@supports selector( * ) { .ok {} }
+			@supports selector(.badge) { .badge {} }
+			@supports selector(.a  :hover) { .ok {} }
+			@supports selector(.a:hover) { .compound {} }
+			@supports selector([title="a b"]) { .title {} }
+		`,
+		warnings: [
+			{ message: messages.unexpected('.badge', 'supports') },
+			{ message: messages.unexpected('.compound', 'supports') },
+			{ message: messages.unexpected('.title', 'supports') },
+		],
+	}, {
+		description: 'Keeps media query token boundaries and checks regular expressions against authored spacing',
+		code: `
+			@media screen and ( min-width : 40em ) { .ok {} }
+			@media screen and(min-width:40em) { .boundary {} }
+			@media (width>=40em) { .ok {} }
+			@media print  and (color) { .ok {} }
+			@media speech  and (color) { .ok {} }
+			@media print and (color) { .print {} }
+			@media speech and (color) { .speech {} }
+		`,
+		warnings: [
+			{ message: messages.unexpected('.boundary', 'media') },
+			{ message: messages.unexpected('.print', 'media') },
+			{ message: messages.unexpected('.speech', 'media') },
+		],
+	}],
+});
+
 // String wildcard
 testRule({
 	description: 'String wildcard',

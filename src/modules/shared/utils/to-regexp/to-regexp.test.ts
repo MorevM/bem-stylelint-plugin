@@ -46,6 +46,14 @@ describe(toRegExp, () => {
 
 			expect(result).toStrictEqual(new RegExp('^f\\.o.*b\\[a\\]r\\?$'));
 		});
+
+		it('Matches a literal asterisk alongside a wildcard and preserves other backslashes', () => {
+			const pattern = toRegExp('part*\\*.a\\+b', { allowWildcard: true });
+
+			expect('part-one*.a\\+b').toMatch(pattern);
+			expect('part-one.a\\+b').not.toMatch(pattern);
+			expect('part-one*.a+b').not.toMatch(pattern);
+		});
 	});
 
 	describe('When value is a plain string without wildcard', () => {

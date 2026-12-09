@@ -227,6 +227,9 @@ Values can be:
 - a regular expression *(if your config format supports it)*;
 - or an array containing any combination of the above.
 
+Plain string patterns ignore insignificant whitespace in parameters. Regular expressions use the original spacing.
+In JavaScript or TypeScript strings, `*` is a wildcard and `\\*` matches a literal asterisk, as in `'selector(\\*)'`.
+
 ::: info Info
 This flexibility is necessary to support various user needs and to accommodate configuration formats
 (like `yaml` or `json`) that don't support regular expression syntax.

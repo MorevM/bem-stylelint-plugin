@@ -577,6 +577,41 @@ testRule({
 	],
 });
 
+testRule({
+	description: 'Selector formatting in ignore patterns',
+	config: [true, { ignore: ['> span', '.a  .b', '[title="a  b"]', /^> b$/u, '/^> i$/u'] }],
+	reject: [{
+		description: 'Ignores matching children and descendants while preserving quoted and RegExp spacing',
+		code: `
+			.block {
+				>span, >  span, > span {}
+				.a .b, [title="a  b"] {}
+				> b, > i {}
+				span, > em {}
+				.a.b, [title="a b"], >b, >i {}
+			}
+		`,
+		warnings: ['span', '> em', '.a.b', '[title="a b"]', '>b', '>i']
+			.map((selector) => ({ message: messages.rejected(selector) })),
+	}],
+});
+
+testRule({
+	description: 'Literal asterisks in selector patterns',
+	config: [true, { ignore: ['> \\*', '[title \\*= "label"]'] }],
+	reject: [{
+		description: 'Matches the child universal selector and the substring attribute operator',
+		code: `
+			.block {
+				>*, > *, [title*="label"] {}
+				*, > span, > div span, [title^="label"] {}
+			}
+		`,
+		warnings: ['*', '> span', '> div span', '[title^="label"]']
+			.map((selector) => ({ message: messages.rejected(selector) })),
+	}],
+});
+
 // `messages` option
 testRule({
 	description: 'Custom messages',

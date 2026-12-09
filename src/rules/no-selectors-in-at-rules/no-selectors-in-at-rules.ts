@@ -2,7 +2,7 @@ import { toArray, tsObject } from '@morev/utils';
 import { isRule } from '#modules/postcss';
 import { createRule, mergeMessages } from '#modules/rule-utils';
 import { isSassControlRule, isSassDefinition } from '#modules/sass';
-import { toRegExp } from '#modules/shared';
+import { createPatternMatcher, normalizeParameterWhitespace, toRegExp } from '#modules/shared';
 import { schema } from './no-selectors-in-at-rules.schema';
 
 export default createRule({
@@ -26,20 +26,29 @@ export default createRule({
 	const normalizedIgnore = tsObject.entries(secondary.ignore)
 		.map(([key, value]) => ({
 			nameRegex: toRegExp(key, { allowWildcard: true }),
-			paramRegexes: toArray(value).map((part) => toRegExp(part, { allowWildcard: true })),
+			patterns: toArray(value),
 		}));
 
-	const shouldIgnore = (name: string, params: string) =>
-		normalizedIgnore.some(({ nameRegex, paramRegexes }) =>
-			name.search(nameRegex) !== -1 && paramRegexes.some((regExp) => params.search(regExp) !== -1));
+	const matchersByName = new Map<string, (params: string) => boolean>();
+	const shouldIgnore = (name: string, params: string) => {
+		let matches = matchersByName.get(name);
+		if (!matches) {
+			const patterns = normalizedIgnore.filter(({ nameRegex }) => name.search(nameRegex) !== -1)
+				.flatMap((entry) => entry.patterns);
+			matches = createPatternMatcher(patterns, (value) => normalizeParameterWhitespace(value, name));
+			matchersByName.set(name, matches);
+		}
+		return matches(params);
+	};
 
 	root.walkAtRules((atRule) => {
+		if (!atRule.nodes?.length) return;
 		if (isSassControlRule(atRule) || isSassDefinition(atRule)) return;
 		if (atRule.name === 'keyframes') return;
+		if (normalizedIgnore.length && shouldIgnore(atRule.name, atRule.params)) return;
 
-		(atRule.nodes ?? []).forEach((node) => {
+		atRule.nodes.forEach((node) => {
 			if (!isRule(node)) return;
-			if (shouldIgnore(atRule.name, atRule.params)) return;
 
 			report({
 				message: messages.unexpected(node.selector, atRule.name),
