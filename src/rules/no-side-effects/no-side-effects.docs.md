@@ -247,6 +247,8 @@ export default {
   For example, if the selector `.block__price span` is reported, then `'span'` does not match —
   use `'*span'` (string) or `/.*\sspan/` (RegExp) to allow such side-effects.
 - You can mix plain strings, wildcards, and regular expressions in the same list.
+- Plain strings ignore insignificant selector whitespace (`'> span'` also matches `>span`). Regular expressions use the original spacing.
+- In strings, `*` is a wildcard and `\\*` matches a literal asterisk, as in `'> \\*'`.
 
 ---
 
