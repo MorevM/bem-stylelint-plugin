@@ -1,0 +1,17 @@
+{
+	"representative": {
+		"input": "representative.scss",
+		"warnings": [
+			"8:2-8:10 Unexpected grouped declaration of \".card__title\" (also declared on line 12). Declare it separately. (@morev/bem/no-grouped-entities)"
+		]
+	},
+	"stress": {
+		"input": "stress.scss",
+		"warnings": [
+			"4:2-4:12 Unexpected grouped declaration of \".panel__title-0\" (also declared on line 649). Declare it separately. (@morev/bem/no-grouped-entities)",
+			"166:2-166:13 Unexpected grouped declaration of \".panel__title-16\" (also declared on line 326). Declare it separately. (@morev/bem/no-grouped-entities)",
+			"328:15-328:28 Unexpected grouped declaration of \".panel__caption-32\" (also declared on line 568). Declare it separately. (@morev/bem/no-grouped-entities)",
+			"488:15-488:28 Unexpected grouped declaration of \".panel__caption-48\" (also declared on line 84). Declare it separately. (@morev/bem/no-grouped-entities)"
+		]
+	}
+}
