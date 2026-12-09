@@ -5,20 +5,11 @@ import { createRequire } from 'node:module';
 import { basename, dirname, join } from 'node:path';
 import { parentPort, workerData } from 'node:worker_threads';
 import stylelint from 'stylelint';
+import { diagnostics } from './diagnostics.mjs';
 import { readJson } from './workloads.mjs';
 
 const require = createRequire(import.meta.url);
 const cli = join(dirname(require.resolve('stylelint/package.json')), 'bin/stylelint.mjs');
-
-function diagnostics(results) {
-	return Object.fromEntries(results.map(({ source, warnings, invalidOptionWarnings, parseErrors, ignored }) => {
-		assert.ok(!ignored, `Stylelint ignored ${source}`);
-		assert.deepEqual(invalidOptionWarnings, []);
-		assert.deepEqual(parseErrors, []);
-		return [basename(source), warnings.map(({ line, column, endLine, endColumn, text }) =>
-			`${line}:${column}-${endLine}:${endColumn} ${text}`)];
-	}));
-}
 
 function measurement(row, revision, fixtures) {
 	const { cwd } = revision;
