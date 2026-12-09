@@ -1,5 +1,6 @@
-import { readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join, posix, sep } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { arrayUnique, deepEqual, isArray } from '@morev/utils';
 
 export const readJson = (file) => JSON.parse(readFileSync(file, 'utf8'));
@@ -7,14 +8,14 @@ export const readJson = (file) => JSON.parse(readFileSync(file, 'utf8'));
 export function hasSameInputs(row, previous, changes) {
 	if (!previous) return false;
 	if (row.rule === 'project') {
-		return deepEqual(row.inputs, previous.inputs)
-			&& ['stylelint.config.json', ...row.inputs].every((file) => !changes.has(`benchmarks/project/${file}`));
+		return row.config === previous.config && deepEqual(row.inputs, previous.inputs)
+			&& [row.config, ...row.inputs].every((file) => !changes.has(`benchmarks/project/${file}`));
 	}
 	return row.input === previous.input && row.filename === previous.filename && row.config === previous.config
 		&& !changes.has(`benchmarks/${row.input}`) && !changes.has(`benchmarks/${row.config}`);
 }
 
-export function loadWorkloads(root) {
+export async function loadWorkloads(root) {
 	const directory = join(root, 'benchmarks');
 	const manifests = readdirSync(join(directory, 'fixtures'), { recursive: true })
 		.map((path) => path.split(sep).join('/'))
@@ -49,7 +50,13 @@ export function loadWorkloads(root) {
 	}
 
 	const project = join(directory, 'project');
-	const config = readJson(join(project, 'stylelint.config.json'));
+	if (!existsSync(project)) return workloads;
+	const projectConfig = existsSync(join(project, 'stylelint.config.mjs'))
+		? 'stylelint.config.mjs'
+		: 'stylelint.config.json';
+	const configPath = join(project, projectConfig);
+	const importOptions = projectConfig.endsWith('.json') ? { with: { type: 'json' } } : undefined;
+	const { default: config } = await import(pathToFileURL(configPath).href, importOptions);
 	const rules = arrayUnique([config, ...config.overrides ?? []].flatMap((scope) =>
 		Object.entries(scope.rules ?? {}).filter(([name, value]) =>
 			name.startsWith('@morev/bem/') && (isArray(value) ? value[0] : value) !== null)
@@ -58,8 +65,8 @@ export function loadWorkloads(root) {
 		.sort((a, b) => a.localeCompare(b, 'en'));
 	for (const mode of ['warm', 'cli']) {
 		workloads.push({
-			id: `project/${mode}`, rule: 'project', mode, rules, inputs: files,
-			files: [...files, 'stylelint.config.json', 'expected.json'].map((file) => `benchmarks/project/${file}`),
+			id: `project/${mode}`, rule: 'project', mode, rules, config: projectConfig, inputs: files,
+			files: [...files, projectConfig, 'expected.json'].map((file) => `benchmarks/project/${file}`),
 		});
 	}
 	return workloads;

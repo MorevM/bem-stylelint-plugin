@@ -26,7 +26,7 @@ export async function prepareRevision(root, directory, fixtures, label) {
 	const { default: plugins } = await import(pathToFileURL(plugin));
 	const rules = plugins.map(({ ruleName }) => ruleName);
 	const fixable = plugins.filter(({ rule }) => rule.meta?.fixable).map(({ ruleName }) => ruleName);
-	return { cwd, rules, fixable, configFile: join(cwd, 'stylelint.config.json') };
+	return { cwd, rules, fixable };
 }
 
 export async function measure(row, revisions, expectations, protocol, noBaseline) {

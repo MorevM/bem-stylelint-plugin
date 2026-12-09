@@ -38,9 +38,9 @@ try {
 	const base = git('merge-base', '--', values.base, candidate).trim();
 	report.base = base;
 	const baseRoot = extractBase(temporary, base);
-	const before = existsSync(join(baseRoot, 'benchmarks/fixtures')) ? loadWorkloads(baseRoot) : [];
+	const before = existsSync(join(baseRoot, 'benchmarks/fixtures')) ? await loadWorkloads(baseRoot) : [];
 	const changes = changedPaths(base);
-	const workloads = loadWorkloads(root);
+	const workloads = await loadWorkloads(root);
 	const requested = values.rule?.replace(/^@morev\/bem\//u, '');
 	if (values.rule) {
 		assert.ok(workloads.some(({ rule }) => rule === requested && rule !== 'project'),

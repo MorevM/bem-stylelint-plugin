@@ -1,0 +1,136 @@
+.product-card {
+	$b: #{&};
+	$featured: #{$b}--featured;
+	$media-link: #{$b}__media-link;
+	$swatch: #{$b}__swatch;
+
+	--accent: #354c80;
+	display: grid;
+	grid-template-rows: auto 1fr auto;
+	gap: 12px;
+	padding: 16px;
+	border: 1px solid currentColor;
+
+	&--featured {
+		--accent: #73401f;
+	}
+
+	&--sold-out {
+		--accent: #555;
+	}
+
+	&__media-link {
+		position: relative;
+		display: block;
+		overflow: hidden;
+		aspect-ratio: 4 / 3;
+
+		&:focus-visible {
+			outline: 2px solid var(--accent);
+			outline-offset: 3px;
+		}
+	}
+
+	&__image {
+		display: block;
+		inline-size: 100%;
+		block-size: 100%;
+		object-fit: cover;
+
+		@media (prefers-reduced-motion: no-preference) {
+			transition: scale .2s ease-out;
+
+			#{$media-link}:is(:hover, :focus-visible) & {
+				scale: 1.04;
+			}
+		}
+
+		#{$b}--sold-out & {
+			filter: grayscale(1);
+		}
+	}
+
+	&__badge {
+		position: absolute;
+		inset: 8px auto auto 8px;
+		padding: 2px 6px;
+		color: white;
+		background-color: var(--accent);
+
+		@media print {
+			position: static;
+			color: black;
+			background: transparent;
+		}
+	}
+
+	&__title {
+		color: var(--accent);
+		font-size: 20px;
+
+		#{$featured} & {
+			font-weight: bold;
+		}
+	}
+
+	&__details {
+		display: grid;
+		gap: 4px;
+
+		@media (width >= 720px) {
+			grid-template-columns: 2fr 1fr;
+		}
+	}
+
+	&__swatches {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px;
+	}
+
+	&__swatch {
+		border: 1px solid transparent;
+		border-radius: 50%;
+		padding: 2px;
+
+		&[aria-pressed='true'],
+		&:focus-visible {
+			outline: 2px solid var(--accent);
+			outline-offset: 2px;
+		}
+	}
+
+	&__swatch-image {
+		display: block;
+		inline-size: 24px;
+		aspect-ratio: 1;
+		border-radius: inherit;
+
+		#{$swatch}:disabled & {
+			opacity: .4;
+		}
+	}
+
+	&__actions {
+		display: flex;
+		justify-content: space-between;
+		align-items: baseline;
+
+		@media print {
+			display: none;
+		}
+	}
+
+	&__favorite {
+		color: var(--accent);
+
+		&-icon {
+			inline-size: 20px;
+			aspect-ratio: 1;
+		}
+
+		&[aria-pressed='true'] {
+			fill: currentColor;
+		}
+	}
+}

@@ -1,0 +1,133 @@
+.booking-calendar {
+	$b: #{&};
+	$day: #{$b}__day;
+	$month: #{$b}__month;
+
+	--day-size: 36px;
+	--range-fill: #e4edf9;
+	--selected-fill: #244e86;
+	container-type: inline-size;
+
+	&__months {
+		display: grid;
+		gap: 16px;
+
+		@container (width >= 640px) {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+
+	&__month {
+		min-inline-size: 0;
+
+		& + & {
+			@container (width < 640px) {
+				border-block-start: 1px solid var(--app--border-color);
+				padding-block-start: 12px;
+			}
+		}
+	}
+
+	&__heading {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+	}
+
+	&__nav-button {
+		min-inline-size: var(--day-size);
+		min-block-size: var(--day-size);
+
+		&:disabled {
+			opacity: .4;
+		}
+	}
+
+	&__week {
+		display: grid;
+		grid-template-columns: repeat(7, minmax(0, 1fr));
+		text-align: center;
+	}
+
+	&__day {
+		display: grid;
+		place-items: center;
+		position: relative;
+		min-block-size: var(--day-size);
+		border: 0;
+		background-color: transparent;
+
+		&--outside {
+			color: var(--text-secondary-color);
+		}
+
+		&[data-range='inside'] {
+			background: var(--range-fill);
+		}
+
+		&[data-range='start'],
+		&[data-range='end'] {
+			color: white;
+			background: var(--selected-fill);
+		}
+
+		&[data-range='start'] {
+			border-start-start-radius: 50%;
+			border-end-start-radius: 50%;
+		}
+
+		&[data-range='end'] {
+			border-start-end-radius: 50%;
+			border-end-end-radius: 50%;
+		}
+
+		&[aria-current='date']::after {
+			content: '';
+			position: absolute;
+			inset-block-end: 3px;
+			inline-size: 4px;
+			block-size: 4px;
+			border-radius: 50%;
+			background-color: currentColor;
+		}
+
+		@at-root button#{&}:disabled {
+			color: var(--text-secondary-color);
+			text-decoration: line-through;
+		}
+
+		&:enabled:is(:hover, :focus-visible) {
+			z-index: 1;
+			outline: 2px solid var(--selected-fill);
+			outline-offset: -2px;
+		}
+	}
+
+	&__rate {
+		font-size: 11px;
+		font-variant-numeric: tabular-nums;
+
+		#{$day}:disabled &,
+		#{$day}--outside & {
+			visibility: hidden;
+		}
+	}
+
+	&__summary {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		gap: 8px;
+
+		#{$b}:has(#{$month} #{$day}[data-range='end']) & {
+			border-inline-start: 3px solid var(--selected-fill);
+			padding-inline-start: 8px;
+		}
+	}
+
+	&__confirm {
+		#{$b}--selecting-end & {
+			opacity: .6;
+		}
+	}
+}

@@ -21,8 +21,9 @@ function diagnostics(results) {
 }
 
 function measurement(row, revision, fixtures) {
-	const { cwd, configFile } = revision;
+	const { cwd } = revision;
 	if (row.rule === 'project') {
+		const configFile = join(cwd, row.config);
 		const expected = readJson(join(fixtures, 'project/expected.json'));
 		const verify = (results) => assert.deepEqual(diagnostics(results), expected);
 		if (row.mode === 'cli') {

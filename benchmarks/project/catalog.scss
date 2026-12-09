@@ -1,0 +1,138 @@
+$sidebar-width: 256px;
+$wide: 960px;
+
+@custom-media --less-tablet-small (width < 768px);
+@custom-media --phone-large (width >= 600px);
+
+.catalog {
+	$b: #{&};
+	$list: #{$b}__list;
+	$filter-button: #{$b}__filter-button;
+
+	--catalog-gap: 16px;
+	display: grid;
+	grid-template-areas: 'heading' 'tools' 'results';
+	gap: var(--catalog-gap);
+	max-inline-size: 1440px;
+	margin-inline: auto;
+
+	&:has(#{$filter-button}[aria-expanded='true']) {
+		@media (width < $wide) {
+			grid-template-areas: 'heading' 'tools' 'filters' 'results';
+		}
+	}
+
+	@media (width >= $wide) {
+		--catalog-gap: 24px;
+		grid-template-areas: 'heading heading' 'filters tools' 'filters results';
+		grid-template-columns: $sidebar-width minmax(0, 1fr);
+	}
+
+	&__heading {
+		grid-area: heading;
+		margin: 0;
+		text-wrap: balance;
+	}
+
+	&__tools {
+		grid-area: tools;
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		gap: 8px;
+
+		@media (orientation: portrait) {
+			justify-content: start;
+		}
+
+		@media (--less-tablet-small) {
+			row-gap: 4px;
+		}
+
+		@media (--phone-large) {
+			column-gap: 16px;
+		}
+	}
+
+	&__filter-button-icon {
+		inline-size: 16px;
+		aspect-ratio: 1;
+
+		#{$filter-button}[aria-expanded='true'] & {
+			rotate: 180deg;
+		}
+	}
+
+	&__filter-button {
+		display: inline-flex;
+		gap: 4px;
+
+		&[aria-expanded='true'] {
+			background: var(--color-primary);
+			color: white;
+		}
+
+		@media (width >= $wide) {
+			display: none;
+		}
+	}
+
+	&__filters {
+		display: none;
+		grid-area: filters;
+
+		#{$b}:has(#{$filter-button}[aria-expanded='true']) & {
+			display: block;
+		}
+
+		@media (width >= $wide) {
+			display: block;
+			position: sticky;
+			inset-block-start: var(--header-height);
+			align-self: start;
+		}
+	}
+
+	&__results {
+		grid-area: results;
+		min-inline-size: 0;
+	}
+
+	&__list {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(min(224px, 100%), 1fr));
+		gap: var(--catalog-gap);
+
+		&[aria-busy='true'] {
+			opacity: .65;
+		}
+
+		#{$b}--compact & {
+			grid-template-columns: repeat(auto-fill, minmax(min(160px, 100%), 1fr));
+		}
+	}
+
+	&__item {
+		min-inline-size: 0;
+
+		#{$b}--compact & {
+			padding: 4px;
+		}
+	}
+
+	&__empty {
+		display: none;
+
+		#{$list}:empty + & {
+			display: block;
+		}
+	}
+
+	&__more {
+		justify-self: center;
+
+		#{$list}[aria-busy='true'] ~ & {
+			visibility: hidden;
+		}
+	}
+}
