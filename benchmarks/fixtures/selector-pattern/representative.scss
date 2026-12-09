@@ -1,0 +1,35 @@
+.card {
+	$ref: #{&}__title;
+	$unused: 8px;
+
+	color: navy;
+	margin: 8px;
+
+	&-list { display: grid; }
+
+	&__title, &__caption {
+		font-weight: bold;
+	}
+
+	&__title {
+		&-text { color: teal; }
+
+		&--size {
+			&-compact { font-size: 12px; }
+		}
+	}
+
+	&--active {
+		#{$ref} { color: blue; }
+	}
+
+	a { color: inherit; }
+}
+
+@media (width > 800px) {
+	.card__BadName { color: black; }
+}
+
+.legacy-Badge__BadName { color: teal; }
+.card--size_wide-screen { display: grid; }
+.card--size_Huge { display: block; }
