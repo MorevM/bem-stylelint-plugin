@@ -2,15 +2,13 @@ import { toArray } from '@morev/utils';
 import { BEM_ENTITIES, parseBemClassName } from '#modules/bem';
 import { getRuleContentMeta } from '#modules/postcss';
 import { createRule, extractSeparators, isSassSyntax, mergeMessages } from '#modules/rule-utils';
-import { parseSelectors, resolveNestedSelector } from '#modules/selectors';
+import { getPartSourceRange, getRawClassRange, parseSelectors, resolveNestedSelector } from '#modules/selectors';
 import { toRegExp } from '#modules/shared';
 import { schema } from './selector-pattern.schema';
 import {
 	createMessage,
 	createViolationsRegistry,
 	getLiteralRange,
-	getPartSourceRange,
-	getRawClassRange,
 	getSelectorDeclarations,
 	normalizePattern,
 } from './utils';
