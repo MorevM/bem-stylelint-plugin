@@ -60,13 +60,22 @@ function measurement(row, revision, fixtures) {
 
 const { row, revision, fixtures } = workerData;
 const task = measurement(row, revision, fixtures);
-parentPort.on('message', async () => {
+async function batch(iterations) {
+	const results = [];
+	const start = performance.now();
+	// eslint-disable-next-line no-await-in-loop -- The batch measures sequential calls in one warmed isolate.
+	for (let i = 0; i < iterations; i++) results.push(await task.run());
+	const duration = (performance.now() - start) / iterations;
+	// eslint-disable-next-line no-await-in-loop -- Autofix checks share the isolate and run outside the timed batch.
+	for (const result of results) await task.verify(result);
+	return duration;
+}
+
+parentPort.on('message', async ({ iterations, warmups }) => {
 	try {
-		const start = performance.now();
-		const result = await task.run();
-		const duration = performance.now() - start;
-		await task.verify(result);
-		parentPort.postMessage({ duration }, []);
+		// eslint-disable-next-line no-await-in-loop -- Each warm-up must finish before the measured batch.
+		for (let i = 0; i < warmups; i++) await batch(iterations);
+		parentPort.postMessage({ duration: await batch(iterations) }, []);
 	} catch (error) {
 		parentPort.postMessage({ error: error.message }, []);
 	}
