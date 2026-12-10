@@ -1,21 +1,21 @@
-# Performance diagnostics
+# Performance comparison
 
 Local runs use the active Node.js version supported by the project's development dependencies.
-To reproduce the CI environment, use the Node.js version in `benchmarks/.node-version` and pnpm 11.
+To reproduce the CI environment, use the Node.js version in `performance/.node-version` and pnpm 11.
 Fetch the PR base before comparing a local checkout.
 
-Run `pnpm exec vitest run benchmarks/lib/messages.test.mjs` to check fixture message signatures
+Run `pnpm exec vitest run performance/lib/messages.test.mjs` to check fixture message signatures
 and representative diagnostics against the source rules.
 
 ```sh
 pnpm install --frozen-lockfile
 
-pnpm bench --changed --base origin/master --list
-pnpm bench --changed --base origin/master
-pnpm bench --pr --base origin/master --list
-pnpm bench --rule selector-pattern
-pnpm bench --project
-pnpm bench --all
+pnpm perf --changed --base origin/master --list
+pnpm perf --changed --base origin/master
+pnpm perf --pr --base origin/master --list
+pnpm perf --rule selector-pattern
+pnpm perf --project
+pnpm perf --all
 ```
 
 All modes accept `--base <ref>` and default to `origin/master`. For an exact PR replay,
@@ -89,12 +89,12 @@ A new workload without a baseline gets candidate samples and the status **not co
 Comparisons against revisions that predate the harness can use an existing rule after its output passes validation.
 
 Raw samples, selection reasons, revisions, working-tree fingerprint and environment are written to
-`.tmp/benchmarks/report.json`. Use `--output <file>` to retain another run.
+`.tmp/performance/report.json`. Use `--output <file>` to retain another run.
 The console, Actions summary and PR comment show median times in milliseconds for the project
 and for each rule scenario. A positive change means the candidate took longer.
 The project rows measure a complete lint run through the API and the CLI.
-In **Actions → Performance diagnostics**, open the run or download
-`performance-diagnostics-<attempt>` from **Artifacts** for the raw samples and ranges.
+In **Actions → Performance comparison**, open the run or download
+`performance-comparison-<attempt>` from **Artifacts** for the raw samples and ranges.
 
 Each completed PR run gets a new comment with its tables and a link to the run.
 A separate workflow on the default branch publishes the comment, including for PRs from forks.
@@ -106,14 +106,14 @@ On a cache miss the runner builds the base from source. Both revisions are timed
 
 ## Validating the measurement protocol
 
-Run `pnpm bench:calibrate` locally to check the protocol. The command snapshots the current
+Run `pnpm perf:calibrate` locally to check the protocol. The command snapshots the current
 working tree, including uncommitted changes, into a temporary repository. The first run compares the
 whole suite against the identical snapshot. The second runs the suite with a 25 ms delay added to
 `no-side-effects/representative/lint` in the temporary candidate. To check for intermittent false
-labels, use `pnpm bench:calibrate --trials 20` for 20 identical-code trials and one slowdown trial.
+labels, use `pnpm perf:calibrate --trials 20` for 20 identical-code trials and one slowdown trial.
 The identical-code trials require zero confirmed changes. The positive control requires exactly
 the deliberately slowed workload. Each invocation saves its reports in a separate directory
-under `.tmp/benchmarks/calibration/`.
+under `.tmp/performance/calibration/`.
 
 ## Changing a workload
 

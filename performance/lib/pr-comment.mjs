@@ -21,9 +21,9 @@ async function targetPullRequest(github, context) {
 export async function publishComment(github, context, core, reportFile) {
 	const run = context.payload.workflow_run;
 	const number = await targetPullRequest(github, context);
-	if (!number) throw new Error('Could not identify one pull request for this benchmark run.');
+	if (!number) throw new Error('Could not identify one pull request for this performance comparison.');
 	const issue = { ...context.repo, issue_number: number };
-	const marker = `<!-- benchmark-run:${run.id}:${run.run_attempt} -->`;
+	const marker = `<!-- performance-run:${run.id}:${run.run_attempt} -->`;
 	for await (const { data } of github.paginate.iterator(github.rest.issues.listComments, { ...issue, per_page: 100 })) {
 		if (data.some((comment) => comment.user?.login === 'github-actions[bot]' && comment.body?.endsWith(marker))) return;
 	}
@@ -40,11 +40,11 @@ export async function publishComment(github, context, core, reportFile) {
 			if (markdown.length > 60_000) throw new Error('Report exceeds the comment length limit');
 			summary = markdown;
 		} catch {
-			core.warning('The benchmark artifact could not be formatted. See the run for the original report.');
+			core.warning('The performance artifact could not be formatted. See the run for the original report.');
 			summary = 'The measurement report could not be displayed.';
 		}
 	}
-	const body = ['## Benchmark medians', `${runLink} · \`${run.head_sha.slice(0, 8)}\` · ${run.conclusion}`,
+	const body = ['## Performance comparison', `${runLink} · \`${run.head_sha.slice(0, 8)}\` · ${run.conclusion}`,
 		summary, marker].join('\n\n');
 	await github.rest.issues.createComment({ ...issue, body });
 }

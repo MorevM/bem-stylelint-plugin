@@ -1,6 +1,6 @@
 {
 	"folders": [
-		{ "path": "benchmarks/fixtures", "name": "Fixtures" },
+		{ "path": "performance/fixtures", "name": "Fixtures" },
 		{ "path": "." }
 	],
 	"settings": {

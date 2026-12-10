@@ -8,9 +8,9 @@ import { diagnostics } from './diagnostics.mjs';
 import { loadWorkloads } from './workloads.mjs';
 
 const schemas = import.meta.glob('/src/rules/*/*.schema.ts', { eager: true, import: 'schema' });
-const configs = import.meta.glob('/benchmarks/fixtures/**/stylelint.config.mjs', { eager: true, import: 'default' });
+const configs = import.meta.glob('/performance/fixtures/**/stylelint.config.mjs', { eager: true, import: 'default' });
 const workloads = await loadWorkloads(process.cwd());
-const cwd = resolve('benchmarks');
+const cwd = resolve('performance');
 
 // Function.length stops at the first default parameter, even when the callback uses more arguments.
 function parameterCount(callback) {
@@ -24,7 +24,7 @@ function parameterCount(callback) {
 
 const profiles = [];
 for (const [file, config] of Object.entries(configs)) {
-	const suite = dirname(file).slice('/benchmarks/fixtures/'.length);
+	const suite = dirname(file).slice('/performance/fixtures/'.length);
 	const [ruleId] = suite.split('/');
 	const ruleName = `@morev/bem/${ruleId}`;
 	const [primary, options] = config.rules[ruleName];

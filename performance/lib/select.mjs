@@ -8,8 +8,8 @@ const registry = 'src/rules/index.ts';
 const isDocumentation = (path) => path.startsWith('docs/') || path.endsWith('.md');
 const isTest = (path) => /(?:^|\/)(?:__snapshots__|__tests__)\/|\.(?:spec|test)\.[cm]?[jt]sx?$/u.test(path)
 	|| path.startsWith('src/modules/test-utils/') || path.startsWith('scripts/package-consumer/');
-const isInfrastructure = (path) => path.startsWith('benchmarks/') || path.startsWith('scripts/')
-	|| ['package.json', 'pnpm-workspace.yaml', 'pnpm-lock.yaml', '.github/workflows/benchmarks.yaml'].includes(path)
+const isInfrastructure = (path) => path.startsWith('performance/') || path.startsWith('scripts/')
+	|| ['package.json', 'pnpm-workspace.yaml', 'pnpm-lock.yaml', '.github/workflows/performance.yaml'].includes(path)
 	|| /^(?:tsconfig|tsdown)\./u.test(path);
 
 function runtimeSource(root, path) {
@@ -102,7 +102,7 @@ export async function selectChanged({ baseRoot, headRoot, paths, before, workloa
 	const source = [];
 	for (const path of paths) {
 		if (isDocumentation(path) || isTest(path) || path.endsWith('.d.ts')) continue;
-		if (path.startsWith('benchmarks/fixtures/') || path.startsWith('benchmarks/project/')) {
+		if (path.startsWith('performance/fixtures/') || path.startsWith('performance/project/')) {
 			for (const row of workloads) {
 				const prior = previous.get(row.id);
 				if (path === row.manifest && !deepEqual(row, prior)) select(row, path);

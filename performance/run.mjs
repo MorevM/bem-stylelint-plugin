@@ -15,13 +15,13 @@ const { values } = parseArgs({
 		rule: { type: 'string' }, project: { type: 'boolean' }, all: { type: 'boolean' },
 		pr: { type: 'boolean' }, changed: { type: 'boolean' }, list: { type: 'boolean' },
 		base: { type: 'string', default: 'origin/master' },
-		output: { type: 'string', default: '.tmp/benchmarks/report.json' },
+		output: { type: 'string', default: '.tmp/performance/report.json' },
 	},
 });
 assert.ok([values.rule, values.project, values.all, values.changed, values.pr].filter(Boolean).length <= 1,
 	'Choose one of --rule, --project, --all, --changed or --pr');
 const root = process.cwd();
-const fixtures = join(root, 'benchmarks');
+const fixtures = join(root, 'performance');
 const protocol = readJson(join(fixtures, 'protocol.json'));
 const candidate = git('rev-parse', 'HEAD').trim();
 const dirty = changedPaths(candidate);
@@ -46,12 +46,14 @@ async function recordRuleSources(baseRoot, headRoot) {
 		console.warn(`Could not compare rule sources: ${error.message}`);
 	}
 }
-const temporary = mkdtempSync(join(tmpdir(), 'bem-bench-'));
+const temporary = mkdtempSync(join(tmpdir(), 'bem-perf-'));
 try {
 	const base = git('merge-base', '--', values.base, candidate).trim();
 	report.base = base;
 	const baseRoot = extractBase(temporary, base);
-	const before = existsSync(join(baseRoot, 'benchmarks/fixtures')) ? await loadWorkloads(baseRoot) : [];
+	const baseSuite = existsSync(join(baseRoot, 'performance/fixtures')) ? 'performance' : 'benchmarks';
+	const baseFixtures = join(baseRoot, baseSuite);
+	const before = existsSync(join(baseFixtures, 'fixtures')) ? await loadWorkloads(baseRoot, baseSuite) : [];
 	const changes = changedPaths(base);
 	const workloads = await loadWorkloads(root);
 	const requested = values.rule?.replace(/^@morev\/bem\//u, '');
@@ -78,7 +80,7 @@ try {
 	}
 	if (selection.size && !values.list) {
 		assert.equal(report.environment.stylelint, protocol.stylelint, 'Install the locked Stylelint version');
-		const headRoot = buildRevisions(baseRoot, temporary, process.env.BENCHMARK_BASE_PACKAGE);
+		const headRoot = buildRevisions(baseRoot, temporary, process.env.PERF_BASE_PACKAGE);
 		const revisions = {
 			base: await prepareRevision(baseRoot, temporary, fixtures, 'base'),
 			candidate: await prepareRevision(headRoot, temporary, fixtures, 'candidate'),
@@ -92,7 +94,6 @@ try {
 		}
 		if (!values.pr) await recordRuleSources(baseRoot, headRoot);
 		const previousRows = new Map(before.map((row) => [row.id, row]));
-		const changedFiles = new Set(changes);
 		for (const row of workloads) {
 			if (!selection.has(row.id)) continue;
 			const required = row.rules ?? [`@morev/bem/${row.rule}`];
@@ -101,8 +102,8 @@ try {
 			if (missing.length) reason = `base does not provide ${missing.join(', ')}`;
 			else if (before.length && !previousRows.has(row.id)) reason = 'new workload in candidate';
 			const previous = previousRows.get(row.id);
-			const baseline = hasSameInputs(row, previous, changedFiles)
-				? { row: previous, fixtures: join(baseRoot, 'benchmarks') }
+			const baseline = hasSameInputs(row, previous, baseFixtures, fixtures)
+				? { row: previous, fixtures: baseFixtures }
 				: { row, fixtures };
 			const expectations = { base: baseline, candidate: { row, fixtures } };
 			// eslint-disable-next-line no-await-in-loop -- Workloads must have exclusive use of the runner.

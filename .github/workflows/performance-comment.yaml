@@ -1,8 +1,8 @@
-name: Publish benchmark results
+name: Publish performance comparison
 
 on:
   workflow_run:
-    workflows: [Performance diagnostics]
+    workflows: [Performance comparison]
     types: [completed]
 
 permissions: {}
@@ -16,7 +16,7 @@ jobs:
       contents: read
       pull-requests: write
     concurrency:
-      group: benchmark-comment-${{ github.event.workflow_run.id }}-${{ github.event.workflow_run.run_attempt }}
+      group: performance-comment-${{ github.event.workflow_run.id }}-${{ github.event.workflow_run.run_attempt }}
       cancel-in-progress: false
     steps:
       - name: Checkout the trusted report formatter
@@ -32,15 +32,15 @@ jobs:
         with:
           github-token: ${{ github.token }}
           run-id: ${{ github.event.workflow_run.id }}
-          name: performance-diagnostics-${{ github.event.workflow_run.run_attempt }}
-          path: ${{ runner.temp }}/benchmark-report
+          name: performance-comparison-${{ github.event.workflow_run.run_attempt }}
+          path: ${{ runner.temp }}/performance-report
 
       - name: Post the measurements to the pull request
         uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v8
         env:
-          REPORT_FILE: ${{ steps.report.outcome == 'success' && format('{0}/benchmark-report/report.json', runner.temp) || '' }}
+          REPORT_FILE: ${{ steps.report.outcome == 'success' && format('{0}/performance-report/report.json', runner.temp) || '' }}
         with:
           script: |
             const { pathToFileURL } = require('node:url');
-            const { publishComment } = await import(pathToFileURL('benchmarks/lib/pr-comment.mjs').href);
+            const { publishComment } = await import(pathToFileURL('performance/lib/pr-comment.mjs').href);
             await publishComment(github, context, core, process.env.REPORT_FILE);

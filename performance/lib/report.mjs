@@ -16,7 +16,7 @@ export function saveReport(file, report, summaryFile) {
 	writeFileSync(file, `${JSON.stringify(report, null, 2)}\n`);
 	const workingTree = report.dirty.length ? ' + local changes' : '';
 	const revisions = `${report.base.slice(0, 8)} → ${report.candidate.slice(0, 8)}${workingTree}`;
-	const output = [styleText('bold', 'Benchmark medians'), revisions];
+	const output = [styleText('bold', 'Performance comparison'), revisions];
 	for (const { title, headers, rows } of reportTables(report)) {
 		const isGrouped = title === 'Rules';
 		const start = isGrouped ? 1 : 0;
@@ -45,5 +45,5 @@ export function saveReport(file, report, summaryFile) {
 	if (!report.results.length) output.push('', 'No workloads measured.');
 	output.push('', `Report: ${file}`);
 	process.stdout.write(`${output.join('\n')}\n`);
-	if (summaryFile) appendFileSync(summaryFile, `## Benchmark medians\n\n${revisions}\n\n${markdownReport(report)}\n`);
+	if (summaryFile) appendFileSync(summaryFile, `## Performance comparison\n\n${revisions}\n\n${markdownReport(report)}\n`);
 }

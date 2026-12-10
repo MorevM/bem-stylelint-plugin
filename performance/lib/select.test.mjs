@@ -9,14 +9,14 @@ function write(root, file, text) {
 	writeFileSync(join(root, file), text);
 }
 
-describe('Benchmark selection', () => {
+describe('Performance workload selection', () => {
 	let directory;
 	let baseRoot;
 	let headRoot;
 	const helpers = 'src/modules/shared';
 	const workloads = [
-		{ id: 'card/lint', rule: 'card', files: ['benchmarks/fixtures/card/example.css'] },
-		{ id: 'menu/lint', rule: 'menu', files: ['benchmarks/fixtures/menu/example.css'] },
+		{ id: 'card/lint', rule: 'card', files: ['performance/fixtures/card/example.css'] },
+		{ id: 'menu/lint', rule: 'menu', files: ['performance/fixtures/menu/example.css'] },
 		{ id: 'project/warm', rule: 'project', rules: ['@morev/bem/card'], files: [] },
 	];
 
@@ -26,7 +26,7 @@ describe('Benchmark selection', () => {
 	};
 
 	beforeEach(() => {
-		directory = mkdtempSync(join(tmpdir(), 'bench-select-'));
+		directory = mkdtempSync(join(tmpdir(), 'perf-select-'));
 		baseRoot = join(directory, 'base');
 		headRoot = join(directory, 'head');
 		write(baseRoot, 'tsconfig.json', JSON.stringify({
@@ -81,7 +81,7 @@ describe('Benchmark selection', () => {
 
 		expect(changes.get('menu').source).toBe('changed');
 		expect(changes.get('card').source).toBe('unchanged');
-		await expect(select('benchmarks/fixtures/card/example.css')).resolves.toStrictEqual(['card/lint']);
+		await expect(select('performance/fixtures/card/example.css')).resolves.toStrictEqual(['card/lint']);
 	});
 
 	it('Marks only an unresolved rule as unknown', async () => {

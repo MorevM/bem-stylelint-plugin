@@ -61,8 +61,8 @@
 	"scripts": {
 		"prepare": "pnpm build && lefthook install",
 		"test": "vitest",
-		"bench": "node benchmarks/run.mjs",
-		"bench:calibrate": "node benchmarks/calibrate.mjs",
+		"perf": "node performance/run.mjs",
+		"perf:calibrate": "node performance/calibrate.mjs",
 		"test:package": "sh scripts/test-package.sh",
 		"typecheck": "tsc --noEmit",
 		"spellcheck": "cspell --no-progress --show-suggestions --unique",

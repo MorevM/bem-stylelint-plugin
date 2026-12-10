@@ -5,18 +5,23 @@ import { arrayUnique, deepEqual, isArray } from '@morev/utils';
 
 export const readJson = (file) => JSON.parse(readFileSync(file, 'utf8'));
 
-export function hasSameInputs(row, previous, changes) {
+export function hasSameInputs(row, previous, baseDirectory, candidateDirectory) {
 	if (!previous) return false;
+	const sameFile = (file) => {
+		const base = join(baseDirectory, file);
+		const candidate = join(candidateDirectory, file);
+		return existsSync(base) && existsSync(candidate) && readFileSync(base).equals(readFileSync(candidate));
+	};
 	if (row.rule === 'project') {
 		return row.config === previous.config && deepEqual(row.inputs, previous.inputs)
-			&& [row.config, ...row.inputs].every((file) => !changes.has(`benchmarks/project/${file}`));
+			&& [row.config, ...row.inputs].every((file) => sameFile(join('project', file)));
 	}
 	return row.input === previous.input && row.filename === previous.filename && row.config === previous.config
-		&& !changes.has(`benchmarks/${row.input}`) && !changes.has(`benchmarks/${row.config}`);
+		&& sameFile(row.input) && sameFile(row.config);
 }
 
-export async function loadWorkloads(root) {
-	const directory = join(root, 'benchmarks');
+export async function loadWorkloads(root, suiteDirectory = 'performance') {
+	const directory = join(root, suiteDirectory);
 	const manifests = readdirSync(join(directory, 'fixtures'), { recursive: true })
 		.map((path) => path.split(sep).join('/'))
 		.filter((path) => path.endsWith('/scenarios.json'))
@@ -27,7 +32,7 @@ export async function loadWorkloads(root) {
 		const suite = posix.dirname(path);
 		const [rule] = suite.split('/');
 		const folder = `fixtures/${suite}`;
-		const manifest = `benchmarks/fixtures/${path}`;
+		const manifest = `${suiteDirectory}/fixtures/${path}`;
 		const config = `${folder}/stylelint.config.mjs`;
 		const scenarios = readJson(join(root, manifest));
 		for (const [name, definition] of Object.entries(scenarios)) {
@@ -35,7 +40,7 @@ export async function loadWorkloads(root) {
 			const inputPath = posix.join(folder, input);
 			const scenario = {
 				rule, filename, config, manifest, input: inputPath,
-				files: [`benchmarks/${inputPath}`, `benchmarks/${config}`],
+				files: [`${suiteDirectory}/${inputPath}`, `${suiteDirectory}/${config}`],
 			};
 			const id = `${suite}/${name}`;
 			workloads.push({ ...scenario, id: `${id}/lint`, mode: 'lint', warnings });
@@ -43,7 +48,7 @@ export async function loadWorkloads(root) {
 				const fixedPath = posix.join(folder, fixed);
 				workloads.push({
 					...scenario, id: `${id}/fix`, mode: 'fix', fixed: fixedPath, warnings: fixedWarnings,
-					files: [...scenario.files, `benchmarks/${fixedPath}`],
+					files: [...scenario.files, `${suiteDirectory}/${fixedPath}`],
 				});
 			}
 		}
@@ -66,7 +71,7 @@ export async function loadWorkloads(root) {
 	for (const mode of ['warm', 'cli']) {
 		workloads.push({
 			id: `project/${mode}`, rule: 'project', mode, rules, config: projectConfig, inputs: files,
-			files: [...files, projectConfig, 'expected.json'].map((file) => `benchmarks/project/${file}`),
+			files: [...files, projectConfig, 'expected.json'].map((file) => `${suiteDirectory}/project/${file}`),
 		});
 	}
 	return workloads;

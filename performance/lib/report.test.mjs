@@ -10,7 +10,7 @@ import { markdownReport } from './report-tables.mjs';
 import { saveReport } from './report.mjs';
 import { readJson } from './workloads.mjs';
 
-const protocol = readJson('benchmarks/protocol.json');
+const protocol = readJson('performance/protocol.json');
 
 function commentRun() {
 	const run = {
@@ -26,12 +26,12 @@ function commentRun() {
 	return { run, github, context, core: { warning: vi.fn() } };
 }
 
-describe('Benchmark reporting', () => {
+describe('Performance reporting', () => {
 	let directory;
 	let file;
 
 	beforeEach(() => {
-		directory = mkdtempSync(join(tmpdir(), 'benchmark-report-'));
+		directory = mkdtempSync(join(tmpdir(), 'performance-report-'));
 		file = join(directory, 'report.json');
 	});
 
@@ -70,7 +70,7 @@ describe('Benchmark reporting', () => {
 
 	it('Keeps an empty or failed run readable without echoing raw error text into Markdown', () => {
 		expect(markdownReport({ results: [] })).toBe('No workloads measured.');
-		expect(markdownReport({ results: [], error: '@someone' })).toMatch(/^Benchmark execution failed\.(?!.*@someone)/su);
+		expect(markdownReport({ results: [], error: '@someone' })).toMatch(/^Performance comparison failed\.(?!.*@someone)/su);
 		expect(markdownReport({ results: [{ id: 'order/unsafe|cell/lint', status: 'failed' }] }))
 			.toContain('<code>unsafe&#124;cell</code>');
 	});

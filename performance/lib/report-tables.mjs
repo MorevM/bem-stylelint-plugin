@@ -57,7 +57,7 @@ export function reportTables({ results }) {
 				const pairs = statistics.unanimousPairs;
 				change += ` · ${pairs}/${pairs} pairs took ${delta > 0 ? 'longer' : 'less time'}`;
 			}
-		} else throw new Error('Invalid benchmark comparison');
+		} else throw new Error('Invalid performance comparison');
 		table.rows.push([...label, fixed(base), fixed(candidate), change]);
 	}
 	return [project, rules].filter(({ rows }) => rows.length);
@@ -86,7 +86,7 @@ export function markdownReport(report) {
 		].join('\n');
 	});
 	return [
-		report.error && 'Benchmark execution failed. See the run log for details.',
+		report.error && 'Performance comparison failed. See the run log for details.',
 		...sections,
 		!sections.length && 'No workloads measured.',
 	].filter(Boolean).join('\n\n');
