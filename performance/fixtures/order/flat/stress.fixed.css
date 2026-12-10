@@ -1,0 +1,1356 @@
+input,
+select {
+	font: inherit;
+}
+
+button,
+input,
+select {
+	color: inherit;
+}
+
+.toolbar-0 {
+	--toolbar-color: navy;
+	--toolbar-gap: 8px;
+
+	display: grid;
+	gap: var(--toolbar-gap);
+	padding: 4px;
+
+	color: var(--toolbar-color);
+	align-items: start;
+
+	@media (width >= 640px) {
+		gap: 12px;
+	}
+
+	@media (width >= 960px) {
+		gap: 16px;
+	}
+
+	@media (width >= 48em) {
+		justify-content: space-around;
+	}
+
+	@media (width >= 72ch) {
+		max-inline-size: 80ch;
+	}
+
+	@media (orientation: portrait) {
+		padding: 4px;
+	}
+
+	&:active,
+	&:focus-visible,
+	&:hover {
+		color: teal;
+	}
+
+	&:focus-within {
+		outline: 2px solid currentColor;
+	}
+
+	&[aria-expanded='true'] {
+		outline-offset: 2px;
+	}
+}
+
+.toolbar-note {
+	font-size: 14px;
+}
+
+.toolbar-0:empty {
+	display: none;
+}
+
+.toolbar-1 {
+	display: grid;
+	gap: 8px;
+
+	color: navy;
+	align-items: start;
+
+	@media (width >= 640px) {
+		gap: 12px;
+	}
+
+	@media (width >= 960px) {
+		gap: 16px;
+	}
+
+	@media (orientation: portrait) {
+		padding: 4px;
+	}
+
+	&:focus,
+	&:hover {
+		color: teal;
+	}
+}
+
+.toolbar-2 {
+	display: grid;
+	gap: 8px;
+
+	color: navy;
+	align-items: start;
+
+	@media (width >= 640px) {
+		gap: 12px;
+	}
+
+	@media (width >= 960px) {
+		gap: 16px;
+	}
+
+	@media (orientation: portrait) {
+		padding: 4px;
+	}
+
+	&:focus,
+	&:hover {
+		color: teal;
+	}
+}
+
+.toolbar-3 {
+	display: grid;
+	gap: 8px;
+
+	color: navy;
+	align-items: start;
+
+	@media (width >= 640px) {
+		gap: 12px;
+	}
+
+	@media (width >= 960px) {
+		gap: 16px;
+	}
+
+	@media (orientation: portrait) {
+		padding: 4px;
+	}
+
+	&:focus,
+	&:hover {
+		color: teal;
+	}
+}
+
+.toolbar-4 {
+	display: grid;
+	gap: 8px;
+
+	color: navy;
+	align-items: start;
+
+	@media (width >= 640px) {
+		gap: 12px;
+	}
+
+	@media (width >= 960px) {
+		gap: 16px;
+	}
+
+	@media (orientation: portrait) {
+		padding: 4px;
+	}
+
+	&:focus,
+	&:hover {
+		color: teal;
+	}
+}
+
+.toolbar-5 {
+	display: grid;
+	gap: 8px;
+
+	color: navy;
+	align-items: start;
+
+	@media (width >= 640px) {
+		gap: 12px;
+	}
+
+	@media (width >= 960px) {
+		gap: 16px;
+	}
+
+	@media (orientation: portrait) {
+		padding: 4px;
+	}
+
+	&:focus,
+	&:hover {
+		color: teal;
+	}
+}
+
+.toolbar-6 {
+	display: grid;
+	gap: 8px;
+
+	color: navy;
+	align-items: start;
+
+	@media (width >= 640px) {
+		gap: 12px;
+	}
+
+	@media (width >= 960px) {
+		gap: 16px;
+	}
+
+	@media (orientation: portrait) {
+		padding: 4px;
+	}
+
+	&:focus,
+	&:hover {
+		color: teal;
+	}
+}
+
+.toolbar-7 {
+	display: grid;
+	gap: 8px;
+
+	color: navy;
+	align-items: start;
+
+	@media (width >= 640px) {
+		gap: 12px;
+	}
+
+	@media (width >= 960px) {
+		gap: 16px;
+	}
+
+	@media (orientation: portrait) {
+		padding: 4px;
+	}
+
+	&:focus,
+	&:hover {
+		color: teal;
+	}
+}
+
+.toolbar-8 {
+	display: grid;
+	gap: 8px;
+
+	color: navy;
+	align-items: start;
+
+	@media (width >= 640px) {
+		gap: 12px;
+	}
+
+	@media (width >= 960px) {
+		gap: 16px;
+	}
+
+	@media (orientation: portrait) {
+		padding: 4px;
+	}
+
+	&:focus,
+	&:hover {
+		color: teal;
+	}
+}
+
+.toolbar-9 {
+	display: grid;
+	gap: 8px;
+
+	color: navy;
+	align-items: start;
+
+	@media (width >= 640px) {
+		gap: 12px;
+	}
+
+	@media (width >= 960px) {
+		gap: 16px;
+	}
+
+	@media (orientation: portrait) {
+		padding: 4px;
+	}
+
+	&:focus,
+	&:hover {
+		color: teal;
+	}
+}
+
+.toolbar-10 {
+	display: grid;
+	gap: 8px;
+
+	color: navy;
+	align-items: start;
+
+	@media (width >= 640px) {
+		gap: 12px;
+	}
+
+	@media (width >= 960px) {
+		gap: 16px;
+	}
+
+	@media (orientation: portrait) {
+		padding: 4px;
+	}
+
+	&:focus,
+	&:hover {
+		color: teal;
+	}
+}
+
+.toolbar-11 {
+	display: grid;
+	gap: 8px;
+
+	color: navy;
+	align-items: start;
+
+	@media (width >= 640px) {
+		gap: 12px;
+	}
+
+	@media (width >= 960px) {
+		gap: 16px;
+	}
+
+	@media (orientation: portrait) {
+		padding: 4px;
+	}
+
+	&:focus,
+	&:hover {
+		color: teal;
+	}
+}
+
+.toolbar-12 {
+	--toolbar-color: navy;
+	--toolbar-gap: 8px;
+
+	display: grid;
+	gap: var(--toolbar-gap);
+	padding: 4px;
+
+	color: var(--toolbar-color);
+	align-items: start;
+
+	@media (width >= 640px) {
+		gap: 12px;
+	}
+
+	@media (width >= 960px) {
+		gap: 16px;
+	}
+
+	@media (orientation: portrait) {
+		padding: 4px;
+	}
+
+	&:focus,
+	&:hover {
+		color: teal;
+	}
+
+	&:disabled {
+		opacity: .6;
+	}
+
+	& > button {
+		padding: 4px;
+	}
+
+	@supports (text-wrap: balance) {
+		text-wrap: balance;
+	}
+}
+
+.toolbar-13 {
+	display: grid;
+	gap: 8px;
+
+	color: navy;
+	align-items: start;
+
+	@media (width >= 640px) {
+		gap: 12px;
+	}
+
+	@media (width >= 960px) {
+		gap: 16px;
+	}
+
+	@media (orientation: portrait) {
+		padding: 4px;
+	}
+
+	&:focus,
+	&:hover {
+		color: teal;
+	}
+}
+
+.toolbar-14 {
+	display: grid;
+	gap: 8px;
+
+	color: navy;
+	align-items: start;
+
+	@media (width >= 640px) {
+		gap: 12px;
+	}
+
+	@media (width >= 960px) {
+		gap: 16px;
+	}
+
+	@media (orientation: portrait) {
+		padding: 4px;
+	}
+
+	&:focus,
+	&:hover {
+		color: teal;
+	}
+}
+
+.toolbar-15 {
+	display: grid;
+	gap: 8px;
+
+	color: navy;
+	align-items: start;
+
+	@media (width >= 640px) {
+		gap: 12px;
+	}
+
+	@media (width >= 960px) {
+		gap: 16px;
+	}
+
+	@media (orientation: portrait) {
+		padding: 4px;
+	}
+
+	&:focus,
+	&:hover {
+		color: teal;
+	}
+}
+
+.toolbar-16 {
+	display: grid;
+	gap: 8px;
+
+	color: navy;
+	align-items: start;
+
+	@media (width >= 640px) {
+		gap: 12px;
+	}
+
+	@media (width >= 960px) {
+		gap: 16px;
+	}
+
+	@media (orientation: portrait) {
+		padding: 4px;
+	}
+
+	&:focus,
+	&:hover {
+		color: teal;
+	}
+}
+
+.toolbar-17 {
+	display: grid;
+	gap: 8px;
+
+	color: navy;
+	align-items: start;
+
+	@media (width >= 640px) {
+		gap: 12px;
+	}
+
+	@media (width >= 960px) {
+		gap: 16px;
+	}
+
+	@media (orientation: portrait) {
+		padding: 4px;
+	}
+
+	&:focus,
+	&:hover {
+		color: teal;
+	}
+}
+
+.toolbar-18 {
+	display: grid;
+	gap: 8px;
+
+	color: navy;
+	align-items: start;
+
+	@media (width >= 640px) {
+		gap: 12px;
+	}
+
+	@media (width >= 960px) {
+		gap: 16px;
+	}
+
+	@media (orientation: portrait) {
+		padding: 4px;
+	}
+
+	&:focus,
+	&:hover {
+		color: teal;
+	}
+}
+
+.toolbar-19 {
+	display: grid;
+	gap: 8px;
+
+	color: navy;
+	align-items: start;
+
+	@media (width >= 640px) {
+		gap: 12px;
+	}
+
+	@media (width >= 960px) {
+		gap: 16px;
+	}
+
+	@media (orientation: portrait) {
+		padding: 4px;
+	}
+
+	&:focus,
+	&:hover {
+		color: teal;
+	}
+}
+
+.toolbar-20 {
+	display: grid;
+	gap: 8px;
+
+	color: navy;
+	align-items: start;
+
+	@media (width >= 640px) {
+		gap: 12px;
+	}
+
+	@media (width >= 960px) {
+		gap: 16px;
+	}
+
+	@media (orientation: portrait) {
+		padding: 4px;
+	}
+
+	&:focus,
+	&:hover {
+		color: teal;
+	}
+}
+
+.toolbar-21 {
+	display: grid;
+	gap: 8px;
+
+	color: navy;
+	align-items: start;
+
+	@media (width >= 640px) {
+		gap: 12px;
+	}
+
+	@media (width >= 960px) {
+		gap: 16px;
+	}
+
+	@media (orientation: portrait) {
+		padding: 4px;
+	}
+
+	&:focus,
+	&:hover {
+		color: teal;
+	}
+}
+
+.toolbar-22 {
+	display: grid;
+	gap: 8px;
+
+	color: navy;
+	align-items: start;
+
+	@media (width >= 640px) {
+		gap: 12px;
+	}
+
+	@media (width >= 960px) {
+		gap: 16px;
+	}
+
+	@media (orientation: portrait) {
+		padding: 4px;
+	}
+
+	&:focus,
+	&:hover {
+		color: teal;
+	}
+}
+
+.toolbar-23 {
+	display: grid;
+	gap: 8px;
+
+	color: navy;
+	align-items: start;
+
+	@media (width >= 640px) {
+		gap: 12px;
+	}
+
+	@media (width >= 960px) {
+		gap: 16px;
+	}
+
+	@media (orientation: portrait) {
+		padding: 4px;
+	}
+
+	&:focus,
+	&:hover {
+		color: teal;
+	}
+}
+
+.toolbar-24 {
+	--toolbar-color: navy;
+	--toolbar-gap: 8px;
+
+	display: grid;
+	gap: var(--toolbar-gap);
+	padding: 4px;
+
+	color: var(--toolbar-color);
+	align-items: start;
+
+	@media (width >= 640px) {
+		gap: 12px;
+	}
+
+	@media (width >= 960px) {
+		gap: 16px;
+	}
+
+	@media (width >= 48em) {
+		justify-content: space-around;
+	}
+
+	@media (width >= 72ch) {
+		max-inline-size: 80ch;
+	}
+
+	@media (orientation: portrait) {
+		padding: 4px;
+	}
+
+	@container sidebar (width >= 320px) {
+		display: flex;
+		gap: 12px;
+
+		& > button {
+			min-inline-size: 96px;
+		}
+	}
+
+	&:active,
+	&:focus-visible,
+	&:hover {
+		color: teal;
+	}
+
+	&:focus-within {
+		outline: 2px solid currentColor;
+	}
+
+	&[aria-expanded='true'] {
+		outline-offset: 2px;
+	}
+}
+
+button,
+input,
+select,
+textarea {
+	box-sizing: border-box;
+}
+
+.toolbar-25 {
+	display: grid;
+	gap: 8px;
+
+	color: navy;
+	align-items: start;
+
+	@media (width >= 640px) {
+		gap: 12px;
+	}
+
+	@media (width >= 960px) {
+		gap: 16px;
+	}
+
+	@media (orientation: portrait) {
+		padding: 4px;
+	}
+
+	&:focus,
+	&:hover {
+		color: teal;
+	}
+}
+
+.toolbar-26 {
+	display: grid;
+	gap: 8px;
+
+	color: navy;
+	align-items: start;
+
+	@media (width >= 640px) {
+		gap: 12px;
+	}
+
+	@media (width >= 960px) {
+		gap: 16px;
+	}
+
+	@media (orientation: portrait) {
+		padding: 4px;
+	}
+
+	&:focus,
+	&:hover {
+		color: teal;
+	}
+}
+
+.toolbar-27 {
+	display: grid;
+	gap: 8px;
+
+	color: navy;
+	align-items: start;
+
+	@media (width >= 640px) {
+		gap: 12px;
+	}
+
+	@media (width >= 960px) {
+		gap: 16px;
+	}
+
+	@media (orientation: portrait) {
+		padding: 4px;
+	}
+
+	&:focus,
+	&:hover {
+		color: teal;
+	}
+}
+
+.toolbar-28 {
+	display: grid;
+	gap: 8px;
+
+	color: navy;
+	align-items: start;
+
+	@media (width >= 640px) {
+		gap: 12px;
+	}
+
+	@media (width >= 960px) {
+		gap: 16px;
+	}
+
+	@media (orientation: portrait) {
+		padding: 4px;
+	}
+
+	&:focus,
+	&:hover {
+		color: teal;
+	}
+}
+
+.toolbar-29 {
+	display: grid;
+	gap: 8px;
+
+	color: navy;
+	align-items: start;
+
+	@media (width >= 640px) {
+		gap: 12px;
+	}
+
+	@media (width >= 960px) {
+		gap: 16px;
+	}
+
+	@media (orientation: portrait) {
+		padding: 4px;
+	}
+
+	&:focus,
+	&:hover {
+		color: teal;
+	}
+}
+
+.toolbar-30 {
+	display: grid;
+	gap: 8px;
+
+	color: navy;
+	align-items: start;
+
+	@media (width >= 640px) {
+		gap: 12px;
+	}
+
+	@media (width >= 960px) {
+		gap: 16px;
+	}
+
+	@media (orientation: portrait) {
+		padding: 4px;
+	}
+
+	&:focus,
+	&:hover {
+		color: teal;
+	}
+}
+
+.toolbar-31 {
+	display: grid;
+	gap: 8px;
+
+	color: navy;
+	align-items: start;
+
+	@media (width >= 640px) {
+		gap: 12px;
+	}
+
+	@media (width >= 960px) {
+		gap: 16px;
+	}
+
+	@media (orientation: portrait) {
+		padding: 4px;
+	}
+
+	&:focus,
+	&:hover {
+		color: teal;
+	}
+}
+
+.toolbar-32 {
+	display: grid;
+	gap: 8px;
+
+	color: navy;
+	align-items: start;
+
+	@media (width >= 640px) {
+		gap: 12px;
+	}
+
+	@media (width >= 960px) {
+		gap: 16px;
+	}
+
+	@media (orientation: portrait) {
+		padding: 4px;
+	}
+
+	&:focus,
+	&:hover {
+		color: teal;
+	}
+}
+
+.toolbar-33 {
+	display: grid;
+	gap: 8px;
+
+	color: navy;
+	align-items: start;
+
+	@media (width >= 640px) {
+		gap: 12px;
+	}
+
+	@media (width >= 960px) {
+		gap: 16px;
+	}
+
+	@media (orientation: portrait) {
+		padding: 4px;
+	}
+
+	&:focus,
+	&:hover {
+		color: teal;
+	}
+}
+
+.toolbar-34 {
+	display: grid;
+	gap: 8px;
+
+	color: navy;
+	align-items: start;
+
+	@media (width >= 640px) {
+		gap: 12px;
+	}
+
+	@media (width >= 960px) {
+		gap: 16px;
+	}
+
+	@media (orientation: portrait) {
+		padding: 4px;
+	}
+
+	&:focus,
+	&:hover {
+		color: teal;
+	}
+}
+
+.toolbar-35 {
+	display: grid;
+	gap: 8px;
+
+	color: navy;
+	align-items: start;
+
+	@media (width >= 640px) {
+		gap: 12px;
+	}
+
+	@media (width >= 960px) {
+		gap: 16px;
+	}
+
+	@media (orientation: portrait) {
+		padding: 4px;
+	}
+
+	&:focus,
+	&:hover {
+		color: teal;
+	}
+}
+
+.toolbar-36 {
+	--toolbar-color: navy;
+	--toolbar-gap: 8px;
+
+	display: grid;
+	gap: var(--toolbar-gap);
+	padding: 4px;
+
+	color: var(--toolbar-color);
+	align-items: start;
+
+	@media (width >= 640px) {
+		gap: 12px;
+	}
+
+	@media (width >= 960px) {
+		gap: 16px;
+	}
+
+	@media (orientation: portrait) {
+		padding: 4px;
+	}
+
+	&:focus,
+	&:hover {
+		color: teal;
+	}
+
+	&:disabled {
+		opacity: .6;
+	}
+
+	& > button {
+		padding: 4px;
+	}
+
+	@supports (text-wrap: balance) {
+		text-wrap: balance;
+	}
+}
+
+.toolbar-37 {
+	display: grid;
+	gap: 8px;
+
+	color: navy;
+	align-items: start;
+
+	@media (width >= 640px) {
+		gap: 12px;
+	}
+
+	@media (width >= 960px) {
+		gap: 16px;
+	}
+
+	@media (orientation: portrait) {
+		padding: 4px;
+	}
+
+	&:focus,
+	&:hover {
+		color: teal;
+	}
+}
+
+.toolbar-38 {
+	display: grid;
+	gap: 8px;
+
+	color: navy;
+	align-items: start;
+
+	@media (width >= 640px) {
+		gap: 12px;
+	}
+
+	@media (width >= 960px) {
+		gap: 16px;
+	}
+
+	@media (orientation: portrait) {
+		padding: 4px;
+	}
+
+	&:focus,
+	&:hover {
+		color: teal;
+	}
+}
+
+.toolbar-39 {
+	display: grid;
+	gap: 8px;
+
+	color: navy;
+	align-items: start;
+
+	@media (width >= 640px) {
+		gap: 12px;
+	}
+
+	@media (width >= 960px) {
+		gap: 16px;
+	}
+
+	@media (orientation: portrait) {
+		padding: 4px;
+	}
+
+	&:focus,
+	&:hover {
+		color: teal;
+	}
+}
+
+.toolbar-40 {
+	display: grid;
+	gap: 8px;
+
+	color: navy;
+	align-items: start;
+
+	@media (width >= 640px) {
+		gap: 12px;
+	}
+
+	@media (width >= 960px) {
+		gap: 16px;
+	}
+
+	@media (orientation: portrait) {
+		padding: 4px;
+	}
+
+	&:focus,
+	&:hover {
+		color: teal;
+	}
+}
+
+.toolbar-41 {
+	display: grid;
+	gap: 8px;
+
+	color: navy;
+	align-items: start;
+
+	@media (width >= 640px) {
+		gap: 12px;
+	}
+
+	@media (width >= 960px) {
+		gap: 16px;
+	}
+
+	@media (orientation: portrait) {
+		padding: 4px;
+	}
+
+	&:focus,
+	&:hover {
+		color: teal;
+	}
+}
+
+.toolbar-42 {
+	display: grid;
+	gap: 8px;
+
+	color: navy;
+	align-items: start;
+
+	@media (width >= 640px) {
+		gap: 12px;
+	}
+
+	@media (width >= 960px) {
+		gap: 16px;
+	}
+
+	@media (orientation: portrait) {
+		padding: 4px;
+	}
+
+	&:focus,
+	&:hover {
+		color: teal;
+	}
+}
+
+.toolbar-43 {
+	display: grid;
+	gap: 8px;
+
+	color: navy;
+	align-items: start;
+
+	@media (width >= 640px) {
+		gap: 12px;
+	}
+
+	@media (width >= 960px) {
+		gap: 16px;
+	}
+
+	@media (orientation: portrait) {
+		padding: 4px;
+	}
+
+	&:focus,
+	&:hover {
+		color: teal;
+	}
+}
+
+.toolbar-44 {
+	display: grid;
+	gap: 8px;
+
+	color: navy;
+	align-items: start;
+
+	@media (width >= 640px) {
+		gap: 12px;
+	}
+
+	@media (width >= 960px) {
+		gap: 16px;
+	}
+
+	@media (orientation: portrait) {
+		padding: 4px;
+	}
+
+	&:focus,
+	&:hover {
+		color: teal;
+	}
+}
+
+.toolbar-45 {
+	display: grid;
+	gap: 8px;
+
+	color: navy;
+	align-items: start;
+
+	@media (width >= 640px) {
+		gap: 12px;
+	}
+
+	@media (width >= 960px) {
+		gap: 16px;
+	}
+
+	@media (orientation: portrait) {
+		padding: 4px;
+	}
+
+	&:focus,
+	&:hover {
+		color: teal;
+	}
+}
+
+.toolbar-46 {
+	display: grid;
+	gap: 8px;
+
+	color: navy;
+	align-items: start;
+
+	@media (width >= 640px) {
+		gap: 12px;
+	}
+
+	@media (width >= 960px) {
+		gap: 16px;
+	}
+
+	@media (orientation: portrait) {
+		padding: 4px;
+	}
+
+	&:focus,
+	&:hover {
+		color: teal;
+	}
+}
+
+.toolbar-47 {
+	--toolbar-color: navy;
+	--toolbar-gap: 8px;
+
+	display: grid;
+	gap: var(--toolbar-gap);
+	padding: 4px;
+
+	color: var(--toolbar-color);
+	align-items: start;
+
+	@media (width >= 640px) {
+		gap: 12px;
+	}
+
+	@media (width >= 960px) {
+		gap: 16px;
+	}
+
+	@media (width >= 48em) {
+		justify-content: space-around;
+	}
+
+	@media (width >= 72ch) {
+		max-inline-size: 80ch;
+	}
+
+	@media (orientation: portrait) {
+		padding: 4px;
+	}
+
+	@container sidebar (width >= 320px) {
+		display: flex;
+		gap: 12px;
+
+		& > button {
+			min-inline-size: 96px;
+		}
+	}
+
+	&:active,
+	&:focus-visible,
+	&:hover {
+		color: teal;
+	}
+
+	&:focus-within {
+		outline: 2px solid currentColor;
+	}
+
+	&[aria-expanded='true'] {
+		outline-offset: 2px;
+	}
+}
+
+@media print {
+	.print-label {
+		color: black;
+	}
+}
+
+@media print and (orientation: landscape) {
+	.toolbar-36 {
+		padding: 0;
+	}
+}
+
+@supports (display: grid) {
+	.toolbar-panel {
+		display: grid;
+	}
+}

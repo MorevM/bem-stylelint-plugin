@@ -1,0 +1,34 @@
+.card {
+	$b: #{&};
+	$ref: #{&}__title;
+	$unused: 8px;
+
+	color: navy;
+	margin: 8px;
+
+	&__title, &__caption {
+		font-weight: bold;
+	}
+
+	&__title {
+		&-text { color: teal; }
+		#{$b}--active > & { color: navy; }
+	}
+
+	#{$b}__title { text-wrap: balance; }
+	.card__title { line-height: 1.4; }
+
+	&--active {
+		#{$ref} { color: blue; }
+		&:hover > #{$b}__icon[aria-hidden="true"] { opacity: .8; }
+	}
+
+	&__icon { fill: currentColor; }
+	a { color: inherit; }
+}
+
+.card__title:hover + .card__caption { font-weight: bold; }
+
+@media (width > 800px) {
+	.card__BadName { color: black; }
+}

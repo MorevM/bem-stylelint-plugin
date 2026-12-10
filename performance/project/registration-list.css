@@ -1,0 +1,126 @@
+.registration-list {
+	--row-border: var(--app--border-color);
+	--selected-row: #eef4fa;
+	container-type: inline-size;
+}
+
+.registration-list__toolbar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 12px;
+}
+
+.registration-list__selection-count {
+	font-variant-numeric: tabular-nums;
+}
+
+.registration-list__selection-count:empty,
+.registration-list__actions[hidden] {
+	display: none;
+}
+
+.registration-list__table {
+	inline-size: 100%;
+	border-collapse: collapse;
+}
+
+.registration-list__table :is(th, td) {
+	padding: 8px 12px;
+	border-block-end: 1px solid var(--row-border);
+	text-align: start;
+}
+
+.registration-list__table :is(th, td):first-child {
+	inline-size: 36px;
+}
+
+.registration-list__table :is(th, td):nth-child(3),
+.registration-list__table :is(th, td):last-child {
+	white-space: nowrap;
+}
+
+.registration-list__row:focus-within {
+	outline: 2px solid currentColor;
+	outline-offset: -2px;
+}
+
+.registration-list__row:has(.registration-list__select:checked) {
+	background: var(--selected-row);
+}
+
+.registration-list__row[aria-disabled='true'] .registration-list__status {
+	color: var(--text-secondary-color);
+}
+
+.registration-list__sort {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+}
+
+[aria-sort='ascending'] .registration-list__sort::after,
+[aria-sort='descending'] .registration-list__sort::after {
+	content: '';
+	border: 4px solid transparent;
+	border-block-end-color: currentColor;
+}
+
+[aria-sort='descending'] .registration-list__sort::after {
+	rotate: 180deg;
+}
+
+.registration-list__cards {
+	display: none;
+}
+
+.registration-list__card {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	gap: 8px;
+	padding: 12px;
+	border: 1px solid var(--row-border);
+}
+
+.registration-list__card:has(.registration-list__select:checked) {
+	border-color: var(--color-primary);
+	background: var(--selected-row);
+}
+
+.registration-list__fields {
+	grid-column: 1 / -1;
+}
+
+.registration-list__fields > dt {
+	color: var(--text-secondary-color);
+}
+
+.registration-list__fields > dd + dt {
+	margin-block-start: 4px;
+}
+
+@container (width < 700px) {
+	.registration-list__table {
+		display: none;
+	}
+
+	.registration-list__cards {
+		display: grid;
+		gap: 12px;
+	}
+}
+
+@media print {
+	.registration-list__cards,
+	.registration-list__toolbar {
+		display: none;
+	}
+
+	.registration-list__table {
+		display: table;
+	}
+
+	.registration-list__row {
+		break-inside: avoid;
+	}
+}

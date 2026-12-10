@@ -1,0 +1,1702 @@
+$space-0: 0px;
+$space-1: 1px;
+$space-2: 2px;
+$space-3: 3px;
+$space-4: 4px;
+$space-5: 5px;
+$space-6: 6px;
+$space-7: 7px;
+$space-8: 8px;
+$space-9: 9px;
+$space-10: 10px;
+$space-11: 11px;
+$space-12: 12px;
+$space-13: 13px;
+$space-14: 14px;
+$space-15: 15px;
+$space-16: 16px;
+$space-17: 17px;
+$space-18: 18px;
+$space-19: 19px;
+$space-20: 20px;
+$space-21: 21px;
+$space-22: 22px;
+$space-23: 23px;
+$space-24: 24px;
+$space-25: 25px;
+$space-26: 26px;
+$space-27: 27px;
+$space-28: 28px;
+$space-29: 29px;
+$space-30: 30px;
+$space-31: 31px;
+$space-32: 32px;
+$space-33: 33px;
+$space-34: 34px;
+$space-35: 35px;
+$space-36: 36px;
+$space-37: 37px;
+$space-38: 38px;
+$space-39: 39px;
+$space-40: 40px;
+$space-41: 41px;
+$space-42: 42px;
+$space-43: 43px;
+$space-44: 44px;
+$space-45: 45px;
+$space-46: 46px;
+$space-47: 47px;
+$space-48: 48px;
+$space-49: 49px;
+$space-50: 50px;
+$space-51: 51px;
+$space-52: 52px;
+$space-53: 53px;
+$space-54: 54px;
+$space-55: 55px;
+$space-56: 56px;
+$space-57: 57px;
+$space-58: 58px;
+$space-59: 59px;
+$space-60: 60px;
+$space-61: 61px;
+$space-62: 62px;
+$space-63: 63px;
+$space-64: 64px;
+$space-65: 65px;
+$space-66: 66px;
+$space-67: 67px;
+$space-68: 68px;
+$space-69: 69px;
+$space-70: 70px;
+$space-71: 71px;
+$space-72: 72px;
+$space-73: 73px;
+$space-74: 74px;
+$space-75: 75px;
+$space-76: 76px;
+$space-77: 77px;
+$space-78: 78px;
+$space-79: 79px;
+$space-80: 80px;
+$space-81: 81px;
+$space-82: 82px;
+$space-83: 83px;
+$space-84: 84px;
+$space-85: 85px;
+$space-86: 86px;
+$space-87: 87px;
+$space-88: 88px;
+$space-89: 89px;
+$space-90: 90px;
+$space-91: 91px;
+$space-92: 92px;
+$space-93: 93px;
+$space-94: 94px;
+$space-95: 95px;
+$space-96: 96px;
+$space-97: 97px;
+$space-98: 98px;
+$space-99: 99px;
+$space-100: 100px;
+$space-101: 101px;
+$space-102: 102px;
+$space-103: 103px;
+$space-104: 104px;
+$space-105: 105px;
+$space-106: 106px;
+$space-107: 107px;
+$space-108: 108px;
+$space-109: 109px;
+$space-110: 110px;
+$space-111: 111px;
+$space-112: 112px;
+$space-113: 113px;
+$space-114: 114px;
+$space-115: 115px;
+$space-116: 116px;
+$space-117: 117px;
+$space-118: 118px;
+$space-119: 119px;
+$space-120: 120px;
+$space-121: 121px;
+$space-122: 122px;
+$space-123: 123px;
+$space-124: 124px;
+$space-125: 125px;
+$space-126: 126px;
+$space-127: 127px;
+$space-128: 128px;
+$space-129: 129px;
+$space-130: 130px;
+$space-131: 131px;
+$space-132: 132px;
+$space-133: 133px;
+$space-134: 134px;
+$space-135: 135px;
+$space-136: 136px;
+$space-137: 137px;
+$space-138: 138px;
+$space-139: 139px;
+$space-140: 140px;
+$space-141: 141px;
+$space-142: 142px;
+$space-143: 143px;
+$space-144: 144px;
+$space-145: 145px;
+$space-146: 146px;
+$space-147: 147px;
+$space-148: 148px;
+$space-149: 149px;
+$space-150: 150px;
+$space-151: 151px;
+$space-152: 152px;
+$space-153: 153px;
+$space-154: 154px;
+$space-155: 155px;
+$space-156: 156px;
+$space-157: 157px;
+$space-158: 158px;
+$space-159: 159px;
+$space-160: 160px;
+$space-161: 161px;
+$space-162: 162px;
+$space-163: 163px;
+$space-164: 164px;
+$space-165: 165px;
+$space-166: 166px;
+$space-167: 167px;
+$space-168: 168px;
+$space-169: 169px;
+$space-170: 170px;
+$space-171: 171px;
+$space-172: 172px;
+$space-173: 173px;
+$space-174: 174px;
+$space-175: 175px;
+$space-176: 176px;
+$space-177: 177px;
+$space-178: 178px;
+$space-179: 179px;
+$space-180: 180px;
+$space-181: 181px;
+$space-182: 182px;
+$space-183: 183px;
+$space-184: 184px;
+$space-185: 185px;
+$space-186: 186px;
+$space-187: 187px;
+$space-188: 188px;
+$space-189: 189px;
+$space-190: 190px;
+$space-191: 191px;
+
+.card-list { display: grid; }
+
+.legacy-tile-0 {
+	$b: #{&};
+	$title: #{$b}__title;
+
+	padding: $space-0;
+
+	&__title {
+		#{$b}--active & { font-weight: bold; }
+	}
+
+	&__body {
+		#{$title}:hover + & { opacity: 1; }
+	}
+}
+
+.tile-1 {
+	$b: #{&};
+	$title: #{$b}__title;
+
+	padding: $space-1;
+
+	&__title {
+		#{$b}--active & { font-weight: bold; }
+	}
+
+	&__body {
+		#{$title}:hover + & { opacity: 1; }
+	}
+}
+
+.tile-2 {
+	$b: #{&};
+	$title: #{$b}__title;
+
+	padding: $space-2;
+
+	&__title {
+		#{$b}--active & { font-weight: bold; }
+	}
+
+	&__body {
+		#{$title}:hover + & { opacity: 1; }
+	}
+}
+
+.tile-3 {
+	$b: #{&};
+	$title: #{$b}__title;
+
+	padding: $space-3;
+
+	&__title {
+		#{$b}--active & { font-weight: bold; }
+	}
+
+	&__body {
+		#{$title}:hover + & { opacity: 1; }
+	}
+}
+
+.legacy-tile-4 {
+	&__BadName { display: grid; }
+
+	$b: #{&};
+	$title: #{$b}__title;
+
+	padding: $space-4;
+
+	&__title {
+		#{$b}--active & { font-weight: bold; }
+	}
+
+	&__body {
+		#{$title}:hover + & { opacity: 1; }
+	}
+}
+
+.tile-5 {
+	$b: #{&};
+	$title: #{$b}__title;
+
+	padding: $space-5;
+
+	&__title {
+		#{$b}--active & { font-weight: bold; }
+	}
+
+	&__body {
+		#{$title}:hover + & { opacity: 1; }
+	}
+}
+
+.tile-6 {
+	$b: #{&};
+	$title: #{$b}__title;
+
+	padding: $space-6;
+
+	&__title {
+		#{$b}--active & { font-weight: bold; }
+	}
+
+	&__body {
+		#{$title}:hover + & { opacity: 1; }
+	}
+}
+
+.tile-7 {
+	$b: #{&};
+	$title: #{$b}__title;
+
+	padding: $space-7;
+
+	&__title {
+		#{$b}--active & { font-weight: bold; }
+	}
+
+	&__body {
+		#{$title}:hover + & { opacity: 1; }
+	}
+}
+
+.legacy-tile-8 {
+	&__BadName { display: grid; }
+
+	$b: #{&};
+	$title: #{$b}__title;
+
+	padding: $space-8;
+
+	&__title {
+		#{$b}--active & { font-weight: bold; }
+	}
+
+	&__body {
+		#{$title}:hover + & { opacity: 1; }
+	}
+}
+
+.tile-9 {
+	$b: #{&};
+	$title: #{$b}__title;
+
+	padding: $space-9;
+
+	&__title {
+		#{$b}--active & { font-weight: bold; }
+	}
+
+	&__body {
+		#{$title}:hover + & { opacity: 1; }
+	}
+}
+
+.tile-10 {
+	$b: #{&};
+	$title: #{$b}__title;
+
+	padding: $space-10;
+
+	&__title {
+		#{$b}--active & { font-weight: bold; }
+	}
+
+	&__body {
+		#{$title}:hover + & { opacity: 1; }
+	}
+}
+
+.tile-11 {
+	$b: #{&};
+	$title: #{$b}__title;
+
+	padding: $space-11;
+
+	&__title {
+		#{$b}--active & { font-weight: bold; }
+	}
+
+	&__body {
+		#{$title}:hover + & { opacity: 1; }
+	}
+}
+
+.legacy-tile-12 {
+	&__BadName { display: grid; }
+
+	$b: #{&};
+	$title: #{$b}__title;
+
+	padding: $space-12;
+
+	&__title {
+		#{$b}--active & { font-weight: bold; }
+	}
+
+	&__body {
+		#{$title}:hover + & { opacity: 1; }
+	}
+}
+
+.tile-13 {
+	$b: #{&};
+	$title: #{$b}__title;
+
+	padding: $space-13;
+
+	&--selected { outline: 1px solid; }
+
+	&__title {
+		#{$b}--active & { font-weight: bold; }
+	}
+
+	&__body {
+		#{$title}:hover + & { opacity: 1; }
+	}
+}
+
+.tile-14 {
+	$b: #{&};
+	$title: #{$b}__title;
+
+	padding: $space-14;
+
+	&__title {
+		#{$b}--active & { font-weight: bold; }
+	}
+
+	&__body {
+		#{$title}:hover + & { opacity: 1; }
+	}
+}
+
+.tile-15 {
+	$b: #{&};
+	$title: #{$b}__title;
+
+	padding: $space-15;
+
+	&__title {
+		#{$b}--active & { font-weight: bold; }
+	}
+
+	&__body {
+		#{$title}:hover + & { opacity: 1; }
+	}
+}
+
+.legacy-tile-16 {
+	&__BadName { display: grid; }
+
+	$b: #{&};
+	$title: #{$b}__title;
+
+	padding: $space-16;
+
+	&__title {
+		#{$b}--active & { font-weight: bold; }
+	}
+
+	&__body {
+		#{$title}:hover + & { opacity: 1; }
+	}
+}
+
+.tile-17 {
+	$b: #{&};
+	$title: #{$b}__title;
+
+	padding: $space-17;
+
+	&__title {
+		#{$b}--active & { font-weight: bold; }
+	}
+
+	&__body {
+		#{$title}:hover + & { opacity: 1; }
+	}
+}
+
+.tile-18 {
+	$b: #{&};
+	$title: #{$b}__title;
+
+	padding: $space-18;
+
+	&__title {
+		#{$b}--active & { font-weight: bold; }
+	}
+
+	&__body {
+		#{$title}:hover + & { opacity: 1; }
+	}
+}
+
+.tile-19 {
+	$b: #{&};
+	$title: #{$b}__title;
+
+	padding: $space-19;
+
+	&__title {
+		#{$b}--active & { font-weight: bold; }
+	}
+
+	&__body {
+		#{$title}:hover + & { opacity: 1; }
+	}
+}
+
+.legacy-tile-20 {
+	&__BadName { display: grid; }
+
+	$b: #{&};
+	$title: #{$b}__title;
+
+	padding: $space-20;
+
+	&__title {
+		#{$b}--active & { font-weight: bold; }
+	}
+
+	&__body {
+		#{$title}:hover + & { opacity: 1; }
+	}
+}
+
+.tile-21 {
+	$b: #{&};
+	$title: #{$b}__title;
+
+	padding: $space-21;
+
+	&__title {
+		#{$b}--active & { font-weight: bold; }
+	}
+
+	&__body {
+		#{$title}:hover + & { opacity: 1; }
+	}
+}
+
+.tile-22 {
+	$b: #{&};
+	$title: #{$b}__title;
+
+	padding: $space-22;
+
+	&__title {
+		#{$b}--active & { font-weight: bold; }
+	}
+
+	&__body {
+		#{$title}:hover + & { opacity: 1; }
+	}
+}
+
+.tile-23 {
+	$b: #{&};
+	$title: #{$b}__title;
+
+	padding: $space-23;
+
+	&__title {
+		#{$b}--active & { font-weight: bold; }
+	}
+
+	&__body {
+		#{$title}:hover + & { opacity: 1; }
+	}
+}
+
+.legacy-tile-24 {
+	&__BadName { display: grid; }
+
+	$b: #{&};
+	$title: #{$b}__title;
+
+	padding: $space-24;
+
+	&__title {
+		#{$b}--active & { font-weight: bold; }
+	}
+
+	&__body {
+		#{$title}:hover + & { opacity: 1; }
+	}
+}
+
+.tile-25 {
+	$b: #{&};
+	$title: #{$b}__title;
+
+	padding: $space-25;
+
+	&__badgeLabel { font-weight: bold; }
+
+	&__title {
+		#{$b}--active & { font-weight: bold; }
+	}
+
+	&__body {
+		#{$title}:hover + & { opacity: 1; }
+	}
+}
+
+.tile-26 {
+	$b: #{&};
+	$title: #{$b}__title;
+
+	padding: $space-26;
+
+	&__title {
+		#{$b}--active & { font-weight: bold; }
+	}
+
+	&__body {
+		#{$title}:hover + & { opacity: 1; }
+	}
+}
+
+.tile-27 {
+	$b: #{&};
+	$title: #{$b}__title;
+
+	padding: $space-27;
+
+	&__title {
+		#{$b}--active & { font-weight: bold; }
+	}
+
+	&__body {
+		#{$title}:hover + & { opacity: 1; }
+	}
+}
+
+.legacy-tile-28 {
+	&__BadName { display: grid; }
+
+	$b: #{&};
+	$title: #{$b}__title;
+
+	padding: $space-28;
+
+	&__title {
+		#{$b}--active & { font-weight: bold; }
+	}
+
+	&__body {
+		#{$title}:hover + & { opacity: 1; }
+	}
+}
+
+.tile-29 {
+	$b: #{&};
+	$title: #{$b}__title;
+
+	padding: $space-29;
+
+	&__title {
+		#{$b}--active & { font-weight: bold; }
+	}
+
+	&__body {
+		#{$title}:hover + & { opacity: 1; }
+	}
+}
+
+.tile-30 {
+	$b: #{&};
+	$title: #{$b}__title;
+
+	padding: $space-30;
+
+	&__title {
+		#{$b}--active & { font-weight: bold; }
+	}
+
+	&__body {
+		#{$title}:hover + & { opacity: 1; }
+	}
+}
+
+.tile-31 {
+	$b: #{&};
+	$title: #{$b}__title;
+
+	padding: $space-31;
+
+	&__title {
+		#{$b}--active & { font-weight: bold; }
+	}
+
+	&__body {
+		#{$title}:hover + & { opacity: 1; }
+	}
+}
+
+.legacy-tile-32 {
+	&__BadName { display: grid; }
+
+	$b: #{&};
+	$title: #{$b}__title;
+
+	padding: $space-32;
+
+	&__title {
+		#{$b}--active & { font-weight: bold; }
+	}
+
+	&__body {
+		#{$title}:hover + & { opacity: 1; }
+	}
+}
+
+.tile-33 {
+	$b: #{&};
+	$title: #{$b}__title;
+
+	padding: $space-33;
+
+	&__title {
+		#{$b}--active & { font-weight: bold; }
+	}
+
+	&__body {
+		#{$title}:hover + & { opacity: 1; }
+	}
+}
+
+.tile-34 {
+	$b: #{&};
+	$title: #{$b}__title;
+
+	padding: $space-34;
+
+	&__title {
+		#{$b}--active & { font-weight: bold; }
+	}
+
+	&__body {
+		#{$title}:hover + & { opacity: 1; }
+	}
+}
+
+.tile-35 {
+	$b: #{&};
+	$title: #{$b}__title;
+
+	padding: $space-35;
+
+	&__title {
+		#{$b}--active & { font-weight: bold; }
+	}
+
+	&__body {
+		#{$title}:hover + & { opacity: 1; }
+	}
+}
+
+.legacy-tile-36 {
+	&__BadName { display: grid; }
+
+	$b: #{&};
+	$title: #{$b}__title;
+
+	padding: $space-36;
+
+	&__title {
+		#{$b}--active & { font-weight: bold; }
+	}
+
+	&__body {
+		#{$title}:hover + & { opacity: 1; }
+	}
+}
+
+.tile-37 {
+	$b: #{&};
+	$title: #{$b}__title;
+
+	padding: $space-37;
+
+	&--size {
+		&_lg { padding: 16px; }
+	}
+
+	&__title {
+		#{$b}--active & { font-weight: bold; }
+	}
+
+	&__body {
+		#{$title}:hover + & { opacity: 1; }
+	}
+}
+
+.tile-38 {
+	$b: #{&};
+	$title: #{$b}__title;
+
+	padding: $space-38;
+
+	&__title {
+		#{$b}--active & { font-weight: bold; }
+	}
+
+	&__body {
+		#{$title}:hover + & { opacity: 1; }
+	}
+}
+
+.tile-39 {
+	$b: #{&};
+	$title: #{$b}__title;
+
+	padding: $space-39;
+
+	&__title {
+		#{$b}--active & { font-weight: bold; }
+	}
+
+	&__body {
+		#{$title}:hover + & { opacity: 1; }
+	}
+}
+
+.legacy-tile-40 {
+	&__BadName { display: grid; }
+
+	$b: #{&};
+	$title: #{$b}__title;
+
+	padding: $space-40;
+
+	&__title {
+		#{$b}--active & { font-weight: bold; }
+	}
+
+	&__body {
+		#{$title}:hover + & { opacity: 1; }
+	}
+}
+
+.tile-41 {
+	$b: #{&};
+	$title: #{$b}__title;
+
+	padding: $space-41;
+
+	&__title {
+		#{$b}--active & { font-weight: bold; }
+	}
+
+	&__body {
+		#{$title}:hover + & { opacity: 1; }
+	}
+}
+
+.tile-42 {
+	$b: #{&};
+	$title: #{$b}__title;
+
+	padding: $space-42;
+
+	&__title {
+		#{$b}--active & { font-weight: bold; }
+	}
+
+	&__body {
+		#{$title}:hover + & { opacity: 1; }
+	}
+}
+
+.tile-43 {
+	$b: #{&};
+	$title: #{$b}__title;
+
+	padding: $space-43;
+
+	&__title {
+		#{$b}--active & { font-weight: bold; }
+	}
+
+	&__body {
+		#{$title}:hover + & { opacity: 1; }
+	}
+}
+
+.legacy-tile-44 {
+	&__BadName { display: grid; }
+
+	$b: #{&};
+	$title: #{$b}__title;
+
+	padding: $space-44;
+
+	&__title {
+		#{$b}--active & { font-weight: bold; }
+	}
+
+	&__body {
+		#{$title}:hover + & { opacity: 1; }
+	}
+}
+
+.tile-45 {
+	$b: #{&};
+	$title: #{$b}__title;
+
+	padding: $space-45;
+
+	&__title {
+		#{$b}--active & { font-weight: bold; }
+	}
+
+	&__body {
+		#{$title}:hover + & { opacity: 1; }
+	}
+}
+
+.tile-46 {
+	$b: #{&};
+	$title: #{$b}__title;
+
+	padding: $space-46;
+
+	&__title {
+		#{$b}--active & { font-weight: bold; }
+	}
+
+	&__body {
+		#{$title}:hover + & { opacity: 1; }
+	}
+}
+
+.tile-47 {
+	$b: #{&};
+	$title: #{$b}__title;
+
+	padding: $space-47;
+
+	&__title {
+		#{$b}--active & { font-weight: bold; }
+	}
+
+	&__body {
+		#{$title}:hover + & { opacity: 1; }
+	}
+}
+
+.legacy-tile-48 {
+	&__BadName { display: grid; }
+
+	$b: #{&};
+	$title: #{$b}__title;
+
+	padding: $space-48;
+
+	&__title {
+		#{$b}--active & { font-weight: bold; }
+	}
+
+	&__body {
+		#{$title}:hover + & { opacity: 1; }
+	}
+}
+
+.tileGrid { display: grid; }
+
+.tile-49 {
+	$b: #{&};
+	$title: #{$b}__title;
+
+	padding: $space-49;
+
+	&__title {
+		#{$b}--active & { font-weight: bold; }
+	}
+
+	&__body {
+		#{$title}:hover + & { opacity: 1; }
+	}
+}
+
+.tile-50 {
+	$b: #{&};
+	$title: #{$b}__title;
+
+	padding: $space-50;
+
+	&__title {
+		#{$b}--active & { font-weight: bold; }
+	}
+
+	&__body {
+		#{$title}:hover + & { opacity: 1; }
+	}
+}
+
+.tile-51 {
+	$b: #{&};
+	$title: #{$b}__title;
+
+	padding: $space-51;
+
+	&__title {
+		#{$b}--active & { font-weight: bold; }
+	}
+
+	&__body {
+		#{$title}:hover + & { opacity: 1; }
+	}
+}
+
+.legacy-tile-52 {
+	&__BadName { display: grid; }
+
+	$b: #{&};
+	$title: #{$b}__title;
+
+	padding: $space-52;
+
+	&__title {
+		#{$b}--active & { font-weight: bold; }
+	}
+
+	&__body {
+		#{$title}:hover + & { opacity: 1; }
+	}
+}
+
+.tile-53 {
+	$b: #{&};
+	$title: #{$b}__title;
+
+	padding: $space-53;
+
+	&__title {
+		#{$b}--active & { font-weight: bold; }
+	}
+
+	&__body {
+		#{$title}:hover + & { opacity: 1; }
+	}
+}
+
+.tile-54 {
+	$b: #{&};
+	$title: #{$b}__title;
+
+	padding: $space-54;
+
+	&__title {
+		#{$b}--active & { font-weight: bold; }
+	}
+
+	&__body {
+		#{$title}:hover + & { opacity: 1; }
+	}
+}
+
+.tile-55 {
+	$b: #{&};
+	$title: #{$b}__title;
+
+	padding: $space-55;
+
+	&__title {
+		#{$b}--active & { font-weight: bold; }
+	}
+
+	&__body {
+		#{$title}:hover + & { opacity: 1; }
+	}
+}
+
+.legacy-tile-56 {
+	&__BadName { display: grid; }
+
+	$b: #{&};
+	$title: #{$b}__title;
+
+	padding: $space-56;
+
+	&__title {
+		#{$b}--active & { font-weight: bold; }
+	}
+
+	&__body {
+		#{$title}:hover + & { opacity: 1; }
+	}
+}
+
+.tile-57 {
+	$b: #{&};
+	$title: #{$b}__title;
+
+	padding: $space-57;
+
+	&__title {
+		#{$b}--active & { font-weight: bold; }
+	}
+
+	&__body {
+		#{$title}:hover + & { opacity: 1; }
+	}
+}
+
+.tile-58 {
+	$b: #{&};
+	$title: #{$b}__title;
+
+	padding: $space-58;
+
+	&__title {
+		#{$b}--active & { font-weight: bold; }
+	}
+
+	&__body {
+		#{$title}:hover + & { opacity: 1; }
+	}
+}
+
+.tile-59 {
+	$b: #{&};
+	$title: #{$b}__title;
+
+	padding: $space-59;
+
+	&__title {
+		#{$b}--active & { font-weight: bold; }
+	}
+
+	&__body {
+		#{$title}:hover + & { opacity: 1; }
+	}
+}
+
+.legacy-tile-60 {
+	&__BadName { display: grid; }
+
+	$b: #{&};
+	$title: #{$b}__title;
+
+	padding: $space-60;
+
+	&__title {
+		#{$b}--active & { font-weight: bold; }
+	}
+
+	&__body {
+		#{$title}:hover + & { opacity: 1; }
+	}
+}
+
+.tile-61 {
+	$b: #{&};
+	$title: #{$b}__title;
+
+	padding: $space-61;
+
+	&__title {
+		#{$b}--active & { font-weight: bold; }
+
+		&--size {
+			&-compact { font-size: 12px; }
+		}
+	}
+
+	&__body {
+		#{$title}:hover + & { opacity: 1; }
+	}
+}
+
+.tile-62 {
+	$b: #{&};
+	$title: #{$b}__title;
+
+	padding: $space-62;
+
+	&__title {
+		#{$b}--active & { font-weight: bold; }
+	}
+
+	&__body {
+		#{$title}:hover + & { opacity: 1; }
+	}
+}
+
+.tile-63 {
+	$b: #{&};
+	$title: #{$b}__title;
+
+	padding: $space-63;
+
+	&__title {
+		#{$b}--active & { font-weight: bold; }
+	}
+
+	&__body {
+		#{$title}:hover + & { opacity: 1; }
+	}
+}
+
+.legacy-tile-64 {
+	&__BadName { display: grid; }
+
+	$b: #{&};
+	$title: #{$b}__title;
+
+	padding: $space-64;
+
+	&__title {
+		#{$b}--active & { font-weight: bold; }
+	}
+
+	&__body {
+		#{$title}:hover + & { opacity: 1; }
+	}
+}
+
+.tile-65 {
+	$b: #{&};
+	$title: #{$b}__title;
+
+	padding: $space-65;
+
+	&__title {
+		#{$b}--active & { font-weight: bold; }
+	}
+
+	&__body {
+		#{$title}:hover + & { opacity: 1; }
+	}
+}
+
+.tile-66 {
+	$b: #{&};
+	$title: #{$b}__title;
+
+	padding: $space-66;
+
+	&__title {
+		#{$b}--active & { font-weight: bold; }
+	}
+
+	&__body {
+		#{$title}:hover + & { opacity: 1; }
+	}
+}
+
+.tile-67 {
+	$b: #{&};
+	$title: #{$b}__title;
+
+	padding: $space-67;
+
+	&__title {
+		#{$b}--active & { font-weight: bold; }
+	}
+
+	&__body {
+		#{$title}:hover + & { opacity: 1; }
+	}
+}
+
+.legacy-tile-68 {
+	&__BadName { display: grid; }
+
+	$b: #{&};
+	$title: #{$b}__title;
+
+	padding: $space-68;
+
+	&__title {
+		#{$b}--active & { font-weight: bold; }
+	}
+
+	&__body {
+		#{$title}:hover + & { opacity: 1; }
+	}
+}
+
+.tile-69 {
+	$b: #{&};
+	$title: #{$b}__title;
+
+	padding: $space-69;
+
+	&__title {
+		#{$b}--active & { font-weight: bold; }
+	}
+
+	&__body {
+		#{$title}:hover + & { opacity: 1; }
+	}
+}
+
+.tile-70 {
+	$b: #{&};
+	$title: #{$b}__title;
+
+	padding: $space-70;
+
+	&__title {
+		#{$b}--active & { font-weight: bold; }
+	}
+
+	&__body {
+		#{$title}:hover + & { opacity: 1; }
+	}
+}
+
+.tile-71 {
+	$b: #{&};
+	$title: #{$b}__title;
+
+	padding: $space-71;
+
+	&__title {
+		#{$b}--active & { font-weight: bold; }
+	}
+
+	&__body {
+		#{$title}:hover + & { opacity: 1; }
+	}
+}
+
+.legacy-tile-72 {
+	&__BadName { display: grid; }
+
+	$b: #{&};
+	$title: #{$b}__title;
+
+	padding: $space-72;
+
+	&__title {
+		#{$b}--active & { font-weight: bold; }
+	}
+
+	&__body {
+		#{$title}:hover + & { opacity: 1; }
+	}
+}
+
+.tile-73 {
+	$b: #{&};
+	$title: #{$b}__title;
+
+	padding: $space-73;
+
+	&__metaLabel, &__caption { color: teal; }
+
+	&__title {
+		#{$b}--active & { font-weight: bold; }
+	}
+
+	&__body {
+		#{$title}:hover + & { opacity: 1; }
+	}
+}
+
+.tile-74 {
+	$b: #{&};
+	$title: #{$b}__title;
+
+	padding: $space-74;
+
+	&__title {
+		#{$b}--active & { font-weight: bold; }
+	}
+
+	&__body {
+		#{$title}:hover + & { opacity: 1; }
+	}
+}
+
+.tile-75 {
+	$b: #{&};
+	$title: #{$b}__title;
+
+	padding: $space-75;
+
+	&__title {
+		#{$b}--active & { font-weight: bold; }
+	}
+
+	&__body {
+		#{$title}:hover + & { opacity: 1; }
+	}
+}
+
+.legacy-tile-76 {
+	&__BadName { display: grid; }
+
+	$b: #{&};
+	$title: #{$b}__title;
+
+	padding: $space-76;
+
+	&__title {
+		#{$b}--active & { font-weight: bold; }
+	}
+
+	&__body {
+		#{$title}:hover + & { opacity: 1; }
+	}
+}
+
+.tile-77 {
+	$b: #{&};
+	$title: #{$b}__title;
+
+	padding: $space-77;
+
+	&__title {
+		#{$b}--active & { font-weight: bold; }
+	}
+
+	&__body {
+		#{$title}:hover + & { opacity: 1; }
+	}
+}
+
+.tile-78 {
+	$b: #{&};
+	$title: #{$b}__title;
+
+	padding: $space-78;
+
+	&__title {
+		#{$b}--active & { font-weight: bold; }
+	}
+
+	&__body {
+		#{$title}:hover + & { opacity: 1; }
+	}
+}
+
+.tile-79 {
+	$b: #{&};
+	$title: #{$b}__title;
+
+	padding: $space-79;
+
+	&__title {
+		#{$b}--active & { font-weight: bold; }
+	}
+
+	&__body {
+		#{$title}:hover + & { opacity: 1; }
+	}
+}
+
+.legacy-tile-80 {
+	&__BadName { display: grid; }
+
+	$b: #{&};
+	$title: #{$b}__title;
+
+	padding: $space-80;
+
+	&__title {
+		#{$b}--active & { font-weight: bold; }
+	}
+
+	&__body {
+		#{$title}:hover + & { opacity: 1; }
+	}
+}
+
+.tile-81 {
+	$b: #{&};
+	$title: #{$b}__title;
+
+	padding: $space-81;
+
+	&__title {
+		#{$b}--active & { font-weight: bold; }
+	}
+
+	&__body {
+		#{$title}:hover + & { opacity: 1; }
+	}
+}
+
+.tile-82 {
+	$b: #{&};
+	$title: #{$b}__title;
+
+	padding: $space-82;
+
+	&__title {
+		#{$b}--active & { font-weight: bold; }
+	}
+
+	&__body {
+		#{$title}:hover + & { opacity: 1; }
+	}
+}
+
+.tile-83 {
+	$b: #{&};
+	$title: #{$b}__title;
+
+	padding: $space-83;
+
+	&__title {
+		#{$b}--active & { font-weight: bold; }
+	}
+
+	&__body {
+		#{$title}:hover + & { opacity: 1; }
+	}
+}
+
+.legacy-tile-84 {
+	&__BadName { display: grid; }
+
+	$b: #{&};
+	$title: #{$b}__title;
+
+	padding: $space-84;
+
+	&__title {
+		#{$b}--active & { font-weight: bold; }
+	}
+
+	&__body {
+		#{$title}:hover + & { opacity: 1; }
+	}
+}
+
+.tile-85 {
+	$b: #{&};
+	$title: #{$b}__title;
+
+	padding: $space-85;
+
+	&__body--size_medium { max-width: 640px; }
+
+	&__title {
+		#{$b}--active & { font-weight: bold; }
+	}
+
+	&__body {
+		#{$title}:hover + & { opacity: 1; }
+	}
+}
+
+.tile-86 {
+	$b: #{&};
+	$title: #{$b}__title;
+
+	padding: $space-86;
+
+	&__title {
+		#{$b}--active & { font-weight: bold; }
+	}
+
+	&__body {
+		#{$title}:hover + & { opacity: 1; }
+	}
+}
+
+.tile-87 {
+	$b: #{&};
+	$title: #{$b}__title;
+
+	padding: $space-87;
+
+	&__title {
+		#{$b}--active & { font-weight: bold; }
+	}
+
+	&__body {
+		#{$title}:hover + & { opacity: 1; }
+	}
+}
+
+.legacy-tile-88 {
+	&__BadName { display: grid; }
+
+	$b: #{&};
+	$title: #{$b}__title;
+
+	padding: $space-88;
+
+	&__title {
+		#{$b}--active & { font-weight: bold; }
+	}
+
+	&__body {
+		#{$title}:hover + & { opacity: 1; }
+	}
+}
+
+.tile-89 {
+	$b: #{&};
+	$title: #{$b}__title;
+
+	padding: $space-89;
+
+	&__title {
+		#{$b}--active & { font-weight: bold; }
+	}
+
+	&__body {
+		#{$title}:hover + & { opacity: 1; }
+	}
+}
+
+.tile-90 {
+	$b: #{&};
+	$title: #{$b}__title;
+
+	padding: $space-90;
+
+	&__title {
+		#{$b}--active & { font-weight: bold; }
+	}
+
+	&__body {
+		#{$title}:hover + & { opacity: 1; }
+	}
+}
+
+.tile-91 {
+	$b: #{&};
+	$title: #{$b}__title;
+
+	padding: $space-91;
+
+	&__title {
+		#{$b}--active & { font-weight: bold; }
+	}
+
+	&__body {
+		#{$title}:hover + & { opacity: 1; }
+	}
+}
+
+.legacy-tile-92 {
+	&__BadName { display: grid; }
+
+	$b: #{&};
+	$title: #{$b}__title;
+
+	padding: $space-92;
+
+	&__title {
+		#{$b}--active & { font-weight: bold; }
+	}
+
+	&__body {
+		#{$title}:hover + & { opacity: 1; }
+	}
+}
+
+.tile-93 {
+	$b: #{&};
+	$title: #{$b}__title;
+
+	padding: $space-93;
+
+	&__title {
+		#{$b}--active & { font-weight: bold; }
+	}
+
+	&__body {
+		#{$title}:hover + & { opacity: 1; }
+	}
+}
+
+.tile-94 {
+	$b: #{&};
+	$title: #{$b}__title;
+
+	padding: $space-94;
+
+	&__title {
+		#{$b}--active & { font-weight: bold; }
+	}
+
+	&__body {
+		#{$title}:hover + & { opacity: 1; }
+	}
+}
+
+.tile-95 {
+	$b: #{&};
+	$title: #{$b}__title;
+
+	padding: $space-95;
+
+	&__title {
+		#{$b}--active & { font-weight: bold; }
+	}
+
+	&__body {
+		#{$title}:hover + & { opacity: 1; }
+	}
+}
+
+.legacy-Badge__BadName { color: teal; }
+.card--size_wide-screen { display: grid; }
+.card--size_Huge { display: block; }

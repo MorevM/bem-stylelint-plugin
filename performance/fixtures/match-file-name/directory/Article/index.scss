@@ -1,0 +1,25 @@
+.card {
+	$ref: #{&}-part-title;
+	$unused: 8px;
+
+	color: navy;
+	margin: 8px;
+
+	&-part-title, &-part-caption {
+		font-weight: bold;
+	}
+
+	&-part-title {
+		&-text { color: teal; }
+	}
+
+	&--active {
+		#{$ref} { color: blue; }
+	}
+
+	a { color: inherit; }
+}
+
+@media (width > 800px) {
+	.card-part-BadName { color: black; }
+}

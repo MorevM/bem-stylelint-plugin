@@ -62,6 +62,10 @@ pnpm install
   Checks diagnostics, autofix, ESM and CommonJS exports, and TypeScript inference.
   Set `STYLELINT_VERSION` to test another release or `PACKAGE_TARBALL` to use an existing archive.
 
+- **`pnpm perf`** \
+  Compares affected rules and the consumer project against a Git base.
+  See the [performance comparison guide](../performance/README.md) for selections, fixtures and CI reports.
+
 - **`pnpm test:dev`** \
   Starts Vitest in watch mode with a minimal reporter. \
   You can limit the scope to matching files, e.g. `pnpm test:dev no-unused-variables.impl`

@@ -1,0 +1,33 @@
+{
+	"representative": {
+		"input": "representative.scss",
+		"warnings": [
+			"13:3-13:9 Expected \".card__title-text\" to be declared within \".card\" (declared at line 1). (@morev/bem/no-detached-entities)",
+			"24:2-24:16 Expected \".card__BadName\" to be declared within \".card\" (declared at line 1). (@morev/bem/no-detached-entities)",
+			"28:1-28:14 Expected \".card__footer\" to be declared within \".card\" (declared at line 1). (@morev/bem/no-detached-entities)",
+			"30:1-30:24 Expected \".card__title--size_wide\" to be declared within \".card__title\" (declared at line 12). (@morev/bem/no-detached-entities)",
+			"32:1-32:18 Expected nesting for \".card--tone_muted\": \".card\" (declared at line 1) > \".card--tone\" > \".card--tone_muted\". (@morev/bem/no-detached-entities)",
+			"33:1-33:19 Expected nesting for \".card--tone_bright\": \".card\" (declared at line 1) > \".card--tone\" > \".card--tone_bright\". (@morev/bem/no-detached-entities)",
+			"34:1-34:25 Expected nesting for \".card__body-0--size_wide\": \".card\" (declared at line 1) > \".card__body-0--size\" > \".card__body-0--size_wide\". (@morev/bem/no-detached-entities)",
+			"35:1-35:27 Expected nesting for \".card__body-0--size_narrow\": \".card\" (declared at line 1) > \".card__body-0--size\" > \".card__body-0--size_narrow\". (@morev/bem/no-detached-entities)"
+		]
+	},
+	"stress": {
+		"input": "stress.scss",
+		"warnings": [
+			"14:2-14:26 Expected \".panel__title-0:focus-visible\" to be declared within \".panel__title-0\" (declared at line 4). (@morev/bem/no-detached-entities)",
+			"14:28-14:54 Expected \".panel__caption-0:focus-visible\" to be declared within \".panel__caption-0\" (declared at line 4). (@morev/bem/no-detached-entities)",
+			"126:2-126:21 Expected \".panel__body-12--compact\" to be declared within \".panel__body-12\" (declared at line 132). (@morev/bem/no-detached-entities)",
+			"253:3-253:21 Expected nesting for \".panel__body-24--density_compact\": \".panel__body-24\" (declared at line 252) > \".panel__body-24--density\" > \".panel__body-24--density_compact\". (@morev/bem/no-detached-entities)",
+			"254:3-254:19 Expected nesting for \".panel__body-24--density_roomy\": \".panel__body-24\" (declared at line 252) > \".panel__body-24--density\" > \".panel__body-24--density_roomy\". (@morev/bem/no-detached-entities)",
+			"371:2-371:29 Expected \".panel__caption-35::first-letter\" to be declared within \".panel__caption-35\" (declared at line 361). (@morev/bem/no-detached-entities)",
+			"493:2-493:32 Expected \".panel__body-48--wide:focus-visible\" to be declared within \".panel__body-48--wide\" (declared at line 500). (@morev/bem/no-detached-entities)",
+			"616:3-616:22 Expected \".panel__body-59--compact\" to be declared within \".panel__body-59\" (declared at line 609). (@morev/bem/no-detached-entities)",
+			"724:1-724:15 Expected \".panel__footer\" to be declared within \".panel\" (declared at line 1). (@morev/bem/no-detached-entities)",
+			"726:1-726:19 Expected nesting for \".panel--tone_muted\": \".panel\" (declared at line 1) > \".panel--tone\" > \".panel--tone_muted\". (@morev/bem/no-detached-entities)",
+			"727:1-727:20 Expected nesting for \".panel--tone_bright\": \".panel\" (declared at line 1) > \".panel--tone\" > \".panel--tone_bright\". (@morev/bem/no-detached-entities)",
+			"728:1-728:26 Expected nesting for \".panel__body-0--size_wide\": \".panel__body-0\" (declared at line 8) > \".panel__body-0--size\" > \".panel__body-0--size_wide\". (@morev/bem/no-detached-entities)",
+			"729:1-729:28 Expected nesting for \".panel__body-0--size_narrow\": \".panel__body-0\" (declared at line 8) > \".panel__body-0--size\" > \".panel__body-0--size_narrow\". (@morev/bem/no-detached-entities)"
+		]
+	}
+}

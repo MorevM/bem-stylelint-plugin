@@ -1,0 +1,25 @@
+{
+	"representative": {
+		"input": "representative.scss",
+		"warnings": [
+			"8:2-8:8 Expected BEM block `card-list` to match one of the following [`tile-*`, `card`].\nFull selector: `.card-list` (@morev/bem/selector-pattern)",
+			"18:4-18:13 Expected BEM modifier name `size-compact` to match one of the following [`act*`, `size`].\nFull selector: `.card__title--size-compact` (@morev/bem/selector-pattern)",
+			"30:9-30:16 Unexpected element BadName in .card__BadName. Allowed patterns are title*, body*, /^caption$/u, KEBAB_CASE_NUMERIC. (@morev/bem/selector-pattern)",
+			"35:13-35:17 Expected BEM modifier value `Huge` to match one of the following [`wide-*`, `sm`].\nFull selector: `.card--size_Huge` (@morev/bem/selector-pattern)"
+		]
+	},
+	"stress": {
+		"input": "stress.scss",
+		"warnings": [
+			"194:2-194:11 Expected BEM block `card-list` to match one of the following [`tile-*`, `card`].\nFull selector: `.card-list` (@morev/bem/selector-pattern)",
+			"403:5-403:13 Expected BEM modifier name `selected` to match one of the following [`act*`, `size`].\nFull selector: `.tile-13--selected` (@morev/bem/selector-pattern)",
+			"591:5-591:15 Unexpected element badgeLabel in .tile-25__badgeLabel. Allowed patterns are title*, body*, /^caption$/u, KEBAB_CASE_NUMERIC. (@morev/bem/selector-pattern)",
+			"780:5-780:7 Expected BEM modifier value `lg` to match one of the following [`wide-*`, `sm`].\nFull selector: `.tile-37--size_lg` (@morev/bem/selector-pattern)",
+			"963:2-963:10 Expected BEM block `tileGrid` to match one of the following [`tile-*`, `card`].\nFull selector: `.tileGrid` (@morev/bem/selector-pattern)",
+			"1161:4-1161:13 Expected BEM modifier name `size-compact` to match one of the following [`act*`, `size`].\nFull selector: `.tile-61__title--size-compact` (@morev/bem/selector-pattern)",
+			"1347:5-1347:14 Unexpected element metaLabel in .tile-73__metaLabel. Allowed patterns are title*, body*, /^caption$/u, KEBAB_CASE_NUMERIC. (@morev/bem/selector-pattern)",
+			"1535:16-1535:22 Expected BEM modifier value `medium` to match one of the following [`wide-*`, `sm`].\nFull selector: `.tile-85__body--size_medium` (@morev/bem/selector-pattern)",
+			"1702:13-1702:17 Expected BEM modifier value `Huge` to match one of the following [`wide-*`, `sm`].\nFull selector: `.card--size_Huge` (@morev/bem/selector-pattern)"
+		]
+	}
+}

@@ -1,0 +1,46 @@
+name: Publish performance comparison
+
+on:
+  workflow_run:
+    workflows: [Performance comparison]
+    types: [completed]
+
+permissions: {}
+
+jobs:
+  comment:
+    if: github.event.workflow_run.event == 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: read
+      pull-requests: write
+    concurrency:
+      group: performance-comment-${{ github.event.workflow_run.id }}-${{ github.event.workflow_run.run_attempt }}
+      cancel-in-progress: false
+    steps:
+      - name: Checkout the trusted report formatter
+        uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
+        with:
+          ref: ${{ github.workflow_sha }}
+          persist-credentials: false
+
+      - name: Download measurements from this attempt
+        id: report
+        continue-on-error: true
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ github.event.workflow_run.id }}
+          name: performance-comparison-${{ github.event.workflow_run.run_attempt }}
+          path: ${{ runner.temp }}/performance-report
+
+      - name: Post the measurements to the pull request
+        uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v8
+        env:
+          REPORT_FILE: ${{ steps.report.outcome == 'success' && format('{0}/performance-report/report.json', runner.temp) || '' }}
+        with:
+          script: |
+            const { pathToFileURL } = require('node:url');
+            const { publishComment } = await import(pathToFileURL('performance/lib/pr-comment.mjs').href);
+            await publishComment(github, context, core, process.env.REPORT_FILE);

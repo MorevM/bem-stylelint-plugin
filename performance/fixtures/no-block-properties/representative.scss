@@ -1,0 +1,18 @@
+.card {
+	$b: #{&};
+
+	margin: 8px;
+	z-index: 1;
+	position: relative;
+	isolation: isolate;
+	order: 1;
+	flex: 1;
+
+	&_is-active {
+		display: flex;
+		order: 1;
+		isolation: isolate;
+	}
+}
+
+.layout-shell { position: sticky; }

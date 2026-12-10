@@ -1,0 +1,19 @@
+.card {
+	$b: #{&};
+	$title: #{&}__title;
+	$title-selected: #{&}__title--selected;
+	$muted: #{&}__title--tone_muted;
+	$alias: $title;
+
+	&__label {
+		$local-title: #{$b}__title;
+		$local_icon: 16px;
+		$glyph: #{$b}__icon;
+
+		#{$glyph} + & { padding-inline-start: $local_icon; }
+		#{$title}:hover & { color: teal; }
+		#{$local-title}:focus-visible & { text-decoration: underline; }
+		#{$title-selected} + & { color: navy; }
+		#{$muted} ~ & { opacity: .8; }
+	}
+}

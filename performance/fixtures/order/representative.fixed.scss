@@ -1,0 +1,139 @@
+// First at the root.
+@mixin focus-ring($color) {
+	outline: 2px solid $color;
+}
+
+.card {
+	$b: #{&};
+	$gap: 8px; // With $b, before the custom properties.
+	--card-color: navy;
+	--card-surface: white;
+
+	display: grid; // First layout property.
+	gap: $gap;
+	padding: $gap; // Third layout property.
+
+	color: var(--card-color); // After the layout group.
+	background-color: var(--card-surface);
+
+	&--theme_dark {
+		color-scheme: dark;
+	}
+
+	&--theme_dark:focus-visible {
+		outline-offset: 2px;
+	} // Immediately after &--theme_dark.
+
+	&--theme_light {
+		color-scheme: light;
+	}
+
+	&--compact {
+		padding: $gap;
+	}
+
+	// Alphabetical order puts caption and caption-text before title.
+	&__caption {
+		font-size: 14px;
+	}
+
+	&__caption-text {
+		line-height: 1.4;
+	}
+
+	&__title {
+		--title-color: teal;
+		color: var(--title-color);
+
+		// The smallest px breakpoint comes first.
+		@media (width >= 720px) {
+			font-size: 20px;
+		}
+
+		@media (width >= 1024px) {
+			font-size: 24px;
+		}
+
+		// The wildcard places ch between px and em.
+		@media (width >= 90ch) {
+			text-wrap: balance;
+		}
+
+		@media (width >= 48em) {
+			line-height: 1.25;
+		}
+
+		@media (width >= 64em) {
+			letter-spacing: .01em;
+		}
+
+		// Link titles precede shared pseudo-classes.
+		@at-root a#{&} {
+			text-underline-offset: .15em;
+		}
+
+		&:focus-visible,
+		&:hover /* Second branch. */,
+		&:active,
+		&:focus-within {
+			@include focus-ring(currentColor); // Before text-decoration.
+			text-decoration: underline;
+		}
+
+		&:empty {
+			visibility: hidden;
+		}
+
+		&--tone_muted {
+			opacity: .8;
+		}
+
+		&.is-current {
+			font-weight: 700;
+		}
+
+		&[lang='de'] {
+			hyphens: auto;
+		}
+
+		// ID qualifiers follow attribute qualifiers.
+		&#page-title {
+			scroll-margin-block-start: 16px;
+		}
+
+		// Internal context follows the qualifiers.
+		#{$b}--compact & {
+			letter-spacing: .02em;
+		}
+
+		// The sidebar context follows the card's own compact state.
+		.sidebar--collapsed & {
+			display: none;
+		}
+	}
+
+	&__title-icon {
+		inline-size: 16px;
+	}
+
+	&__title-icon-path {
+		stroke: currentColor;
+	}
+
+	&__title-text {
+		text-wrap: balance;
+	}
+}
+
+@media print {
+	.card {
+		break-inside: avoid;
+	}
+} // Immediately after .card.
+
+// Last at the root, after print.
+@media (prefers-contrast: more) {
+	.card {
+		border-color: currentColor;
+	}
+}

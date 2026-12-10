@@ -1,5 +1,13 @@
 name: Setup
 description: Checkout + pnpm + Node + install
+inputs:
+  node-version-file:
+    description: Optional file with the exact Node.js version
+    default: ''
+outputs:
+  runtime:
+    description: Installed Node.js and pnpm versions
+    value: ${{ steps.install.outputs.runtime }}
 runs:
   using: composite
   steps:
@@ -11,11 +19,15 @@ runs:
     - name: Setup Node
       uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
       with:
-        node-version: 24
+        node-version: ${{ inputs.node-version-file == '' && '24' || '' }}
+        node-version-file: ${{ inputs.node-version-file }}
         cache: pnpm
         scope: '@morev'
         registry-url: https://registry.npmjs.org
 
     - name: Install dependencies
+      id: install
       shell: bash
-      run: pnpm install --frozen-lockfile
+      run: |
+        pnpm install --frozen-lockfile
+        echo "runtime=$(node --version)-pnpm$(pnpm --version)" >> "$GITHUB_OUTPUT"

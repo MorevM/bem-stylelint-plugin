@@ -1,0 +1,25 @@
+{
+	"representative": {
+		"input": "representative.scss",
+		"warnings": [
+			"24:9-24:16 Expected BEM element `BadName` to match pattern `/^[0-9a-z]+(?:-[0-9a-z]+)*$/`.\nFull selector: `.card__BadName` (@morev/bem/selector-pattern)",
+			"28:13-28:24 Modifier values are not allowed according to the configuration (@morev/bem/selector-pattern)",
+			"29:13-29:17 Modifier values are not allowed according to the configuration (@morev/bem/selector-pattern)"
+		]
+	},
+	"stress": {
+		"input": "stress.scss",
+		"warnings": [
+			"217:10-217:15 Modifier values are not allowed according to the configuration (@morev/bem/selector-pattern)",
+			"468:11-468:16 Modifier values are not allowed according to the configuration (@morev/bem/selector-pattern)",
+			"717:5-717:9 Modifier values are not allowed according to the configuration (@morev/bem/selector-pattern)",
+			"968:17-968:22 Modifier values are not allowed according to the configuration (@morev/bem/selector-pattern)",
+			"968:39-968:42 Modifier values are not allowed according to the configuration (@morev/bem/selector-pattern)",
+			"1220:16-1220:20 Modifier values are not allowed according to the configuration (@morev/bem/selector-pattern)",
+			"1467:13-1467:20 Modifier values are not allowed according to the configuration (@morev/bem/selector-pattern)",
+			"1685:16-1685:20 Modifier values are not allowed according to the configuration (@morev/bem/selector-pattern)",
+			"1697:13-1697:24 Modifier values are not allowed according to the configuration (@morev/bem/selector-pattern)",
+			"1698:13-1698:17 Modifier values are not allowed according to the configuration (@morev/bem/selector-pattern)"
+		]
+	}
+}

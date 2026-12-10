@@ -1,0 +1,17 @@
+{
+	"representative": {
+		"input": "representative.scss",
+		"warnings": [
+			"2:1-2:18 Unused Sass variable $orphan-gap. (@morev/bem/no-unused-variables)",
+			"6:2-6:15 Unused Sass variable $unused. (@morev/bem/no-unused-variables)"
+		]
+	},
+	"stress": {
+		"input": "stress.scss",
+		"warnings": [
+			"1636:1-1636:18 Unused Sass variable $orphan-gap. (@morev/bem/no-unused-variables)",
+			"197:2-197:22 Unused Sass variable $space-caption. (@morev/bem/no-unused-variables)",
+			"1631:3-1631:23 Unused Sass variable $hover-opacity. (@morev/bem/no-unused-variables)"
+		]
+	}
+}

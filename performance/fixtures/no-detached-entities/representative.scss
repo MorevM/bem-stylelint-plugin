@@ -1,0 +1,35 @@
+.card {
+	$ref: #{&}__title;
+	$unused: 8px;
+
+	color: navy;
+	margin: 8px;
+
+	&__title, &__caption {
+		font-weight: bold;
+	}
+
+	&__title {
+		&-text { color: teal; }
+	}
+
+	&--active {
+		#{$ref} { color: blue; }
+	}
+
+	a { color: inherit; }
+}
+
+@media (width > 800px) {
+	.card__BadName { color: black; }
+}
+
+.card__legacy-caption { color: teal; }
+.card__footer { color: navy; }
+
+.card__title--size_wide { padding: 4px; }
+
+.card--tone_muted { color: gray; }
+.card--tone_bright { color: teal; }
+.card__body-0--size_wide { padding: 8px; }
+.card__body-0--size_narrow { padding: 4px; }

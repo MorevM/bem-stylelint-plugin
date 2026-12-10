@@ -1,0 +1,146 @@
+.catalog-filter {
+	$b: #{&};
+	$toggle: #{$b}__toggle;
+	$input: #{$b}__input;
+	$option: #{$b}__option;
+	$arrow-duration: .15s;
+
+	--filter-accent: var(--color-primary);
+	display: grid;
+	align-content: start;
+
+	&--drawer {
+		background: white;
+		max-block-size: 85dvh;
+		overflow-y: auto;
+	}
+
+	&__section {
+		border-block-end: 1px solid var(--app--border-color);
+
+		&:focus-within {
+			outline: 1px solid var(--filter-accent);
+		}
+
+		&:last-of-type {
+			border-block-end: 0;
+		}
+
+		&:only-child {
+			padding-block: 4px;
+		}
+	}
+
+	&__toggle {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		inline-size: 100%;
+		padding-block: 12px;
+		text-align: start;
+
+		&:focus-visible {
+			outline: 2px solid var(--filter-accent);
+			outline-offset: -2px;
+		}
+	}
+
+	&__count {
+		margin-inline-start: auto;
+		font-variant-numeric: tabular-nums;
+
+		&:empty {
+			display: none;
+		}
+	}
+
+	&__arrow {
+		transition: rotate .15s;
+
+		#{$toggle}[aria-expanded='true'] & {
+			rotate: 180deg;
+		}
+
+		@media (prefers-reduced-motion: reduce) {
+			transition: none;
+		}
+	}
+
+	&__options {
+		display: grid;
+		gap: 4px;
+		padding-block-end: 12px;
+
+		#{$toggle}[aria-expanded='false'] + & {
+			display: none;
+		}
+
+		&--swatches {
+			grid-template-columns: repeat(auto-fill, minmax(36px, 1fr));
+		}
+	}
+
+	&__option {
+		position: relative;
+		display: flex;
+		align-items: baseline;
+		gap: 8px;
+		cursor: pointer;
+
+		&:has(#{$input}:disabled) {
+			opacity: .5;
+			cursor: default;
+		}
+	}
+
+	&__input {
+		accent-color: var(--filter-accent);
+	}
+
+	&__label {
+		min-inline-size: 0;
+		overflow-wrap: anywhere;
+
+		#{$input}:checked + & {
+			font-weight: 600;
+		}
+
+		#{$option}:focus-within & {
+			text-decoration: underline;
+		}
+	}
+
+	&__range {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 8px;
+	}
+
+	&__limit {
+		inline-size: 100%;
+		font-variant-numeric: tabular-nums;
+
+		&[aria-invalid='true'] {
+			border-color: firebrick;
+		}
+	}
+
+	&__footer {
+		display: flex;
+		justify-content: space-between;
+		gap: 8px;
+
+		#{$b}--drawer & {
+			position: sticky;
+			inset-block-end: 0;
+			background: inherit;
+			padding-block: 12px;
+		}
+	}
+
+	&__apply {
+		#{$b}[aria-busy='true'] & {
+			cursor: progress;
+		}
+	}
+}

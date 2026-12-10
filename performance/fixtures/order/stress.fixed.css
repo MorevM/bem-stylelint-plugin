@@ -1,0 +1,1533 @@
+.palette-0 {
+	--tone-0: 0%;
+	--tone-1: 1%;
+	--tone-2: 2%;
+	--tone-3: 3%;
+	--tone-4: 4%;
+	--tone-5: 5%;
+	--tone-6: 6%;
+	--tone-7: 7%;
+	--tone-8: 8%;
+	--tone-9: 9%;
+	--tone-10: 10%;
+	--tone-11: 11%;
+	--tone-12: 12%;
+	--tone-13: 13%;
+	--tone-14: 14%;
+	--tone-15: 15%;
+	--tone-16: 16%;
+	--tone-17: 17%;
+	--tone-18: 18%;
+	--tone-19: 19%;
+	--tone-20: 20%;
+	--tone-21: 21%;
+	--tone-22: 22%;
+	--tone-23: 23%;
+	--tone-24: 24%;
+	--tone-25: 25%;
+	--tone-26: 26%;
+	--tone-27: 27%;
+	--tone-28: 28%;
+	--tone-29: 29%;
+	--tone-30: 30%;
+	--tone-31: 31%;
+	--tone-32: 32%;
+	--tone-33: 33%;
+	--tone-34: 34%;
+	--tone-35: 35%;
+	--tone-36: 36%;
+	--tone-37: 37%;
+	--tone-38: 38%;
+	--tone-39: 39%;
+	--tone-40: 40%;
+	--tone-41: 41%;
+	--tone-42: 42%;
+	--tone-43: 43%;
+	--tone-44: 44%;
+	--tone-45: 45%;
+	--tone-46: 46%;
+	--tone-47: 47%;
+	--tone-48: 48%;
+	--tone-49: 49%;
+	--tone-50: 50%;
+	--tone-51: 51%;
+	--tone-52: 52%;
+	--tone-53: 53%;
+	--tone-54: 54%;
+	--tone-55: 55%;
+	--tone-56: 56%;
+	--tone-57: 57%;
+	--tone-58: 58%;
+	--tone-59: 59%;
+	--tone-60: 60%;
+	--tone-61: 61%;
+	--tone-62: 62%;
+	--tone-63: 63%;
+	--tone-64: 64%;
+	--tone-65: 65%;
+	--tone-66: 66%;
+	--tone-67: 67%;
+	--tone-68: 68%;
+	--tone-69: 69%;
+	--tone-70: 70%;
+	--tone-71: 71%;
+	--tone-72: 72%;
+	--tone-73: 73%;
+	--tone-74: 74%;
+	--tone-75: 75%;
+	--tone-76: 76%;
+	--tone-77: 77%;
+	--tone-78: 78%;
+	--tone-79: 79%;
+	--tone-80: 80%;
+	--tone-81: 81%;
+	--tone-82: 82%;
+	--tone-83: 83%;
+	--tone-84: 84%;
+	--tone-85: 85%;
+	--tone-86: 86%;
+	--tone-87: 87%;
+	--tone-88: 88%;
+	--tone-89: 89%;
+	--tone-90: 90%;
+	--tone-91: 91%;
+	--tone-92: 92%;
+	--tone-93: 93%;
+	--tone-94: 94%;
+	--tone-95: 95%;
+	--tone-96: 96%;
+	--tone-97: 97%;
+	--tone-98: 98%;
+	--tone-99: 99%;
+	--tone-100: 0%;
+	--tone-101: 1%;
+	--tone-102: 2%;
+	--tone-103: 3%;
+	--tone-104: 4%;
+	--tone-105: 5%;
+	--tone-106: 6%;
+	--tone-107: 7%;
+	--tone-108: 8%;
+	--tone-109: 9%;
+	--tone-110: 10%;
+	--tone-111: 11%;
+	--tone-112: 12%;
+	--tone-113: 13%;
+	--tone-114: 14%;
+	--tone-115: 15%;
+	--tone-116: 16%;
+	--tone-117: 17%;
+	--tone-118: 18%;
+	--tone-119: 19%;
+	--tone-120: 20%;
+	--tone-121: 21%;
+	--tone-122: 22%;
+	--tone-123: 23%;
+	--tone-124: 24%;
+	--tone-125: 25%;
+	--tone-126: 26%;
+	--tone-127: 27%;
+	--accent: teal;
+
+	display: grid;
+	gap: 8px;
+	padding: 4px;
+
+	color: navy;
+
+	@media (width >= 680px) {
+		grid-auto-flow: column;
+	}
+
+	@media (width >= 1040px) {
+		padding-inline: 16px;
+	}
+
+	@media (width >= 72ch) {
+		max-inline-size: 80ch;
+	}
+
+	@media (width >= 44em) {
+		row-gap: 8px;
+	}
+
+	@media (width >= 60em) {
+		column-gap: 16px;
+	}
+}
+
+.palette-0--tone_muted {
+	opacity: .8;
+}
+
+.palette-0--tone_muted:hover {
+	opacity: 1;
+}
+
+.palette-0--compact {
+	display: flex;
+}
+
+.palette-0__caption {
+	color: navy;
+}
+
+.palette-0__caption-text {
+	line-height: 1.4;
+}
+
+.palette-0__title {
+	font-weight: bold;
+}
+
+a.palette-0__title {
+	text-underline-offset: .15em;
+}
+
+.palette-0__title:focus-visible,
+.palette-0__title:hover,
+.palette-0__title:active,
+.palette-0__title:focus-within {
+	color: teal;
+}
+
+.palette-0__title:empty {
+	display: none;
+}
+
+.palette-0__title--tone_muted {
+	opacity: .75;
+}
+
+.palette-0__title--tone_muted:focus-visible {
+	outline-offset: 3px;
+}
+
+.palette-0__title.is-current {
+	font-weight: 700;
+}
+
+.palette-0__title[lang='de'] {
+	hyphens: auto;
+}
+
+.palette-0__title#featured-title-0 {
+	scroll-margin-block: 12px;
+}
+
+.palette-0--compact .palette-0__title {
+	letter-spacing: .01em;
+}
+
+.catalog--dense .palette-0__title {
+	line-height: 1.1;
+}
+
+.palette-0__title-icon {
+	inline-size: 16px;
+}
+
+.palette-0__title-icon-path {
+	fill: currentColor;
+}
+
+.palette-0__title-text {
+	text-wrap: balance;
+}
+
+.palette-1 {
+	--tone-0: 0%;
+	--tone-1: 1%;
+	--tone-2: 2%;
+	--tone-3: 3%;
+	--tone-4: 4%;
+	--tone-5: 5%;
+	--tone-6: 6%;
+	--tone-7: 7%;
+	--tone-8: 8%;
+	--tone-9: 9%;
+	--tone-10: 10%;
+	--tone-11: 11%;
+	--tone-12: 12%;
+	--tone-13: 13%;
+	--tone-14: 14%;
+	--tone-15: 15%;
+	--tone-16: 16%;
+	--tone-17: 17%;
+	--tone-18: 18%;
+	--tone-19: 19%;
+	--tone-20: 20%;
+	--tone-21: 21%;
+	--tone-22: 22%;
+	--tone-23: 23%;
+	--tone-24: 24%;
+	--tone-25: 25%;
+	--tone-26: 26%;
+	--tone-27: 27%;
+	--tone-28: 28%;
+	--tone-29: 29%;
+	--tone-30: 30%;
+	--tone-31: 31%;
+	--tone-32: 32%;
+	--tone-33: 33%;
+	--tone-34: 34%;
+	--tone-35: 35%;
+	--tone-36: 36%;
+	--tone-37: 37%;
+	--tone-38: 38%;
+	--tone-39: 39%;
+	--tone-40: 40%;
+	--tone-41: 41%;
+	--tone-42: 42%;
+	--tone-43: 43%;
+	--tone-44: 44%;
+	--tone-45: 45%;
+	--tone-46: 46%;
+	--tone-47: 47%;
+	--tone-48: 48%;
+	--tone-49: 49%;
+	--tone-50: 50%;
+	--tone-51: 51%;
+	--tone-52: 52%;
+	--tone-53: 53%;
+	--tone-54: 54%;
+	--tone-55: 55%;
+	--tone-56: 56%;
+	--tone-57: 57%;
+	--tone-58: 58%;
+	--tone-59: 59%;
+	--tone-60: 60%;
+	--tone-61: 61%;
+	--tone-62: 62%;
+	--tone-63: 63%;
+	--tone-64: 64%;
+	--tone-65: 65%;
+	--tone-66: 66%;
+	--tone-67: 67%;
+	--tone-68: 68%;
+	--tone-69: 69%;
+	--tone-70: 70%;
+	--tone-71: 71%;
+	--tone-72: 72%;
+	--tone-73: 73%;
+	--tone-74: 74%;
+	--tone-75: 75%;
+	--tone-76: 76%;
+	--tone-77: 77%;
+	--tone-78: 78%;
+	--tone-79: 79%;
+	--tone-80: 80%;
+	--tone-81: 81%;
+	--tone-82: 82%;
+	--tone-83: 83%;
+	--tone-84: 84%;
+	--tone-85: 85%;
+	--tone-86: 86%;
+	--tone-87: 87%;
+	--tone-88: 88%;
+	--tone-89: 89%;
+	--tone-90: 90%;
+	--tone-91: 91%;
+	--tone-92: 92%;
+	--tone-93: 93%;
+	--tone-94: 94%;
+	--tone-95: 95%;
+	--tone-96: 96%;
+	--tone-97: 97%;
+	--tone-98: 98%;
+	--tone-99: 99%;
+	--tone-100: 0%;
+	--tone-101: 1%;
+	--tone-102: 2%;
+	--tone-103: 3%;
+	--tone-104: 4%;
+	--tone-105: 5%;
+	--tone-106: 6%;
+	--tone-107: 7%;
+	--tone-108: 8%;
+	--tone-109: 9%;
+	--tone-110: 10%;
+	--tone-111: 11%;
+	--tone-112: 12%;
+	--tone-113: 13%;
+	--tone-114: 14%;
+	--tone-115: 15%;
+	--tone-116: 16%;
+	--tone-117: 17%;
+	--tone-118: 18%;
+	--tone-119: 19%;
+	--tone-120: 20%;
+	--tone-121: 21%;
+	--tone-122: 22%;
+	--tone-123: 23%;
+	--tone-124: 24%;
+	--tone-125: 25%;
+	--tone-126: 26%;
+	--tone-127: 27%;
+	--accent: teal;
+
+	padding: 4px;
+
+	color: navy;
+}
+
+.palette-1--tone_muted {
+	opacity: .8;
+}
+
+.palette-1__caption {
+	color: navy;
+}
+
+.palette-1__title:focus-visible,
+.palette-1__title:hover {
+	color: teal;
+}
+
+.palette-2 {
+	--tone-0: 0%;
+	--tone-1: 1%;
+	--tone-2: 2%;
+	--tone-3: 3%;
+	--tone-4: 4%;
+	--tone-5: 5%;
+	--tone-6: 6%;
+	--tone-7: 7%;
+	--tone-8: 8%;
+	--tone-9: 9%;
+	--tone-10: 10%;
+	--tone-11: 11%;
+	--tone-12: 12%;
+	--tone-13: 13%;
+	--tone-14: 14%;
+	--tone-15: 15%;
+	--tone-16: 16%;
+	--tone-17: 17%;
+	--tone-18: 18%;
+	--tone-19: 19%;
+	--tone-20: 20%;
+	--tone-21: 21%;
+	--tone-22: 22%;
+	--tone-23: 23%;
+	--tone-24: 24%;
+	--tone-25: 25%;
+	--tone-26: 26%;
+	--tone-27: 27%;
+	--tone-28: 28%;
+	--tone-29: 29%;
+	--tone-30: 30%;
+	--tone-31: 31%;
+	--tone-32: 32%;
+	--tone-33: 33%;
+	--tone-34: 34%;
+	--tone-35: 35%;
+	--tone-36: 36%;
+	--tone-37: 37%;
+	--tone-38: 38%;
+	--tone-39: 39%;
+	--tone-40: 40%;
+	--tone-41: 41%;
+	--tone-42: 42%;
+	--tone-43: 43%;
+	--tone-44: 44%;
+	--tone-45: 45%;
+	--tone-46: 46%;
+	--tone-47: 47%;
+	--tone-48: 48%;
+	--tone-49: 49%;
+	--tone-50: 50%;
+	--tone-51: 51%;
+	--tone-52: 52%;
+	--tone-53: 53%;
+	--tone-54: 54%;
+	--tone-55: 55%;
+	--tone-56: 56%;
+	--tone-57: 57%;
+	--tone-58: 58%;
+	--tone-59: 59%;
+	--tone-60: 60%;
+	--tone-61: 61%;
+	--tone-62: 62%;
+	--tone-63: 63%;
+	--tone-64: 64%;
+	--tone-65: 65%;
+	--tone-66: 66%;
+	--tone-67: 67%;
+	--tone-68: 68%;
+	--tone-69: 69%;
+	--tone-70: 70%;
+	--tone-71: 71%;
+	--tone-72: 72%;
+	--tone-73: 73%;
+	--tone-74: 74%;
+	--tone-75: 75%;
+	--tone-76: 76%;
+	--tone-77: 77%;
+	--tone-78: 78%;
+	--tone-79: 79%;
+	--tone-80: 80%;
+	--tone-81: 81%;
+	--tone-82: 82%;
+	--tone-83: 83%;
+	--tone-84: 84%;
+	--tone-85: 85%;
+	--tone-86: 86%;
+	--tone-87: 87%;
+	--tone-88: 88%;
+	--tone-89: 89%;
+	--tone-90: 90%;
+	--tone-91: 91%;
+	--tone-92: 92%;
+	--tone-93: 93%;
+	--tone-94: 94%;
+	--tone-95: 95%;
+	--tone-96: 96%;
+	--tone-97: 97%;
+	--tone-98: 98%;
+	--tone-99: 99%;
+	--tone-100: 0%;
+	--tone-101: 1%;
+	--tone-102: 2%;
+	--tone-103: 3%;
+	--tone-104: 4%;
+	--tone-105: 5%;
+	--tone-106: 6%;
+	--tone-107: 7%;
+	--tone-108: 8%;
+	--tone-109: 9%;
+	--tone-110: 10%;
+	--tone-111: 11%;
+	--tone-112: 12%;
+	--tone-113: 13%;
+	--tone-114: 14%;
+	--tone-115: 15%;
+	--tone-116: 16%;
+	--tone-117: 17%;
+	--tone-118: 18%;
+	--tone-119: 19%;
+	--tone-120: 20%;
+	--tone-121: 21%;
+	--tone-122: 22%;
+	--tone-123: 23%;
+	--tone-124: 24%;
+	--tone-125: 25%;
+	--tone-126: 26%;
+	--tone-127: 27%;
+	--accent: teal;
+
+	padding: 4px;
+
+	color: navy;
+}
+
+.palette-2--tone_muted {
+	opacity: .8;
+}
+
+.palette-2__caption {
+	color: navy;
+}
+
+.palette-2__caption.is-current {
+	font-weight: 700;
+}
+
+.palette-2__caption[lang='de'] {
+	hyphens: auto;
+}
+
+.palette-2__caption#featured-caption-2 {
+	scroll-margin-block: 12px;
+}
+
+.catalog--dense .palette-2__caption {
+	line-height: 1.1;
+}
+
+.palette-2__title:focus-visible,
+.palette-2__title:hover {
+	color: teal;
+}
+
+.palette-3 {
+	--tone-0: 0%;
+	--tone-1: 1%;
+	--tone-2: 2%;
+	--tone-3: 3%;
+	--tone-4: 4%;
+	--tone-5: 5%;
+	--tone-6: 6%;
+	--tone-7: 7%;
+	--tone-8: 8%;
+	--tone-9: 9%;
+	--tone-10: 10%;
+	--tone-11: 11%;
+	--tone-12: 12%;
+	--tone-13: 13%;
+	--tone-14: 14%;
+	--tone-15: 15%;
+	--tone-16: 16%;
+	--tone-17: 17%;
+	--tone-18: 18%;
+	--tone-19: 19%;
+	--tone-20: 20%;
+	--tone-21: 21%;
+	--tone-22: 22%;
+	--tone-23: 23%;
+	--tone-24: 24%;
+	--tone-25: 25%;
+	--tone-26: 26%;
+	--tone-27: 27%;
+	--tone-28: 28%;
+	--tone-29: 29%;
+	--tone-30: 30%;
+	--tone-31: 31%;
+	--tone-32: 32%;
+	--tone-33: 33%;
+	--tone-34: 34%;
+	--tone-35: 35%;
+	--tone-36: 36%;
+	--tone-37: 37%;
+	--tone-38: 38%;
+	--tone-39: 39%;
+	--tone-40: 40%;
+	--tone-41: 41%;
+	--tone-42: 42%;
+	--tone-43: 43%;
+	--tone-44: 44%;
+	--tone-45: 45%;
+	--tone-46: 46%;
+	--tone-47: 47%;
+	--tone-48: 48%;
+	--tone-49: 49%;
+	--tone-50: 50%;
+	--tone-51: 51%;
+	--tone-52: 52%;
+	--tone-53: 53%;
+	--tone-54: 54%;
+	--tone-55: 55%;
+	--tone-56: 56%;
+	--tone-57: 57%;
+	--tone-58: 58%;
+	--tone-59: 59%;
+	--tone-60: 60%;
+	--tone-61: 61%;
+	--tone-62: 62%;
+	--tone-63: 63%;
+	--tone-64: 64%;
+	--tone-65: 65%;
+	--tone-66: 66%;
+	--tone-67: 67%;
+	--tone-68: 68%;
+	--tone-69: 69%;
+	--tone-70: 70%;
+	--tone-71: 71%;
+	--tone-72: 72%;
+	--tone-73: 73%;
+	--tone-74: 74%;
+	--tone-75: 75%;
+	--tone-76: 76%;
+	--tone-77: 77%;
+	--tone-78: 78%;
+	--tone-79: 79%;
+	--tone-80: 80%;
+	--tone-81: 81%;
+	--tone-82: 82%;
+	--tone-83: 83%;
+	--tone-84: 84%;
+	--tone-85: 85%;
+	--tone-86: 86%;
+	--tone-87: 87%;
+	--tone-88: 88%;
+	--tone-89: 89%;
+	--tone-90: 90%;
+	--tone-91: 91%;
+	--tone-92: 92%;
+	--tone-93: 93%;
+	--tone-94: 94%;
+	--tone-95: 95%;
+	--tone-96: 96%;
+	--tone-97: 97%;
+	--tone-98: 98%;
+	--tone-99: 99%;
+	--tone-100: 0%;
+	--tone-101: 1%;
+	--tone-102: 2%;
+	--tone-103: 3%;
+	--tone-104: 4%;
+	--tone-105: 5%;
+	--tone-106: 6%;
+	--tone-107: 7%;
+	--tone-108: 8%;
+	--tone-109: 9%;
+	--tone-110: 10%;
+	--tone-111: 11%;
+	--tone-112: 12%;
+	--tone-113: 13%;
+	--tone-114: 14%;
+	--tone-115: 15%;
+	--tone-116: 16%;
+	--tone-117: 17%;
+	--tone-118: 18%;
+	--tone-119: 19%;
+	--tone-120: 20%;
+	--tone-121: 21%;
+	--tone-122: 22%;
+	--tone-123: 23%;
+	--tone-124: 24%;
+	--tone-125: 25%;
+	--tone-126: 26%;
+	--tone-127: 27%;
+	--accent: teal;
+
+	display: grid;
+	gap: 8px;
+	padding: 4px;
+
+	color: navy;
+
+	@media (width >= 680px) {
+		grid-auto-flow: column;
+	}
+
+	@media (width >= 1040px) {
+		padding-inline: 16px;
+	}
+
+	@media (width >= 72ch) {
+		max-inline-size: 80ch;
+	}
+
+	@media (width >= 44em) {
+		row-gap: 8px;
+	}
+
+	@media (width >= 60em) {
+		column-gap: 16px;
+	}
+}
+
+.palette-3--tone_muted {
+	opacity: .8;
+}
+
+.palette-3--tone_muted:hover {
+	opacity: 1;
+}
+
+.palette-3--compact {
+	display: flex;
+}
+
+.palette-3__caption {
+	color: navy;
+}
+
+.palette-3__caption-text {
+	font-style: italic;
+}
+
+.palette-3__title {
+	font-weight: bold;
+}
+
+a.palette-3__title {
+	text-underline-offset: .15em;
+}
+
+.palette-3__title:focus-visible,
+.palette-3__title:hover,
+.palette-3__title:active,
+.palette-3__title:focus-within {
+	color: teal;
+}
+
+.palette-3__title:empty {
+	display: none;
+}
+
+.palette-3__title--tone_muted {
+	opacity: .75;
+}
+
+.palette-3__title--tone_muted:focus-visible {
+	outline-offset: 3px;
+}
+
+.palette-3__title.is-current {
+	font-weight: 700;
+}
+
+.palette-3__title[lang='de'] {
+	hyphens: auto;
+}
+
+.palette-3__title#featured-title-3 {
+	scroll-margin-block: 12px;
+}
+
+.palette-3--compact .palette-3__title {
+	letter-spacing: .01em;
+}
+
+.catalog--dense .palette-3__title {
+	line-height: 1.1;
+}
+
+.palette-3__title-icon {
+	inline-size: 20px;
+}
+
+.palette-3__title-icon-path {
+	stroke: currentColor;
+}
+
+.palette-3__title-text {
+	overflow-wrap: anywhere;
+}
+
+.palette-4 {
+	--tone-0: 0%;
+	--tone-1: 1%;
+	--tone-2: 2%;
+	--tone-3: 3%;
+	--tone-4: 4%;
+	--tone-5: 5%;
+	--tone-6: 6%;
+	--tone-7: 7%;
+	--tone-8: 8%;
+	--tone-9: 9%;
+	--tone-10: 10%;
+	--tone-11: 11%;
+	--tone-12: 12%;
+	--tone-13: 13%;
+	--tone-14: 14%;
+	--tone-15: 15%;
+	--tone-16: 16%;
+	--tone-17: 17%;
+	--tone-18: 18%;
+	--tone-19: 19%;
+	--tone-20: 20%;
+	--tone-21: 21%;
+	--tone-22: 22%;
+	--tone-23: 23%;
+	--tone-24: 24%;
+	--tone-25: 25%;
+	--tone-26: 26%;
+	--tone-27: 27%;
+	--tone-28: 28%;
+	--tone-29: 29%;
+	--tone-30: 30%;
+	--tone-31: 31%;
+	--tone-32: 32%;
+	--tone-33: 33%;
+	--tone-34: 34%;
+	--tone-35: 35%;
+	--tone-36: 36%;
+	--tone-37: 37%;
+	--tone-38: 38%;
+	--tone-39: 39%;
+	--tone-40: 40%;
+	--tone-41: 41%;
+	--tone-42: 42%;
+	--tone-43: 43%;
+	--tone-44: 44%;
+	--tone-45: 45%;
+	--tone-46: 46%;
+	--tone-47: 47%;
+	--tone-48: 48%;
+	--tone-49: 49%;
+	--tone-50: 50%;
+	--tone-51: 51%;
+	--tone-52: 52%;
+	--tone-53: 53%;
+	--tone-54: 54%;
+	--tone-55: 55%;
+	--tone-56: 56%;
+	--tone-57: 57%;
+	--tone-58: 58%;
+	--tone-59: 59%;
+	--tone-60: 60%;
+	--tone-61: 61%;
+	--tone-62: 62%;
+	--tone-63: 63%;
+	--tone-64: 64%;
+	--tone-65: 65%;
+	--tone-66: 66%;
+	--tone-67: 67%;
+	--tone-68: 68%;
+	--tone-69: 69%;
+	--tone-70: 70%;
+	--tone-71: 71%;
+	--tone-72: 72%;
+	--tone-73: 73%;
+	--tone-74: 74%;
+	--tone-75: 75%;
+	--tone-76: 76%;
+	--tone-77: 77%;
+	--tone-78: 78%;
+	--tone-79: 79%;
+	--tone-80: 80%;
+	--tone-81: 81%;
+	--tone-82: 82%;
+	--tone-83: 83%;
+	--tone-84: 84%;
+	--tone-85: 85%;
+	--tone-86: 86%;
+	--tone-87: 87%;
+	--tone-88: 88%;
+	--tone-89: 89%;
+	--tone-90: 90%;
+	--tone-91: 91%;
+	--tone-92: 92%;
+	--tone-93: 93%;
+	--tone-94: 94%;
+	--tone-95: 95%;
+	--tone-96: 96%;
+	--tone-97: 97%;
+	--tone-98: 98%;
+	--tone-99: 99%;
+	--tone-100: 0%;
+	--tone-101: 1%;
+	--tone-102: 2%;
+	--tone-103: 3%;
+	--tone-104: 4%;
+	--tone-105: 5%;
+	--tone-106: 6%;
+	--tone-107: 7%;
+	--tone-108: 8%;
+	--tone-109: 9%;
+	--tone-110: 10%;
+	--tone-111: 11%;
+	--tone-112: 12%;
+	--tone-113: 13%;
+	--tone-114: 14%;
+	--tone-115: 15%;
+	--tone-116: 16%;
+	--tone-117: 17%;
+	--tone-118: 18%;
+	--tone-119: 19%;
+	--tone-120: 20%;
+	--tone-121: 21%;
+	--tone-122: 22%;
+	--tone-123: 23%;
+	--tone-124: 24%;
+	--tone-125: 25%;
+	--tone-126: 26%;
+	--tone-127: 27%;
+	--accent: teal;
+
+	padding: 4px;
+
+	color: navy;
+}
+
+.palette-4--tone_muted {
+	opacity: .8;
+}
+
+.palette-4__caption {
+	color: navy;
+}
+
+.palette-4__title:focus-visible,
+.palette-4__title:hover {
+	color: teal;
+}
+
+.palette-5 {
+	--tone-0: 0%;
+	--tone-1: 1%;
+	--tone-2: 2%;
+	--tone-3: 3%;
+	--tone-4: 4%;
+	--tone-5: 5%;
+	--tone-6: 6%;
+	--tone-7: 7%;
+	--tone-8: 8%;
+	--tone-9: 9%;
+	--tone-10: 10%;
+	--tone-11: 11%;
+	--tone-12: 12%;
+	--tone-13: 13%;
+	--tone-14: 14%;
+	--tone-15: 15%;
+	--tone-16: 16%;
+	--tone-17: 17%;
+	--tone-18: 18%;
+	--tone-19: 19%;
+	--tone-20: 20%;
+	--tone-21: 21%;
+	--tone-22: 22%;
+	--tone-23: 23%;
+	--tone-24: 24%;
+	--tone-25: 25%;
+	--tone-26: 26%;
+	--tone-27: 27%;
+	--tone-28: 28%;
+	--tone-29: 29%;
+	--tone-30: 30%;
+	--tone-31: 31%;
+	--tone-32: 32%;
+	--tone-33: 33%;
+	--tone-34: 34%;
+	--tone-35: 35%;
+	--tone-36: 36%;
+	--tone-37: 37%;
+	--tone-38: 38%;
+	--tone-39: 39%;
+	--tone-40: 40%;
+	--tone-41: 41%;
+	--tone-42: 42%;
+	--tone-43: 43%;
+	--tone-44: 44%;
+	--tone-45: 45%;
+	--tone-46: 46%;
+	--tone-47: 47%;
+	--tone-48: 48%;
+	--tone-49: 49%;
+	--tone-50: 50%;
+	--tone-51: 51%;
+	--tone-52: 52%;
+	--tone-53: 53%;
+	--tone-54: 54%;
+	--tone-55: 55%;
+	--tone-56: 56%;
+	--tone-57: 57%;
+	--tone-58: 58%;
+	--tone-59: 59%;
+	--tone-60: 60%;
+	--tone-61: 61%;
+	--tone-62: 62%;
+	--tone-63: 63%;
+	--tone-64: 64%;
+	--tone-65: 65%;
+	--tone-66: 66%;
+	--tone-67: 67%;
+	--tone-68: 68%;
+	--tone-69: 69%;
+	--tone-70: 70%;
+	--tone-71: 71%;
+	--tone-72: 72%;
+	--tone-73: 73%;
+	--tone-74: 74%;
+	--tone-75: 75%;
+	--tone-76: 76%;
+	--tone-77: 77%;
+	--tone-78: 78%;
+	--tone-79: 79%;
+	--tone-80: 80%;
+	--tone-81: 81%;
+	--tone-82: 82%;
+	--tone-83: 83%;
+	--tone-84: 84%;
+	--tone-85: 85%;
+	--tone-86: 86%;
+	--tone-87: 87%;
+	--tone-88: 88%;
+	--tone-89: 89%;
+	--tone-90: 90%;
+	--tone-91: 91%;
+	--tone-92: 92%;
+	--tone-93: 93%;
+	--tone-94: 94%;
+	--tone-95: 95%;
+	--tone-96: 96%;
+	--tone-97: 97%;
+	--tone-98: 98%;
+	--tone-99: 99%;
+	--tone-100: 0%;
+	--tone-101: 1%;
+	--tone-102: 2%;
+	--tone-103: 3%;
+	--tone-104: 4%;
+	--tone-105: 5%;
+	--tone-106: 6%;
+	--tone-107: 7%;
+	--tone-108: 8%;
+	--tone-109: 9%;
+	--tone-110: 10%;
+	--tone-111: 11%;
+	--tone-112: 12%;
+	--tone-113: 13%;
+	--tone-114: 14%;
+	--tone-115: 15%;
+	--tone-116: 16%;
+	--tone-117: 17%;
+	--tone-118: 18%;
+	--tone-119: 19%;
+	--tone-120: 20%;
+	--tone-121: 21%;
+	--tone-122: 22%;
+	--tone-123: 23%;
+	--tone-124: 24%;
+	--tone-125: 25%;
+	--tone-126: 26%;
+	--tone-127: 27%;
+	--accent: teal;
+
+	padding: 4px;
+
+	color: navy;
+}
+
+.palette-5--tone_muted {
+	opacity: .8;
+}
+
+.palette-5__caption {
+	color: navy;
+}
+
+a.palette-5__caption {
+	text-underline-offset: .15em;
+}
+
+.palette-5__caption--tone_muted {
+	opacity: .75;
+}
+
+.palette-5__caption--tone_muted:focus-visible {
+	outline-offset: 3px;
+}
+
+.palette-5__caption.is-current {
+	font-weight: 700;
+}
+
+.palette-5__caption[lang='de'] {
+	hyphens: auto;
+}
+
+.palette-5__caption#featured-caption-5 {
+	scroll-margin-block: 12px;
+}
+
+.palette-5--compact .palette-5__caption {
+	letter-spacing: .01em;
+}
+
+.catalog--dense .palette-5__caption {
+	line-height: 1.1;
+}
+
+.palette-5__title:focus-visible,
+.palette-5__title:hover {
+	color: teal;
+}
+
+.palette-6 {
+	--tone-0: 0%;
+	--tone-1: 1%;
+	--tone-2: 2%;
+	--tone-3: 3%;
+	--tone-4: 4%;
+	--tone-5: 5%;
+	--tone-6: 6%;
+	--tone-7: 7%;
+	--tone-8: 8%;
+	--tone-9: 9%;
+	--tone-10: 10%;
+	--tone-11: 11%;
+	--tone-12: 12%;
+	--tone-13: 13%;
+	--tone-14: 14%;
+	--tone-15: 15%;
+	--tone-16: 16%;
+	--tone-17: 17%;
+	--tone-18: 18%;
+	--tone-19: 19%;
+	--tone-20: 20%;
+	--tone-21: 21%;
+	--tone-22: 22%;
+	--tone-23: 23%;
+	--tone-24: 24%;
+	--tone-25: 25%;
+	--tone-26: 26%;
+	--tone-27: 27%;
+	--tone-28: 28%;
+	--tone-29: 29%;
+	--tone-30: 30%;
+	--tone-31: 31%;
+	--tone-32: 32%;
+	--tone-33: 33%;
+	--tone-34: 34%;
+	--tone-35: 35%;
+	--tone-36: 36%;
+	--tone-37: 37%;
+	--tone-38: 38%;
+	--tone-39: 39%;
+	--tone-40: 40%;
+	--tone-41: 41%;
+	--tone-42: 42%;
+	--tone-43: 43%;
+	--tone-44: 44%;
+	--tone-45: 45%;
+	--tone-46: 46%;
+	--tone-47: 47%;
+	--tone-48: 48%;
+	--tone-49: 49%;
+	--tone-50: 50%;
+	--tone-51: 51%;
+	--tone-52: 52%;
+	--tone-53: 53%;
+	--tone-54: 54%;
+	--tone-55: 55%;
+	--tone-56: 56%;
+	--tone-57: 57%;
+	--tone-58: 58%;
+	--tone-59: 59%;
+	--tone-60: 60%;
+	--tone-61: 61%;
+	--tone-62: 62%;
+	--tone-63: 63%;
+	--tone-64: 64%;
+	--tone-65: 65%;
+	--tone-66: 66%;
+	--tone-67: 67%;
+	--tone-68: 68%;
+	--tone-69: 69%;
+	--tone-70: 70%;
+	--tone-71: 71%;
+	--tone-72: 72%;
+	--tone-73: 73%;
+	--tone-74: 74%;
+	--tone-75: 75%;
+	--tone-76: 76%;
+	--tone-77: 77%;
+	--tone-78: 78%;
+	--tone-79: 79%;
+	--tone-80: 80%;
+	--tone-81: 81%;
+	--tone-82: 82%;
+	--tone-83: 83%;
+	--tone-84: 84%;
+	--tone-85: 85%;
+	--tone-86: 86%;
+	--tone-87: 87%;
+	--tone-88: 88%;
+	--tone-89: 89%;
+	--tone-90: 90%;
+	--tone-91: 91%;
+	--tone-92: 92%;
+	--tone-93: 93%;
+	--tone-94: 94%;
+	--tone-95: 95%;
+	--tone-96: 96%;
+	--tone-97: 97%;
+	--tone-98: 98%;
+	--tone-99: 99%;
+	--tone-100: 0%;
+	--tone-101: 1%;
+	--tone-102: 2%;
+	--tone-103: 3%;
+	--tone-104: 4%;
+	--tone-105: 5%;
+	--tone-106: 6%;
+	--tone-107: 7%;
+	--tone-108: 8%;
+	--tone-109: 9%;
+	--tone-110: 10%;
+	--tone-111: 11%;
+	--tone-112: 12%;
+	--tone-113: 13%;
+	--tone-114: 14%;
+	--tone-115: 15%;
+	--tone-116: 16%;
+	--tone-117: 17%;
+	--tone-118: 18%;
+	--tone-119: 19%;
+	--tone-120: 20%;
+	--tone-121: 21%;
+	--tone-122: 22%;
+	--tone-123: 23%;
+	--tone-124: 24%;
+	--tone-125: 25%;
+	--tone-126: 26%;
+	--tone-127: 27%;
+	--accent: teal;
+
+	padding: 4px;
+
+	color: navy;
+}
+
+.palette-6--tone_muted {
+	opacity: .8;
+}
+
+.palette-6__caption {
+	color: navy;
+}
+
+.palette-6__title:focus-visible,
+.palette-6__title:hover {
+	color: teal;
+}
+
+.palette-7 {
+	--tone-0: 0%;
+	--tone-1: 1%;
+	--tone-2: 2%;
+	--tone-3: 3%;
+	--tone-4: 4%;
+	--tone-5: 5%;
+	--tone-6: 6%;
+	--tone-7: 7%;
+	--tone-8: 8%;
+	--tone-9: 9%;
+	--tone-10: 10%;
+	--tone-11: 11%;
+	--tone-12: 12%;
+	--tone-13: 13%;
+	--tone-14: 14%;
+	--tone-15: 15%;
+	--tone-16: 16%;
+	--tone-17: 17%;
+	--tone-18: 18%;
+	--tone-19: 19%;
+	--tone-20: 20%;
+	--tone-21: 21%;
+	--tone-22: 22%;
+	--tone-23: 23%;
+	--tone-24: 24%;
+	--tone-25: 25%;
+	--tone-26: 26%;
+	--tone-27: 27%;
+	--tone-28: 28%;
+	--tone-29: 29%;
+	--tone-30: 30%;
+	--tone-31: 31%;
+	--tone-32: 32%;
+	--tone-33: 33%;
+	--tone-34: 34%;
+	--tone-35: 35%;
+	--tone-36: 36%;
+	--tone-37: 37%;
+	--tone-38: 38%;
+	--tone-39: 39%;
+	--tone-40: 40%;
+	--tone-41: 41%;
+	--tone-42: 42%;
+	--tone-43: 43%;
+	--tone-44: 44%;
+	--tone-45: 45%;
+	--tone-46: 46%;
+	--tone-47: 47%;
+	--tone-48: 48%;
+	--tone-49: 49%;
+	--tone-50: 50%;
+	--tone-51: 51%;
+	--tone-52: 52%;
+	--tone-53: 53%;
+	--tone-54: 54%;
+	--tone-55: 55%;
+	--tone-56: 56%;
+	--tone-57: 57%;
+	--tone-58: 58%;
+	--tone-59: 59%;
+	--tone-60: 60%;
+	--tone-61: 61%;
+	--tone-62: 62%;
+	--tone-63: 63%;
+	--tone-64: 64%;
+	--tone-65: 65%;
+	--tone-66: 66%;
+	--tone-67: 67%;
+	--tone-68: 68%;
+	--tone-69: 69%;
+	--tone-70: 70%;
+	--tone-71: 71%;
+	--tone-72: 72%;
+	--tone-73: 73%;
+	--tone-74: 74%;
+	--tone-75: 75%;
+	--tone-76: 76%;
+	--tone-77: 77%;
+	--tone-78: 78%;
+	--tone-79: 79%;
+	--tone-80: 80%;
+	--tone-81: 81%;
+	--tone-82: 82%;
+	--tone-83: 83%;
+	--tone-84: 84%;
+	--tone-85: 85%;
+	--tone-86: 86%;
+	--tone-87: 87%;
+	--tone-88: 88%;
+	--tone-89: 89%;
+	--tone-90: 90%;
+	--tone-91: 91%;
+	--tone-92: 92%;
+	--tone-93: 93%;
+	--tone-94: 94%;
+	--tone-95: 95%;
+	--tone-96: 96%;
+	--tone-97: 97%;
+	--tone-98: 98%;
+	--tone-99: 99%;
+	--tone-100: 0%;
+	--tone-101: 1%;
+	--tone-102: 2%;
+	--tone-103: 3%;
+	--tone-104: 4%;
+	--tone-105: 5%;
+	--tone-106: 6%;
+	--tone-107: 7%;
+	--tone-108: 8%;
+	--tone-109: 9%;
+	--tone-110: 10%;
+	--tone-111: 11%;
+	--tone-112: 12%;
+	--tone-113: 13%;
+	--tone-114: 14%;
+	--tone-115: 15%;
+	--tone-116: 16%;
+	--tone-117: 17%;
+	--tone-118: 18%;
+	--tone-119: 19%;
+	--tone-120: 20%;
+	--tone-121: 21%;
+	--tone-122: 22%;
+	--tone-123: 23%;
+	--tone-124: 24%;
+	--tone-125: 25%;
+	--tone-126: 26%;
+	--tone-127: 27%;
+	--accent: teal;
+
+	display: grid;
+	gap: 8px;
+	padding: 4px;
+
+	color: navy;
+
+	@media (width >= 680px) {
+		grid-auto-flow: column;
+	}
+
+	@media (width >= 1040px) {
+		padding-inline: 16px;
+	}
+
+	@media (width >= 72ch) {
+		max-inline-size: 80ch;
+	}
+
+	@media (width >= 44em) {
+		row-gap: 8px;
+	}
+
+	@media (width >= 60em) {
+		column-gap: 16px;
+	}
+}
+
+.palette-7--tone_muted {
+	opacity: .8;
+}
+
+.palette-7--tone_muted:hover {
+	opacity: 1;
+}
+
+.palette-7--compact {
+	display: flex;
+}
+
+.palette-7__caption {
+	color: navy;
+}
+
+.palette-7__caption-text {
+	line-height: 1.5;
+}
+
+.palette-7__title {
+	font-weight: bold;
+}
+
+a.palette-7__title {
+	text-underline-offset: .15em;
+}
+
+.palette-7__title:focus-visible,
+.palette-7__title:hover,
+.palette-7__title:active,
+.palette-7__title:focus-within {
+	color: teal;
+}
+
+.palette-7__title:empty {
+	display: none;
+}
+
+.palette-7__title--tone_muted {
+	opacity: .75;
+}
+
+.palette-7__title--tone_muted:focus-visible {
+	outline-offset: 3px;
+}
+
+.palette-7__title.is-current {
+	font-weight: 700;
+}
+
+.palette-7__title[lang='de'] {
+	hyphens: auto;
+}
+
+.palette-7__title#featured-title-7 {
+	scroll-margin-block: 12px;
+}
+
+.palette-7--compact .palette-7__title {
+	letter-spacing: .01em;
+}
+
+.catalog--dense .palette-7__title {
+	line-height: 1.1;
+}
+
+.palette-7__title-icon {
+	inline-size: 24px;
+}
+
+.palette-7__title-icon-path {
+	stroke-width: 2px;
+}
+
+.palette-7__title-text {
+	hyphens: auto;
+}
+
+@media print {
+	.palette-4 {
+		color: black;
+	}
+}
+
+@media (width >= 640px) {
+	.palette-7__caption {
+		padding-inline: 12px;
+	}
+}
+
+@media (width >= 960px) {
+	.palette-3__caption {
+		grid-auto-flow: column;
+	}
+}
+
+@media (width >= 88ch) {
+	.palette-5__caption {
+		text-align: start;
+	}
+}
+
+@media (width >= 64em) {
+	.palette-1__caption {
+		column-gap: 24px;
+	}
+}

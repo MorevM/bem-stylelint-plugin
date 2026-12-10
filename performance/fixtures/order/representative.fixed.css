@@ -1,0 +1,132 @@
+.card {
+	--accent: navy;
+	display: grid;
+	gap: 4px;
+	padding: 8px;
+
+	color: var(--accent);
+}
+
+.card--tone_muted {
+	opacity: .8;
+}
+
+.card--tone_muted:hover {
+	opacity: 1;
+}
+
+.card--compact {
+	display: flex;
+}
+
+/* Alphabetical order puts caption and caption-text before title. */
+.card__caption {
+	color: navy;
+}
+
+.card__caption-text {
+	line-height: 1.4;
+}
+
+.card__title {
+	--title-color: navy;
+	--title-weight: bold;
+
+	color: var(--title-color);
+	font-weight: var(--title-weight);
+}
+
+/* The link precedes the shared title states. */
+a.card__title {
+	text-underline-offset: .15em;
+}
+
+.card__title:focus-visible,
+.card__title:hover,
+.card__title:active,
+.card__title:focus-within {
+	color: teal;
+}
+
+.card__title:empty {
+	display: none;
+}
+
+.card__title--tone_muted {
+	opacity: .8;
+}
+
+.card__title--tone_muted:focus-visible {
+	outline-offset: 2px;
+}
+
+.card__title.is-current {
+	font-weight: 700;
+}
+
+.card__title[lang='de'] {
+	hyphens: auto;
+}
+
+.card__title#page-title {
+	scroll-margin-block-start: 16px;
+}
+
+.card--compact .card__title {
+	line-height: 1.1;
+}
+
+/* The sidebar context follows the card's own compact state. */
+.sidebar--collapsed .card__title {
+	overflow-wrap: anywhere;
+}
+
+.card__title-icon {
+	inline-size: 16px;
+}
+
+.card__title-icon-path {
+	stroke: currentColor;
+}
+
+.card__title-text {
+	text-wrap: balance;
+}
+
+/* Print comes before the width queries. */
+@media print {
+	.card {
+		color: black;
+	}
+}
+
+@media (width >= 720px) {
+	.card {
+		grid-template-columns: 2fr 1fr;
+	}
+}
+
+@media (width >= 1024px) {
+	.card {
+		max-inline-size: 960px;
+	}
+}
+
+/* The wildcard places ch between px and em. */
+@media (width >= 90ch) {
+	.card__title {
+		text-wrap: balance;
+	}
+}
+
+@media (width >= 48em) {
+	.card__caption {
+		font-size: 18px;
+	}
+}
+
+@media (width >= 64em) {
+	.card__title {
+		letter-spacing: .01em;
+	}
+}

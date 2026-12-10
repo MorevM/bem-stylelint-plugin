@@ -1,0 +1,35 @@
+{
+	"representative": {
+		"input": "representative.scss",
+		"warnings": [
+			"18:2-18:14 Move these styles from .card to .card__title on line 13. (@morev/bem/no-misplaced-relational-styles)",
+			"19:2-19:14 Move these styles from .card to .card__title on line 13. (@morev/bem/no-misplaced-relational-styles)",
+			"22:3-22:10 Move these styles from .card--active to .card__title on line 13. (@morev/bem/no-misplaced-relational-styles)",
+			"23:13-23:44 Move these styles from .card--active to .card__icon on line 26. (@morev/bem/no-misplaced-relational-styles)",
+			"30:22-30:36 Move these styles to .card__caption. (@morev/bem/no-misplaced-relational-styles)"
+		]
+	},
+	"native-css": {
+		"input": "representative.css",
+		"warnings": [
+			"3:22-3:36 Move these styles to .card__caption on line 9. (@morev/bem/no-misplaced-relational-styles)",
+			"6:20-6:34 Move these styles from .card__title to .card__caption on line 9. (@morev/bem/no-misplaced-relational-styles)"
+		]
+	},
+	"stress": {
+		"input": "stress.scss",
+		"warnings": [
+			"9:3-9:17 Move these styles from .panel__body-0 to .panel__title-0. (@morev/bem/no-misplaced-relational-styles)",
+			"45:2-45:15 Move these styles from .panel to .panel__body-4 on line 51. (@morev/bem/no-misplaced-relational-styles)",
+			"92:13-92:29 Move these styles from .panel__body-8 to .panel__caption-8. (@morev/bem/no-misplaced-relational-styles)",
+			"168:2-168:17 Move these styles from .panel to .panel__body-16 on line 174. (@morev/bem/no-misplaced-relational-styles)",
+			"255:7-255:43 Move these styles from .panel__body-24 to .panel__body-25--wide on line 266. (@morev/bem/no-misplaced-relational-styles)",
+			"336:11-336:26 Move these styles from .panel__body-32 to .panel__title-32. (@morev/bem/no-misplaced-relational-styles)",
+			"337:11-337:29 Move these styles from .panel__body-32 to .panel__caption-32. (@morev/bem/no-misplaced-relational-styles)",
+			"419:4-419:40 Move these styles from .panel__body-40--wide to .panel__title-40. (@morev/bem/no-misplaced-relational-styles)",
+			"494:4-494:19 Move these styles from .panel to .panel__body-48 on line 500. (@morev/bem/no-misplaced-relational-styles)",
+			"583:6-583:23 Move these styles from .panel__body-56 to .panel__caption-56. (@morev/bem/no-misplaced-relational-styles)",
+			"661:26-661:41 Move these styles to .panel__body-63 on line 654. (@morev/bem/no-misplaced-relational-styles)"
+		]
+	}
+}

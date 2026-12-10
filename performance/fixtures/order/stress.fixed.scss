@@ -1,0 +1,789 @@
+@mixin focus-ring($color) {
+	outline: 2px solid $color;
+}
+
+.data-table {
+	$b: #{&};
+	$cell-padding: 8px;
+	display: grid;
+
+	&--dense {
+		row-gap: 2px;
+	}
+
+	&__account {
+		$ring-color: currentColor;
+		--cell-outline: #{$ring-color};
+		--cell-hover-bg: transparent;
+
+		display: inline-grid;
+		gap: 4px;
+		padding: $cell-padding;
+
+		text-align: start;
+
+		@media (width >= 640px) {
+			padding-inline: 8px;
+		}
+
+		@media (width >= 1080px) {
+			min-inline-size: 100px;
+		}
+
+		@media (width >= 84ch) {
+			max-inline-size: 40ch;
+		}
+
+		@media (width >= 44em) {
+			white-space: nowrap;
+		}
+
+		@media (width >= 60em) {
+			font-variant-numeric: tabular-nums;
+		}
+
+		&:focus-visible,
+		&:hover,
+		&:active,
+		&:focus-within {
+			@include focus-ring(var(--cell-outline));
+			text-decoration: underline;
+			background-color: var(--cell-hover-bg);
+		}
+
+		&--align_end {
+			text-align: end;
+		}
+
+		&--align_end:focus-visible {
+			outline-offset: 3px;
+		}
+
+		&--align_start {
+			text-align: start;
+		}
+
+		&--numeric {
+			letter-spacing: .01em;
+		}
+
+		&[aria-current] {
+			font-weight: 600;
+		}
+
+		#{$b}--dense & {
+			padding-block: 2px;
+		}
+
+		.ledger--compact & {
+			vertical-align: middle;
+		}
+	}
+
+	&__amount {
+		padding: $cell-padding;
+
+		text-align: start;
+
+		@media (width >= 640px) {
+			padding-inline: 8px;
+		}
+
+		@media (width >= 960px) {
+			min-inline-size: 80px;
+		}
+
+		@media (width >= 64em) {
+			font-variant-numeric: tabular-nums;
+		}
+
+		@at-root th#{&} {
+			font-weight: 600;
+		}
+
+		&:focus-visible,
+		&:hover {
+			@include focus-ring(currentColor);
+			text-decoration: underline;
+		}
+
+		&--align_end {
+			text-align: end;
+		}
+
+		#{$b}--dense & {
+			padding-block: 2px;
+		}
+
+		.report--compact & {
+			vertical-align: top;
+		}
+	}
+
+	&__amount-label {
+		font-weight: 600;
+	}
+
+	&__amount-value {
+		font-variant-numeric: tabular-nums;
+	}
+
+	&__amount-value-unit {
+		font-size: 12px;
+	}
+
+	&__balance {
+		padding: $cell-padding;
+
+		text-align: start;
+
+		&:focus-visible,
+		&:hover {
+			@include focus-ring(currentColor);
+			text-decoration: underline;
+		}
+
+		&--align_end {
+			text-align: end;
+		}
+
+		#{$b}--dense & {
+			padding-block: 2px;
+		}
+	}
+
+	&__category {
+		padding: $cell-padding;
+
+		text-align: start;
+
+		&:focus-visible,
+		&:hover {
+			@include focus-ring(currentColor);
+			text-decoration: underline;
+		}
+
+		&--align_end {
+			text-align: end;
+		}
+
+		#{$b}--dense & {
+			padding-block: 2px;
+		}
+	}
+
+	&__code {
+		padding: $cell-padding;
+
+		text-align: start;
+
+		@media (width >= 960px) {
+			min-inline-size: 80px;
+		}
+
+		&:focus-visible,
+		&:hover {
+			@include focus-ring(currentColor);
+			text-decoration: underline;
+		}
+
+		&--align_end {
+			text-align: end;
+		}
+
+		#{$b}--dense & {
+			padding-block: 2px;
+		}
+	}
+
+	&__country {
+		padding: $cell-padding;
+
+		text-align: start;
+
+		&:focus-visible,
+		&:hover {
+			@include focus-ring(currentColor);
+			text-decoration: underline;
+		}
+
+		&--align_end {
+			text-align: end;
+		}
+
+		#{$b}--dense & {
+			padding-block: 2px;
+		}
+	}
+
+	&__currency {
+		padding: $cell-padding;
+
+		text-align: start;
+
+		&:focus-visible,
+		&:hover {
+			@include focus-ring(currentColor);
+			text-decoration: underline;
+		}
+
+		&--align_end {
+			text-align: end;
+		}
+
+		#{$b}--dense & {
+			padding-block: 2px;
+		}
+	}
+
+	&__customer {
+		padding: $cell-padding;
+
+		text-align: start;
+
+		&:focus-visible,
+		&:hover {
+			@include focus-ring(currentColor);
+			text-decoration: underline;
+		}
+
+		&--align_end {
+			text-align: end;
+		}
+
+		#{$b}--dense & {
+			padding-block: 2px;
+		}
+	}
+
+	&__date {
+		padding: $cell-padding;
+
+		text-align: start;
+
+		@media (width >= 960px) {
+			min-inline-size: 80px;
+		}
+
+		&:focus-visible,
+		&:hover {
+			@include focus-ring(currentColor);
+			text-decoration: underline;
+		}
+
+		&--align_end {
+			text-align: end;
+		}
+
+		#{$b}--dense & {
+			padding-block: 2px;
+		}
+	}
+
+	&__department {
+		padding: $cell-padding;
+
+		text-align: start;
+
+		&:focus-visible,
+		&:hover {
+			@include focus-ring(currentColor);
+			text-decoration: underline;
+		}
+
+		&--align_end {
+			text-align: end;
+		}
+
+		#{$b}--dense & {
+			padding-block: 2px;
+		}
+	}
+
+	&__description {
+		padding: $cell-padding;
+
+		text-align: start;
+
+		@media (width >= 960px) {
+			min-inline-size: 80px;
+		}
+
+		@media (width >= 90ch) {
+			white-space: nowrap;
+		}
+
+		&:focus-visible,
+		&:hover {
+			@include focus-ring(currentColor);
+			text-decoration: underline;
+		}
+
+		&--align_end {
+			text-align: end;
+		}
+
+		&.is-editing {
+			cursor: text;
+		}
+
+		&[aria-sort] {
+			cursor: pointer;
+		}
+
+		&#description {
+			scroll-margin-inline: 8px;
+		}
+
+		#{$b}--dense & {
+			padding-block: 2px;
+		}
+	}
+
+	&__discount {
+		padding: $cell-padding;
+
+		text-align: start;
+
+		&:focus-visible,
+		&:hover {
+			@include focus-ring(currentColor);
+			text-decoration: underline;
+		}
+
+		&--align_end {
+			text-align: end;
+		}
+
+		#{$b}--dense & {
+			padding-block: 2px;
+		}
+	}
+
+	&__due-date {
+		padding: $cell-padding;
+
+		text-align: start;
+
+		@media (width >= 960px) {
+			min-inline-size: 80px;
+		}
+
+		&:focus-visible,
+		&:hover {
+			@include focus-ring(currentColor);
+			text-decoration: underline;
+		}
+
+		&--align_end {
+			text-align: end;
+		}
+
+		#{$b}--dense & {
+			padding-block: 2px;
+		}
+	}
+
+	&__fee {
+		padding: $cell-padding;
+
+		text-align: start;
+
+		&:focus-visible,
+		&:hover {
+			@include focus-ring(currentColor);
+			text-decoration: underline;
+		}
+
+		&--align_end {
+			text-align: end;
+		}
+
+		#{$b}--dense & {
+			padding-block: 2px;
+		}
+	}
+
+	&__invoice {
+		$ring-color: currentColor;
+		$wide-cell: 70em;
+		--cell-outline: #{$ring-color};
+		--cell-hover-bg: transparent;
+
+		display: inline-grid;
+		gap: 4px;
+		padding: $cell-padding;
+
+		text-align: start;
+
+		@media (width >= 640px) {
+			padding-inline: 8px;
+		}
+
+		@media (width >= 1080px) {
+			min-inline-size: 100px;
+		}
+
+		@media (width >= $wide-cell) {
+			font-size: 18px;
+		}
+
+		@media (width >= 84ch) {
+			max-inline-size: 40ch;
+		}
+
+		@media (width >= 44em) {
+			white-space: nowrap;
+		}
+
+		@media (width >= 60em) {
+			font-variant-numeric: tabular-nums;
+		}
+
+		@at-root th#{&} {
+			vertical-align: baseline;
+		}
+
+		&:focus-visible,
+		&:hover,
+		&:active,
+		&:focus-within {
+			@include focus-ring(var(--cell-outline));
+			text-decoration: underline;
+			background-color: var(--cell-hover-bg);
+		}
+
+		&--align_end {
+			text-align: end;
+		}
+
+		&--align_end:focus-visible {
+			outline-offset: 2px;
+		}
+
+		&--align_start {
+			text-align: start;
+		}
+
+		&--numeric {
+			letter-spacing: .01em;
+		}
+
+		&#invoice-number {
+			scroll-margin-block: 16px;
+		}
+
+		#{$b}--dense & {
+			padding-block: 2px;
+		}
+
+		.ledger--archived & {
+			opacity: .8;
+		}
+	}
+
+	&__invoice-link {
+		text-underline-offset: .15em;
+	}
+
+	&__invoice-link-icon {
+		inline-size: 16px;
+	}
+
+	&__invoice-number {
+		white-space: nowrap;
+	}
+
+	&__notes {
+		padding: $cell-padding;
+
+		text-align: start;
+
+		&:focus-visible,
+		&:hover {
+			@include focus-ring(currentColor);
+			text-decoration: underline;
+		}
+
+		&--align_end {
+			text-align: end;
+		}
+
+		#{$b}--dense & {
+			padding-block: 2px;
+		}
+	}
+
+	&__owner {
+		padding: $cell-padding;
+
+		text-align: start;
+
+		@media (width >= 960px) {
+			min-inline-size: 80px;
+		}
+
+		&:focus-visible,
+		&:hover {
+			@include focus-ring(currentColor);
+			text-decoration: underline;
+		}
+
+		&--align_end {
+			text-align: end;
+		}
+
+		#{$b}--dense & {
+			padding-block: 2px;
+		}
+	}
+
+	&__payment {
+		padding: $cell-padding;
+
+		text-align: start;
+
+		&:focus-visible,
+		&:hover {
+			@include focus-ring(currentColor);
+			text-decoration: underline;
+		}
+
+		&--align_end {
+			text-align: end;
+		}
+
+		#{$b}--dense & {
+			padding-block: 2px;
+		}
+	}
+
+	&__quantity {
+		padding: $cell-padding;
+
+		text-align: start;
+
+		&:focus-visible,
+		&:hover {
+			@include focus-ring(currentColor);
+			text-decoration: underline;
+		}
+
+		&--align_end {
+			text-align: end;
+		}
+
+		#{$b}--dense & {
+			padding-block: 2px;
+		}
+	}
+
+	&__rate {
+		padding: $cell-padding;
+
+		text-align: start;
+
+		&:focus-visible,
+		&:hover {
+			@include focus-ring(currentColor);
+			text-decoration: underline;
+		}
+
+		&--align_end {
+			text-align: end;
+		}
+
+		#{$b}--dense & {
+			padding-block: 2px;
+		}
+	}
+
+	&__reference {
+		padding: $cell-padding;
+
+		text-align: start;
+
+		@media (width >= 960px) {
+			min-inline-size: 80px;
+		}
+
+		&:focus-visible,
+		&:hover {
+			@include focus-ring(currentColor);
+			text-decoration: underline;
+		}
+
+		&--align_end {
+			text-align: end;
+		}
+
+		#{$b}--dense & {
+			padding-block: 2px;
+		}
+	}
+
+	&__region {
+		padding: $cell-padding;
+
+		text-align: start;
+
+		&:focus-visible,
+		&:hover {
+			@include focus-ring(currentColor);
+			text-decoration: underline;
+		}
+
+		&--align_end {
+			text-align: end;
+		}
+
+		#{$b}--dense & {
+			padding-block: 2px;
+		}
+	}
+
+	&__status {
+		padding: $cell-padding;
+
+		text-align: start;
+
+		@media (width >= 960px) {
+			min-inline-size: 80px;
+		}
+
+		@media (width >= 90ch) {
+			white-space: nowrap;
+		}
+
+		@media (width >= 64em) {
+			font-variant-numeric: tabular-nums;
+		}
+
+		@at-root th#{&} {
+			font-weight: 600;
+		}
+
+		&:focus-visible,
+		&:hover {
+			@include focus-ring(currentColor);
+			text-decoration: underline;
+		}
+
+		&--align_end {
+			text-align: end;
+		}
+
+		#{$b}--dense & {
+			padding-block: 2px;
+		}
+
+		.report--compact & {
+			vertical-align: top;
+		}
+	}
+
+	&__total {
+		$ring-color: currentColor;
+		--cell-outline: #{$ring-color};
+		--cell-hover-bg: transparent;
+
+		display: inline-grid;
+		gap: 4px;
+		padding: $cell-padding;
+
+		text-align: start;
+
+		@media (width >= 640px) {
+			padding-inline: 8px;
+		}
+
+		@media (width >= 1080px) {
+			min-inline-size: 100px;
+		}
+
+		@media (width >= 84ch) {
+			max-inline-size: 40ch;
+		}
+
+		@media (width >= 44em) {
+			white-space: nowrap;
+		}
+
+		@media (width >= 60em) {
+			font-variant-numeric: tabular-nums;
+		}
+
+		@at-root td#{&} {
+			vertical-align: bottom;
+		}
+
+		&:focus-visible,
+		&:hover,
+		&:active,
+		&:focus-within {
+			@include focus-ring(var(--cell-outline));
+			text-decoration: underline;
+			background-color: var(--cell-hover-bg);
+		}
+
+		&--align_end {
+			text-align: end;
+		}
+
+		&--align_end:hover {
+			text-decoration-thickness: 2px;
+		}
+
+		&--align_start {
+			text-align: start;
+		}
+
+		&--numeric {
+			letter-spacing: .01em;
+		}
+
+		&.is-pinned {
+			position: sticky;
+		}
+
+		&[aria-live] {
+			font-variant-numeric: tabular-nums;
+		}
+
+		&#grand-total {
+			scroll-margin-block: 12px;
+		}
+
+		#{$b}--dense & {
+			padding-block: 2px;
+		}
+
+		.summary--highlighted & {
+			background-color: ivory;
+		}
+	}
+
+	&__total-label {
+		text-align: end;
+	}
+
+	&__total-value {
+		font-weight: 700;
+	}
+
+	&__total-value-unit {
+		font-size: 13px;
+	}
+}
+
+@media print {
+	.data-table {
+		break-inside: avoid;
+	}
+}
+
+@media (prefers-contrast: more) {
+	.data-table {
+		outline: 1px solid currentColor;
+	}
+}

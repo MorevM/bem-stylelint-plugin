@@ -1,0 +1,41 @@
+.card {
+	$b: #{&};
+	$ref: #{&}__title;
+	$unused: 8px;
+
+	color: navy;
+	margin: 8px;
+
+	&__title, &__caption {
+		font-weight: bold;
+	}
+
+	&__title {
+		&-text {
+			color: teal;
+			&-icon { fill: currentColor; }
+		}
+	}
+
+	#{$b}__element {
+		&-text { color: navy; }
+	}
+
+	&--active {
+		#{$ref} { color: blue; }
+
+		&-tab {
+			&-only { font-weight: bold; }
+		}
+	}
+
+	a { color: inherit; }
+
+	&-action {
+		&-menu { display: grid; }
+	}
+}
+
+@media (width > 800px) {
+	.card__BadName { color: black; }
+}

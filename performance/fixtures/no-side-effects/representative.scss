@@ -1,0 +1,22 @@
+.card {
+	$b: #{&};
+
+	&__content {
+		> span { color: teal; }
+		>span { color: navy; }
+		>  span { display: block; }
+		> * { padding: 4px; }
+		> div span { color: gray; }
+		span { color: navy; }
+		.vendor-icon { fill: currentColor; }
+		.widget-icon { stroke: navy; }
+		.Theme-icon { color: teal; }
+		[title="a  b"] { color: teal; }
+		[title="a b"] { color: navy; }
+		[aria-label="Show details"] { cursor: pointer; }
+	}
+
+	.badge { color: teal; }
+}
+
+.badge { color: gray; }

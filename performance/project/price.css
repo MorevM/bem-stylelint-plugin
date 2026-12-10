@@ -1,0 +1,47 @@
+.price {
+	display: inline-flex;
+	--currency-gap: 4px;
+	gap: var(--currency-gap);
+	align-items: baseline;
+}
+
+.price__amount {
+	font-variant-numeric: tabular-nums;
+}
+
+.price__currency {
+	font-size: 0.875em;
+}
+
+.price__originalAmount {
+	text-decoration: line-through;
+	color: var(--text-secondary-color);
+}
+
+.price--discounted .price__amount {
+	color: var(--color-primary-dark);
+}
+
+.price__period {
+	font-size: .75em;
+}
+
+.price__period::before {
+	content: '/ ';
+}
+
+.price__note {
+	display: none;
+}
+
+.price:focus-within .price__note,
+.price:hover .price__note {
+	display: inline;
+}
+
+@media print {
+	.price__originalAmount,
+	.price__note {
+		display: none;
+	}
+}

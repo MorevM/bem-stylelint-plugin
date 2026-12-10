@@ -1,0 +1,17 @@
+{
+	"representative": {
+		"input": "representative.scss",
+		"fixed": "representative.fixed.scss",
+		"warnings": [
+			"1:1-1:6 Missing block reference variable \"$b\".\nDeclare it in the component's root selector to reference the block consistently. (@morev/bem/block-variable)",
+			"21:3-21:8 Hardcoded block name \".card\" found inside a descendant selector.\nReplace it with the block reference variable \"#{$b}\" for consistency. (@morev/bem/block-variable)"
+		]
+	},
+	"stress": {
+		"input": "stress.scss",
+		"warnings": [
+			"2:2-2:15 Block reference variable is present, but its name is invalid.\nExpected \"$b\", but got \"$block\". (@morev/bem/block-variable)"
+		],
+		"fixed": "stress.fixed.scss"
+	}
+}

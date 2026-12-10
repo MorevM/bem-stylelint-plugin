@@ -1,0 +1,15 @@
+{
+	"representative": {
+		"input": "representative.scss",
+		"warnings": [
+			"6:2-6:8 Move .badge outside @supports. (@morev/bem/no-selectors-in-at-rules)",
+			"18:2-18:9 Move .report outside @media. (@morev/bem/no-selectors-in-at-rules)"
+		]
+	},
+	"stress": {
+		"input": "stress.css",
+		"warnings": [
+			"1058:2-1058:8 Move .badge outside @supports. (@morev/bem/no-selectors-in-at-rules)"
+		]
+	}
+}

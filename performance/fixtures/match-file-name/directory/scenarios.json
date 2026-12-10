@@ -1,0 +1,14 @@
+{
+	"representative": {
+		"input": "Article/index.scss",
+		"warnings": [
+			"1:1-1:2 The directory name must start with its block name: \"card\" (@morev/bem/match-file-name)"
+		],
+		"filename": "Article/index.scss"
+	},
+	"stress": {
+		"input": "Catalog/index.css",
+		"warnings": [],
+		"filename": "Catalog/index.css"
+	}
+}

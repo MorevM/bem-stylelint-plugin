@@ -1,0 +1,12 @@
+{
+	"folders": [
+		{ "path": "performance/fixtures", "name": "Fixtures" },
+		{ "path": "." }
+	],
+	"settings": {
+		"stylelint.validate": ["css", "scss"],
+		"editor.codeActionsOnSave": {
+			"source.fixAll.stylelint": "never"
+		}
+	}
+}

@@ -1,0 +1,10 @@
+{
+	"stylelint": "18.1.0",
+	"warmups": 2,
+	"samples": 8,
+	"batchTargetMs": 75,
+	"confirmationPairs": 15,
+	"minimumMs": 1,
+	"minimumPercent": 10,
+	"minimumConfirmationPercent": 75
+}

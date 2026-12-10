@@ -1,0 +1,131 @@
+@mixin gallery-control($edge) {
+	position: absolute;
+	inset-block-start: 50%;
+	inset-inline-#{$edge}: 8px;
+	translate: 0 -50%;
+	min-inline-size: 40px;
+	min-block-size: 40px;
+
+	&:disabled {
+		visibility: hidden;
+	}
+}
+
+.room-gallery {
+	$b: #{&};
+	$link: #{$b}__link;
+	$slide: #{$b}__slide;
+	$thumbnail: #{$b}__thumbnail;
+
+	--gallery-gap: 8px;
+	display: grid;
+	gap: var(--gallery-gap);
+
+	&__viewport {
+		position: relative;
+		min-inline-size: 0;
+	}
+
+	&__track {
+		display: flex;
+		gap: var(--gallery-gap);
+		overflow-x: auto;
+		scroll-snap-type: x mandatory;
+
+		#{$b}--mosaic & {
+			@media (width >= 840px) {
+				display: grid;
+				grid-template-columns: 2fr 1fr 1fr;
+				grid-template-rows: repeat(2, 1fr);
+				overflow: visible;
+			}
+		}
+	}
+
+	&__slide {
+		flex: 0 0 100%;
+		min-inline-size: 0;
+		scroll-snap-align: start;
+
+		#{$b}--mosaic &:first-child {
+			@media (width >= 840px) {
+				grid-row: span 2;
+			}
+		}
+	}
+
+	&__link {
+		display: block;
+		overflow: hidden;
+		block-size: 100%;
+		border-radius: 8px;
+	}
+
+	&__image {
+		display: block;
+		inline-size: 100%;
+		block-size: 100%;
+		aspect-ratio: 3 / 2;
+		object-fit: cover;
+
+		@media (prefers-reduced-motion: no-preference) {
+			transition: scale .2s ease-out;
+
+			#{$link}:is(:hover, :focus-visible) & {
+				scale: 1.03;
+			}
+		}
+	}
+
+	&__caption {
+		padding: 8px;
+		color: white;
+		background-color: rgb(0 0 0 / .7);
+
+		#{$slide}[aria-hidden='true'] & {
+			visibility: hidden;
+		}
+	}
+
+	&__previous {
+		@include gallery-control(start);
+	}
+
+	&__next {
+		@include gallery-control(end);
+	}
+
+	&__thumbnails {
+		display: flex;
+		gap: var(--gallery-gap);
+		overflow-x: auto;
+
+		#{$b}--mosaic & {
+			@media (width >= 840px) {
+				display: none;
+			}
+		}
+	}
+
+	&__thumbnail {
+		flex: none;
+		inline-size: 64px;
+		padding: 2px;
+		border: 2px solid transparent;
+
+		&[aria-current='true'] {
+			border-color: var(--color-primary);
+		}
+	}
+
+	&__thumbnail-image {
+		display: block;
+		inline-size: 100%;
+		aspect-ratio: 3 / 2;
+		object-fit: cover;
+
+		#{$thumbnail}:not([aria-current='true'], :hover, :focus-visible) & {
+			opacity: .75;
+		}
+	}
+}

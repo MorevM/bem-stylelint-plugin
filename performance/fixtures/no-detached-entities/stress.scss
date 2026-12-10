@@ -1,0 +1,729 @@
+.panel {
+	$b: #{&};
+
+	&__title-0, &__caption-0 {
+		&:hover, &:focus { color: teal; }
+	}
+
+	&__body-0 {
+		&--wide {
+			#{$b}--expanded & { display: grid; }
+		}
+	}
+
+	&__title-0:focus-visible, &__caption-0:focus-visible { outline: 2px solid teal; }
+
+	&__title-1, &__caption-1 {
+		&:hover, &:focus { color: teal; }
+	}
+
+	&__body-1 {
+		&--wide {
+			#{$b}--expanded & { display: grid; }
+		}
+	}
+
+	&__title-2, &__caption-2 {
+		&:hover, &:focus { color: teal; }
+	}
+
+	&__body-2 {
+		&--wide {
+			#{$b}--expanded & { display: grid; }
+		}
+	}
+
+	&__title-3, &__caption-3 {
+		&:hover, &:focus { color: teal; }
+	}
+
+	&__body-3 {
+		&--wide {
+			#{$b}--expanded & { display: grid; }
+		}
+	}
+
+	&__title-4, &__caption-4 {
+		&:hover, &:focus { color: teal; }
+	}
+
+	&__body-4 {
+		&--wide {
+			#{$b}--expanded & { display: grid; }
+		}
+	}
+
+	&__title-5, &__caption-5 {
+		&:hover, &:focus { color: teal; }
+	}
+
+	&__body-5 {
+		&--wide {
+			#{$b}--expanded & { display: grid; }
+		}
+	}
+
+	&__title-6, &__caption-6 {
+		&:hover, &:focus { color: teal; }
+	}
+
+	&__body-6 {
+		&--wide {
+			#{$b}--expanded & { display: grid; }
+		}
+	}
+
+	&__title-7, &__caption-7 {
+		&:hover, &:focus { color: teal; }
+	}
+
+	&__body-7 {
+		&--wide {
+			#{$b}--expanded & { display: grid; }
+		}
+	}
+
+	&__title-8, &__caption-8 {
+		&:hover, &:focus { color: teal; }
+	}
+
+	&__body-8 {
+		&--wide {
+			#{$b}--expanded & { display: grid; }
+		}
+	}
+
+	&__title-9, &__caption-9 {
+		&:hover, &:focus { color: teal; }
+	}
+
+	&__body-9 {
+		&--wide {
+			#{$b}--expanded & { display: grid; }
+		}
+	}
+
+	&__title-10, &__caption-10 {
+		&:hover, &:focus { color: teal; }
+	}
+
+	&__body-10 {
+		&--wide {
+			#{$b}--expanded & { display: grid; }
+		}
+	}
+
+	&__title-11, &__caption-11 {
+		&:hover, &:focus { color: teal; }
+	}
+
+	&__body-11 {
+		&--wide {
+			#{$b}--expanded & { display: grid; }
+		}
+	}
+
+	&__body-12--compact { padding: 4px; }
+
+	&__title-12, &__caption-12 {
+		&:hover, &:focus { color: teal; }
+	}
+
+	&__body-12 {
+		&--wide {
+			#{$b}--expanded & { display: grid; }
+		}
+	}
+
+	&__title-13, &__caption-13 {
+		&:hover, &:focus { color: teal; }
+	}
+
+	&__body-13 {
+		&--wide {
+			#{$b}--expanded & { display: grid; }
+		}
+	}
+
+	&__title-14, &__caption-14 {
+		&:hover, &:focus { color: teal; }
+	}
+
+	&__body-14 {
+		&--wide {
+			#{$b}--expanded & { display: grid; }
+		}
+	}
+
+	&__title-15, &__caption-15 {
+		&:hover, &:focus { color: teal; }
+	}
+
+	&__body-15 {
+		&--wide {
+			#{$b}--expanded & { display: grid; }
+		}
+	}
+
+	&__title-16, &__caption-16 {
+		&:hover, &:focus { color: teal; }
+	}
+
+	&__body-16 {
+		&--wide {
+			#{$b}--expanded & { display: grid; }
+		}
+	}
+
+	&__title-17, &__caption-17 {
+		&:hover, &:focus { color: teal; }
+	}
+
+	&__body-17 {
+		&--wide {
+			#{$b}--expanded & { display: grid; }
+		}
+	}
+
+	&__title-18, &__caption-18 {
+		&:hover, &:focus { color: teal; }
+	}
+
+	&__body-18 {
+		&--wide {
+			#{$b}--expanded & { display: grid; }
+		}
+	}
+
+	&__title-19, &__caption-19 {
+		&:hover, &:focus { color: teal; }
+	}
+
+	&__body-19 {
+		&--wide {
+			#{$b}--expanded & { display: grid; }
+		}
+	}
+
+	&__title-20, &__caption-20 {
+		&:hover, &:focus { color: teal; }
+	}
+
+	&__body-20 {
+		&--wide {
+			#{$b}--expanded & { display: grid; }
+		}
+	}
+
+	&__title-21, &__caption-21 {
+		&:hover, &:focus { color: teal; }
+	}
+
+	&__body-21 {
+		&--wide {
+			#{$b}--expanded & { display: grid; }
+		}
+	}
+
+	&__title-22, &__caption-22 {
+		&:hover, &:focus { color: teal; }
+	}
+
+	&__body-22 {
+		&--wide {
+			#{$b}--expanded & { display: grid; }
+		}
+	}
+
+	&__title-23, &__caption-23 {
+		&:hover, &:focus { color: teal; }
+	}
+
+	&__body-23 {
+		&--wide {
+			#{$b}--expanded & { display: grid; }
+		}
+	}
+
+	&__title-24, &__caption-24 {
+		&:hover, &:focus { color: teal; }
+	}
+
+	&__body-24 {
+		&--density_compact { gap: 4px; }
+		&--density_roomy { gap: 12px; }
+
+		&--wide {
+			#{$b}--expanded & { display: grid; }
+		}
+	}
+
+	&__title-25, &__caption-25 {
+		&:hover, &:focus { color: teal; }
+	}
+
+	&__body-25 {
+		&--wide {
+			#{$b}--expanded & { display: grid; }
+		}
+	}
+
+	&__title-26, &__caption-26 {
+		&:hover, &:focus { color: teal; }
+	}
+
+	&__body-26 {
+		&--wide {
+			#{$b}--expanded & { display: grid; }
+		}
+	}
+
+	&__title-27, &__caption-27 {
+		&:hover, &:focus { color: teal; }
+	}
+
+	&__body-27 {
+		&--wide {
+			#{$b}--expanded & { display: grid; }
+		}
+	}
+
+	&__title-28, &__caption-28 {
+		&:hover, &:focus { color: teal; }
+	}
+
+	&__body-28 {
+		&--wide {
+			#{$b}--expanded & { display: grid; }
+		}
+	}
+
+	&__title-29, &__caption-29 {
+		&:hover, &:focus { color: teal; }
+	}
+
+	&__body-29 {
+		&--wide {
+			#{$b}--expanded & { display: grid; }
+		}
+	}
+
+	&__title-30, &__caption-30 {
+		&:hover, &:focus { color: teal; }
+	}
+
+	&__body-30 {
+		&--wide {
+			#{$b}--expanded & { display: grid; }
+		}
+	}
+
+	&__title-31, &__caption-31 {
+		&:hover, &:focus { color: teal; }
+	}
+
+	&__body-31 {
+		&--wide {
+			#{$b}--expanded & { display: grid; }
+		}
+	}
+
+	&__title-32, &__caption-32 {
+		&:hover, &:focus { color: teal; }
+	}
+
+	&__body-32 {
+		&--wide {
+			#{$b}--expanded & { display: grid; }
+		}
+	}
+
+	&__title-33, &__caption-33 {
+		&:hover, &:focus { color: teal; }
+	}
+
+	&__body-33 {
+		&--wide {
+			#{$b}--expanded & { display: grid; }
+		}
+	}
+
+	&__title-34, &__caption-34 {
+		&:hover, &:focus { color: teal; }
+	}
+
+	&__body-34 {
+		&--wide {
+			#{$b}--expanded & { display: grid; }
+		}
+	}
+
+	&__title-35, &__caption-35 {
+		&:hover, &:focus { color: teal; }
+	}
+
+	&__body-35 {
+		&--wide {
+			#{$b}--expanded & { display: grid; }
+		}
+	}
+
+	&__caption-35::first-letter { font-weight: bold; }
+
+	&__title-36, &__caption-36 {
+		&:hover, &:focus { color: teal; }
+	}
+
+	&__body-36 {
+		&--wide {
+			#{$b}--expanded & { display: grid; }
+		}
+	}
+
+	&__title-37, &__caption-37 {
+		&:hover, &:focus { color: teal; }
+	}
+
+	&__body-37 {
+		&--wide {
+			#{$b}--expanded & { display: grid; }
+		}
+	}
+
+	&__title-38, &__caption-38 {
+		&:hover, &:focus { color: teal; }
+	}
+
+	&__body-38 {
+		&--wide {
+			#{$b}--expanded & { display: grid; }
+		}
+	}
+
+	&__title-39, &__caption-39 {
+		&:hover, &:focus { color: teal; }
+	}
+
+	&__body-39 {
+		&--wide {
+			#{$b}--expanded & { display: grid; }
+		}
+	}
+
+	&__title-40, &__caption-40 {
+		&:hover, &:focus { color: teal; }
+	}
+
+	&__body-40 {
+		&--wide {
+			#{$b}--expanded & { display: grid; }
+		}
+	}
+
+	&__title-41, &__caption-41 {
+		&:hover, &:focus { color: teal; }
+	}
+
+	&__body-41 {
+		&--wide {
+			#{$b}--expanded & { display: grid; }
+		}
+	}
+
+	&__title-42, &__caption-42 {
+		&:hover, &:focus { color: teal; }
+	}
+
+	&__body-42 {
+		&--wide {
+			#{$b}--expanded & { display: grid; }
+		}
+	}
+
+	&__title-43, &__caption-43 {
+		&:hover, &:focus { color: teal; }
+	}
+
+	&__body-43 {
+		&--wide {
+			#{$b}--expanded & { display: grid; }
+		}
+	}
+
+	&__title-44, &__caption-44 {
+		&:hover, &:focus { color: teal; }
+	}
+
+	&__body-44 {
+		&--wide {
+			#{$b}--expanded & { display: grid; }
+		}
+	}
+
+	&__title-45, &__caption-45 {
+		&:hover, &:focus { color: teal; }
+	}
+
+	&__body-45 {
+		&--wide {
+			#{$b}--expanded & { display: grid; }
+		}
+	}
+
+	&__title-46, &__caption-46 {
+		&:hover, &:focus { color: teal; }
+	}
+
+	&__body-46 {
+		&--wide {
+			#{$b}--expanded & { display: grid; }
+		}
+	}
+
+	&__title-47, &__caption-47 {
+		&:hover, &:focus { color: teal; }
+	}
+
+	&__body-47 {
+		&--wide {
+			#{$b}--expanded & { display: grid; }
+		}
+	}
+
+	&__body-48--wide:focus-visible { outline: 2px solid teal; }
+
+	&__title-48, &__caption-48 {
+		&:hover, &:focus { color: teal; }
+	}
+
+	&__body-48 {
+		&--wide {
+			#{$b}--expanded & { display: grid; }
+		}
+	}
+
+	&__title-49, &__caption-49 {
+		&:hover, &:focus { color: teal; }
+	}
+
+	&__body-49 {
+		&--wide {
+			#{$b}--expanded & { display: grid; }
+		}
+	}
+
+	&__title-50, &__caption-50 {
+		&:hover, &:focus { color: teal; }
+	}
+
+	&__body-50 {
+		&--wide {
+			#{$b}--expanded & { display: grid; }
+		}
+	}
+
+	&__title-51, &__caption-51 {
+		&:hover, &:focus { color: teal; }
+	}
+
+	&__body-51 {
+		&--wide {
+			#{$b}--expanded & { display: grid; }
+		}
+	}
+
+	&__title-52, &__caption-52 {
+		&:hover, &:focus { color: teal; }
+	}
+
+	&__body-52 {
+		&--wide {
+			#{$b}--expanded & { display: grid; }
+		}
+	}
+
+	&__title-53, &__caption-53 {
+		&:hover, &:focus { color: teal; }
+	}
+
+	&__body-53 {
+		&--wide {
+			#{$b}--expanded & { display: grid; }
+		}
+	}
+
+	&__title-54, &__caption-54 {
+		&:hover, &:focus { color: teal; }
+	}
+
+	&__body-54 {
+		&--wide {
+			#{$b}--expanded & { display: grid; }
+		}
+	}
+
+	&__title-55, &__caption-55 {
+		&:hover, &:focus { color: teal; }
+	}
+
+	&__body-55 {
+		&--wide {
+			#{$b}--expanded & { display: grid; }
+		}
+	}
+
+	&__title-56, &__caption-56 {
+		&:hover, &:focus { color: teal; }
+	}
+
+	&__body-56 {
+		&--wide {
+			#{$b}--expanded & { display: grid; }
+		}
+	}
+
+	&__title-57, &__caption-57 {
+		&:hover, &:focus { color: teal; }
+	}
+
+	&__body-57 {
+		&--wide {
+			#{$b}--expanded & { display: grid; }
+		}
+	}
+
+	&__title-58, &__caption-58 {
+		&:hover, &:focus { color: teal; }
+	}
+
+	&__body-58 {
+		&--wide {
+			#{$b}--expanded & { display: grid; }
+		}
+	}
+
+	&__title-59, &__caption-59 {
+		&:hover, &:focus { color: teal; }
+	}
+
+	&__body-59 {
+		&--wide {
+			#{$b}--expanded & { display: grid; }
+		}
+	}
+
+	@media (width > 800px) {
+		&__body-59--compact { padding: 8px; }
+	}
+
+	&__title-60, &__caption-60 {
+		&:hover, &:focus { color: teal; }
+	}
+
+	&__body-60 {
+		&--wide {
+			#{$b}--expanded & { display: grid; }
+		}
+	}
+
+	&__title-61, &__caption-61 {
+		&:hover, &:focus { color: teal; }
+	}
+
+	&__body-61 {
+		&--wide {
+			#{$b}--expanded & { display: grid; }
+		}
+	}
+
+	&__title-62, &__caption-62 {
+		&:hover, &:focus { color: teal; }
+	}
+
+	&__body-62 {
+		&--wide {
+			#{$b}--expanded & { display: grid; }
+		}
+	}
+
+	&__title-63, &__caption-63 {
+		&:hover, &:focus { color: teal; }
+	}
+
+	&__body-63 {
+		&--wide {
+			#{$b}--expanded & { display: grid; }
+		}
+	}
+}
+
+.panel__legacy-item-0 { color: teal; }
+.panel__legacy-item-1 { color: teal; }
+.panel__legacy-item-2 { color: teal; }
+.panel__legacy-item-3 { color: teal; }
+.panel__legacy-item-4 { color: teal; }
+.panel__legacy-item-5 { color: teal; }
+.panel__legacy-item-6 { color: teal; }
+.panel__legacy-item-7 { color: teal; }
+.panel__legacy-item-8 { color: teal; }
+.panel__legacy-item-9 { color: teal; }
+.panel__legacy-item-10 { color: teal; }
+.panel__legacy-item-11 { color: teal; }
+.panel__legacy-item-12 { color: teal; }
+.panel__legacy-item-13 { color: teal; }
+.panel__legacy-item-14 { color: teal; }
+.panel__legacy-item-15 { color: teal; }
+.panel__legacy-item-16 { color: teal; }
+.panel__legacy-item-17 { color: teal; }
+.panel__legacy-item-18 { color: teal; }
+.panel__legacy-item-19 { color: teal; }
+.panel__legacy-item-20 { color: teal; }
+.panel__legacy-item-21 { color: teal; }
+.panel__legacy-item-22 { color: teal; }
+.panel__legacy-item-23 { color: teal; }
+.panel__legacy-item-24 { color: teal; }
+.panel__legacy-item-25 { color: teal; }
+.panel__legacy-item-26 { color: teal; }
+.panel__legacy-item-27 { color: teal; }
+.panel__legacy-item-28 { color: teal; }
+.panel__legacy-item-29 { color: teal; }
+.panel__legacy-item-30 { color: teal; }
+.panel__legacy-item-31 { color: teal; }
+.panel__legacy-item-32 { color: teal; }
+.panel__legacy-item-33 { color: teal; }
+.panel__legacy-item-34 { color: teal; }
+.panel__legacy-item-35 { color: teal; }
+.panel__legacy-item-36 { color: teal; }
+.panel__legacy-item-37 { color: teal; }
+.panel__legacy-item-38 { color: teal; }
+.panel__legacy-item-39 { color: teal; }
+.panel__legacy-item-40 { color: teal; }
+.panel__legacy-item-41 { color: teal; }
+.panel__legacy-item-42 { color: teal; }
+.panel__legacy-item-43 { color: teal; }
+.panel__legacy-item-44 { color: teal; }
+.panel__legacy-item-45 { color: teal; }
+.panel__legacy-item-46 { color: teal; }
+.panel__legacy-item-47 { color: teal; }
+.panel__legacy-item-48 { color: teal; }
+.panel__legacy-item-49 { color: teal; }
+.panel__legacy-item-50 { color: teal; }
+.panel__legacy-item-51 { color: teal; }
+.panel__legacy-item-52 { color: teal; }
+.panel__legacy-item-53 { color: teal; }
+.panel__legacy-item-54 { color: teal; }
+.panel__legacy-item-55 { color: teal; }
+.panel__legacy-item-56 { color: teal; }
+.panel__legacy-item-57 { color: teal; }
+.panel__legacy-item-58 { color: teal; }
+.panel__legacy-item-59 { color: teal; }
+.panel__legacy-item-60 { color: teal; }
+.panel__legacy-item-61 { color: teal; }
+.panel__legacy-item-62 { color: teal; }
+.panel__legacy-item-63 { color: teal; }
+.panel__footer { color: navy; }
+
+.panel--tone_muted { color: gray; }
+.panel--tone_bright { color: teal; }
+.panel__body-0--size_wide { padding: 8px; }
+.panel__body-0--size_narrow { padding: 4px; }

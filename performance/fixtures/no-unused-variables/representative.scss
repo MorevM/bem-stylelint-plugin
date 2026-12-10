@@ -1,0 +1,38 @@
+$theme-gap: 8px;
+$orphan-gap: 4px;
+
+.card {
+	$ref: #{&}__title;
+	$unused: 8px;
+	$gap: 12px;
+	$space-8: 8px;
+
+	color: navy;
+	margin: 8px;
+
+	&::before {
+		content: '$unused';
+	}
+
+	&::after {
+		content: "Default spacing: #{$gap}";
+	}
+
+	&__title, &__caption {
+		font-weight: bold;
+	}
+
+	&__title {
+		&-text { color: teal; }
+	}
+
+	&--active {
+		#{$ref} { color: blue; }
+	}
+
+	a { color: inherit; }
+}
+
+@media (width > 800px) {
+	.card__BadName { color: black; }
+}

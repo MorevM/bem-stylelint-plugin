@@ -61,6 +61,8 @@
 	"scripts": {
 		"prepare": "pnpm build && lefthook install",
 		"test": "vitest",
+		"perf": "node performance/run.mjs",
+		"perf:calibrate": "node performance/calibrate.mjs",
 		"test:package": "sh scripts/test-package.sh",
 		"typecheck": "tsc --noEmit",
 		"spellcheck": "cspell --no-progress --show-suggestions --unique",
@@ -100,6 +102,7 @@
 		"@types/node": "^26.6.10",
 		"@vitest/coverage-v8": "^5.1.2",
 		"cspell": "^10.5.2",
+		"esbuild": "0.28.2",
 		"eslint": "^10.15.0",
 		"lefthook": "^2.2.3",
 		"postcss-sass": "0.5.0",

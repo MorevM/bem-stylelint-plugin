@@ -1,0 +1,25 @@
+.card {
+	$ref: #{&}__title;
+	$unused: 8px;
+
+	color: navy;
+	margin: 8px;
+
+	&__title, &__caption {
+		font-weight: bold;
+	}
+
+	&__title {
+		&-text { color: teal; }
+	}
+
+	&--active {
+		#{$ref} { color: blue; }
+	}
+
+	a { color: inherit; }
+}
+
+@media (width > 800px) {
+	.card__BadName { color: black; }
+}
