@@ -59,26 +59,39 @@ async function runtimeBundle(root, entry, external = []) {
 	return { code: result.outputFiles[0].hash, inputs, name: entry.name };
 }
 
+async function compareRuleSources(baseRoot, headRoot) {
+	const base = ruleEntries(baseRoot);
+	const head = ruleEntries(headRoot);
+	const rules = arrayUnique([...base.keys(), ...head.keys()]);
+	const changes = await Promise.all(rules.map(async (name) => {
+		try {
+			const [before, after] = await Promise.all([
+				base.has(name) && runtimeBundle(baseRoot, base.get(name)),
+				head.has(name) && runtimeBundle(headRoot, head.get(name)),
+			]);
+			const source = before?.code === after?.code ? 'unchanged' : 'changed';
+			const inputs = deepEqual(before, after) ? [] : arrayUnique([...before?.inputs ?? [], ...after?.inputs ?? []]);
+			return [name, { source, inputs }];
+		} catch (error) {
+			return [name, { source: 'unknown', error: error.message }];
+		}
+	}));
+	return new Map(changes);
+}
+
 async function affectedRules(baseRoot, headRoot, paths) {
 	// Registration and consumer helpers can execute outside any individual rule.
 	const [basePlugin, headPlugin] = await Promise.all([baseRoot, headRoot].map((root) =>
 		runtimeBundle(root, { path: 'src/index.ts' }, [join(root, registry)])));
 	if (!deepEqual(basePlugin, headPlugin)) throw new Error('shared plugin entry changed');
-
-	const base = ruleEntries(baseRoot);
-	const head = ruleEntries(headRoot);
-	const rules = arrayUnique([...base.keys(), ...head.keys()]);
-	const changes = await Promise.all(rules.map(async (name) => {
-		const [before, after] = await Promise.all([
-			base.has(name) && runtimeBundle(baseRoot, base.get(name)),
-			head.has(name) && runtimeBundle(headRoot, head.get(name)),
-		]);
-		if (deepEqual(before, after)) return null;
-		const inputs = new Set([...before?.inputs ?? [], ...after?.inputs ?? []]);
-		const reasons = paths.filter((path) => inputs.has(path));
-		return [name, reasons.length ? reasons : paths];
-	}));
-	return new Map(changes.filter(Boolean));
+	const affected = new Map();
+	for (const [name, { inputs, error }] of await compareRuleSources(baseRoot, headRoot)) {
+		if (error) throw new Error(error);
+		if (!inputs.length) continue;
+		const reasons = paths.filter((path) => inputs.includes(path));
+		affected.set(name, reasons.length ? reasons : paths);
+	}
+	return affected;
 }
 
 export async function selectChanged({ baseRoot, headRoot, paths, before, workloads }) {
@@ -132,3 +145,14 @@ export async function selectChanged({ baseRoot, headRoot, paths, before, workloa
 	}
 	return reasons;
 }
+
+export function selectPullRequest(workloads, ruleSources) {
+	const selection = new Map();
+	for (const { id, rule } of workloads) {
+		if (rule === 'project') selection.set(id, ['project comparison for every pull request']);
+		else if (ruleSources?.[rule] === 'changed') selection.set(id, ['rule runtime code changed']);
+	}
+	return selection;
+}
+
+export { compareRuleSources };

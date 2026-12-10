@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { cpSync, mkdirSync, mkdtempSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
-import { selectChanged } from './select.mjs';
+import { compareRuleSources, selectChanged, selectPullRequest } from './select.mjs';
 
 function write(root, file, text) {
 	mkdirSync(dirname(join(root, file)), { recursive: true });
@@ -47,6 +47,15 @@ describe('Benchmark selection', () => {
 
 	afterEach(() => rmSync(directory, { recursive: true, force: true }));
 
+	it('Always measures the project in PRs and limits individual scenarios to changed runtime code', () => {
+		const rows = [...workloads, { id: 'menu/fix', rule: 'menu' }, { id: 'project/cli', rule: 'project' }];
+		const sources = { card: 'unchanged', menu: 'unchanged' };
+
+		expect([...selectPullRequest(rows, sources).keys()]).toStrictEqual(['project/warm', 'project/cli']);
+		expect([...selectPullRequest(rows, { ...sources, menu: 'changed' }).keys()])
+			.toStrictEqual(['menu/lint', 'project/warm', 'menu/fix', 'project/cli']);
+	});
+
 	it('Selects the consumer of a moved named re-export and its project', async () => {
 		renameSync(join(headRoot, helpers, 'card.ts'), join(headRoot, helpers, 'renamed.ts'));
 		write(headRoot, `${helpers}/index.ts`, "export * from './renamed';\nexport * from './menu';");
@@ -60,9 +69,26 @@ describe('Benchmark selection', () => {
 
 		await expect(select(`${helpers}/menu.ts`, 'README.md', 'src/menu.test.ts')).resolves.toStrictEqual([]);
 
+		const typeOnly = await compareRuleSources(baseRoot, headRoot);
+
+		expect(typeOnly.get('menu').source).toBe('unchanged');
+
 		write(headRoot, `${helpers}/menu.ts`, "export const menu = () => 'open-menu';");
 
 		await expect(select(`${helpers}/menu.ts`)).resolves.toStrictEqual(['menu/lint']);
+
+		const changes = await compareRuleSources(baseRoot, headRoot);
+
+		expect(changes.get('menu').source).toBe('changed');
+		expect(changes.get('card').source).toBe('unchanged');
 		await expect(select('benchmarks/fixtures/card/example.css')).resolves.toStrictEqual(['card/lint']);
+	});
+
+	it('Marks only an unresolved rule as unknown', async () => {
+		write(headRoot, `${helpers}/menu.ts`, 'export const menu = (path) => import(path);');
+		const changes = await compareRuleSources(baseRoot, headRoot);
+
+		expect(changes.get('menu').source).toBe('unknown');
+		expect(changes.get('card').source).toBe('unchanged');
 	});
 });

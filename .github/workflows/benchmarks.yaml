@@ -3,6 +3,7 @@ name: Performance diagnostics
 on:
   pull_request:
     branches: [master]
+    types: [opened, synchronize, reopened]
   workflow_dispatch:
     inputs:
       base:
@@ -12,10 +13,6 @@ on:
 
 permissions:
   contents: read
-
-concurrency:
-  group: benchmarks-${{ github.ref }}
-  cancel-in-progress: true
 
 jobs:
   compare:
@@ -50,15 +47,15 @@ jobs:
       - name: Compare on this runner
         env:
           BASE: ${{ steps.base.outputs.sha }}
+          SCOPE: ${{ github.event_name == 'pull_request' && '--pr' || '--all' }}
           BENCHMARK_BASE_PACKAGE: ${{ steps.base-build.outputs.cache-hit == 'true' && format('{0}/plugin.tgz', runner.temp) || '' }}
-          MODE: ${{ github.event_name == 'pull_request' && '--changed' || '--all' }}
-        run: pnpm bench "$MODE" --base "$BASE"
+        run: pnpm bench "$SCOPE" --base "$BASE"
 
       - name: Upload measurements
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: performance-diagnostics
+          name: performance-diagnostics-${{ github.run_attempt }}
           path: .tmp/benchmarks/report.json
           include-hidden-files: true
           if-no-files-found: error

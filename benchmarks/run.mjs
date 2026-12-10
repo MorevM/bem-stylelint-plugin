@@ -7,18 +7,19 @@ import { parseArgs } from 'node:util';
 import { measure, prepareRevision } from './lib/measure.mjs';
 import { saveReport } from './lib/report.mjs';
 import { buildRevisions, changedPaths, extractBase, fingerprint, git } from './lib/repository.mjs';
-import { selectChanged } from './lib/select.mjs';
+import { compareRuleSources, selectChanged, selectPullRequest } from './lib/select.mjs';
 import { hasSameInputs, loadWorkloads, readJson } from './lib/workloads.mjs';
 
 const { values } = parseArgs({
 	options: {
 		rule: { type: 'string' }, project: { type: 'boolean' }, all: { type: 'boolean' },
-		changed: { type: 'boolean' }, list: { type: 'boolean' }, base: { type: 'string', default: 'origin/master' },
+		pr: { type: 'boolean' }, changed: { type: 'boolean' }, list: { type: 'boolean' },
+		base: { type: 'string', default: 'origin/master' },
 		output: { type: 'string', default: '.tmp/benchmarks/report.json' },
 	},
 });
-assert.ok([values.rule, values.project, values.all, values.changed].filter(Boolean).length <= 1,
-	'Choose one of --rule, --project, --all or --changed');
+assert.ok([values.rule, values.project, values.all, values.changed, values.pr].filter(Boolean).length <= 1,
+	'Choose one of --rule, --project, --all, --changed or --pr');
 const root = process.cwd();
 const fixtures = join(root, 'benchmarks');
 const protocol = readJson(join(fixtures, 'protocol.json'));
@@ -33,6 +34,18 @@ const report = {
 	},
 	selection: {}, results: [],
 };
+async function recordRuleSources(baseRoot, headRoot) {
+	try {
+		const sources = await compareRuleSources(baseRoot, headRoot);
+		report.ruleSources = Object.fromEntries([...sources].map(([name, { source }]) => [name, source]));
+		for (const [name, { error }] of sources) {
+			if (error) console.warn(`Could not compare source for ${name}: ${error}`);
+		}
+	} catch (error) {
+		report.ruleSourceError = error.message;
+		console.warn(`Could not compare rule sources: ${error.message}`);
+	}
+}
 const temporary = mkdtempSync(join(tmpdir(), 'bem-bench-'));
 try {
 	const base = git('merge-base', '--', values.base, candidate).trim();
@@ -47,15 +60,22 @@ try {
 			`Unknown rule: ${values.rule}`);
 	}
 	let selection;
-	if (values.all || values.project || requested) {
+	if (values.pr) {
+		await recordRuleSources(baseRoot, root);
+		selection = selectPullRequest(workloads, report.ruleSources);
+	} else if (values.all || values.project || requested) {
 		const rows = workloads.filter(({ rule }) => values.all || rule === (values.project ? 'project' : requested));
 		selection = new Map(rows.map(({ id }) => [id, ['explicit selection']]));
 	} else {
 		selection = await selectChanged({ baseRoot, headRoot: root, before, workloads, paths: changes });
 	}
 	report.selection = Object.fromEntries(selection);
-	for (const [id, reasons] of selection) process.stdout.write(`${id} — ${reasons.join('; ')}\n`);
-	if (!selection.size) process.stdout.write('No affected runtime workloads.\n');
+	if (values.list) {
+		for (const [id, reasons] of selection) process.stdout.write(`${id} — ${reasons.join('; ')}\n`);
+		if (!selection.size) process.stdout.write('No affected runtime workloads.\n');
+	} else if (selection.size) {
+		process.stdout.write(`Measuring ${selection.size} workloads…\n`);
+	}
 	if (selection.size && !values.list) {
 		assert.equal(report.environment.stylelint, protocol.stylelint, 'Install the locked Stylelint version');
 		const headRoot = buildRevisions(baseRoot, temporary, process.env.BENCHMARK_BASE_PACKAGE);
@@ -70,6 +90,7 @@ try {
 			if (mode !== 'lint' || !revisions.candidate.fixable.includes(`@morev/bem/${rule}`)) continue;
 			assert.ok(fixIds.has(id.replace(/\/lint$/u, '/fix')), `Missing autofix fixture for ${id}`);
 		}
+		if (!values.pr) await recordRuleSources(baseRoot, headRoot);
 		const previousRows = new Map(before.map((row) => [row.id, row]));
 		const changedFiles = new Set(changes);
 		for (const row of workloads) {
@@ -93,7 +114,7 @@ try {
 	process.exitCode = 1;
 } finally {
 	rmSync(temporary, { recursive: true, force: true });
-	if (!values.list) saveReport(resolve(values.output), report);
+	if (!values.list) saveReport(resolve(values.output), report, process.env.GITHUB_STEP_SUMMARY);
 	else if (report.error) console.error(report.error);
 }
 if (report.results.some(({ status }) => status === 'failed')) process.exitCode = 1;
