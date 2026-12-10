@@ -132,11 +132,13 @@ const analyzeSelectorList = (
 
 	const blockScopes = new Map<string, Set<string>>();
 	scopes.set(node, blockScopes);
-	for (const branch of resolveSelectorNodes({ node }, ['source', 'lexicalParent'])) {
+	const branchesWithSource = resolveSelectorNodes({ node }, ['source']);
+	for (const [index, branch] of branchesWithSource.entries()) {
 		const selector = selectorNodesToString(branch.resolved);
 		const path = resolveBranchTarget(branch, selector, separators);
-		const enclosingBlocks = branch.lexicalParent
-			&& getEnclosingBlocks(scopes, node, selectorNodesToString(branch.lexicalParent));
+		const { lexicalParent } = resolveSelectorNodes({ node }, ['lexicalParent'])[index];
+		const enclosingBlocks = lexicalParent
+			&& getEnclosingBlocks(scopes, node, selectorNodesToString(lexicalParent));
 
 		// Keep the original block in scope even when a nested rule styles a foreign target.
 		const blocks = blockScopes.get(selector) ?? new Set<string>();

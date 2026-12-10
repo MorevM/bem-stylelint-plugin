@@ -44,11 +44,6 @@ export default createRule({
 	const messages = mergeMessages(ruleMessages, secondary.messages);
 	const separators = extractSeparators(secondary.separators);
 
-	const {
-		disallowedProperties,
-		propertyToPresetMap,
-	} = createPropertiesRegistry(secondary);
-
 	const ignoredPatterns = secondary.ignoreBlocks
 		.map((value) => toRegExp(value, { allowWildcard: true }));
 
@@ -87,6 +82,7 @@ export default createRule({
 					const context = bemEntity.modifierName ? 'modifier' : 'block';
 
 					for (const { declaration, atRulePath } of declarations) {
+						const { disallowedProperties, propertyToPresetMap } = createPropertiesRegistry(secondary);
 						const propertyKey = getPropertyKey(declaration.prop);
 						if (!disallowedProperties[context].has(propertyKey)) continue;
 						if (atRulePath.some((atRule) => atRule.name === 'page' || isSassDefinition(atRule))) continue;
