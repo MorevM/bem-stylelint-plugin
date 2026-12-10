@@ -35,15 +35,19 @@ export function extractBase(temporary, revision) {
 	return directory;
 }
 
-export function buildRevisions(baseRoot, directory, basePackage) {
-	const headRoot = join(directory, 'candidate');
+export function copyWorkingTree(target) {
 	const files = git('ls-files', '--cached', '--others', '--exclude-standard', '-z').split('\0').filter(Boolean);
 	for (const file of files) {
 		if (!existsSync(file)) continue;
-		const destination = join(headRoot, file);
+		const destination = join(target, file);
 		mkdirSync(dirname(destination), { recursive: true });
 		cpSync(file, destination, { verbatimSymlinks: true });
 	}
+}
+
+export function buildRevisions(baseRoot, directory, basePackage) {
+	const headRoot = join(directory, 'candidate');
+	copyWorkingTree(headRoot);
 	const installed = join(process.cwd(), 'node_modules');
 	symlinkSync(installed, join(headRoot, 'node_modules'), 'dir');
 	const hasSameLock = ['pnpm-lock.yaml', 'pnpm-workspace.yaml'].every((name) =>
