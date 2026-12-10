@@ -1,44 +1,49 @@
 import { appendFileSync, mkdirSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
+import { styleText } from 'node:util';
+import { padEnd, padStart } from '@morev/utils';
+import { confirmChanges, pairedStatistics } from './comparison.mjs';
+import { codeLabel, markdownReport, reportTables, timingHeaders } from './report-tables.mjs';
 
-function statistics(values) {
-	if (!values.length) return null;
-	const sorted = values.toSorted((a, b) => a - b);
-	const middle = Math.floor(sorted.length / 2);
-	const median = (sorted[middle] + sorted[Math.floor((sorted.length - 1) / 2)]) / 2;
-	return { median, min: sorted[0], max: sorted.at(-1) };
-}
-
-const number = (value) => value?.toFixed(2) ?? '—';
-const range = (stats) => (stats ? `${number(stats.min)}–${number(stats.max)}` : '—');
-
-export function saveReport(file, report) {
-	const lines = [
-		'| Workload | Base ms | Candidate ms | Delta ms | Delta % | Min–max ms (base / candidate) | Status |',
-		'| --- | ---: | ---: | ---: | ---: | --- | --- |',
-	];
+export function saveReport(file, report, summaryFile) {
+	confirmChanges(report.results, report.protocol);
 	for (const row of report.results) {
-		const base = statistics(row.samples.base);
-		const candidate = statistics(row.samples.candidate);
-		const delta = row.status === 'compared' ? candidate.median - base.median : null;
-		const percent = delta === null ? null : delta / base.median * 100;
-		row.statistics = { base, candidate, delta, percent };
-		const cells = [
-			row.id, number(base?.median), number(candidate?.median), number(delta), number(percent),
-			`${range(base)} / ${range(candidate)}`, row.status,
-		];
-		lines.push(`| ${cells.join(' | ')} |`);
+		row.statistics = pairedStatistics(row.confirmation?.samples ?? row.samples, row.status, report.protocol);
 		if (row.reason) console.error(`${row.id} (${row.status}): ${row.reason}`);
 	}
 	if (report.error) console.error(report.error);
 	mkdirSync(dirname(file), { recursive: true });
 	writeFileSync(file, `${JSON.stringify(report, null, 2)}\n`);
 	const workingTree = report.dirty.length ? ' + local changes' : '';
-	const summary = [
-		`Base \`${report.base}\`, candidate \`${report.candidate}\`${workingTree}.`,
-		report.error && 'Benchmark failed. See the report for the error.',
-		report.results.length ? lines.join('\n') : 'No workloads measured.',
-	].filter(Boolean).join('\n\n');
-	process.stdout.write(`${summary}\nReport: ${file}\n`);
-	if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, `${summary}\n`);
+	const revisions = `${report.base.slice(0, 8)} → ${report.candidate.slice(0, 8)}${workingTree}`;
+	const output = [styleText('bold', 'Benchmark medians'), revisions];
+	for (const { title, headers, rows } of reportTables(report)) {
+		const isGrouped = title === 'Rules';
+		const start = isGrouped ? 1 : 0;
+		const columns = [...headers.slice(start), ...timingHeaders];
+		const widths = columns.map((name, index) => Math.max(name.length, ...rows.map((row) => row[index + start].length)));
+		const align = (cells) => cells.map((cell, index) => {
+			const pad = index + start < headers.length ? padEnd : padStart;
+			const aligned = pad(cell, widths[index], ' ');
+			if (index !== columns.length - 1) return aligned;
+			if (cell === 'Failed') return styleText('red', aligned);
+			if (cell.endsWith('faster')) return styleText('green', aligned);
+			if (cell.endsWith('slower')) return styleText('red', aligned);
+			return aligned;
+		}).join('  ');
+		output.push('', styleText('bold', title), align(columns), widths.map((width) => '─'.repeat(width)).join('  '));
+		for (const [index, row] of rows.entries()) {
+			if (isGrouped && row[0]) {
+				if (index) output.push('');
+				const badge = codeLabel(report, row[0]);
+				const marker = styleText(badge === 'code changed' ? 'cyan' : 'dim', badge);
+				output.push(`${styleText('bold', row[0])} · ${marker}`);
+			}
+			output.push(align(row.slice(start)));
+		}
+	}
+	if (!report.results.length) output.push('', 'No workloads measured.');
+	output.push('', `Report: ${file}`);
+	process.stdout.write(`${output.join('\n')}\n`);
+	if (summaryFile) appendFileSync(summaryFile, `## Benchmark medians\n\n${revisions}\n\n${markdownReport(report)}\n`);
 }
