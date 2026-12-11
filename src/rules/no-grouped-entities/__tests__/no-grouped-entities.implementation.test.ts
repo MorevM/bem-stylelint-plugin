@@ -4,6 +4,247 @@ const { ruleName, messages } = rule;
 const testRule = createTestRule({ ruleName, customSyntax: 'postcss-scss' });
 const testCssRule = createTestRule({ ruleName });
 
+testRule({
+	description: 'Allows an exact local group in SCSS',
+	config: [true, { allowGroups: [['&:hover', ['&--current', '&--active']]] }],
+	accept: [{
+		code: `
+			.nav-link {
+				&:hover, &--current { color: #3249ad; }
+				&:hover { text-decoration: underline; }
+			}
+		`,
+	}],
+});
+
+testRule({
+	description: 'Allows a hover state and modifier of the same BEM element to share a rule',
+	config: [true, { allowGroups: [['&:hover', '&--active']] }],
+	accept: [{
+		code: `
+			.menu {
+				&__link {
+					&:hover, &--active { color: #3249ad; }
+					&:hover { text-decoration: underline; }
+				}
+			}
+		`,
+	}],
+});
+
+testCssRule({
+	description: 'Matches a block-relative group of elements in flat CSS',
+	config: [true, { strict: true, allowGroups: [['&__foo', '&__bar']] }],
+	accept: [{ code: '.component__bar, .component__foo {}' }],
+	reject: [{
+		description: 'Keeps different blocks subject to the rule',
+		code: '.component__foo, .other__bar {}',
+		warnings: [
+			{
+				message: messages.grouped('.other__bar', '.component__foo'),
+				line: 1,
+				column: 18,
+				endColumn: 29,
+			},
+		],
+	}],
+});
+
+testRule({
+	description: 'Allows explicitly grouped elements with a separate declaration in SCSS',
+	config: [true, { allowGroups: [['&__foo', '&__bar']] }],
+	accept: [{
+		code: `
+			.component {
+				&__foo, &__bar { color: teal; }
+				&__foo { font-weight: bold; }
+			}
+		`,
+	}],
+});
+
+testCssRule({
+	description: 'Matches the complete unordered set of local branches in flat CSS',
+	config: [true, { allowGroups: [['&:hover', ['&--current', '&--active']]] }],
+	accept: [
+		{
+			code: `
+				.nav-link--active, .nav-link:hover { color: #3249ad; }
+				.nav-link:hover { text-decoration: underline; }
+			`,
+		},
+	],
+	reject: [
+		{
+			description: 'An extra branch falls outside equals',
+			code: `
+				.nav-link:hover, .nav-link--current, .nav-link--active {}
+				.nav-link:hover {}
+			`,
+			warnings: [
+				{
+					message: messages.redeclared('.nav-link:hover', 2),
+					line: 1,
+					column: 1,
+					endColumn: 16,
+				},
+			],
+		},
+		{
+			description: 'An unresolved extra branch falls outside equals',
+			code: `
+				.nav-link:hover, .nav-link--current, :is(.external) {}
+				.nav-link:hover {}
+			`,
+			warnings: [
+				{
+					message: messages.redeclared('.nav-link:hover', 2),
+					line: 1,
+					column: 1,
+					endColumn: 16,
+				},
+			],
+		},
+		{
+			description: 'A state-only template does not name these elements',
+			code: `
+				.menu__link:hover, .menu__item--current {}
+				.menu__link:hover {}
+			`,
+			warnings: [
+				{
+					message: messages.redeclared('.menu__link', 2),
+					line: 1,
+					column: 1,
+					endColumn: 12,
+				},
+			],
+		},
+	],
+});
+
+testRule({
+	description: 'Allows local groups in strict mode',
+	config: [true, { strict: true, allowGroups: [['&:hover', ['&--current', '&--active']]] }],
+	accept: [{
+		code: `
+			.nav-link {
+				&:hover, &--current { color: #3249ad; }
+				&:hover { text-decoration: underline; }
+			}
+		`,
+	}],
+});
+
+testCssRule({
+	description: 'Matches local conditions regardless of their order within the same subject',
+	config: [true, { allowGroups: [['&:hover[aria-current]', '&--current']] }],
+	accept: [
+		{
+			code: `
+				.nav-link[aria-current]:hover, .nav-link--current {}
+				.nav-link[aria-current]:hover {}
+			`,
+		},
+	],
+});
+
+testCssRule({
+	description: 'Distinguishes type qualifiers from class names',
+	config: [true, { allowGroups: [['&:hover', '&--current.area']] }],
+	accept: [{
+		code: `
+			.menu:hover, .menu--current.area {}
+			.menu:hover {}
+		`,
+	}],
+	reject: [{
+		code: `
+			.menu:hover, a.menu--current.are {}
+			.menu:hover {}
+		`,
+		warnings: [
+			{
+				message: messages.redeclared('.menu:hover', 2),
+				line: 1,
+				column: 1,
+				endColumn: 12,
+			},
+		],
+	}],
+});
+
+testCssRule({
+	description: 'Bounds the number of distinct branches matched by includes',
+	config: [true, { allowGroups: [{ includes: ['&:hover', ['&--current', '&--active']], maxSize: 3 }] }],
+	accept: [
+		{
+			code: `
+				.menu__link:hover, .menu__link--active, .menu__link--disabled, .menu__link:hover {}
+				.menu__link:hover {}
+			`,
+		},
+	],
+	reject: [
+		{
+			code: `
+				.menu__link:hover, .menu__link--current, .menu__link--active, .menu__link--disabled {}
+				.menu__link:hover {}
+			`,
+			warnings: [
+				{
+					message: messages.redeclared('.menu__link:hover', 2),
+					line: 1,
+					column: 1,
+					endColumn: 18,
+				},
+			],
+		},
+		{
+			description: 'Keeps a state-only exception on its local BEM base',
+			code: `
+				.menu:hover, .menu--current, .menu__item {}
+				.menu:hover {}
+			`,
+			warnings: [
+				{
+					message: messages.redeclared('.menu', 2),
+					line: 1,
+					column: 1,
+					endColumn: 6,
+				},
+			],
+		},
+	],
+});
+
+testCssRule({
+	description: 'Reserves a distinct branch for each requirement when alternatives overlap',
+	config: [true, { allowGroups: [{ equals: [['&:hover', '&--current'], '&:hover'] }] }],
+	accept: [{
+		code: `
+			.nav-link:hover, .nav-link--current {}
+			.nav-link:hover {}
+		`,
+	}],
+	reject: [
+		{
+			code: `
+				.nav-link:hover, .nav-link--active {}
+				.nav-link:hover {}
+			`,
+			warnings: [
+				{
+					message: messages.redeclared('.nav-link:hover', 2),
+					line: 1,
+					column: 1,
+					endColumn: 16,
+				},
+			],
+		},
+	],
+});
+
 const swiperSideEffects = `
 	.configurator-media {
 		&__swiper-root {

@@ -47,6 +47,30 @@ testRuleConfig({
 });
 
 testRuleConfig({
+	description: 'Secondary option > allowGroups',
+	accept: [
+		{
+			config: [true, {
+				allowGroups: [
+					['&:hover', ['&--current', '&--active']],
+					['&__label', '&__value'],
+					{ equals: ['&:focus-visible', '&--active'] },
+					{ includes: ['&:hover', ['&--current', '&--active']], maxSize: 3 },
+				],
+			}],
+		},
+	],
+	reject: [
+		{ config: [true, { allowGroups: [['&:hover', []]] }] },
+		{ config: [true, { allowGroups: [['&:hover, &--active']] }] },
+		{ config: [true, { allowGroups: [['& > .child']] }] },
+		{ config: [true, { allowGroups: [['.nav-link:hover']] }] },
+		{ config: [true, { allowGroups: [{ includes: ['&:hover', '&--current'], maxSize: 1 }] }] },
+		{ config: [true, { allowGroups: [{ equals: ['&:hover'], includes: ['&--current'] }] }] },
+	],
+});
+
+testRuleConfig({
 	description: 'Secondary option > messages',
 	accept: [
 		{
