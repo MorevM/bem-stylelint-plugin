@@ -1,5 +1,50 @@
+import { isUndefined } from '@morev/utils';
 import * as v from 'valibot';
-import { vFunction, vSeparatorsSchema } from '#modules/rule-utils';
+import { vFunction, vReadonly, vSeparatorsSchema } from '#modules/rule-utils';
+import { normalizeAllowedBranch } from './utils/normalize-allowed-branch/normalize-allowed-branch';
+
+const vRelativeBranch = v.pipe(
+	v.string(),
+	v.trim(),
+	v.rawTransform(({ dataset, addIssue, NEVER }) => {
+		const branch = normalizeAllowedBranch(dataset.value);
+		if (!isUndefined(branch)) return branch;
+		addIssue({ message: 'Use one local selector branch with & as its BEM base' });
+		return NEVER;
+	}),
+);
+const vBranchAlternatives = v.pipe(vReadonly(v.array(vRelativeBranch)), v.minLength(1));
+const vRequiredBranches = v.pipe(vReadonly(v.array(v.union([vRelativeBranch, vBranchAlternatives]))), v.minLength(1));
+const vBranchCount = v.pipe(v.number(), v.integer(), v.minValue(1));
+const vAllowGroups = vReadonly(v.array(v.union([
+	v.pipe(vRequiredBranches, v.transform((equals) => ({ equals }))),
+	v.strictObject({
+		/**
+		 * Required branches that make up the complete selector list.
+		 */
+		equals: vRequiredBranches,
+	}),
+	v.pipe(
+		v.strictObject({
+			/**
+			 * Required branches. Other local branches may also appear in the group.
+			 */
+			includes: vRequiredBranches,
+
+			/**
+			 * Maximum total number of distinct branches in the group.
+			 */
+			maxSize: v.optional(vBranchCount),
+		}),
+		v.check(({ includes, maxSize }) => isUndefined(maxSize) || maxSize >= includes.length,
+			'maxSize must accommodate every required branch'),
+	),
+])));
+
+/**
+ * Allowed local selector sets with shorthand and branch conditions normalized.
+ */
+export type AllowedGroups = v.InferOutput<typeof vAllowGroups>;
 
 export const schema = {
 	primary: v.literal(true),
@@ -12,6 +57,13 @@ export const schema = {
 			 * @default false
 			 */
 			strict: v.optional(v.boolean(), false),
+
+			/**
+			 * Selector lists allowed in both modes. Use `&` for the shared BEM block or element.
+			 * Name elements explicitly, such as `&__label`, to match relative to their block.
+			 * An array is shorthand for `equals`. A nested array offers alternatives for one branch.
+			 */
+			allowGroups: v.optional(vAllowGroups, []),
 
 			/**
 			 * BEM separators used to distinguish blocks, elements, modifiers, and modifier values.
