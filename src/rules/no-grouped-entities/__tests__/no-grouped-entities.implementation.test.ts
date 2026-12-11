@@ -208,10 +208,10 @@ testCssRule({
 			`,
 			warnings: [
 				{
-					message: messages.redeclared('.menu', 2),
+					message: messages.redeclared('.menu:hover', 2),
 					line: 1,
 					column: 1,
-					endColumn: 6,
+					endColumn: 12,
 				},
 			],
 		},

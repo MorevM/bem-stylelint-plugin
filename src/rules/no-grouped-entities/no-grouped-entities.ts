@@ -40,6 +40,11 @@ type SelectorListAnalysis = {
 	selectors: Map<string, SourceRange>;
 
 	/**
+	 * Local variant base of the first grouped branch for each BEM target.
+	 */
+	variantBasesByTarget?: Map<string, string>;
+
+	/**
 	 * Whether distinct BEM targets in this list are all local variants of one block or element.
 	 */
 	isLocalVariantGroup: boolean;
@@ -223,12 +228,16 @@ const analyzeSelectorList = (
 	const variantBases = new Set<string | null>();
 
 	const orderedBranches = [...branches.values()].toSorted((a, b) => a.range.index - b.range.index);
+	const variantBasesByTarget = orderedBranches.length > 1 ? new Map<string, string>() : undefined;
 	for (const { range, paths } of orderedBranches) {
 		if (!paths.every((path) => path !== null)) continue;
 
 		const [first] = paths;
 		if (!paths.every((path) => path.entity === first.entity)) continue;
-		if (!targets.has(first.entity)) targets.set(first.entity, first.range);
+		if (!targets.has(first.entity)) {
+			targets.set(first.entity, first.range);
+			if (first.variantBase) variantBasesByTarget?.set(first.entity, first.variantBase);
+		}
 
 		for (const path of paths) {
 			if (!selectors.has(path.selector)) selectors.set(path.selector, range);
@@ -245,7 +254,7 @@ const analyzeSelectorList = (
 			|| (hasAllBlockBranches && group.elementBranches.size > 0
 				&& isAllowedGroup(allowGroups, group.blockBranches, group.elementBranches))
 		));
-	return { node, targets, selectors, isLocalVariantGroup, isAllowed };
+	return { node, targets, selectors, variantBasesByTarget, isLocalVariantGroup, isAllowed };
 };
 
 export default createRule({
@@ -327,12 +336,31 @@ export default createRule({
 
 			const redeclarationRange = redeclaration[matchBy].get(key)!;
 			const redeclarationLine = redeclaration.node.positionBy({ index: redeclarationRange.index }).line;
-			const target = analysis.isLocalVariantGroup
-				? getRuleContentMeta(analysis.node).raw.slice(range.index, range.endIndex)
+			let selectorRange = analysis.isLocalVariantGroup ? range : undefined;
+			const variantBases = analysis.variantBasesByTarget;
+			const variantBase = selectorRange ? undefined : variantBases?.get(key);
+			if (variantBase && variantBases && [...variantBases].some(([entity, base]) => {
+				return entity !== key && base === variantBase;
+			})) {
+				for (const [selector, branchRange] of analysis.selectors) {
+					if (branchRange.index > range.index || branchRange.endIndex < range.endIndex) continue;
+					if (branchRange.index === range.index && branchRange.endIndex === range.endIndex) continue;
+
+					// Use the branches that contain the two entity occurrences already matched by the rule.
+					const repeatedBranch = redeclaration.selectors.get(selector);
+					if (!repeatedBranch || repeatedBranch.index > redeclarationRange.index
+						|| repeatedBranch.endIndex < redeclarationRange.endIndex) continue;
+
+					selectorRange = branchRange;
+					break;
+				}
+			}
+			const target = selectorRange
+				? getRuleContentMeta(analysis.node).raw.slice(selectorRange.index, selectorRange.endIndex)
 				: key;
 
 			report({
-				...range,
+				...(selectorRange ?? range),
 				node: analysis.node,
 				message: messages.redeclared(target, redeclarationLine),
 				messageArgs: ['redeclared', target, redeclarationLine],

@@ -92,7 +92,7 @@ export const schema = {
 				/**
 				 * Custom message for a declaration that occurs both inside and outside a selector group.
 				 *
-				 * @param   target   Authored local variant selector or canonical BEM entity.
+				 * @param   target   Authored selector branch or canonical BEM entity.
 				 * @param   line     Line of the matching external declaration.
 				 *
 				 * @returns          The error message to report.
