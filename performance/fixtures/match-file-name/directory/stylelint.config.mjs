@@ -3,7 +3,7 @@ export default {
 	overrides: [{ files: ['**/*.scss'], customSyntax: 'postcss-scss' }],
 	rules: {
 		'@morev/bem/match-file-name': [true, {
-			separators: { element: '-part-' },
+			separators: { element: '__' },
 			matchDirectory: true, caseSensitive: false,
 		}],
 	},
