@@ -9,6 +9,8 @@ Use realistic values in the same format as production inputs.
 Build serialized inputs from readable data when inline strings obscure the case.
 Write multiline CSS and SCSS fixtures as template literals. `createTestRule` applies `stripIndent` automatically.
 
+For integration tests that check how rules interact, use `createTestRule` and enable the other rules through `extraRules`.
+
 ## Documentation
 
 Write developer-facing documentation that explains the reasoning, demonstrates behavior, and helps readers predict results.
