@@ -1,0 +1,15 @@
+.card {
+	color: navy;
+}
+
+.card__title--size_wide-screen {
+	font-size: 16px;
+}
+
+.card--active {
+	color: teal;
+}
+
+.card__FooterLink {
+	color: inherit;
+}

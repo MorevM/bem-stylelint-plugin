@@ -1,0 +1,647 @@
+.card {
+	color: navy;
+}
+
+.card__caption {
+	color: teal;
+}
+
+.card__title-0 {
+	font-weight: bold;
+}
+
+.card__body-0--size_wide-screen {
+	font-size: 16px;
+}
+
+.card__body-0--size_sm {
+	font-size: 12px;
+}
+
+.card__title-1 {
+	font-weight: bold;
+}
+
+.card__body-1--size_wide-screen {
+	font-size: 16px;
+}
+
+.card__body-1--size_sm {
+	font-size: 12px;
+}
+
+.card__title-2 {
+	font-weight: bold;
+}
+
+.card__body-2--size_wide-screen {
+	font-size: 16px;
+}
+
+.card__body-2--size_sm {
+	font-size: 12px;
+}
+
+.card__title-3 {
+	font-weight: bold;
+}
+
+.card__body-3--size_wide-screen {
+	font-size: 16px;
+}
+
+.card__body-3--size_sm {
+	font-size: 12px;
+}
+
+.card__title-4 {
+	font-weight: bold;
+}
+
+.card__body-4--size_wide-screen {
+	font-size: 16px;
+}
+
+.card__body-4--size_sm {
+	font-size: 12px;
+}
+
+.card__FooterLink-4 {
+	color: teal;
+}
+
+.legacy-panel-4__FooterLink {
+	color: navy;
+}
+
+.card__title-5 {
+	font-weight: bold;
+}
+
+.card__body-5--size_wide-screen {
+	font-size: 16px;
+}
+
+.card__body-5--size_sm {
+	font-size: 12px;
+}
+
+.card__title-6 {
+	font-weight: bold;
+}
+
+.card__body-6--size_wide-screen {
+	font-size: 16px;
+}
+
+.card__body-6--size_sm {
+	font-size: 12px;
+}
+
+.card__title-7 {
+	font-weight: bold;
+}
+
+.card__body-7--size_wide-screen {
+	font-size: 16px;
+}
+
+.card__body-7--size_sm {
+	font-size: 12px;
+}
+
+.card__title-8 {
+	font-weight: bold;
+}
+
+.card__body-8--size_wide-screen {
+	font-size: 16px;
+}
+
+.card__body-8--size_sm {
+	font-size: 12px;
+}
+
+.card__title-9 {
+	font-weight: bold;
+}
+
+.card__body-9--size_wide-screen {
+	font-size: 16px;
+}
+
+.card__body-9--size_sm {
+	font-size: 12px;
+}
+
+.card__title-10 {
+	font-weight: bold;
+}
+
+.card__body-10--size_wide-screen {
+	font-size: 16px;
+}
+
+.card__body-10--size_sm {
+	font-size: 12px;
+}
+
+.card__body-10--tone {
+	color: teal;
+}
+
+.legacy-panel-10__FooterLink {
+	color: navy;
+}
+
+.card__title-11 {
+	font-weight: bold;
+}
+
+.card__body-11--size_wide-screen {
+	font-size: 16px;
+}
+
+.card__body-11--size_sm {
+	font-size: 12px;
+}
+
+.card__title-12 {
+	font-weight: bold;
+}
+
+.card__body-12--size_wide-screen {
+	font-size: 16px;
+}
+
+.card__body-12--size_sm {
+	font-size: 12px;
+}
+
+.card__title-13 {
+	font-weight: bold;
+}
+
+.card__body-13--size_wide-screen {
+	font-size: 16px;
+}
+
+.card__body-13--size_sm {
+	font-size: 12px;
+}
+
+.card__title-14 {
+	font-weight: bold;
+}
+
+.card__body-14--size_wide-screen {
+	font-size: 16px;
+}
+
+.card__body-14--size_sm {
+	font-size: 12px;
+}
+
+.card__title-15 {
+	font-weight: bold;
+}
+
+.card__body-15--size_wide-screen {
+	font-size: 16px;
+}
+
+.card__body-15--size_sm {
+	font-size: 12px;
+}
+
+.card__title-16 {
+	font-weight: bold;
+}
+
+.card__body-16--size_wide-screen {
+	font-size: 16px;
+}
+
+.card__body-16--size_sm {
+	font-size: 12px;
+}
+
+.card__body-16--size_tall {
+	color: teal;
+}
+
+.legacy-panel-16__FooterLink {
+	color: navy;
+}
+
+.card__title-17 {
+	font-weight: bold;
+}
+
+.card__body-17--size_wide-screen {
+	font-size: 16px;
+}
+
+.card__body-17--size_sm {
+	font-size: 12px;
+}
+
+.card__title-18 {
+	font-weight: bold;
+}
+
+.card__body-18--size_wide-screen {
+	font-size: 16px;
+}
+
+.card__body-18--size_sm {
+	font-size: 12px;
+}
+
+.card__title-19 {
+	font-weight: bold;
+}
+
+.card__body-19--size_wide-screen {
+	font-size: 16px;
+}
+
+.card__body-19--size_sm {
+	font-size: 12px;
+}
+
+.card__title-20 {
+	font-weight: bold;
+}
+
+.card__body-20--size_wide-screen {
+	font-size: 16px;
+}
+
+.card__body-20--size_sm {
+	font-size: 12px;
+}
+
+.card__title-21 {
+	font-weight: bold;
+}
+
+.card__body-21--size_wide-screen {
+	font-size: 16px;
+}
+
+.card__body-21--size_sm {
+	font-size: 12px;
+}
+
+.card__title-22 {
+	font-weight: bold;
+}
+
+.card__body-22--size_wide-screen {
+	font-size: 16px;
+}
+
+.card__body-22--size_sm {
+	font-size: 12px;
+}
+
+.card__FooterLink-22 {
+	color: teal;
+}
+
+.legacy-panel-22__FooterLink {
+	color: navy;
+}
+
+.card__title-23 {
+	font-weight: bold;
+}
+
+.card__body-23--size_wide-screen {
+	font-size: 16px;
+}
+
+.card__body-23--size_sm {
+	font-size: 12px;
+}
+
+.card__title-24 {
+	font-weight: bold;
+}
+
+.card__body-24--size_wide-screen {
+	font-size: 16px;
+}
+
+.card__body-24--size_sm {
+	font-size: 12px;
+}
+
+.card__title-25 {
+	font-weight: bold;
+}
+
+.card__body-25--size_wide-screen {
+	font-size: 16px;
+}
+
+.card__body-25--size_sm {
+	font-size: 12px;
+}
+
+.card__title-26 {
+	font-weight: bold;
+}
+
+.card__body-26--size_wide-screen {
+	font-size: 16px;
+}
+
+.card__body-26--size_sm {
+	font-size: 12px;
+}
+
+.card__title-27 {
+	font-weight: bold;
+}
+
+.card__body-27--size_wide-screen {
+	font-size: 16px;
+}
+
+.card__body-27--size_sm {
+	font-size: 12px;
+}
+
+.card__title-28 {
+	font-weight: bold;
+}
+
+.card__body-28--size_wide-screen {
+	font-size: 16px;
+}
+
+.card__body-28--size_sm {
+	font-size: 12px;
+}
+
+.card__body-28--tone {
+	color: teal;
+}
+
+.legacy-panel-28__FooterLink {
+	color: navy;
+}
+
+.card__title-29 {
+	font-weight: bold;
+}
+
+.card__body-29--size_wide-screen {
+	font-size: 16px;
+}
+
+.card__body-29--size_sm {
+	font-size: 12px;
+}
+
+.card__title-30 {
+	font-weight: bold;
+}
+
+.card__body-30--size_wide-screen {
+	font-size: 16px;
+}
+
+.card__body-30--size_sm {
+	font-size: 12px;
+}
+
+.card__title-31 {
+	font-weight: bold;
+}
+
+.card__body-31--size_wide-screen {
+	font-size: 16px;
+}
+
+.card__body-31--size_sm {
+	font-size: 12px;
+}
+
+.card__title-32 {
+	font-weight: bold;
+}
+
+.card__body-32--size_wide-screen {
+	font-size: 16px;
+}
+
+.card__body-32--size_sm {
+	font-size: 12px;
+}
+
+.card__title-33 {
+	font-weight: bold;
+}
+
+.card__body-33--size_wide-screen {
+	font-size: 16px;
+}
+
+.card__body-33--size_sm {
+	font-size: 12px;
+}
+
+.card__title-34 {
+	font-weight: bold;
+}
+
+.card__body-34--size_wide-screen {
+	font-size: 16px;
+}
+
+.card__body-34--size_sm {
+	font-size: 12px;
+}
+
+.card__body-34--size_tall {
+	color: teal;
+}
+
+.legacy-panel-34__FooterLink {
+	color: navy;
+}
+
+.card__title-35 {
+	font-weight: bold;
+}
+
+.card__body-35--size_wide-screen {
+	font-size: 16px;
+}
+
+.card__body-35--size_sm {
+	font-size: 12px;
+}
+
+.card__title-36 {
+	font-weight: bold;
+}
+
+.card__body-36--size_wide-screen {
+	font-size: 16px;
+}
+
+.card__body-36--size_sm {
+	font-size: 12px;
+}
+
+.card__title-37 {
+	font-weight: bold;
+}
+
+.card__body-37--size_wide-screen {
+	font-size: 16px;
+}
+
+.card__body-37--size_sm {
+	font-size: 12px;
+}
+
+.card__title-38 {
+	font-weight: bold;
+}
+
+.card__body-38--size_wide-screen {
+	font-size: 16px;
+}
+
+.card__body-38--size_sm {
+	font-size: 12px;
+}
+
+.card__title-39 {
+	font-weight: bold;
+}
+
+.card__body-39--size_wide-screen {
+	font-size: 16px;
+}
+
+.card__body-39--size_sm {
+	font-size: 12px;
+}
+
+.card__title-40 {
+	font-weight: bold;
+}
+
+.card__body-40--size_wide-screen {
+	font-size: 16px;
+}
+
+.card__body-40--size_sm {
+	font-size: 12px;
+}
+
+.card__FooterLink-40 {
+	color: teal;
+}
+
+.legacy-panel-40__FooterLink {
+	color: navy;
+}
+
+.card__title-41 {
+	font-weight: bold;
+}
+
+.card__body-41--size_wide-screen {
+	font-size: 16px;
+}
+
+.card__body-41--size_sm {
+	font-size: 12px;
+}
+
+.card__title-42 {
+	font-weight: bold;
+}
+
+.card__body-42--size_wide-screen {
+	font-size: 16px;
+}
+
+.card__body-42--size_sm {
+	font-size: 12px;
+}
+
+.card__title-43 {
+	font-weight: bold;
+}
+
+.card__body-43--size_wide-screen {
+	font-size: 16px;
+}
+
+.card__body-43--size_sm {
+	font-size: 12px;
+}
+
+.card__title-44 {
+	font-weight: bold;
+}
+
+.card__body-44--size_wide-screen {
+	font-size: 16px;
+}
+
+.card__body-44--size_sm {
+	font-size: 12px;
+}
+
+.card__title-45 {
+	font-weight: bold;
+}
+
+.card__body-45--size_wide-screen {
+	font-size: 16px;
+}
+
+.card__body-45--size_sm {
+	font-size: 12px;
+}
+
+.card__title-46 {
+	font-weight: bold;
+}
+
+.card__body-46--size_wide-screen {
+	font-size: 16px;
+}
+
+.card__body-46--size_sm {
+	font-size: 12px;
+}
+
+.card__body-46--tone {
+	color: teal;
+}
+
+.legacy-panel-46__FooterLink {
+	color: navy;
+}
+
+.card__title-47 {
+	font-weight: bold;
+}
+
+.card__body-47--size_wide-screen {
+	font-size: 16px;
+}
+
+.card__body-47--size_sm {
+	font-size: 12px;
+}
