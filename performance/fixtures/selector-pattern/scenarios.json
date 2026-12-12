@@ -8,6 +8,12 @@
 			"35:13-35:17 Expected BEM modifier value `Huge` to match one of the following [`wide-*`, `sm`].\nFull selector: `.card--size_Huge` (@morev/bem/selector-pattern)"
 		]
 	},
+	"native-css": {
+		"input": "representative.css",
+		"warnings": [
+			"13:8-13:18 Unexpected element FooterLink in .card__FooterLink. Allowed patterns are title*, body*, /^caption$/u, KEBAB_CASE_NUMERIC. (@morev/bem/selector-pattern)"
+		]
+	},
 	"stress": {
 		"input": "stress.scss",
 		"warnings": [
@@ -20,6 +26,19 @@
 			"1347:5-1347:14 Unexpected element metaLabel in .tile-73__metaLabel. Allowed patterns are title*, body*, /^caption$/u, KEBAB_CASE_NUMERIC. (@morev/bem/selector-pattern)",
 			"1535:16-1535:22 Expected BEM modifier value `medium` to match one of the following [`wide-*`, `sm`].\nFull selector: `.tile-85__body--size_medium` (@morev/bem/selector-pattern)",
 			"1702:13-1702:17 Expected BEM modifier value `Huge` to match one of the following [`wide-*`, `sm`].\nFull selector: `.card--size_Huge` (@morev/bem/selector-pattern)"
+		]
+	},
+	"stress-css": {
+		"input": "stress.css",
+		"warnings": [
+			"69:8-69:20 Unexpected element FooterLink-4 in .card__FooterLink-4. Allowed patterns are title*, body*, /^caption$/u, KEBAB_CASE_NUMERIC. (@morev/bem/selector-pattern)",
+			"149:17-149:21 Expected BEM modifier name `tone` to match one of the following [`act*`, `size`].\nFull selector: `.card__body-10--tone` (@morev/bem/selector-pattern)",
+			"229:22-229:26 Expected BEM modifier value `tall` to match one of the following [`wide-*`, `sm`].\nFull selector: `.card__body-16--size_tall` (@morev/bem/selector-pattern)",
+			"309:8-309:21 Unexpected element FooterLink-22 in .card__FooterLink-22. Allowed patterns are title*, body*, /^caption$/u, KEBAB_CASE_NUMERIC. (@morev/bem/selector-pattern)",
+			"389:17-389:21 Expected BEM modifier name `tone` to match one of the following [`act*`, `size`].\nFull selector: `.card__body-28--tone` (@morev/bem/selector-pattern)",
+			"469:22-469:26 Expected BEM modifier value `tall` to match one of the following [`wide-*`, `sm`].\nFull selector: `.card__body-34--size_tall` (@morev/bem/selector-pattern)",
+			"549:8-549:21 Unexpected element FooterLink-40 in .card__FooterLink-40. Allowed patterns are title*, body*, /^caption$/u, KEBAB_CASE_NUMERIC. (@morev/bem/selector-pattern)",
+			"629:17-629:21 Expected BEM modifier name `tone` to match one of the following [`act*`, `size`].\nFull selector: `.card__body-46--tone` (@morev/bem/selector-pattern)"
 		]
 	}
 }

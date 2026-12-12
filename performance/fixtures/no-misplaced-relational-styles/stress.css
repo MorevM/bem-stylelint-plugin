@@ -1,0 +1,611 @@
+.panel {
+	display: grid;
+}
+
+.panel__title-0 {
+	font-weight: bold;
+}
+
+.panel__caption-0 {
+	color: navy;
+
+	.panel__title-0:hover + & {
+		color: teal;
+	}
+}
+
+.panel__title-1 {
+	font-weight: bold;
+}
+
+.panel__caption-1 {
+	color: navy;
+
+	.panel__title-1:hover + & {
+		color: teal;
+	}
+}
+
+.panel__title-2 {
+	font-weight: bold;
+}
+
+.panel__caption-2 {
+	color: navy;
+
+	.panel__title-2:hover + & {
+		color: teal;
+	}
+}
+
+.panel__title-2:active + .panel__caption-2 {
+	font-weight: bold;
+}
+
+.panel__title-3 {
+	font-weight: bold;
+}
+
+.panel__caption-3 {
+	color: navy;
+
+	.panel__title-3:hover + & {
+		color: teal;
+	}
+}
+
+.panel__title-4 {
+	font-weight: bold;
+}
+
+.panel__caption-4 {
+	color: navy;
+
+	.panel__title-4:hover + & {
+		color: teal;
+	}
+}
+
+.panel__title-5 {
+	font-weight: bold;
+}
+
+.panel__caption-5 {
+	color: navy;
+
+	.panel__title-5:hover + & {
+		color: teal;
+	}
+}
+
+.panel__title-6 {
+	font-weight: bold;
+}
+
+.panel__caption-6 {
+	color: navy;
+
+	.panel__title-6:hover + & {
+		color: teal;
+	}
+}
+
+.panel__title-7 {
+	font-weight: bold;
+}
+
+.panel__caption-7 {
+	color: navy;
+
+	.panel__title-7:hover + & {
+		color: teal;
+	}
+}
+
+.panel__title-8 {
+	font-weight: bold;
+
+	&:focus-visible + .panel__caption-8 {
+		text-decoration: underline;
+	}
+}
+
+.panel__caption-8 {
+	color: navy;
+
+	.panel__title-8:hover + & {
+		color: teal;
+	}
+}
+
+.panel__title-9 {
+	font-weight: bold;
+}
+
+.panel__caption-9 {
+	color: navy;
+
+	.panel__title-9:hover + & {
+		color: teal;
+	}
+}
+
+.panel__title-10 {
+	font-weight: bold;
+}
+
+.panel__caption-10 {
+	color: navy;
+
+	.panel__title-10:hover + & {
+		color: teal;
+	}
+}
+
+.panel__title-11 {
+	font-weight: bold;
+}
+
+.panel__caption-11 {
+	color: navy;
+
+	.panel__title-11:hover + & {
+		color: teal;
+	}
+}
+
+.panel__title-12 {
+	font-weight: bold;
+}
+
+.panel__caption-12 {
+	color: navy;
+
+	.panel__title-12:hover + & {
+		color: teal;
+	}
+}
+
+.panel__title-13 {
+	font-weight: bold;
+}
+
+.panel__caption-13 {
+	color: navy;
+
+	.panel__title-13:hover + & {
+		color: teal;
+	}
+}
+
+.panel__title-14 {
+	font-weight: bold;
+}
+
+.panel__caption-14 {
+	color: navy;
+
+	.panel__title-14:hover + & {
+		color: teal;
+	}
+}
+
+.panel__title-14:active + .panel__caption-14 {
+	font-weight: bold;
+}
+
+.panel__title-15 {
+	font-weight: bold;
+}
+
+.panel__caption-15 {
+	color: navy;
+
+	.panel__title-15:hover + & {
+		color: teal;
+	}
+}
+
+.panel__title-16 {
+	font-weight: bold;
+}
+
+.panel__caption-16 {
+	color: navy;
+
+	.panel__title-16:hover + & {
+		color: teal;
+	}
+}
+
+.panel__title-17 {
+	font-weight: bold;
+}
+
+.panel__caption-17 {
+	color: navy;
+
+	.panel__title-17:hover + & {
+		color: teal;
+	}
+}
+
+.panel__title-18 {
+	font-weight: bold;
+}
+
+.panel__caption-18 {
+	color: navy;
+
+	.panel__title-18:hover + & {
+		color: teal;
+	}
+}
+
+.panel__title-19 {
+	font-weight: bold;
+}
+
+.panel__caption-19 {
+	color: navy;
+
+	.panel__title-19:hover + & {
+		color: teal;
+	}
+}
+
+.panel__title-20 {
+	font-weight: bold;
+
+	&:focus-visible + .panel__caption-20 {
+		text-decoration: underline;
+	}
+}
+
+.panel__caption-20 {
+	color: navy;
+
+	.panel__title-20:hover + & {
+		color: teal;
+	}
+}
+
+.panel__title-21 {
+	font-weight: bold;
+}
+
+.panel__caption-21 {
+	color: navy;
+
+	.panel__title-21:hover + & {
+		color: teal;
+	}
+}
+
+.panel__title-22 {
+	font-weight: bold;
+}
+
+.panel__caption-22 {
+	color: navy;
+
+	.panel__title-22:hover + & {
+		color: teal;
+	}
+}
+
+.panel__title-23 {
+	font-weight: bold;
+}
+
+.panel__caption-23 {
+	color: navy;
+
+	.panel__title-23:hover + & {
+		color: teal;
+	}
+}
+
+.panel__title-24 {
+	font-weight: bold;
+}
+
+.panel__caption-24 {
+	color: navy;
+
+	.panel__title-24:hover + & {
+		color: teal;
+	}
+}
+
+.panel__title-25 {
+	font-weight: bold;
+}
+
+.panel__caption-25 {
+	color: navy;
+
+	.panel__title-25:hover + & {
+		color: teal;
+	}
+}
+
+.panel__title-26 {
+	font-weight: bold;
+}
+
+.panel__caption-26 {
+	color: navy;
+
+	.panel__title-26:hover + & {
+		color: teal;
+	}
+}
+
+.panel__title-26:active + .panel__caption-26 {
+	font-weight: bold;
+}
+
+.panel__title-27 {
+	font-weight: bold;
+}
+
+.panel__caption-27 {
+	color: navy;
+
+	.panel__title-27:hover + & {
+		color: teal;
+	}
+}
+
+.panel__title-28 {
+	font-weight: bold;
+}
+
+.panel__caption-28 {
+	color: navy;
+
+	.panel__title-28:hover + & {
+		color: teal;
+	}
+}
+
+.panel__title-29 {
+	font-weight: bold;
+}
+
+.panel__caption-29 {
+	color: navy;
+
+	.panel__title-29:hover + & {
+		color: teal;
+	}
+}
+
+.panel__title-30 {
+	font-weight: bold;
+}
+
+.panel__caption-30 {
+	color: navy;
+
+	.panel__title-30:hover + & {
+		color: teal;
+	}
+}
+
+.panel__title-31 {
+	font-weight: bold;
+}
+
+.panel__caption-31 {
+	color: navy;
+
+	.panel__title-31:hover + & {
+		color: teal;
+	}
+}
+
+.panel__title-32 {
+	font-weight: bold;
+
+	&:focus-visible + .panel__caption-32 {
+		text-decoration: underline;
+	}
+}
+
+.panel__caption-32 {
+	color: navy;
+
+	.panel__title-32:hover + & {
+		color: teal;
+	}
+}
+
+.panel__title-33 {
+	font-weight: bold;
+}
+
+.panel__caption-33 {
+	color: navy;
+
+	.panel__title-33:hover + & {
+		color: teal;
+	}
+}
+
+.panel__title-34 {
+	font-weight: bold;
+}
+
+.panel__caption-34 {
+	color: navy;
+
+	.panel__title-34:hover + & {
+		color: teal;
+	}
+}
+
+.panel__title-35 {
+	font-weight: bold;
+}
+
+.panel__caption-35 {
+	color: navy;
+
+	.panel__title-35:hover + & {
+		color: teal;
+	}
+}
+
+.panel__title-36 {
+	font-weight: bold;
+}
+
+.panel__caption-36 {
+	color: navy;
+
+	.panel__title-36:hover + & {
+		color: teal;
+	}
+}
+
+.panel__title-37 {
+	font-weight: bold;
+}
+
+.panel__caption-37 {
+	color: navy;
+
+	.panel__title-37:hover + & {
+		color: teal;
+	}
+}
+
+.panel__title-38 {
+	font-weight: bold;
+}
+
+.panel__caption-38 {
+	color: navy;
+
+	.panel__title-38:hover + & {
+		color: teal;
+	}
+}
+
+.panel__title-38:active + .panel__caption-38 {
+	font-weight: bold;
+}
+
+.panel__title-39 {
+	font-weight: bold;
+}
+
+.panel__caption-39 {
+	color: navy;
+
+	.panel__title-39:hover + & {
+		color: teal;
+	}
+}
+
+.panel__title-40 {
+	font-weight: bold;
+}
+
+.panel__caption-40 {
+	color: navy;
+
+	.panel__title-40:hover + & {
+		color: teal;
+	}
+}
+
+.panel__title-41 {
+	font-weight: bold;
+}
+
+.panel__caption-41 {
+	color: navy;
+
+	.panel__title-41:hover + & {
+		color: teal;
+	}
+}
+
+.panel__title-42 {
+	font-weight: bold;
+}
+
+.panel__caption-42 {
+	color: navy;
+
+	.panel__title-42:hover + & {
+		color: teal;
+	}
+}
+
+.panel__title-43 {
+	font-weight: bold;
+}
+
+.panel__caption-43 {
+	color: navy;
+
+	.panel__title-43:hover + & {
+		color: teal;
+	}
+}
+
+.panel__title-44 {
+	font-weight: bold;
+
+	&:focus-visible + .panel__caption-44 {
+		text-decoration: underline;
+	}
+}
+
+.panel__caption-44 {
+	color: navy;
+
+	.panel__title-44:hover + & {
+		color: teal;
+	}
+}
+
+.panel__title-45 {
+	font-weight: bold;
+}
+
+.panel__caption-45 {
+	color: navy;
+
+	.panel__title-45:hover + & {
+		color: teal;
+	}
+}
+
+.panel__title-46 {
+	font-weight: bold;
+}
+
+.panel__caption-46 {
+	color: navy;
+
+	.panel__title-46:hover + & {
+		color: teal;
+	}
+}
+
+.panel__title-47 {
+	font-weight: bold;
+}
+
+.panel__caption-47 {
+	color: navy;
+
+	.panel__title-47:hover + & {
+		color: teal;
+	}
+}

@@ -1,0 +1,19 @@
+.card {
+	display: block;
+
+	@media (width < 640px) {
+		padding: 8px;
+	}
+}
+
+@supports (display: grid) {
+	.card {
+		display: grid;
+	}
+}
+
+@media print {
+	.card {
+		color: black;
+	}
+}

@@ -3,14 +3,21 @@
 		"input": "representative.scss",
 		"filename": "article.scss",
 		"warnings": [
-			"1:1-1:2 Expected file for card. (@morev/bem/match-file-name)"
+			"1:1-1:2 Start the file name with \"card\". (@morev/bem/match-file-name)"
 		]
 	},
 	"stress": {
 		"input": "stress.css",
 		"filename": "component-index.css",
 		"warnings": [
-			"258:1-258:2 Expected file for catalog. (@morev/bem/match-file-name)"
+			"258:1-258:2 Start the file name with \"catalog\". (@morev/bem/match-file-name)"
+		]
+	},
+	"native-css": {
+		"input": "representative.css",
+		"filename": "Card.css",
+		"warnings": [
+			"5:1-5:2 The file name must start with its block name: \"card\", including correct case. (@morev/bem/match-file-name)"
 		]
 	}
 }

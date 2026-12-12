@@ -1,0 +1,13 @@
+.card {
+	position: relative;
+	z-index: 1;
+}
+
+.card_active {
+	display: flex;
+	isolation: isolate;
+}
+
+.card__title {
+	position: relative;
+}

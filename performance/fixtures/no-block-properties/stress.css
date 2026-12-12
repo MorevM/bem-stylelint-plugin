@@ -1086,5 +1086,5 @@
 	--accent: teal;
 }
 
-.palette-1_is-active { display: flex; }
+.palette-1_active { display: flex; }
 .vendor-shell { isolation: isolate; }

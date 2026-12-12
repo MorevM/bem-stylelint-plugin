@@ -11,5 +11,11 @@
 		"warnings": [
 			"1058:2-1058:8 Move .badge outside @supports. (@morev/bem/no-selectors-in-at-rules)"
 		]
+	},
+	"native-css": {
+		"input": "representative.css",
+		"warnings": [
+			"16:2-16:7 Move .card outside @media. (@morev/bem/no-selectors-in-at-rules)"
+		]
 	}
 }

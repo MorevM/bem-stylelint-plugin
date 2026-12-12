@@ -14,12 +14,12 @@
 		&-text { color: teal; }
 	}
 
-	&_is-active {
+	&_active {
 		#{$ref} { color: blue; }
 	}
 
 	&__body {
-		#{$b}_is-active & { color: navy; }
+		#{$b}_active & { color: navy; }
 	}
 }
 

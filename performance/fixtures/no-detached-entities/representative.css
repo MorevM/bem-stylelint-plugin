@@ -1,0 +1,19 @@
+.card {
+	color: navy;
+}
+
+.card__title {
+	font-weight: bold;
+
+	&:focus-visible {
+		outline-color: teal;
+	}
+}
+
+.card__title:hover {
+	color: teal;
+}
+
+.card__legacy-caption:hover {
+	text-decoration: underline;
+}

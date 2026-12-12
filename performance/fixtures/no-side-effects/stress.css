@@ -1,0 +1,899 @@
+.panel {
+	color: navy;
+}
+
+.panel__content-0 {
+	& > span {
+		color: teal;
+	}
+
+	& .widget-icon {
+		fill: currentColor;
+	}
+
+	& .theme-chevron {
+		stroke: navy;
+	}
+
+	&[aria-label="Show details"] {
+		cursor: pointer;
+	}
+}
+
+.panel__content-1 {
+	& > span {
+		color: teal;
+	}
+
+	& .widget-icon {
+		fill: currentColor;
+	}
+
+	& .theme-chevron {
+		stroke: navy;
+	}
+
+	&[aria-label="Show details"] {
+		cursor: pointer;
+	}
+}
+
+.panel__content-2 {
+	& > span {
+		color: teal;
+	}
+
+	& .widget-icon {
+		fill: currentColor;
+	}
+
+	& .theme-chevron {
+		stroke: navy;
+	}
+
+	&[aria-label="Show details"] {
+		cursor: pointer;
+	}
+
+	& > a {
+		color: navy;
+	}
+}
+
+.panel__content-3 {
+	& > span {
+		color: teal;
+	}
+
+	& .widget-icon {
+		fill: currentColor;
+	}
+
+	& .theme-chevron {
+		stroke: navy;
+	}
+
+	&[aria-label="Show details"] {
+		cursor: pointer;
+	}
+}
+
+.panel__content-4 {
+	& > span {
+		color: teal;
+	}
+
+	& .widget-icon {
+		fill: currentColor;
+	}
+
+	& .theme-chevron {
+		stroke: navy;
+	}
+
+	&[aria-label="Show details"] {
+		cursor: pointer;
+	}
+}
+
+.panel__content-5 {
+	& > span {
+		color: teal;
+	}
+
+	& .widget-icon {
+		fill: currentColor;
+	}
+
+	& .theme-chevron {
+		stroke: navy;
+	}
+
+	&[aria-label="Show details"] {
+		cursor: pointer;
+	}
+}
+
+.panel__content-6 {
+	& > span {
+		color: teal;
+	}
+
+	& .widget-icon {
+		fill: currentColor;
+	}
+
+	& .theme-chevron {
+		stroke: navy;
+	}
+
+	&[aria-label="Show details"] {
+		cursor: pointer;
+	}
+}
+
+.panel__content-7 {
+	& > span {
+		color: teal;
+	}
+
+	& .widget-icon {
+		fill: currentColor;
+	}
+
+	& .theme-chevron {
+		stroke: navy;
+	}
+
+	&[aria-label="Show details"] {
+		cursor: pointer;
+	}
+}
+
+.panel__content-8 {
+	& > span {
+		color: teal;
+	}
+
+	& .widget-icon {
+		fill: currentColor;
+	}
+
+	& .theme-chevron {
+		stroke: navy;
+	}
+
+	&[aria-label="Show details"] {
+		cursor: pointer;
+	}
+
+	& .external-icon {
+		color: navy;
+	}
+}
+
+.panel__content-9 {
+	& > span {
+		color: teal;
+	}
+
+	& .widget-icon {
+		fill: currentColor;
+	}
+
+	& .theme-chevron {
+		stroke: navy;
+	}
+
+	&[aria-label="Show details"] {
+		cursor: pointer;
+	}
+}
+
+.panel__content-10 {
+	& > span {
+		color: teal;
+	}
+
+	& .widget-icon {
+		fill: currentColor;
+	}
+
+	& .theme-chevron {
+		stroke: navy;
+	}
+
+	&[aria-label="Show details"] {
+		cursor: pointer;
+	}
+}
+
+.panel__content-11 {
+	& > span {
+		color: teal;
+	}
+
+	& .widget-icon {
+		fill: currentColor;
+	}
+
+	& .theme-chevron {
+		stroke: navy;
+	}
+
+	&[aria-label="Show details"] {
+		cursor: pointer;
+	}
+}
+
+.panel__content-12 {
+	& > span {
+		color: teal;
+	}
+
+	& .widget-icon {
+		fill: currentColor;
+	}
+
+	& .theme-chevron {
+		stroke: navy;
+	}
+
+	&[aria-label="Show details"] {
+		cursor: pointer;
+	}
+}
+
+.panel__content-13 {
+	& > span {
+		color: teal;
+	}
+
+	& .widget-icon {
+		fill: currentColor;
+	}
+
+	& .theme-chevron {
+		stroke: navy;
+	}
+
+	&[aria-label="Show details"] {
+		cursor: pointer;
+	}
+}
+
+.panel__content-14 {
+	& > span {
+		color: teal;
+	}
+
+	& .widget-icon {
+		fill: currentColor;
+	}
+
+	& .theme-chevron {
+		stroke: navy;
+	}
+
+	&[aria-label="Show details"] {
+		cursor: pointer;
+	}
+
+	& > div span {
+		color: navy;
+	}
+}
+
+.panel__content-15 {
+	& > span {
+		color: teal;
+	}
+
+	& .widget-icon {
+		fill: currentColor;
+	}
+
+	& .theme-chevron {
+		stroke: navy;
+	}
+
+	&[aria-label="Show details"] {
+		cursor: pointer;
+	}
+}
+
+.panel__content-16 {
+	& > span {
+		color: teal;
+	}
+
+	& .widget-icon {
+		fill: currentColor;
+	}
+
+	& .theme-chevron {
+		stroke: navy;
+	}
+
+	&[aria-label="Show details"] {
+		cursor: pointer;
+	}
+}
+
+.panel__content-17 {
+	& > span {
+		color: teal;
+	}
+
+	& .widget-icon {
+		fill: currentColor;
+	}
+
+	& .theme-chevron {
+		stroke: navy;
+	}
+
+	&[aria-label="Show details"] {
+		cursor: pointer;
+	}
+}
+
+.panel__content-18 {
+	& > span {
+		color: teal;
+	}
+
+	& .widget-icon {
+		fill: currentColor;
+	}
+
+	& .theme-chevron {
+		stroke: navy;
+	}
+
+	&[aria-label="Show details"] {
+		cursor: pointer;
+	}
+}
+
+.panel__content-19 {
+	& > span {
+		color: teal;
+	}
+
+	& .widget-icon {
+		fill: currentColor;
+	}
+
+	& .theme-chevron {
+		stroke: navy;
+	}
+
+	&[aria-label="Show details"] {
+		cursor: pointer;
+	}
+}
+
+.panel__content-20 {
+	& > span {
+		color: teal;
+	}
+
+	& .widget-icon {
+		fill: currentColor;
+	}
+
+	& .theme-chevron {
+		stroke: navy;
+	}
+
+	&[aria-label="Show details"] {
+		cursor: pointer;
+	}
+
+	& > a {
+		color: navy;
+	}
+}
+
+.panel__content-21 {
+	& > span {
+		color: teal;
+	}
+
+	& .widget-icon {
+		fill: currentColor;
+	}
+
+	& .theme-chevron {
+		stroke: navy;
+	}
+
+	&[aria-label="Show details"] {
+		cursor: pointer;
+	}
+}
+
+.panel__content-22 {
+	& > span {
+		color: teal;
+	}
+
+	& .widget-icon {
+		fill: currentColor;
+	}
+
+	& .theme-chevron {
+		stroke: navy;
+	}
+
+	&[aria-label="Show details"] {
+		cursor: pointer;
+	}
+}
+
+.panel__content-23 {
+	& > span {
+		color: teal;
+	}
+
+	& .widget-icon {
+		fill: currentColor;
+	}
+
+	& .theme-chevron {
+		stroke: navy;
+	}
+
+	&[aria-label="Show details"] {
+		cursor: pointer;
+	}
+}
+
+.panel__content-24 {
+	& > span {
+		color: teal;
+	}
+
+	& .widget-icon {
+		fill: currentColor;
+	}
+
+	& .theme-chevron {
+		stroke: navy;
+	}
+
+	&[aria-label="Show details"] {
+		cursor: pointer;
+	}
+}
+
+.panel__content-25 {
+	& > span {
+		color: teal;
+	}
+
+	& .widget-icon {
+		fill: currentColor;
+	}
+
+	& .theme-chevron {
+		stroke: navy;
+	}
+
+	&[aria-label="Show details"] {
+		cursor: pointer;
+	}
+}
+
+.panel__content-26 {
+	& > span {
+		color: teal;
+	}
+
+	& .widget-icon {
+		fill: currentColor;
+	}
+
+	& .theme-chevron {
+		stroke: navy;
+	}
+
+	&[aria-label="Show details"] {
+		cursor: pointer;
+	}
+
+	& .external-icon {
+		color: navy;
+	}
+}
+
+.panel__content-27 {
+	& > span {
+		color: teal;
+	}
+
+	& .widget-icon {
+		fill: currentColor;
+	}
+
+	& .theme-chevron {
+		stroke: navy;
+	}
+
+	&[aria-label="Show details"] {
+		cursor: pointer;
+	}
+}
+
+.panel__content-28 {
+	& > span {
+		color: teal;
+	}
+
+	& .widget-icon {
+		fill: currentColor;
+	}
+
+	& .theme-chevron {
+		stroke: navy;
+	}
+
+	&[aria-label="Show details"] {
+		cursor: pointer;
+	}
+}
+
+.panel__content-29 {
+	& > span {
+		color: teal;
+	}
+
+	& .widget-icon {
+		fill: currentColor;
+	}
+
+	& .theme-chevron {
+		stroke: navy;
+	}
+
+	&[aria-label="Show details"] {
+		cursor: pointer;
+	}
+}
+
+.panel__content-30 {
+	& > span {
+		color: teal;
+	}
+
+	& .widget-icon {
+		fill: currentColor;
+	}
+
+	& .theme-chevron {
+		stroke: navy;
+	}
+
+	&[aria-label="Show details"] {
+		cursor: pointer;
+	}
+}
+
+.panel__content-31 {
+	& > span {
+		color: teal;
+	}
+
+	& .widget-icon {
+		fill: currentColor;
+	}
+
+	& .theme-chevron {
+		stroke: navy;
+	}
+
+	&[aria-label="Show details"] {
+		cursor: pointer;
+	}
+}
+
+.panel__content-32 {
+	& > span {
+		color: teal;
+	}
+
+	& .widget-icon {
+		fill: currentColor;
+	}
+
+	& .theme-chevron {
+		stroke: navy;
+	}
+
+	&[aria-label="Show details"] {
+		cursor: pointer;
+	}
+
+	& > div span {
+		color: navy;
+	}
+}
+
+.panel__content-33 {
+	& > span {
+		color: teal;
+	}
+
+	& .widget-icon {
+		fill: currentColor;
+	}
+
+	& .theme-chevron {
+		stroke: navy;
+	}
+
+	&[aria-label="Show details"] {
+		cursor: pointer;
+	}
+}
+
+.panel__content-34 {
+	& > span {
+		color: teal;
+	}
+
+	& .widget-icon {
+		fill: currentColor;
+	}
+
+	& .theme-chevron {
+		stroke: navy;
+	}
+
+	&[aria-label="Show details"] {
+		cursor: pointer;
+	}
+}
+
+.panel__content-35 {
+	& > span {
+		color: teal;
+	}
+
+	& .widget-icon {
+		fill: currentColor;
+	}
+
+	& .theme-chevron {
+		stroke: navy;
+	}
+
+	&[aria-label="Show details"] {
+		cursor: pointer;
+	}
+}
+
+.panel__content-36 {
+	& > span {
+		color: teal;
+	}
+
+	& .widget-icon {
+		fill: currentColor;
+	}
+
+	& .theme-chevron {
+		stroke: navy;
+	}
+
+	&[aria-label="Show details"] {
+		cursor: pointer;
+	}
+}
+
+.panel__content-37 {
+	& > span {
+		color: teal;
+	}
+
+	& .widget-icon {
+		fill: currentColor;
+	}
+
+	& .theme-chevron {
+		stroke: navy;
+	}
+
+	&[aria-label="Show details"] {
+		cursor: pointer;
+	}
+}
+
+.panel__content-38 {
+	& > span {
+		color: teal;
+	}
+
+	& .widget-icon {
+		fill: currentColor;
+	}
+
+	& .theme-chevron {
+		stroke: navy;
+	}
+
+	&[aria-label="Show details"] {
+		cursor: pointer;
+	}
+
+	& > a {
+		color: navy;
+	}
+}
+
+.panel__content-39 {
+	& > span {
+		color: teal;
+	}
+
+	& .widget-icon {
+		fill: currentColor;
+	}
+
+	& .theme-chevron {
+		stroke: navy;
+	}
+
+	&[aria-label="Show details"] {
+		cursor: pointer;
+	}
+}
+
+.panel__content-40 {
+	& > span {
+		color: teal;
+	}
+
+	& .widget-icon {
+		fill: currentColor;
+	}
+
+	& .theme-chevron {
+		stroke: navy;
+	}
+
+	&[aria-label="Show details"] {
+		cursor: pointer;
+	}
+}
+
+.panel__content-41 {
+	& > span {
+		color: teal;
+	}
+
+	& .widget-icon {
+		fill: currentColor;
+	}
+
+	& .theme-chevron {
+		stroke: navy;
+	}
+
+	&[aria-label="Show details"] {
+		cursor: pointer;
+	}
+}
+
+.panel__content-42 {
+	& > span {
+		color: teal;
+	}
+
+	& .widget-icon {
+		fill: currentColor;
+	}
+
+	& .theme-chevron {
+		stroke: navy;
+	}
+
+	&[aria-label="Show details"] {
+		cursor: pointer;
+	}
+}
+
+.panel__content-43 {
+	& > span {
+		color: teal;
+	}
+
+	& .widget-icon {
+		fill: currentColor;
+	}
+
+	& .theme-chevron {
+		stroke: navy;
+	}
+
+	&[aria-label="Show details"] {
+		cursor: pointer;
+	}
+}
+
+.panel__content-44 {
+	& > span {
+		color: teal;
+	}
+
+	& .widget-icon {
+		fill: currentColor;
+	}
+
+	& .theme-chevron {
+		stroke: navy;
+	}
+
+	&[aria-label="Show details"] {
+		cursor: pointer;
+	}
+
+	& .external-icon {
+		color: navy;
+	}
+}
+
+.panel__content-45 {
+	& > span {
+		color: teal;
+	}
+
+	& .widget-icon {
+		fill: currentColor;
+	}
+
+	& .theme-chevron {
+		stroke: navy;
+	}
+
+	&[aria-label="Show details"] {
+		cursor: pointer;
+	}
+}
+
+.panel__content-46 {
+	& > span {
+		color: teal;
+	}
+
+	& .widget-icon {
+		fill: currentColor;
+	}
+
+	& .theme-chevron {
+		stroke: navy;
+	}
+
+	&[aria-label="Show details"] {
+		cursor: pointer;
+	}
+}
+
+.panel__content-47 {
+	& > span {
+		color: teal;
+	}
+
+	& .widget-icon {
+		fill: currentColor;
+	}
+
+	& .theme-chevron {
+		stroke: navy;
+	}
+
+	&[aria-label="Show details"] {
+		cursor: pointer;
+	}
+}
