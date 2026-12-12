@@ -1,5 +1,5 @@
 import selectorParser from 'postcss-selector-parser';
-import { isPseudoElementNode } from '#modules/postcss';
+import { serializeLocalConditions } from '#modules/selectors/serialize-local-conditions/serialize-local-conditions';
 
 /**
  * Builds a comparison key for one local branch without accepting a replacement BEM subject.
@@ -16,19 +16,7 @@ export const normalizeLocalSelector = (value: string) => {
 		if (parsed.nodes.length !== 1 || !branch?.nodes.length) return undefined;
 		if (branch.nodes.some((node) => !['pseudo', 'class', 'attribute'].includes(node.type))) return undefined;
 
-		const parts: string[] = [];
-		let conditions: string[] = [];
-		for (const node of branch.nodes) {
-			if (isPseudoElementNode(node)) {
-				parts.push(...conditions.toSorted(), node.toString().replace(/^:+/u, '::'));
-				conditions = [];
-			} else {
-				// Keep repeated conditions for specificity and functional pseudo arguments intact.
-				conditions.push(node.toString());
-			}
-		}
-
-		return [...parts, ...conditions.toSorted()].join('');
+		return serializeLocalConditions(branch.nodes).join('');
 	} catch {
 		return undefined;
 	}

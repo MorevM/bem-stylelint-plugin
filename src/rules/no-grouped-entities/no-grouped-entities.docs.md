@@ -34,7 +34,7 @@ Prevents BEM entities from having both grouped and separate declarations.
 
 :::: info Default behavior vs `strict`
 By default, different BEM entities may share a selector list **while that group remains their only declaration owner.**
-Enable [`strict`](#strict) to always disallow such groups.
+Enable [`strict`](#strict) to disallow such groups and use [`allowGroups`][allow-groups] for explicit exceptions.
 
 ::: code-group
 
@@ -224,8 +224,8 @@ export default {
       messages: {
         redeclared: (target, line) =>
           `Declare ${target} separately (also declared on line ${line}).`,
-        grouped: (entity, owner) =>
-          `Declare ${entity} separately from ${owner}.`,
+        grouped: (target, owner) =>
+          `Declare ${target} separately from ${owner}.`,
       },
     }],
   },
@@ -245,6 +245,17 @@ export type NoGroupedEntitiesOptions = {
    * @default false
    */
   strict?: boolean;
+
+  /**
+   * Selector lists allowed in both modes. Use `&` for the shared BEM block or element.
+   * Name elements explicitly, such as `&__label`, to match relative to their block.
+   * An array is shorthand for `equals`. A nested array offers alternatives for one branch.
+   */
+  allowGroups?: (
+    | (string | string[])[]
+    | { equals: (string | string[])[] }
+    | { includes: (string | string[])[]; maxSize?: number }
+  )[];
 
   /**
    * Object that defines BEM separators used to distinguish blocks, elements, modifiers, and modifier values. \
@@ -281,7 +292,7 @@ export type NoGroupedEntitiesOptions = {
     /**
      * Custom message for a declaration that occurs both inside and outside a selector group.
      *
-     * @param   target   Authored local variant selector or canonical BEM entity.
+     * @param   target   Authored selector branch or canonical BEM entity.
      * @param   line     Line of the matching external declaration.
      *
      * @returns          The error message to report.
@@ -291,12 +302,12 @@ export type NoGroupedEntitiesOptions = {
     /**
      * Custom message for a BEM entity grouped with another declaration owner.
      *
-     * @param   entity   Grouped BEM entity.
-     * @param   owner    First BEM entity in the selector list.
+     * @param   target   Reported selector branch, or its entity name if it expands to multiple selectors.
+     * @param   owner    First BEM selector branch, or its entity name if it expands to multiple selectors.
      *
      * @returns          The error message to report.
      */
-    grouped?: (entity: string, owner: string) => string;
+    grouped?: (target: string, owner: string) => string;
   };
 }
 ```
@@ -343,8 +354,8 @@ For local states and modifiers of one block or element, that owner is the full s
 
 #### `true`
 
-Always reports a selector list when its branches declare different BEM entities.
-It does not require another declaration of either entity.
+Reports a selector list when its branches declare different BEM entities, even if the group is their only declaration owner.
+Groups matched by [`allowGroups`][allow-groups] are exempt.
 
 ```scss
 .block {
@@ -357,6 +368,118 @@ It does not require another declaration of either entity.
 ```
 
 Use this option when each BEM entity must have an independent rule even if declarations have to be duplicated or extracted into a mixin.
+
+---
+
+### `allowGroups`
+
+Frequently used selector groups can be explicit exceptions.
+For example, a navigation link can share its color between hover and the current page while adding an underline on hover.
+
+::: code-group
+
+```scss [SCSS]
+// `&` stands for `.nav-link` in each nested selector.
+.nav-link {
+  // The rule flags this `&:hover` because it also appears below.
+  &:hover, // [!code error]
+  &--current {
+    color: #3249ad;
+  }
+
+  &:hover { // [!code highlight]
+    text-decoration: underline;
+  }
+}
+```
+
+```css [CSS]
+/* In flat CSS, each `&` becomes `.nav-link`. */
+.nav-link:hover, /* [!code error] */
+.nav-link--current {
+  color: #3249ad;
+}
+
+.nav-link:hover { /* [!code highlight] */
+  text-decoration: underline;
+}
+```
+
+:::
+
+Add an exception for the two branches that share the color.
+
+```js
+rules: {
+  '@morev/bem/no-grouped-entities': [true, {
+    allowGroups: [
+      // Allow the two branches in the shared color rule above.
+      ['&:hover', '&--current'],
+    ],
+  }],
+},
+```
+
+The exception works in default and `strict` modes.
+
+Write each exception as an object or an array. The array is shorthand for `equals`, which matches the complete set of branches.
+Use a nested array to offer alternatives for one position. Branch order in the stylesheet does not matter.
+
+::: code-group
+
+```js [Config]
+// Allow hover together with either modifier. The group has two branches.
+allowGroups: [
+  { equals: ['&:hover', ['&--current', '&--active']] },
+],
+```
+
+```scss [Example]
+// The exception will match even when `&--active` comes before `&:hover`.
+.nav-link {
+  &:hover, &--active {
+    color: #3249ad;
+  }
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+```
+
+:::
+
+Use `includes` when the shared color rule can also cover another state of the link.
+
+::: code-group
+
+```js [Config]
+// Require `&:hover` and `&--current` and allow one extra branch.
+allowGroups: [
+  {
+    includes: ['&:hover', '&--current'],
+    maxSize: 3,
+  },
+],
+```
+
+```scss [Example]
+// The required branches can follow in either order.
+.nav-link {
+  &:hover, &:focus-visible, &--current {
+    color: #3249ad;
+  }
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+```
+
+:::
+
+`maxSize` counts the total number of distinct branches. \
+Omit it to allow any number of additional branches on the same base.
 
 ---
 
@@ -373,10 +496,10 @@ Use this option when each BEM entity must have an independent rule even if decla
 The rule exposes a separate message function for each `strict` value:
 
 - `redeclared(target, line)` is used when `strict` is disabled.
-  It receives the authored branch (such as `&:hover`) for a group of local variants,
-  or the canonical BEM entity for other groups, along with the line of the matching declaration.
-- `grouped(entity, owner)` is used when `strict` is enabled
-  and receives the later distinct entity and the first entity in the selector list.
+  `target` is the selector branch or BEM entity shown in the warning.
+  `line` is the line of the matching declaration.
+- With `strict: true`, `grouped(target, owner)` receives the flagged selector and the first BEM selector in the group.
+  For `.link:hover, .link--active`, the rule calls `grouped('.link--active', '.link:hover')`.
 
 #### Example
 
@@ -388,8 +511,8 @@ export default {
       messages: {
         redeclared: (target, line) =>
           `⛔ Declare "${target}" separately (also declared on line ${line}).`,
-        grouped: (entity, owner) =>
-          `⛔ Declare "${entity}" separately from "${owner}".`,
+        grouped: (target, owner) =>
+          `⛔ Declare "${target}" separately from "${owner}".`,
       },
     }],
   },
@@ -403,7 +526,7 @@ export type MessagesOption = {
   /**
    * Custom message for a declaration that occurs both inside and outside a selector group.
    *
-   * @param   target   Authored local variant selector or canonical BEM entity.
+   * @param   target   Authored selector branch or canonical BEM entity.
    * @param   line     Line of the matching external declaration.
    *
    * @returns          The error message to report.
@@ -413,15 +536,17 @@ export type MessagesOption = {
   /**
    * Custom message for a BEM entity grouped with another declaration owner.
    *
-   * @param   entity   Grouped BEM entity.
-   * @param   owner    First BEM entity in the selector list.
+   * @param   target   Reported selector branch, or its entity name if it expands to multiple selectors.
+   * @param   owner    First BEM selector branch, or its entity name if it expands to multiple selectors.
    *
    * @returns          The error message to report.
    */
-  grouped?: (entity: string, owner: string) => string;
+  grouped?: (target: string, owner: string) => string;
 };
 ```
 
 :::
 
 <!-- @include: @/docs/_parts/custom-messages.md#formatting -->
+
+[allow-groups]: #allowgroups

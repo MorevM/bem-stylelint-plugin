@@ -1,0 +1,20 @@
+.navigation__link:hover,
+.navigation__link--current {
+	color: teal;
+}
+
+.navigation__link:focus-visible,
+.navigation__link--expanded,
+.navigation__link[aria-expanded='true'] {
+	outline-color: teal;
+}
+
+.navigation__link:focus-visible,
+.navigation__link--collapsed {
+	color: navy;
+}
+
+.navigation__previous,
+.navigation__next {
+	color: teal;
+}
