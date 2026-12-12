@@ -34,7 +34,8 @@ export const schema = {
 			),
 
 			/**
-			 * Properties that are globally allowed, regardless of presets or other restrictions.
+			 * Properties exempt from global `presets` and `disallowProperties`.
+			 * Entity-specific settings in `perEntity` can restrict them again.
 			 *
 			 * @default []
 			 */

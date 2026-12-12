@@ -125,7 +125,8 @@ export type NoBlockPropertiesOptions = {
   customPresets?: Record<string, string[]>;
 
   /**
-   * Properties that are globally allowed, regardless of presets or other restrictions.
+   * Properties exempt from global `presets` and `disallowProperties`. \
+   * Entity-specific settings in `perEntity` can restrict them again.
    *
    * @default []
    */
@@ -368,7 +369,7 @@ The properties restricted by `presets` apply to:
 ```
 
 ::: tip
-Property restrictions for different contexts can be fine-tuned using the [`perEntity`](#perentity) option.
+Property restrictions for different contexts can be fine-tuned using the [`perEntity`] option.
 :::
 
 ---
@@ -490,11 +491,11 @@ increasing DOM depth and node count - which can negatively impact performance.
 export type AllowPropertiesOption = string[];
 ```
 
-The `allowProperties` option lets you explicitly permit certain CSS properties,
-even if they are part of the selected presets or listed in `disallowProperties`.
-This gives you fine-grained control over exceptions to global restrictions.
+`allowProperties` overrides global `presets` and `disallowProperties`.
+The rule then applies [`perEntity`] settings, which can restrict the property again.
 
-**If a property is listed in `allowProperties`, it will not be restricted**, regardless of presets or other options.
+For example, if you allow `margin` globally and list it in `perEntity.modifier.disallowProperties`,
+the rule allows `margin` on the base block and reports it on modifiers.
 
 #### Example
 
@@ -598,7 +599,7 @@ are often difficult to enforce consistently across all entity types in real-worl
 
     perEntity: {
       modifier: {
-        allow: ['z-index']
+        allowProperties: ['z-index']
       }
     }
   }]
@@ -619,6 +620,7 @@ In this example:
 ```js
 {
   '@morev/bem/no-block-properties': [true, {
+    presets: [],
     perEntity: {
       block: {
         presets: ['EXTERNAL_GEOMETRY']
@@ -631,9 +633,9 @@ In this example:
 }
 ```
 
-In this case:
+Omitting `presets` keeps the default global preset `['EXTERNAL_GEOMETRY']`.
+Set `presets: []` to disable it before defining restrictions for each entity.
 
-- No global restrictions apply.
 - BEM block selectors are restricted based on `EXTERNAL_GEOMETRY`.
 - BEM block modifiers are restricted based on `POSITIONING`.
 
@@ -800,6 +802,8 @@ export type MessagesOption = {
 ```
 
 :::
+
+[`perEntity`]: #perentity
 
 <!-- @include: @/docs/_parts/custom-messages.md#formatting -->
 

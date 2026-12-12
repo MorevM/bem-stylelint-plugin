@@ -10,8 +10,8 @@ export const schema = {
 			/**
 			 * Whether the comparison should be case-sensitive.
 			 *
-			 * If `true`, the file or directory name must match the block name exactly,
-			 * including character case. If `false`, case is ignored.
+			 * If `true`, the file or directory name must start with the exact block name.
+			 * If `false`, the names can follow different naming conventions.
 			 *
 			 * @default true
 			 */
@@ -54,8 +54,8 @@ export const schema = {
 				)),
 
 				/**
-				 * Custom message for when the name matches the block name structurally
-				 * but fails due to case mismatch (if `caseSensitive: true`).
+				 * Custom message for a file or directory name that would match
+				 * only with `caseSensitive: false`.
 				 *
 				 * @param   entity      Either `'file'` or `'directory'`, depending on which name is being checked.
 				 * @param   blockName   The name of the BEM block.

@@ -242,33 +242,29 @@ This flexibility is necessary to support various user needs and to accommodate c
 
 ##### Ignore any `@layer` at-rules
 
-All variations produce the same result - this example demonstrates the flexibility of the configuration.
+Each fragment below contains only the rule options. Use one as the second item in the rule configuration array.
 
-```json{4,12,20}
-{
-  "@morev/bem/no-selectors-in-at-rules": [true, {
-    "ignore": {
-      "layer": "*" // String wildcard
-    }
-  }]
-}
+::: code-group
 
+```json [Wildcard]
 {
-  "@morev/bem/no-selectors-in-at-rules": [true, {
-    "ignore": {
-      "layer": "/.*/" // String representing RegExp
-    }
-  }]
-}
-
-{
-  "@morev/bem/no-selectors-in-at-rules": [true, {
-    "ignore": {
-      "layer": /.*/ // RegExp itself (only for `js` configuration)
-    }
-  }]
+  "ignore": { "layer": "*" }
 }
 ```
+
+```json [Stringified RegExp]
+{
+  "ignore": { "layer": "/.*/" }
+}
+```
+
+```js [RegExp literal]
+{
+  ignore: { layer: /.*/ }
+}
+```
+
+:::
 
 ##### Ignore only certain `@media` at-rules
 
