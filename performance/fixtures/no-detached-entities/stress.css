@@ -1,0 +1,627 @@
+.panel {
+	color: navy;
+}
+
+.panel__title-0 {
+	font-weight: bold;
+
+	&:focus-visible {
+		outline-color: teal;
+	}
+}
+
+.panel__title-0--size_wide {
+	font-size: 16px;
+}
+
+.panel__title-1 {
+	font-weight: bold;
+
+	&:focus-visible {
+		outline-color: teal;
+	}
+}
+
+.panel__title-1--size_wide {
+	font-size: 16px;
+}
+
+.panel__title-2 {
+	font-weight: bold;
+
+	&:focus-visible {
+		outline-color: teal;
+	}
+}
+
+.panel__title-2--size_wide {
+	font-size: 16px;
+}
+
+.panel__title-3 {
+	font-weight: bold;
+
+	&:focus-visible {
+		outline-color: teal;
+	}
+}
+
+.panel__title-3--size_wide {
+	font-size: 16px;
+}
+
+.panel__title-3--size_wide:hover {
+	color: teal;
+}
+
+.panel__legacy-caption-3:hover {
+	color: teal;
+}
+
+.panel__title-4 {
+	font-weight: bold;
+
+	&:focus-visible {
+		outline-color: teal;
+	}
+}
+
+.panel__title-4--size_wide {
+	font-size: 16px;
+}
+
+.panel__title-5 {
+	font-weight: bold;
+
+	&:focus-visible {
+		outline-color: teal;
+	}
+}
+
+.panel__title-5--size_wide {
+	font-size: 16px;
+}
+
+.panel__title-6 {
+	font-weight: bold;
+
+	&:focus-visible {
+		outline-color: teal;
+	}
+}
+
+.panel__title-6--size_wide {
+	font-size: 16px;
+}
+
+.panel__title-7 {
+	font-weight: bold;
+
+	&:focus-visible {
+		outline-color: teal;
+	}
+}
+
+.panel__title-7--size_wide {
+	font-size: 16px;
+}
+
+.panel__title-8 {
+	font-weight: bold;
+
+	&:focus-visible {
+		outline-color: teal;
+	}
+}
+
+.panel__title-8--size_wide {
+	font-size: 16px;
+}
+
+.panel__title-9 {
+	font-weight: bold;
+
+	&:focus-visible {
+		outline-color: teal;
+	}
+}
+
+.panel__title-9--size_wide {
+	font-size: 16px;
+}
+
+.panel__title-10 {
+	font-weight: bold;
+
+	&:focus-visible {
+		outline-color: teal;
+	}
+}
+
+.panel__title-10--size_wide {
+	font-size: 16px;
+}
+
+.panel__title-11 {
+	font-weight: bold;
+
+	&:focus-visible {
+		outline-color: teal;
+	}
+}
+
+.panel__title-11--size_wide {
+	font-size: 16px;
+}
+
+.panel__title-11--size_wide[aria-current='true'] {
+	text-decoration: underline;
+}
+
+.panel__legacy-caption-11:hover {
+	color: teal;
+}
+
+.panel__title-12 {
+	font-weight: bold;
+
+	&:focus-visible {
+		outline-color: teal;
+	}
+}
+
+.panel__title-12--size_wide {
+	font-size: 16px;
+}
+
+.panel__title-13 {
+	font-weight: bold;
+
+	&:focus-visible {
+		outline-color: teal;
+	}
+}
+
+.panel__title-13--size_wide {
+	font-size: 16px;
+}
+
+.panel__title-14 {
+	font-weight: bold;
+
+	&:focus-visible {
+		outline-color: teal;
+	}
+}
+
+.panel__title-14--size_wide {
+	font-size: 16px;
+}
+
+.panel__title-15 {
+	font-weight: bold;
+
+	&:focus-visible {
+		outline-color: teal;
+	}
+}
+
+.panel__title-15--size_wide {
+	font-size: 16px;
+}
+
+.panel__title-16 {
+	font-weight: bold;
+
+	&:focus-visible {
+		outline-color: teal;
+	}
+}
+
+.panel__title-16--size_wide {
+	font-size: 16px;
+}
+
+.panel__title-17 {
+	font-weight: bold;
+
+	&:focus-visible {
+		outline-color: teal;
+	}
+}
+
+.panel__title-17--size_wide {
+	font-size: 16px;
+}
+
+.panel__title-18 {
+	font-weight: bold;
+
+	&:focus-visible {
+		outline-color: teal;
+	}
+}
+
+.panel__title-18--size_wide {
+	font-size: 16px;
+}
+
+.panel__title-19 {
+	font-weight: bold;
+
+	&:focus-visible {
+		outline-color: teal;
+	}
+}
+
+.panel__title-19--size_wide {
+	font-size: 16px;
+}
+
+.panel__title-19--size_wide::after {
+	content: '';
+}
+
+.panel__legacy-caption-19:hover {
+	color: teal;
+}
+
+.panel__title-20 {
+	font-weight: bold;
+
+	&:focus-visible {
+		outline-color: teal;
+	}
+}
+
+.panel__title-20--size_wide {
+	font-size: 16px;
+}
+
+.panel__title-21 {
+	font-weight: bold;
+
+	&:focus-visible {
+		outline-color: teal;
+	}
+}
+
+.panel__title-21--size_wide {
+	font-size: 16px;
+}
+
+.panel__title-22 {
+	font-weight: bold;
+
+	&:focus-visible {
+		outline-color: teal;
+	}
+}
+
+.panel__title-22--size_wide {
+	font-size: 16px;
+}
+
+.panel__title-23 {
+	font-weight: bold;
+
+	&:focus-visible {
+		outline-color: teal;
+	}
+}
+
+.panel__title-23--size_wide {
+	font-size: 16px;
+}
+
+.panel__title-24 {
+	font-weight: bold;
+
+	&:focus-visible {
+		outline-color: teal;
+	}
+}
+
+.panel__title-24--size_wide {
+	font-size: 16px;
+}
+
+.panel__title-25 {
+	font-weight: bold;
+
+	&:focus-visible {
+		outline-color: teal;
+	}
+}
+
+.panel__title-25--size_wide {
+	font-size: 16px;
+}
+
+.panel__title-26 {
+	font-weight: bold;
+
+	&:focus-visible {
+		outline-color: teal;
+	}
+}
+
+.panel__title-26--size_wide {
+	font-size: 16px;
+}
+
+.panel__title-27 {
+	font-weight: bold;
+
+	&:focus-visible {
+		outline-color: teal;
+	}
+}
+
+.panel__title-27--size_wide {
+	font-size: 16px;
+}
+
+.panel__title-27--size_wide:hover {
+	color: teal;
+}
+
+.panel__legacy-caption-27:hover {
+	color: teal;
+}
+
+.panel__title-28 {
+	font-weight: bold;
+
+	&:focus-visible {
+		outline-color: teal;
+	}
+}
+
+.panel__title-28--size_wide {
+	font-size: 16px;
+}
+
+.panel__title-29 {
+	font-weight: bold;
+
+	&:focus-visible {
+		outline-color: teal;
+	}
+}
+
+.panel__title-29--size_wide {
+	font-size: 16px;
+}
+
+.panel__title-30 {
+	font-weight: bold;
+
+	&:focus-visible {
+		outline-color: teal;
+	}
+}
+
+.panel__title-30--size_wide {
+	font-size: 16px;
+}
+
+.panel__title-31 {
+	font-weight: bold;
+
+	&:focus-visible {
+		outline-color: teal;
+	}
+}
+
+.panel__title-31--size_wide {
+	font-size: 16px;
+}
+
+.panel__title-32 {
+	font-weight: bold;
+
+	&:focus-visible {
+		outline-color: teal;
+	}
+}
+
+.panel__title-32--size_wide {
+	font-size: 16px;
+}
+
+.panel__title-33 {
+	font-weight: bold;
+
+	&:focus-visible {
+		outline-color: teal;
+	}
+}
+
+.panel__title-33--size_wide {
+	font-size: 16px;
+}
+
+.panel__title-34 {
+	font-weight: bold;
+
+	&:focus-visible {
+		outline-color: teal;
+	}
+}
+
+.panel__title-34--size_wide {
+	font-size: 16px;
+}
+
+.panel__title-35 {
+	font-weight: bold;
+
+	&:focus-visible {
+		outline-color: teal;
+	}
+}
+
+.panel__title-35--size_wide {
+	font-size: 16px;
+}
+
+.panel__title-35--size_wide[aria-current='true'] {
+	text-decoration: underline;
+}
+
+.panel__legacy-caption-35:hover {
+	color: teal;
+}
+
+.panel__title-36 {
+	font-weight: bold;
+
+	&:focus-visible {
+		outline-color: teal;
+	}
+}
+
+.panel__title-36--size_wide {
+	font-size: 16px;
+}
+
+.panel__title-37 {
+	font-weight: bold;
+
+	&:focus-visible {
+		outline-color: teal;
+	}
+}
+
+.panel__title-37--size_wide {
+	font-size: 16px;
+}
+
+.panel__title-38 {
+	font-weight: bold;
+
+	&:focus-visible {
+		outline-color: teal;
+	}
+}
+
+.panel__title-38--size_wide {
+	font-size: 16px;
+}
+
+.panel__title-39 {
+	font-weight: bold;
+
+	&:focus-visible {
+		outline-color: teal;
+	}
+}
+
+.panel__title-39--size_wide {
+	font-size: 16px;
+}
+
+.panel__title-40 {
+	font-weight: bold;
+
+	&:focus-visible {
+		outline-color: teal;
+	}
+}
+
+.panel__title-40--size_wide {
+	font-size: 16px;
+}
+
+.panel__title-41 {
+	font-weight: bold;
+
+	&:focus-visible {
+		outline-color: teal;
+	}
+}
+
+.panel__title-41--size_wide {
+	font-size: 16px;
+}
+
+.panel__title-42 {
+	font-weight: bold;
+
+	&:focus-visible {
+		outline-color: teal;
+	}
+}
+
+.panel__title-42--size_wide {
+	font-size: 16px;
+}
+
+.panel__title-43 {
+	font-weight: bold;
+
+	&:focus-visible {
+		outline-color: teal;
+	}
+}
+
+.panel__title-43--size_wide {
+	font-size: 16px;
+}
+
+.panel__title-43--size_wide::after {
+	content: '';
+}
+
+.panel__legacy-caption-43:hover {
+	color: teal;
+}
+
+.panel__title-44 {
+	font-weight: bold;
+
+	&:focus-visible {
+		outline-color: teal;
+	}
+}
+
+.panel__title-44--size_wide {
+	font-size: 16px;
+}
+
+.panel__title-45 {
+	font-weight: bold;
+
+	&:focus-visible {
+		outline-color: teal;
+	}
+}
+
+.panel__title-45--size_wide {
+	font-size: 16px;
+}
+
+.panel__title-46 {
+	font-weight: bold;
+
+	&:focus-visible {
+		outline-color: teal;
+	}
+}
+
+.panel__title-46--size_wide {
+	font-size: 16px;
+}
+
+.panel__title-47 {
+	font-weight: bold;
+
+	&:focus-visible {
+		outline-color: teal;
+	}
+}
+
+.panel__title-47--size_wide {
+	font-size: 16px;
+}

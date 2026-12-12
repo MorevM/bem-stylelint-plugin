@@ -4,7 +4,7 @@ const ruleName = '@morev/bem/no-detached-entities';
 
 export default {
 	plugins: ['@morev/bem-stylelint-plugin'],
-	customSyntax: 'postcss-scss',
+	overrides: [{ files: ['**/*.scss'], customSyntax: 'postcss-scss' }],
 	rules: {
 		[ruleName]: [true, {
 			ignore: ['.panel__legacy-*', '.card__legacy-*'],

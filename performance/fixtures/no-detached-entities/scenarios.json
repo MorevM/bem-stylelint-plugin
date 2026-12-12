@@ -12,6 +12,12 @@
 			"35:1-35:27 Expected nesting for \".card__body-0--size_narrow\": \".card\" (declared at line 1) > \".card__body-0--size\" > \".card__body-0--size_narrow\". (@morev/bem/no-detached-entities)"
 		]
 	},
+	"native-css": {
+		"input": "representative.css",
+		"warnings": [
+			"13:1-13:19 Expected \".card__title:hover\" to be declared within \".card__title\" (declared at line 5). (@morev/bem/no-detached-entities)"
+		]
+	},
 	"stress": {
 		"input": "stress.scss",
 		"warnings": [
@@ -28,6 +34,17 @@
 			"727:1-727:20 Expected nesting for \".panel--tone_bright\": \".panel\" (declared at line 1) > \".panel--tone\" > \".panel--tone_bright\". (@morev/bem/no-detached-entities)",
 			"728:1-728:26 Expected nesting for \".panel__body-0--size_wide\": \".panel__body-0\" (declared at line 8) > \".panel__body-0--size\" > \".panel__body-0--size_wide\". (@morev/bem/no-detached-entities)",
 			"729:1-729:28 Expected nesting for \".panel__body-0--size_narrow\": \".panel__body-0\" (declared at line 8) > \".panel__body-0--size\" > \".panel__body-0--size_narrow\". (@morev/bem/no-detached-entities)"
+		]
+	},
+	"stress-css": {
+		"input": "stress.css",
+		"warnings": [
+			"53:1-53:33 Expected \".panel__title-3--size_wide:hover\" to be declared within \".panel__title-3--size_wide\" (declared at line 49). (@morev/bem/no-detached-entities)",
+			"157:1-157:49 Expected \".panel__title-11--size_wide[aria-current='true']\" to be declared within \".panel__title-11--size_wide\" (declared at line 153). (@morev/bem/no-detached-entities)",
+			"261:1-261:35 Expected \".panel__title-19--size_wide::after\" to be declared within \".panel__title-19--size_wide\" (declared at line 257). (@morev/bem/no-detached-entities)",
+			"365:1-365:34 Expected \".panel__title-27--size_wide:hover\" to be declared within \".panel__title-27--size_wide\" (declared at line 361). (@morev/bem/no-detached-entities)",
+			"469:1-469:49 Expected \".panel__title-35--size_wide[aria-current='true']\" to be declared within \".panel__title-35--size_wide\" (declared at line 465). (@morev/bem/no-detached-entities)",
+			"573:1-573:35 Expected \".panel__title-43--size_wide::after\" to be declared within \".panel__title-43--size_wide\" (declared at line 569). (@morev/bem/no-detached-entities)"
 		]
 	}
 }
