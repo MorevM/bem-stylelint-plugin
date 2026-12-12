@@ -17,11 +17,11 @@ type Messages = Record<string, (...args: any[]) => string>;
  */
 export const mergeMessages = <T extends Messages>(
 	ruleMessages: T,
-	userMessages: Partial<T> | undefined,
+	userMessages: { [K in keyof T]?: (...args: Parameters<T[K]>) => unknown } | undefined,
 ): T => {
 	return tsObject.entries(ruleMessages)
 		.reduce((acc, [key, ruleMessageFunction]) => {
-			acc[key] = ((...args: unknown[]) => {
+			acc[key] = ((...args: Parameters<T[typeof key]>) => {
 				const userMessageFunction = userMessages?.[key];
 				const userResult = userMessageFunction?.(...args);
 

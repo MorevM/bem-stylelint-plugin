@@ -1,8 +1,9 @@
 import * as v from 'valibot';
-import { vFunction, vSeparatorsSchema } from '#modules/rule-utils';
+import { vMessage, vSeparatorsSchema } from '#modules/rule-utils';
 
-const vMisplaced: v.GenericSchema<(target: string, owner: string | undefined, targetLine?: number) => string> =
-	vFunction([v.string(), v.union([v.string(), v.undefined()]), v.optional(v.number())], v.string());
+const vMisplaced: v.GenericSchema<
+	(target: string, owner: string | undefined, targetLine?: number) => string | null | undefined
+> = vMessage([v.string(), v.union([v.string(), v.undefined()]), v.optional(v.number())]);
 
 export const schema = {
 	primary: v.literal(true),

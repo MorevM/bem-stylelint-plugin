@@ -1,6 +1,6 @@
 import { isUndefined } from '@morev/utils';
 import * as v from 'valibot';
-import { vFunction, vReadonly, vSeparatorsSchema } from '#modules/rule-utils';
+import { vMessage, vReadonly, vSeparatorsSchema } from '#modules/rule-utils';
 import { normalizeAllowedBranch } from './utils/normalize-allowed-branch/normalize-allowed-branch';
 
 const vRelativeBranch = v.pipe(
@@ -84,9 +84,8 @@ export const schema = {
 				 *
 				 * @returns          The error message to report.
 				 */
-				grouped: v.optional(vFunction(
+				grouped: v.optional(vMessage(
 					[v.string(), v.string()] as [target: v.StringSchema<undefined>, owner: v.StringSchema<undefined>],
-					v.string(),
 				)),
 
 				/**
@@ -97,9 +96,8 @@ export const schema = {
 				 *
 				 * @returns          The error message to report.
 				 */
-				redeclared: v.optional(vFunction(
+				redeclared: v.optional(vMessage(
 					[v.string(), v.number()] as [target: v.StringSchema<undefined>, line: v.NumberSchema<undefined>],
-					v.string(),
 				)),
 			})),
 		}),

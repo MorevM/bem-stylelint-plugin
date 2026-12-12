@@ -1,5 +1,5 @@
 import * as v from 'valibot';
-import { vFunction, vSeparatorsSchema, vStringOrRegExpSchema } from '#modules/rule-utils';
+import { vMessage, vSeparatorsSchema, vStringOrRegExpSchema } from '#modules/rule-utils';
 
 export const schema = {
 	primary: v.literal(true),
@@ -34,9 +34,8 @@ export const schema = {
 					 *
 					 * @returns            The error message to report.
 					 */
-					rejected: v.optional(vFunction(
+					rejected: v.optional(vMessage(
 						[v.string()] as [selector: v.StringSchema<undefined>],
-						v.string(),
 					)),
 				}),
 			),

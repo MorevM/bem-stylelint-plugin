@@ -1,5 +1,5 @@
 import * as v from 'valibot';
-import { vFunction, vStringOrRegExpSchema } from '#modules/rule-utils';
+import { vMessage, vStringOrRegExpSchema } from '#modules/rule-utils';
 
 export const schema = {
 	primary: v.literal(true),
@@ -40,9 +40,8 @@ export const schema = {
 				 *
 				 * @returns              The error message to report.
 				 */
-				unexpected: v.optional(vFunction(
+				unexpected: v.optional(vMessage(
 					[v.string(), v.string()] as [ruleName: v.StringSchema<undefined>, atRuleName: v.StringSchema<undefined>],
-					v.string(),
 				)),
 			})),
 		}),

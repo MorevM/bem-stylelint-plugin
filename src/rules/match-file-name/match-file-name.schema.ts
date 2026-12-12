@@ -1,5 +1,5 @@
 import * as v from 'valibot';
-import { vFunction, vSeparatorsSchema } from '#modules/rule-utils';
+import { vMessage, vSeparatorsSchema } from '#modules/rule-utils';
 
 const vEntity = v.picklist(['file', 'directory']);
 
@@ -49,9 +49,8 @@ export const schema = {
 				 *
 				 * @returns             The error message to report.
 				 */
-				match: v.optional(vFunction(
+				match: v.optional(vMessage(
 					[vEntity, v.string()] as [entity: typeof vEntity, blockName: v.StringSchema<undefined>],
-					v.string(),
 				)),
 
 				/**
@@ -63,9 +62,8 @@ export const schema = {
 				 *
 				 * @returns             The error message to report.
 				 */
-				matchCase: v.optional(vFunction(
+				matchCase: v.optional(vMessage(
 					[vEntity, v.string()] as [entity: typeof vEntity, blockName: v.StringSchema<undefined>],
-					v.string(),
 				)),
 			})),
 		}),

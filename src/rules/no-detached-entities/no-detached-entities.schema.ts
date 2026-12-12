@@ -1,6 +1,6 @@
 import { isString } from '@morev/utils';
 import * as v from 'valibot';
-import { vFunction, vReadonly, vSeparatorsSchema, vStringOrRegExpSchema } from '#modules/rule-utils';
+import { vMessage, vReadonly, vSeparatorsSchema, vStringOrRegExpSchema } from '#modules/rule-utils';
 
 const conditionSchema = v.picklist(['exists', 'shared']);
 
@@ -130,13 +130,12 @@ export const schema = {
 				 *
 				 * @returns            The error message to report.
 				 */
-				detached: v.optional(vFunction(
+				detached: v.optional(vMessage(
 					[v.string(), ownersSchema, ownersSchema] as [
 						selector: v.StringSchema<undefined>,
 						owners: typeof ownersSchema,
 						path: typeof ownersSchema,
 					],
-					v.string(),
 				)),
 			})),
 		}),

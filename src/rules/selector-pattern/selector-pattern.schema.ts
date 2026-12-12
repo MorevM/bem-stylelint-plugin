@@ -1,5 +1,5 @@
 import * as v from 'valibot';
-import { vArrayable, vFunction, vSeparatorsSchema, vStringOrRegExpSchema } from '#modules/rule-utils';
+import { vArrayable, vMessage, vSeparatorsSchema, vStringOrRegExpSchema } from '#modules/rule-utils';
 import { KEBAB_CASE_NUMERIC_REGEXP, KEBAB_CASE_REGEXP } from '#modules/shared';
 
 const processedPatternEntries = {
@@ -134,13 +134,12 @@ export const schema = {
 				 *
 				 * @returns                Error message.
 				 */
-				block: v.optional(vFunction(
+				block: v.optional(vMessage(
 					[v.string(), v.string(), vPatterns] as [
 						name: v.StringSchema<undefined>,
 						fullSelector: v.StringSchema<undefined>,
 						patterns: typeof vPatterns,
 					],
-					v.string(),
 				)),
 
 				/**
@@ -152,13 +151,12 @@ export const schema = {
 				 *
 				 * @returns                Error message.
 				 */
-				element: v.optional(vFunction(
+				element: v.optional(vMessage(
 					[v.string(), v.string(), vPatterns] as [
 						name: v.StringSchema<undefined>,
 						fullSelector: v.StringSchema<undefined>,
 						patterns: typeof vPatterns,
 					],
-					v.string(),
 				)),
 
 				/**
@@ -170,13 +168,12 @@ export const schema = {
 				 *
 				 * @returns                Error message.
 				 */
-				modifierName: v.optional(vFunction(
+				modifierName: v.optional(vMessage(
 					[v.string(), v.string(), vPatterns] as [
 						name: v.StringSchema<undefined>,
 						fullSelector: v.StringSchema<undefined>,
 						patterns: typeof vPatterns,
 					],
-					v.string(),
 				)),
 
 				/**
@@ -188,13 +185,12 @@ export const schema = {
 				 *
 				 * @returns                Error message.
 				 */
-				modifierValue: v.optional(vFunction(
+				modifierValue: v.optional(vMessage(
 					[v.string(), v.string(), vModifierValuePatterns] as [
 						name: v.StringSchema<undefined>,
 						fullSelector: v.StringSchema<undefined>,
 						patterns: typeof vModifierValuePatterns,
 					],
-					v.string(),
 				)),
 			})),
 		}),

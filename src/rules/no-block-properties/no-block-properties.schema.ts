@@ -1,5 +1,5 @@
 import * as v from 'valibot';
-import { vFunction, vSeparatorsSchema, vStringOrRegExpSchema } from '#modules/rule-utils';
+import { vMessage, vSeparatorsSchema, vStringOrRegExpSchema } from '#modules/rule-utils';
 
 const vContext = v.picklist(['block', 'modifier']);
 const vPresetName = v.union([v.string(), v.undefined()]);
@@ -144,14 +144,13 @@ export const schema = {
 				 *
 				 * @returns                The error message to report.
 				 */
-				unexpected: v.optional(vFunction(
+				unexpected: v.optional(vMessage(
 					[v.string(), v.string(), vContext, vPresetName] as [
 						propertyName: v.StringSchema<undefined>,
 						selector: v.StringSchema<undefined>,
 						context: typeof vContext,
 						presetName: typeof vPresetName,
 					],
-					v.string(),
 				)),
 			})),
 		}),

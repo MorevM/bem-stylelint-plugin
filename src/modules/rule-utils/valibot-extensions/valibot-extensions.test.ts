@@ -1,6 +1,6 @@
 import * as v from 'valibot';
 import { DEFAULT_SEPARATORS } from '#modules/bem';
-import { vFunction, vReadonly, vSeparatorsSchema } from './valibot-extensions';
+import { vFunction, vMessage, vReadonly, vSeparatorsSchema } from './valibot-extensions';
 import type { Separators } from '#modules/shared';
 
 describe('Valibot extensions', () => {
@@ -55,6 +55,37 @@ describe('Valibot extensions', () => {
 			expect(() => wrapped(123)).toThrow(v.ValiError);
 			expect(callback).not.toHaveBeenCalled();
 			expect(() => v.parse(schema, () => 123)('foo')).toThrow(v.ValiError);
+		});
+	});
+
+	describe(vMessage, () => {
+		it('Validates arguments before calling the message function', () => {
+			const schema = vMessage([v.pipe(v.string(), v.nonEmpty())]);
+			const callback = vi.fn(() => 'Custom message');
+			const wrapped = v.parse(schema, callback);
+
+			expectTypeOf<v.InferInput<typeof schema>>().toEqualTypeOf<
+				(selector: string) => string | null | undefined
+			>();
+
+			expect(() => wrapped('')).toThrow(v.ValiError);
+			expect(callback).not.toHaveBeenCalled();
+
+			wrapped('.card');
+
+			expect(callback).toHaveBeenCalledWith('.card');
+		});
+
+		it.each(['Custom message', null, undefined])('Preserves a callback result of %s', (result) => {
+			const wrapped = v.parse(vMessage([v.string()]), () => result);
+
+			expect(wrapped('.card')).toBe(result);
+		});
+
+		it('Maps an unexpected callback result to undefined', () => {
+			const wrapped = v.parse(vMessage([v.string()]), () => 42);
+
+			expect(wrapped('.card')).toBeUndefined();
 		});
 	});
 
