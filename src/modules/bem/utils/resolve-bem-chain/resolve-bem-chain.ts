@@ -1,9 +1,9 @@
 import { isEmpty } from '@morev/utils';
 import { getMostSpecificEntityPart } from '#modules/bem/utils/get-most-specific-entity-part/get-most-specific-entity-part';
 import { resolveBemEntities } from '#modules/bem/utils/resolve-bem-entities/resolve-bem-entities';
-import { isAtRule, isRule } from '#modules/postcss';
-import type { AtRule, Rule  } from 'postcss';
-import type { BemEntity, EntityType } from '#modules/bem';
+import { getRuleContentMeta, isAtRule, isRule } from '#modules/postcss';
+import type { AtRule, Rule } from 'postcss';
+import type { BemEntity } from '#modules/bem';
 import type { Separators } from '#modules/shared';
 import type { BemChain } from './resolve-bem-chain.types';
 
@@ -56,12 +56,11 @@ const appearsInSource = (entity: BemEntity) => {
 /**
  * Builds all valid BEM chains originating from the given rule or at-rule.
  *
- * A BEM chain is a top-down trace of related BEM entities, such as:
- * modifier → element → block. The function handles nested selectors and
- * compound selectors, filtering out repeated combinations.
+ * Each chain starts with the most specific part of an entity in the current rule
+ * and follows its parents, e.g. modifier → element → block.
  *
- * The result may contain multiple chains if multiple BEM selectors are
- * defined in the same rule (e.g. `.block__item, .block__item2`).
+ * A single suffix can produce several chains when the parent is a selector list.
+ * For example, `.card, .panel { &-header {} }` produces one chain per block.
  *
  * @example
  * Input SCSS:
@@ -96,26 +95,10 @@ export const resolveBemChain = (
 		.filter((bemEntity) => appearsInSource(bemEntity));
 	if (!currentEntities?.length) return [];
 
-	const collectChains = (
-		bemEntities: BemEntity[],
-		chain: BemChain,
-		previous?: { entity: BemEntity; specificPartType: EntityType },
-	): BemChain[] => {
+	const collectChains = (bemEntities: BemEntity[], chain: BemChain): BemChain[] => {
 		return bemEntities.flatMap((bemEntity) => {
 			const [part, type] = getMostSpecificEntityPart(bemEntity);
-			const { bemSelector: selector } = bemEntity;
-
-			const isDifferentBranch = previous && !previous?.entity.bemSelector.startsWith(selector);
-
-			if (isDifferentBranch) {
-				// Special case: block inside block
-				// `.bar { .foo { &__item } }` => ['foo__item', '.foo'],
-				// `.bar` is not the part of the chain in the case.
-				if (previous.specificPartType === 'block' && type === 'block') {
-					return [chain];
-				}
-				return [];
-			}
+			const { bemSelector: selector, sourceContext } = bemEntity;
 
 			const currentChain = [
 				...chain,
@@ -123,27 +106,30 @@ export const resolveBemChain = (
 			];
 
 			const parentBemEntities = (getParentBemEntities(bemEntity.rule, separators) ?? [])
-				// It's technically possible to nest a modifier or utility class value via `&`,
-				// e.g. `.foo.foo--theme { &--dark {} }`. Here we ensure that traversal stops
-				// at the point where the modifier is resolved.
 				.filter((parentEntity) => {
-					if (bemEntity.sourceContext === null) return true;
-					return bemEntity.sourceContext === parentEntity.sourceContext;
+					if (!selector.startsWith(parentEntity.bemSelector)) return false;
+
+					// A suffix on `&` can extend a modifier or utility class in a compound selector.
+					// In `.foo.foo--theme { &--dark {} }`, the suffix extends `.foo--theme`.
+					// Matching by prefix alone would also link `.foo--theme--dark` to `.foo`.
+					if (sourceContext !== null && sourceContext !== parentEntity.sourceContext) return false;
+
+					// In `&__title`, the element's source range covers just `title`.
+					// Requiring `&` in that range would drop the link to the block.
+					const [, parentType] = getMostSpecificEntityPart(parentEntity);
+					if (type !== parentType || selector === parentEntity.bemSelector) return true;
+					if (!part.sourceRange) return false;
+
+					const { raw } = getRuleContentMeta(bemEntity.rule);
+					// Both `&-bar` and `.foo-bar` resolve to the same class under `.foo`.
+					// Only a fragment starting with `&`, `#{&}` or `#{ & }` extends the parent name.
+					return /^(?:&|#\{\s*&\s*\})/u.test(raw.slice(...part.sourceRange));
 				});
 
-			if (
-				isEmpty(parentBemEntities)
-				// Case: `@at-root` with different BEM block nested in another block
-				|| parentBemEntities.every((entity) => !selector.startsWith(entity.bemSelector))
-			) {
-				return [currentChain];
-			}
-
-			return collectChains(
-				parentBemEntities,
-				currentChain,
-				{ entity: bemEntity, specificPartType: type },
-			);
+			// In `.bar { .foo { &__item {} } }`, the chain is `.foo__item` → `.foo`.
+			// The same boundary applies when `@at-root .foo` introduces the inner block.
+			if (isEmpty(parentBemEntities)) return [currentChain];
+			return collectChains(parentBemEntities, currentChain);
 		});
 	};
 

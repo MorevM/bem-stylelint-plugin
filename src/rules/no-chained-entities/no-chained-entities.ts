@@ -37,6 +37,7 @@ const collectRepeatingGroups = (
 	root.walk((rule) => {
 		if (!isAtRule(rule, ['at-root', 'nest']) && !isRule(rule)) return;
 
+		// Skip rules that cannot split a name. `resolveBemChain` checks each fragment separately.
 		const { source } = getRuleContentMeta(rule);
 		if (!source.includes('&')) return;
 
@@ -110,23 +111,23 @@ const getViolationsFromGroups = (groups: RepeatingGroup[], separators: Separator
 		if (!part.sourceRange) continue;
 		const [index, endIndex] = part.sourceRange;
 		const { raw } = getRuleContentMeta(deepestEntity.rule);
-		const fragment = raw.slice(index, endIndex);
+		const actual = raw.slice(index, endIndex);
+
 		// While typing, only word separators or the start of a configured BEM separator may be present.
 		if (
-			/^&[-_]+$/u.test(fragment)
-			|| nestedSeparators.some((separator) => separator.startsWith(fragment))
+			/^&[-_]+$/u.test(actual)
+			|| nestedSeparators.some((separator) => separator.startsWith(actual))
 		) continue;
-		const key = `${index}-${endIndex}-${part.selector}`;
 
-		// Prevent duplicate warnings for the same range
-		// in cases like `&__foo, &__bar { &-item {} }`
+		// Deduplicating by range alone would lose one suggestion for `&__foo, &__bar { &-item {} }`.
+		// The same `&-item` needs both `&__foo-item` and `&__bar-item`.
+		const key = `${index}-${endIndex}-${part.selector}`;
 		if (seen.has(key)) continue;
 		seen.add(key);
 
-		const actual = fragment.includes('&') ? fragment : `&${nextPart?.separator ?? ''}${fragment}`;
-
-		// `nextPart` will be `undefined` for the block itself, `.foo-block`
-		const expected = nextPart ? `&${part.selector}` : part.selector;
+		// In `.card { &__title { &-text {} } }`, `.card` supplies the `&` in `&__title-text`.
+		// When the chain ends at `.card__title`, the sibling needs the full class `.card__title-text`.
+		const expected = nextPart ? `&${part.selector}` : group.bemSelector;
 
 		violations.push({ type, expected, node: group.rule, index, endIndex, actual });
 	}

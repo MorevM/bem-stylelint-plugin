@@ -63,6 +63,23 @@ testRule({
 			`,
 		},
 		{
+			description: 'Ignores a literal class listed alongside a nested modifier',
+			code: `
+				.foo {
+					&--mod, .foo-bar {}
+				}
+			`,
+		},
+		{
+			description: 'Ignores literal descendants that share the parent block name prefix',
+			code: `
+				.shop {
+					& .shop-cart {}
+					& .shop-q\\&a {}
+				}
+			`,
+		},
+		{
 			description: 'Does not report interpolated strings',
 			code: `
 				.the-component {
@@ -100,6 +117,49 @@ testRule({
 		},
 	],
 	reject: [
+		{
+			description: 'Reports only the split block name when a literal class has the same name',
+			code: `
+				.foo {
+					&-bar, .foo-bar {}
+				}
+			`,
+			warnings: [{
+				line: 2, column: 2,
+				endLine: 2, endColumn: 7,
+				message: messages.block('&-bar', '.foo-bar'),
+			}],
+		},
+		{
+			description: 'Reports an interpolated parent selector after a literal class',
+			code: `
+				.foo {
+					.foo-bar, #{ & }-bar {}
+				}
+			`,
+			warnings: [{
+				line: 2, column: 12,
+				endLine: 2, endColumn: 22,
+				message: messages.block('#{ & }-bar', '.foo-bar'),
+			}],
+		},
+		{
+			description: 'Suggests the full class when a split name extends a literal element',
+			code: `
+				.card {
+					&__title {
+						.card__title-long {
+							&-text {}
+						}
+					}
+				}
+			`,
+			warnings: [{
+				line: 4, column: 4,
+				endLine: 4, endColumn: 10,
+				message: messages.element('&-text', '.card__title-long-text'),
+			}],
+		},
 		{
 			description: 'Reports a split element name under an interpolated block selector',
 			code: `
