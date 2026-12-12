@@ -7,6 +7,8 @@
   a selector with a hardcoded block name.
 - Keep the representative fixture small enough to review by eye. \
   Use a realistic component and make it easy to see why each warning or fix is expected.
+- Include representative and stress CSS scenarios for every rule that supports CSS.
+  Run them with Stylelint's default CSS parser and scope any SCSS parser override to SCSS files.
 - Use the plugin's standard BEM separators by default, as in `block__element--modifier_value`.
   When testing custom separators, use an established BEM naming convention.
 - Scale the work the rule actually performs in the stress fixture. \
