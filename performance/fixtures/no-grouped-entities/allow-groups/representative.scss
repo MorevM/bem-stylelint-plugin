@@ -1,0 +1,21 @@
+.navigation {
+	$b: #{&};
+
+	&__link {
+		&:hover, &--current {
+			color: teal;
+		}
+
+		&:focus-visible, &--expanded, &[aria-expanded='true'] {
+			outline-color: teal;
+		}
+
+		&:focus-visible, &--collapsed {
+			color: navy;
+		}
+	}
+
+	&__previous, &__next {
+		color: teal;
+	}
+}

@@ -1,0 +1,871 @@
+.panel {
+	$b: #{&};
+
+	&__link-0 {
+		&:hover, &--active {
+			color: teal;
+		}
+	}
+
+	&__link-1 {
+		&:focus-visible, &--expanded, &[aria-expanded='true'] {
+			outline-color: teal;
+		}
+	}
+
+	&__link-2 {
+		&:focus-visible, &--collapsed {
+			color: navy;
+		}
+	}
+
+	&__link-3 {
+		&:hover, &--active {
+			color: teal;
+		}
+	}
+
+	&__link-4 {
+		&:focus-visible, &--expanded, &[aria-expanded='true'] {
+			outline-color: teal;
+		}
+	}
+
+	&__link-5 {
+		&:focus-visible, &--collapsed {
+			color: navy;
+		}
+	}
+
+	&__link-6 {
+		&:hover, &--active {
+			color: teal;
+		}
+	}
+
+	&__link-7 {
+		&:focus-visible, &--expanded, &[aria-expanded='true'] {
+			outline-color: teal;
+		}
+	}
+
+	&__link-8 {
+		&:focus-visible, &--collapsed {
+			color: navy;
+		}
+	}
+
+	&__link-9 {
+		&:hover, &--active {
+			color: teal;
+		}
+	}
+
+	&__link-10 {
+		&:focus-visible, &--expanded, &[aria-expanded='true'] {
+			outline-color: teal;
+		}
+	}
+
+	&__link-11 {
+		&:focus-visible, &--collapsed {
+			color: navy;
+		}
+	}
+
+	&__link-12 {
+		&:hover, &--active {
+			color: teal;
+		}
+	}
+
+	&__link-13 {
+		&:focus-visible, &--expanded, &[aria-expanded='true'] {
+			outline-color: teal;
+		}
+	}
+
+	&__link-14 {
+		&:focus-visible, &--collapsed {
+			color: navy;
+		}
+	}
+
+	&__link-15 {
+		&:hover, &--active {
+			color: teal;
+		}
+	}
+
+	&__link-16 {
+		&:focus-visible, &--expanded, &[aria-expanded='true'] {
+			outline-color: teal;
+		}
+	}
+
+	&__link-17 {
+		&:focus-visible, &--collapsed {
+			color: navy;
+		}
+	}
+
+	&__link-18 {
+		&:hover, &--active {
+			color: teal;
+		}
+	}
+
+	&__link-19 {
+		&:focus-visible, &--expanded, &[aria-expanded='true'] {
+			outline-color: teal;
+		}
+	}
+
+	&__link-20 {
+		&:focus-visible, &--collapsed {
+			color: navy;
+		}
+	}
+
+	&__link-21 {
+		&:hover, &--active {
+			color: teal;
+		}
+	}
+
+	&__link-22 {
+		&:focus-visible, &--expanded, &[aria-expanded='true'] {
+			outline-color: teal;
+		}
+	}
+
+	&__link-23 {
+		&:focus-visible, &--collapsed {
+			color: navy;
+		}
+	}
+
+	&__link-24 {
+		&:hover, &--current {
+			color: teal;
+		}
+	}
+
+	&__link-25 {
+		&[aria-expanded='true'], &:focus-visible, &--expanded {
+			outline-color: teal;
+		}
+	}
+
+	&__link-26 {
+		&:focus-visible, &--collapsed {
+			color: navy;
+		}
+	}
+
+	&__link-27 {
+		&--active, &:hover {
+			text-decoration: underline;
+		}
+	}
+
+	&__link-28 {
+		&--expanded, &:focus-visible {
+			outline-color: teal;
+		}
+	}
+
+	&__link-29 {
+		&:focus-visible, &--expanded, &:active, &[aria-expanded='true'] {
+			outline-color: navy;
+		}
+	}
+
+	&__link-30 {
+		&:focus-visible, &[aria-current='page'], &--expanded {
+			outline-color: teal;
+		}
+	}
+
+	&__link-31 {
+		&:hover, &--disabled {
+			color: gray;
+		}
+	}
+
+	&__link-32 {
+		&:hover, &--current {
+			color: teal;
+		}
+	}
+
+	&__link-33 {
+		&[aria-expanded='true'], &:focus-visible, &--expanded {
+			outline-color: teal;
+		}
+	}
+
+	&__link-34 {
+		&:focus-visible, &--collapsed {
+			color: navy;
+		}
+	}
+
+	&__link-35 {
+		&--active, &:hover {
+			text-decoration: underline;
+		}
+	}
+
+	&__link-36 {
+		&--expanded, &:focus-visible {
+			outline-color: teal;
+		}
+	}
+
+	&__link-37 {
+		&:focus-visible, &--expanded, &:active, &[aria-expanded='true'] {
+			outline-color: navy;
+		}
+	}
+
+	&__link-38 {
+		&:focus-visible, &[aria-current='page'], &--expanded {
+			outline-color: teal;
+		}
+	}
+
+	&__link-39 {
+		&:hover, &--disabled {
+			color: gray;
+		}
+	}
+
+	&__link-40 {
+		&:hover, &--current {
+			color: teal;
+		}
+	}
+
+	&__link-41 {
+		&[aria-expanded='true'], &:focus-visible, &--expanded {
+			outline-color: teal;
+		}
+	}
+
+	&__link-42 {
+		&:focus-visible, &--collapsed {
+			color: navy;
+		}
+	}
+
+	&__link-43 {
+		&--active, &:hover {
+			text-decoration: underline;
+		}
+	}
+
+	&__link-44 {
+		&--expanded, &:focus-visible {
+			outline-color: teal;
+		}
+	}
+
+	&__link-45 {
+		&:focus-visible, &--expanded, &:active, &[aria-expanded='true'] {
+			outline-color: navy;
+		}
+	}
+
+	&__link-46 {
+		&:focus-visible, &[aria-current='page'], &--expanded {
+			outline-color: teal;
+		}
+	}
+
+	&__link-47 {
+		&:hover, &--disabled {
+			color: gray;
+		}
+	}
+
+	&__link-48 {
+		&:hover, &--current {
+			color: teal;
+		}
+	}
+
+	&__link-49 {
+		&[aria-expanded='true'], &:focus-visible, &--expanded {
+			outline-color: teal;
+		}
+	}
+
+	&__link-50 {
+		&:focus-visible, &--collapsed {
+			color: navy;
+		}
+	}
+
+	&__link-51 {
+		&--active, &:hover {
+			text-decoration: underline;
+		}
+	}
+
+	&__link-52 {
+		&--expanded, &:focus-visible {
+			outline-color: teal;
+		}
+	}
+
+	&__link-53 {
+		&:focus-visible, &--expanded, &:active, &[aria-expanded='true'] {
+			outline-color: navy;
+		}
+	}
+
+	&__link-54 {
+		&:focus-visible, &[aria-current='page'], &--expanded {
+			outline-color: teal;
+		}
+	}
+
+	&__link-55 {
+		&:hover, &--disabled {
+			color: gray;
+		}
+	}
+
+	&__link-56 {
+		&:hover, &--current {
+			color: teal;
+		}
+	}
+
+	&__link-57 {
+		&[aria-expanded='true'], &:focus-visible, &--expanded {
+			outline-color: teal;
+		}
+	}
+
+	&__link-58 {
+		&:focus-visible, &--collapsed {
+			color: navy;
+		}
+	}
+
+	&__link-59 {
+		&--active, &:hover {
+			text-decoration: underline;
+		}
+	}
+
+	&__link-60 {
+		&--expanded, &:focus-visible {
+			outline-color: teal;
+		}
+	}
+
+	&__link-61 {
+		&:focus-visible, &--expanded, &:active, &[aria-expanded='true'] {
+			outline-color: navy;
+		}
+	}
+
+	&__link-62 {
+		&:focus-visible, &[aria-current='page'], &--expanded {
+			outline-color: teal;
+		}
+	}
+
+	&__link-63 {
+		&:hover, &--disabled {
+			color: gray;
+		}
+	}
+
+	&__link-64 {
+		&:hover, &--current {
+			color: teal;
+		}
+	}
+
+	&__link-65 {
+		&[aria-expanded='true'], &:focus-visible, &--expanded {
+			outline-color: teal;
+		}
+	}
+
+	&__link-66 {
+		&:focus-visible, &--collapsed {
+			color: navy;
+		}
+	}
+
+	&__link-67 {
+		&--active, &:hover {
+			text-decoration: underline;
+		}
+	}
+
+	&__link-68 {
+		&--expanded, &:focus-visible {
+			outline-color: teal;
+		}
+	}
+
+	&__link-69 {
+		&:focus-visible, &--expanded, &:active, &[aria-expanded='true'] {
+			outline-color: navy;
+		}
+	}
+
+	&__link-70 {
+		&:focus-visible, &[aria-current='page'], &--expanded {
+			outline-color: teal;
+		}
+	}
+
+	&__link-71 {
+		&:hover, &--disabled {
+			color: gray;
+		}
+	}
+
+	&__link-72 {
+		&:hover, &--current {
+			color: teal;
+		}
+	}
+
+	&__link-73 {
+		&[aria-expanded='true'], &:focus-visible, &--expanded {
+			outline-color: teal;
+		}
+	}
+
+	&__link-74 {
+		&:focus-visible, &--collapsed {
+			color: navy;
+		}
+	}
+
+	&__link-75 {
+		&--active, &:hover {
+			text-decoration: underline;
+		}
+	}
+
+	&__link-76 {
+		&--expanded, &:focus-visible {
+			outline-color: teal;
+		}
+	}
+
+	&__link-77 {
+		&:focus-visible, &--expanded, &:active, &[aria-expanded='true'] {
+			outline-color: navy;
+		}
+	}
+
+	&__link-78 {
+		&:focus-visible, &[aria-current='page'], &--expanded {
+			outline-color: teal;
+		}
+	}
+
+	&__link-79 {
+		&:hover, &--disabled {
+			color: gray;
+		}
+	}
+
+	&__link-80 {
+		&:hover, &--current {
+			color: teal;
+		}
+	}
+
+	&__link-81 {
+		&[aria-expanded='true'], &:focus-visible, &--expanded {
+			outline-color: teal;
+		}
+	}
+
+	&__link-82 {
+		&:focus-visible, &--collapsed {
+			color: navy;
+		}
+	}
+
+	&__link-83 {
+		&--active, &:hover {
+			text-decoration: underline;
+		}
+	}
+
+	&__link-84 {
+		&--expanded, &:focus-visible {
+			outline-color: teal;
+		}
+	}
+
+	&__link-85 {
+		&:focus-visible, &--expanded, &:active, &[aria-expanded='true'] {
+			outline-color: navy;
+		}
+	}
+
+	&__link-86 {
+		&:focus-visible, &[aria-current='page'], &--expanded {
+			outline-color: teal;
+		}
+	}
+
+	&__link-87 {
+		&:hover, &--disabled {
+			color: gray;
+		}
+	}
+
+	&__link-88 {
+		&:hover, &--current {
+			color: teal;
+		}
+	}
+
+	&__link-89 {
+		&[aria-expanded='true'], &:focus-visible, &--expanded {
+			outline-color: teal;
+		}
+	}
+
+	&__link-90 {
+		&:focus-visible, &--collapsed {
+			color: navy;
+		}
+	}
+
+	&__link-91 {
+		&--active, &:hover {
+			text-decoration: underline;
+		}
+	}
+
+	&__link-92 {
+		&--expanded, &:focus-visible {
+			outline-color: teal;
+		}
+	}
+
+	&__link-93 {
+		&:focus-visible, &--expanded, &:active, &[aria-expanded='true'] {
+			outline-color: navy;
+		}
+	}
+
+	&__link-94 {
+		&:focus-visible, &[aria-current='page'], &--expanded {
+			outline-color: teal;
+		}
+	}
+
+	&__link-95 {
+		&:hover, &--disabled {
+			color: gray;
+		}
+	}
+
+	&__link-96 {
+		&:hover, &--current {
+			color: teal;
+		}
+	}
+
+	&__link-97 {
+		&[aria-expanded='true'], &:focus-visible, &--expanded {
+			outline-color: teal;
+		}
+	}
+
+	&__link-98 {
+		&:focus-visible, &--collapsed {
+			color: navy;
+		}
+	}
+
+	&__link-99 {
+		&--active, &:hover {
+			text-decoration: underline;
+		}
+	}
+
+	&__link-100 {
+		&--expanded, &:focus-visible {
+			outline-color: teal;
+		}
+	}
+
+	&__link-101 {
+		&:focus-visible, &--expanded, &:active, &[aria-expanded='true'] {
+			outline-color: navy;
+		}
+	}
+
+	&__link-102 {
+		&:focus-visible, &[aria-current='page'], &--expanded {
+			outline-color: teal;
+		}
+	}
+
+	&__link-103 {
+		&:hover, &--disabled {
+			color: gray;
+		}
+	}
+
+	&__link-104 {
+		&:hover, &--current {
+			color: teal;
+		}
+	}
+
+	&__link-105 {
+		&[aria-expanded='true'], &:focus-visible, &--expanded {
+			outline-color: teal;
+		}
+	}
+
+	&__link-106 {
+		&:focus-visible, &--collapsed {
+			color: navy;
+		}
+	}
+
+	&__link-107 {
+		&--active, &:hover {
+			text-decoration: underline;
+		}
+	}
+
+	&__link-108 {
+		&--expanded, &:focus-visible {
+			outline-color: teal;
+		}
+	}
+
+	&__link-109 {
+		&:focus-visible, &--expanded, &:active, &[aria-expanded='true'] {
+			outline-color: navy;
+		}
+	}
+
+	&__link-110 {
+		&:focus-visible, &[aria-current='page'], &--expanded {
+			outline-color: teal;
+		}
+	}
+
+	&__link-111 {
+		&:hover, &--disabled {
+			color: gray;
+		}
+	}
+
+	&__link-112 {
+		&:hover, &--current {
+			color: teal;
+		}
+	}
+
+	&__link-113 {
+		&[aria-expanded='true'], &:focus-visible, &--expanded {
+			outline-color: teal;
+		}
+	}
+
+	&__link-114 {
+		&:focus-visible, &--collapsed {
+			color: navy;
+		}
+	}
+
+	&__link-115 {
+		&--active, &:hover {
+			text-decoration: underline;
+		}
+	}
+
+	&__link-116 {
+		&--expanded, &:focus-visible {
+			outline-color: teal;
+		}
+	}
+
+	&__link-117 {
+		&:focus-visible, &--expanded, &:active, &[aria-expanded='true'] {
+			outline-color: navy;
+		}
+	}
+
+	&__link-118 {
+		&:focus-visible, &[aria-current='page'], &--expanded {
+			outline-color: teal;
+		}
+	}
+
+	&__link-119 {
+		&:hover, &--disabled {
+			color: gray;
+		}
+	}
+
+	&__link-120 {
+		&:hover, &--current {
+			color: teal;
+		}
+	}
+
+	&__link-121 {
+		&[aria-expanded='true'], &:focus-visible, &--expanded {
+			outline-color: teal;
+		}
+	}
+
+	&__link-122 {
+		&:focus-visible, &--collapsed {
+			color: navy;
+		}
+	}
+
+	&__link-123 {
+		&--active, &:hover {
+			text-decoration: underline;
+		}
+	}
+
+	&__link-124 {
+		&--expanded, &:focus-visible {
+			outline-color: teal;
+		}
+	}
+
+	&__link-125 {
+		&:focus-visible, &--expanded, &:active, &[aria-expanded='true'] {
+			outline-color: navy;
+		}
+	}
+
+	&__link-126 {
+		&:focus-visible, &[aria-current='page'], &--expanded {
+			outline-color: teal;
+		}
+	}
+
+	&__link-127 {
+		&:hover, &--disabled {
+			color: gray;
+		}
+	}
+
+	&__link-128 {
+		&:hover, &--current {
+			color: teal;
+		}
+	}
+
+	&__link-129 {
+		&[aria-expanded='true'], &:focus-visible, &--expanded {
+			outline-color: teal;
+		}
+	}
+
+	&__link-130 {
+		&:focus-visible, &--collapsed {
+			color: navy;
+		}
+	}
+
+	&__link-131 {
+		&--active, &:hover {
+			text-decoration: underline;
+		}
+	}
+
+	&__link-132 {
+		&--expanded, &:focus-visible {
+			outline-color: teal;
+		}
+	}
+
+	&__link-133 {
+		&:focus-visible, &--expanded, &:active, &[aria-expanded='true'] {
+			outline-color: navy;
+		}
+	}
+
+	&__link-134 {
+		&:focus-visible, &[aria-current='page'], &--expanded {
+			outline-color: teal;
+		}
+	}
+
+	&__link-135 {
+		&:hover, &--disabled {
+			color: gray;
+		}
+	}
+
+	&__link-136 {
+		&:hover, &--current {
+			color: teal;
+		}
+	}
+
+	&__link-137 {
+		&[aria-expanded='true'], &:focus-visible, &--expanded {
+			outline-color: teal;
+		}
+	}
+
+	&__link-138 {
+		&:focus-visible, &--collapsed {
+			color: navy;
+		}
+	}
+
+	&__link-139 {
+		&--active, &:hover {
+			text-decoration: underline;
+		}
+	}
+
+	&__link-140 {
+		&--expanded, &:focus-visible {
+			outline-color: teal;
+		}
+	}
+
+	&__link-141 {
+		&:focus-visible, &--expanded, &:active, &[aria-expanded='true'] {
+			outline-color: navy;
+		}
+	}
+
+	&__link-142 {
+		&:focus-visible, &[aria-current='page'], &--expanded {
+			outline-color: teal;
+		}
+	}
+
+	&__link-143 {
+		&:hover, &--disabled {
+			color: gray;
+		}
+	}
+
+	&__next, &__previous {
+		color: teal;
+	}
+}

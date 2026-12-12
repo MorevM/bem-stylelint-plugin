@@ -1,0 +1,804 @@
+.panel {
+	display: grid;
+}
+
+.panel__link-0--current,
+.panel__link-0:hover {
+	color: teal;
+}
+
+.panel__link-1[aria-expanded='true'],
+.panel__link-1:focus-visible,
+.panel__link-1--expanded {
+	outline-color: teal;
+}
+
+.panel__link-2:focus-visible,
+.panel__link-2--collapsed {
+	color: navy;
+}
+
+.panel__link-3--active,
+.panel__link-3:hover {
+	color: teal;
+}
+
+.panel__link-4[aria-expanded='true'],
+.panel__link-4:focus-visible,
+.panel__link-4--expanded {
+	outline-color: teal;
+}
+
+.panel__link-5:focus-visible,
+.panel__link-5--expanded,
+.panel__link-5:active,
+.panel__link-5[aria-expanded='true'] {
+	outline-color: navy;
+}
+
+.panel__link-6--current,
+.panel__link-6:hover {
+	color: teal;
+}
+
+.panel__link-7[aria-expanded='true'],
+.panel__link-7:focus-visible,
+.panel__link-7--expanded {
+	outline-color: teal;
+}
+
+.panel__link-8:focus-visible,
+.panel__link-8--collapsed {
+	color: navy;
+}
+
+.panel__link-9--active,
+.panel__link-9:hover {
+	color: teal;
+}
+
+.panel__link-10[aria-expanded='true'],
+.panel__link-10:focus-visible,
+.panel__link-10--expanded {
+	outline-color: teal;
+}
+
+.panel__link-11:focus-visible,
+.panel__link-11--expanded,
+.panel__link-11:active,
+.panel__link-11[aria-expanded='true'] {
+	outline-color: navy;
+}
+
+.panel__link-12--current,
+.panel__link-12:hover {
+	color: teal;
+}
+
+.panel__link-13[aria-expanded='true'],
+.panel__link-13:focus-visible,
+.panel__link-13--expanded {
+	outline-color: teal;
+}
+
+.panel__link-14:focus-visible,
+.panel__link-14--collapsed {
+	color: navy;
+}
+
+.panel__link-15--active,
+.panel__link-15:hover {
+	color: teal;
+}
+
+.panel__link-16[aria-expanded='true'],
+.panel__link-16:focus-visible,
+.panel__link-16--expanded {
+	outline-color: teal;
+}
+
+.panel__link-17:focus-visible,
+.panel__link-17--expanded,
+.panel__link-17:active,
+.panel__link-17[aria-expanded='true'] {
+	outline-color: navy;
+}
+
+.panel__link-18--current,
+.panel__link-18:hover {
+	color: teal;
+}
+
+.panel__link-19[aria-expanded='true'],
+.panel__link-19:focus-visible,
+.panel__link-19--expanded {
+	outline-color: teal;
+}
+
+.panel__link-20:focus-visible,
+.panel__link-20--collapsed {
+	color: navy;
+}
+
+.panel__link-21--active,
+.panel__link-21:hover {
+	color: teal;
+}
+
+.panel__link-22[aria-expanded='true'],
+.panel__link-22:focus-visible,
+.panel__link-22--expanded {
+	outline-color: teal;
+}
+
+.panel__link-23:focus-visible,
+.panel__link-23--expanded,
+.panel__link-23:active,
+.panel__link-23[aria-expanded='true'] {
+	outline-color: navy;
+}
+
+.panel__link-24:hover,
+.panel__link-24--current {
+	color: teal;
+}
+
+.panel__link-25[aria-expanded='true'],
+.panel__link-25:focus-visible,
+.panel__link-25--expanded {
+	outline-color: teal;
+}
+
+.panel__link-26:focus-visible,
+.panel__link-26--collapsed {
+	color: navy;
+}
+
+.panel__link-27--active,
+.panel__link-27:hover {
+	text-decoration: underline;
+}
+
+.panel__link-28--expanded,
+.panel__link-28:focus-visible {
+	outline-color: teal;
+}
+
+.panel__link-29:focus-visible,
+.panel__link-29--expanded,
+.panel__link-29:active,
+.panel__link-29[aria-expanded='true'] {
+	outline-color: navy;
+}
+
+.panel__link-30:focus-visible,
+.panel__link-30[aria-current='page'],
+.panel__link-30--expanded {
+	outline-color: teal;
+}
+
+.panel__link-31:hover,
+.panel__link-31--disabled {
+	color: gray;
+}
+
+.panel__link-32:hover,
+.panel__link-32--current {
+	color: teal;
+}
+
+.panel__link-33[aria-expanded='true'],
+.panel__link-33:focus-visible,
+.panel__link-33--expanded {
+	outline-color: teal;
+}
+
+.panel__link-34:focus-visible,
+.panel__link-34--collapsed {
+	color: navy;
+}
+
+.panel__link-35--active,
+.panel__link-35:hover {
+	text-decoration: underline;
+}
+
+.panel__link-36--expanded,
+.panel__link-36:focus-visible {
+	outline-color: teal;
+}
+
+.panel__link-37:focus-visible,
+.panel__link-37--expanded,
+.panel__link-37:active,
+.panel__link-37[aria-expanded='true'] {
+	outline-color: navy;
+}
+
+.panel__link-38:focus-visible,
+.panel__link-38[aria-current='page'],
+.panel__link-38--expanded {
+	outline-color: teal;
+}
+
+.panel__link-39:hover,
+.panel__link-39--disabled {
+	color: gray;
+}
+
+.panel__link-40:hover,
+.panel__link-40--current {
+	color: teal;
+}
+
+.panel__link-41[aria-expanded='true'],
+.panel__link-41:focus-visible,
+.panel__link-41--expanded {
+	outline-color: teal;
+}
+
+.panel__link-42:focus-visible,
+.panel__link-42--collapsed {
+	color: navy;
+}
+
+.panel__link-43--active,
+.panel__link-43:hover {
+	text-decoration: underline;
+}
+
+.panel__link-44--expanded,
+.panel__link-44:focus-visible {
+	outline-color: teal;
+}
+
+.panel__link-45:focus-visible,
+.panel__link-45--expanded,
+.panel__link-45:active,
+.panel__link-45[aria-expanded='true'] {
+	outline-color: navy;
+}
+
+.panel__link-46:focus-visible,
+.panel__link-46[aria-current='page'],
+.panel__link-46--expanded {
+	outline-color: teal;
+}
+
+.panel__link-47:hover,
+.panel__link-47--disabled {
+	color: gray;
+}
+
+.panel__link-48:hover,
+.panel__link-48--current {
+	color: teal;
+}
+
+.panel__link-49[aria-expanded='true'],
+.panel__link-49:focus-visible,
+.panel__link-49--expanded {
+	outline-color: teal;
+}
+
+.panel__link-50:focus-visible,
+.panel__link-50--collapsed {
+	color: navy;
+}
+
+.panel__link-51--active,
+.panel__link-51:hover {
+	text-decoration: underline;
+}
+
+.panel__link-52--expanded,
+.panel__link-52:focus-visible {
+	outline-color: teal;
+}
+
+.panel__link-53:focus-visible,
+.panel__link-53--expanded,
+.panel__link-53:active,
+.panel__link-53[aria-expanded='true'] {
+	outline-color: navy;
+}
+
+.panel__link-54:focus-visible,
+.panel__link-54[aria-current='page'],
+.panel__link-54--expanded {
+	outline-color: teal;
+}
+
+.panel__link-55:hover,
+.panel__link-55--disabled {
+	color: gray;
+}
+
+.panel__link-56:hover,
+.panel__link-56--current {
+	color: teal;
+}
+
+.panel__link-57[aria-expanded='true'],
+.panel__link-57:focus-visible,
+.panel__link-57--expanded {
+	outline-color: teal;
+}
+
+.panel__link-58:focus-visible,
+.panel__link-58--collapsed {
+	color: navy;
+}
+
+.panel__link-59--active,
+.panel__link-59:hover {
+	text-decoration: underline;
+}
+
+.panel__link-60--expanded,
+.panel__link-60:focus-visible {
+	outline-color: teal;
+}
+
+.panel__link-61:focus-visible,
+.panel__link-61--expanded,
+.panel__link-61:active,
+.panel__link-61[aria-expanded='true'] {
+	outline-color: navy;
+}
+
+.panel__link-62:focus-visible,
+.panel__link-62[aria-current='page'],
+.panel__link-62--expanded {
+	outline-color: teal;
+}
+
+.panel__link-63:hover,
+.panel__link-63--disabled {
+	color: gray;
+}
+
+.panel__link-64:hover,
+.panel__link-64--current {
+	color: teal;
+}
+
+.panel__link-65[aria-expanded='true'],
+.panel__link-65:focus-visible,
+.panel__link-65--expanded {
+	outline-color: teal;
+}
+
+.panel__link-66:focus-visible,
+.panel__link-66--collapsed {
+	color: navy;
+}
+
+.panel__link-67--active,
+.panel__link-67:hover {
+	text-decoration: underline;
+}
+
+.panel__link-68--expanded,
+.panel__link-68:focus-visible {
+	outline-color: teal;
+}
+
+.panel__link-69:focus-visible,
+.panel__link-69--expanded,
+.panel__link-69:active,
+.panel__link-69[aria-expanded='true'] {
+	outline-color: navy;
+}
+
+.panel__link-70:focus-visible,
+.panel__link-70[aria-current='page'],
+.panel__link-70--expanded {
+	outline-color: teal;
+}
+
+.panel__link-71:hover,
+.panel__link-71--disabled {
+	color: gray;
+}
+
+.panel__link-72:hover,
+.panel__link-72--current {
+	color: teal;
+}
+
+.panel__link-73[aria-expanded='true'],
+.panel__link-73:focus-visible,
+.panel__link-73--expanded {
+	outline-color: teal;
+}
+
+.panel__link-74:focus-visible,
+.panel__link-74--collapsed {
+	color: navy;
+}
+
+.panel__link-75--active,
+.panel__link-75:hover {
+	text-decoration: underline;
+}
+
+.panel__link-76--expanded,
+.panel__link-76:focus-visible {
+	outline-color: teal;
+}
+
+.panel__link-77:focus-visible,
+.panel__link-77--expanded,
+.panel__link-77:active,
+.panel__link-77[aria-expanded='true'] {
+	outline-color: navy;
+}
+
+.panel__link-78:focus-visible,
+.panel__link-78[aria-current='page'],
+.panel__link-78--expanded {
+	outline-color: teal;
+}
+
+.panel__link-79:hover,
+.panel__link-79--disabled {
+	color: gray;
+}
+
+.panel__link-80:hover,
+.panel__link-80--current {
+	color: teal;
+}
+
+.panel__link-81[aria-expanded='true'],
+.panel__link-81:focus-visible,
+.panel__link-81--expanded {
+	outline-color: teal;
+}
+
+.panel__link-82:focus-visible,
+.panel__link-82--collapsed {
+	color: navy;
+}
+
+.panel__link-83--active,
+.panel__link-83:hover {
+	text-decoration: underline;
+}
+
+.panel__link-84--expanded,
+.panel__link-84:focus-visible {
+	outline-color: teal;
+}
+
+.panel__link-85:focus-visible,
+.panel__link-85--expanded,
+.panel__link-85:active,
+.panel__link-85[aria-expanded='true'] {
+	outline-color: navy;
+}
+
+.panel__link-86:focus-visible,
+.panel__link-86[aria-current='page'],
+.panel__link-86--expanded {
+	outline-color: teal;
+}
+
+.panel__link-87:hover,
+.panel__link-87--disabled {
+	color: gray;
+}
+
+.panel__link-88:hover,
+.panel__link-88--current {
+	color: teal;
+}
+
+.panel__link-89[aria-expanded='true'],
+.panel__link-89:focus-visible,
+.panel__link-89--expanded {
+	outline-color: teal;
+}
+
+.panel__link-90:focus-visible,
+.panel__link-90--collapsed {
+	color: navy;
+}
+
+.panel__link-91--active,
+.panel__link-91:hover {
+	text-decoration: underline;
+}
+
+.panel__link-92--expanded,
+.panel__link-92:focus-visible {
+	outline-color: teal;
+}
+
+.panel__link-93:focus-visible,
+.panel__link-93--expanded,
+.panel__link-93:active,
+.panel__link-93[aria-expanded='true'] {
+	outline-color: navy;
+}
+
+.panel__link-94:focus-visible,
+.panel__link-94[aria-current='page'],
+.panel__link-94--expanded {
+	outline-color: teal;
+}
+
+.panel__link-95:hover,
+.panel__link-95--disabled {
+	color: gray;
+}
+
+.panel__link-96:hover,
+.panel__link-96--current {
+	color: teal;
+}
+
+.panel__link-97[aria-expanded='true'],
+.panel__link-97:focus-visible,
+.panel__link-97--expanded {
+	outline-color: teal;
+}
+
+.panel__link-98:focus-visible,
+.panel__link-98--collapsed {
+	color: navy;
+}
+
+.panel__link-99--active,
+.panel__link-99:hover {
+	text-decoration: underline;
+}
+
+.panel__link-100--expanded,
+.panel__link-100:focus-visible {
+	outline-color: teal;
+}
+
+.panel__link-101:focus-visible,
+.panel__link-101--expanded,
+.panel__link-101:active,
+.panel__link-101[aria-expanded='true'] {
+	outline-color: navy;
+}
+
+.panel__link-102:focus-visible,
+.panel__link-102[aria-current='page'],
+.panel__link-102--expanded {
+	outline-color: teal;
+}
+
+.panel__link-103:hover,
+.panel__link-103--disabled {
+	color: gray;
+}
+
+.panel__link-104:hover,
+.panel__link-104--current {
+	color: teal;
+}
+
+.panel__link-105[aria-expanded='true'],
+.panel__link-105:focus-visible,
+.panel__link-105--expanded {
+	outline-color: teal;
+}
+
+.panel__link-106:focus-visible,
+.panel__link-106--collapsed {
+	color: navy;
+}
+
+.panel__link-107--active,
+.panel__link-107:hover {
+	text-decoration: underline;
+}
+
+.panel__link-108--expanded,
+.panel__link-108:focus-visible {
+	outline-color: teal;
+}
+
+.panel__link-109:focus-visible,
+.panel__link-109--expanded,
+.panel__link-109:active,
+.panel__link-109[aria-expanded='true'] {
+	outline-color: navy;
+}
+
+.panel__link-110:focus-visible,
+.panel__link-110[aria-current='page'],
+.panel__link-110--expanded {
+	outline-color: teal;
+}
+
+.panel__link-111:hover,
+.panel__link-111--disabled {
+	color: gray;
+}
+
+.panel__link-112:hover,
+.panel__link-112--current {
+	color: teal;
+}
+
+.panel__link-113[aria-expanded='true'],
+.panel__link-113:focus-visible,
+.panel__link-113--expanded {
+	outline-color: teal;
+}
+
+.panel__link-114:focus-visible,
+.panel__link-114--collapsed {
+	color: navy;
+}
+
+.panel__link-115--active,
+.panel__link-115:hover {
+	text-decoration: underline;
+}
+
+.panel__link-116--expanded,
+.panel__link-116:focus-visible {
+	outline-color: teal;
+}
+
+.panel__link-117:focus-visible,
+.panel__link-117--expanded,
+.panel__link-117:active,
+.panel__link-117[aria-expanded='true'] {
+	outline-color: navy;
+}
+
+.panel__link-118:focus-visible,
+.panel__link-118[aria-current='page'],
+.panel__link-118--expanded {
+	outline-color: teal;
+}
+
+.panel__link-119:hover,
+.panel__link-119--disabled {
+	color: gray;
+}
+
+.panel__link-120:hover,
+.panel__link-120--current {
+	color: teal;
+}
+
+.panel__link-121[aria-expanded='true'],
+.panel__link-121:focus-visible,
+.panel__link-121--expanded {
+	outline-color: teal;
+}
+
+.panel__link-122:focus-visible,
+.panel__link-122--collapsed {
+	color: navy;
+}
+
+.panel__link-123--active,
+.panel__link-123:hover {
+	text-decoration: underline;
+}
+
+.panel__link-124--expanded,
+.panel__link-124:focus-visible {
+	outline-color: teal;
+}
+
+.panel__link-125:focus-visible,
+.panel__link-125--expanded,
+.panel__link-125:active,
+.panel__link-125[aria-expanded='true'] {
+	outline-color: navy;
+}
+
+.panel__link-126:focus-visible,
+.panel__link-126[aria-current='page'],
+.panel__link-126--expanded {
+	outline-color: teal;
+}
+
+.panel__link-127:hover,
+.panel__link-127--disabled {
+	color: gray;
+}
+
+.panel__link-128:hover,
+.panel__link-128--current {
+	color: teal;
+}
+
+.panel__link-129[aria-expanded='true'],
+.panel__link-129:focus-visible,
+.panel__link-129--expanded {
+	outline-color: teal;
+}
+
+.panel__link-130:focus-visible,
+.panel__link-130--collapsed {
+	color: navy;
+}
+
+.panel__link-131--active,
+.panel__link-131:hover {
+	text-decoration: underline;
+}
+
+.panel__link-132--expanded,
+.panel__link-132:focus-visible {
+	outline-color: teal;
+}
+
+.panel__link-133:focus-visible,
+.panel__link-133--expanded,
+.panel__link-133:active,
+.panel__link-133[aria-expanded='true'] {
+	outline-color: navy;
+}
+
+.panel__link-134:focus-visible,
+.panel__link-134[aria-current='page'],
+.panel__link-134--expanded {
+	outline-color: teal;
+}
+
+.panel__link-135:hover,
+.panel__link-135--disabled {
+	color: gray;
+}
+
+.panel__link-136:hover,
+.panel__link-136--current {
+	color: teal;
+}
+
+.panel__link-137[aria-expanded='true'],
+.panel__link-137:focus-visible,
+.panel__link-137--expanded {
+	outline-color: teal;
+}
+
+.panel__link-138:focus-visible,
+.panel__link-138--collapsed {
+	color: navy;
+}
+
+.panel__link-139--active,
+.panel__link-139:hover {
+	text-decoration: underline;
+}
+
+.panel__link-140--expanded,
+.panel__link-140:focus-visible {
+	outline-color: teal;
+}
+
+.panel__link-141:focus-visible,
+.panel__link-141--expanded,
+.panel__link-141:active,
+.panel__link-141[aria-expanded='true'] {
+	outline-color: navy;
+}
+
+.panel__link-142:focus-visible,
+.panel__link-142[aria-current='page'],
+.panel__link-142--expanded {
+	outline-color: teal;
+}
+
+.panel__link-143:hover,
+.panel__link-143--disabled {
+	color: gray;
+}
+
+.panel__previous,
+.panel__next {
+	color: teal;
+}
