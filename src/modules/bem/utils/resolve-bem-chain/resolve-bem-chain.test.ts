@@ -99,6 +99,68 @@ describe(resolveBemChain, () => {
 		]);
 	});
 
+	it('Distinguishes a nested suffix from a literal class with the same resolved name', () => {
+		const rule = getRuleBySelector(`
+			.foo {
+				&-bar, .foo-bar {}
+			}
+		`, '&-bar, .foo-bar');
+
+		const result = resolveBemChain(rule, separators);
+
+		expect(simplifyChains(result)).toStrictEqual([
+			[
+				{ type: 'block', selector: '.foo-bar' },
+				{ type: 'block', selector: '.foo' },
+			],
+			[
+				{ type: 'block', selector: '.foo-bar' },
+			],
+		]);
+	});
+
+	it('Keeps only the matching parent for each block in a selector list', () => {
+		const rule = getRuleBySelector(`
+			.card, .panel {
+				&-header {}
+			}
+		`, '&-header');
+
+		const result = resolveBemChain(rule, separators);
+
+		expect(simplifyChains(result)).toStrictEqual([
+			[
+				{ type: 'block', selector: '.card-header' },
+				{ type: 'block', selector: '.card' },
+			],
+			[
+				{ type: 'block', selector: '.panel-header' },
+				{ type: 'block', selector: '.panel' },
+			],
+		]);
+	});
+
+	it('Stops at a literal element that shares the enclosing element name prefix', () => {
+		const rule = getRuleBySelector(`
+			.card {
+				&__title {
+					.card__title-long {
+						&-text {}
+					}
+				}
+			}
+		`, '&-text');
+
+		const result = resolveBemChain(rule, separators);
+
+		expect(simplifyChains(result)).toStrictEqual([
+			[
+				{ type: 'element', selector: '.card__title-long-text' },
+				{ type: 'element', selector: '.card__title-long' },
+			],
+		]);
+	});
+
 	it('Resolves BEM chain with compound selector at the last position', () => {
 		const rule = getRuleBySelector(`
 			.block {
