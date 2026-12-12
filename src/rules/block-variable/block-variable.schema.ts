@@ -1,5 +1,5 @@
 import * as v from 'valibot';
-import { vFunction, vSeparatorsSchema } from '#modules/rule-utils';
+import { vMessage, vSeparatorsSchema } from '#modules/rule-utils';
 
 const vAllowed = v.array(v.string());
 const vContext = v.picklist(['root', 'nested']);
@@ -57,9 +57,8 @@ export const schema = {
 				 *
 				 * @returns             The error message to report.
 				 */
-				missingVariable: v.optional(vFunction(
+				missingVariable: v.optional(vMessage(
 					[v.string()] as [validName: v.StringSchema<undefined>],
-					v.string(),
 				)),
 
 				/**
@@ -71,9 +70,8 @@ export const schema = {
 				 *
 				 * @returns             The error message to report.
 				 */
-				variableNotFirst: v.optional(vFunction(
+				variableNotFirst: v.optional(vMessage(
 					[v.string(), v.string()] as [validName: v.StringSchema<undefined>, selector: v.StringSchema<undefined>],
-					v.string(),
 				)),
 
 				/**
@@ -84,9 +82,8 @@ export const schema = {
 				 *
 				 * @returns            The error message to report.
 				 */
-				invalidVariableName: v.optional(vFunction(
+				invalidVariableName: v.optional(vMessage(
 					[v.string(), v.string()] as [expected: v.StringSchema<undefined>, actual: v.StringSchema<undefined>],
-					v.string(),
 				)),
 
 				/**
@@ -97,9 +94,8 @@ export const schema = {
 				 *
 				 * @returns           The error message to report.
 				 */
-				invalidVariableValue: v.optional(vFunction(
+				invalidVariableValue: v.optional(vMessage(
 					[v.string(), vAllowed] as [actual: v.StringSchema<undefined>, allowed: typeof vAllowed],
-					v.string(),
 				)),
 
 				/**
@@ -110,9 +106,8 @@ export const schema = {
 				 *
 				 * @returns                The error message to report.
 				 */
-				duplicatedVariable: v.optional(vFunction(
+				duplicatedVariable: v.optional(vMessage(
 					[v.string(), v.string()] as [foundName: v.StringSchema<undefined>, expectedName: v.StringSchema<undefined>],
-					v.string(),
 				)),
 
 				/**
@@ -127,14 +122,13 @@ export const schema = {
 				 *
 				 * @returns                 The error message to report.
 				 */
-				hardcodedBlockName: v.optional(vFunction(
+				hardcodedBlockName: v.optional(vMessage(
 					[v.string(), v.string(), vContext, v.boolean()] as [
 						blockSelector: v.StringSchema<undefined>,
 						variableRef: v.StringSchema<undefined>,
 						context: typeof vContext,
 						fixable: v.BooleanSchema<undefined>,
 					],
-					v.string(),
 				)),
 			})),
 		}),

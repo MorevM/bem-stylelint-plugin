@@ -87,4 +87,15 @@ export const vFunction = <
 	);
 };
 
+/**
+ * Validates message arguments and leaves fallback selection to `mergeMessages`.
+ *
+ * @param   functionArguments   Schemas for the arguments supplied by the rule.
+ *
+ * @returns                     A callback schema that maps unexpected results to `undefined`.
+ */
+export const vMessage = <const Arguments extends VSchema[]>(functionArguments: Arguments) => {
+	return vFunction(functionArguments, v.fallback(v.nullish(v.string()), undefined));
+};
+
 export type { VFunctionSchema, VReadonlySchema, VSeparatorsSchema };

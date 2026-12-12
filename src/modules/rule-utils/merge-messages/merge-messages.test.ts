@@ -30,13 +30,13 @@ describe(mergeMessages, () => {
 		expect(merged.element(42)).toBe('element:42');
 	});
 
-	it('Falls back to rule message if user message returns non-string', () => {
+	it.each([null, undefined])('Uses the built-in message when the callback returns %s', (result) => {
 		const ruleMessages = {
 			block: (value: string) => `plugin:${value}`,
 		};
 
 		const userMessages = {
-			block: (value: string) => undefined as unknown as string,
+			block: () => result,
 		};
 
 		const merged = mergeMessages(ruleMessages, userMessages);

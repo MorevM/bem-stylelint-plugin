@@ -1,6 +1,6 @@
 import { escapeRegExp } from '@morev/utils';
 import * as v from 'valibot';
-import { vFunction, vReadonly, vSeparatorsSchema, vStringOrRegExpSchema } from '#modules/rule-utils';
+import { vFunction, vMessage, vReadonly, vSeparatorsSchema, vStringOrRegExpSchema } from '#modules/rule-utils';
 import type { SelectorVariablePatternResolver } from './selector-variable-pattern.types';
 
 const vNullableString = v.nullable(v.string());
@@ -156,13 +156,12 @@ export const schema = {
 			 *
 			 * @returns              Error message.
 			 */
-			invalidName: v.optional(vFunction(
+			invalidName: v.optional(vMessage(
 				[v.string(), vStringOrRegExpSchema, vSelectorVariablePatternContext] as [
 					actualName: v.StringSchema<undefined>,
 					expected: typeof vStringOrRegExpSchema,
 					context: typeof vSelectorVariablePatternContext,
 				],
-				v.string(),
 			)),
 		})),
 	})),

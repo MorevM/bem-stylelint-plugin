@@ -1,5 +1,5 @@
 import * as v from 'valibot';
-import { vFunction, vSeparatorsSchema } from '#modules/rule-utils';
+import { vMessage, vSeparatorsSchema } from '#modules/rule-utils';
 
 export const schema = {
 	primary: v.literal(true),
@@ -26,9 +26,8 @@ export const schema = {
 				 *
 				 * @returns            Error message.
 				 */
-				block: v.optional(vFunction(
+				block: v.optional(vMessage(
 					[v.string(), v.string()] as [actual: v.StringSchema<undefined>, expected: v.StringSchema<undefined>],
-					v.string(),
 				)),
 
 				/**
@@ -39,9 +38,8 @@ export const schema = {
 				 *
 				 * @returns            Error message.
 				 */
-				element: v.optional(vFunction(
+				element: v.optional(vMessage(
 					[v.string(), v.string()] as [actual: v.StringSchema<undefined>, expected: v.StringSchema<undefined>],
-					v.string(),
 				)),
 
 				/**
@@ -52,9 +50,8 @@ export const schema = {
 				 *
 				 * @returns            Error message.
 				 */
-				modifierName: v.optional(vFunction(
+				modifierName: v.optional(vMessage(
 					[v.string(), v.string()] as [actual: v.StringSchema<undefined>, expected: v.StringSchema<undefined>],
-					v.string(),
 				)),
 
 				/**
@@ -65,9 +62,8 @@ export const schema = {
 				 *
 				 * @returns            Error message.
 				 */
-				modifierValue: v.optional(vFunction(
+				modifierValue: v.optional(vMessage(
 					[v.string(), v.string()] as [actual: v.StringSchema<undefined>, expected: v.StringSchema<undefined>],
-					v.string(),
 				)),
 			})),
 		}),

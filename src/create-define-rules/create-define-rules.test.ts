@@ -267,11 +267,24 @@ describe(createDefineRules, () => {
 						expectTypeOf(context).toEqualTypeOf<'block' | 'modifier'>();
 						expectTypeOf(presetName).toEqualTypeOf<string | undefined>();
 
-						return propertyName;
+						return presetName === 'STACKING_CONTEXT' ? propertyName : undefined;
 					},
 				},
 			}],
 		})).toHaveProperty('@morev/bem/no-block-properties');
+	});
+
+	it('Accepts null and undefined as message results', () => {
+		const defineRules = createDefineRules();
+
+		expect(defineRules({
+			'@morev/bem/no-grouped-entities': [true, {
+				messages: {
+					grouped: () => null,
+					redeclared: () => undefined,
+				},
+			}],
+		})).toHaveProperty('@morev/bem/no-grouped-entities');
 	});
 
 	describe('Diagnostics', () => {
@@ -317,8 +330,12 @@ describe(createDefineRules, () => {
 				'@morev/bem/no-side-effects': [true, { messages: { rejected: (selector: number) => selector.toFixed(0) } }],
 			});
 			defineRules({
-				// @ts-expect-error Message callbacks must return a string.
+				// @ts-expect-error Numeric results are not valid message overrides.
 				'@morev/bem/no-side-effects': [true, { messages: { rejected: () => 123 } }],
+			});
+			defineRules({
+				// @ts-expect-error A resolver must return a string, a regular expression, null or undefined.
+				'@morev/bem/selector-variable-pattern': [true, { resolve: () => 123 }],
 			});
 		});
 
@@ -482,7 +499,7 @@ describe(createDefineRules, () => {
 				messages: { ${typeScriptCompletionMarker} }
 			`), 'rejected');
 
-			expect(ts.displayPartsToString(details?.displayParts)).toContain('(selector: string) => string');
+			expect(ts.displayPartsToString(details?.displayParts)).toContain('(selector: string) => string | null | undefined');
 		}, autocompleteTestTimeoutMs);
 
 		it('Infers the consumer callback parameter from the schema', () => {

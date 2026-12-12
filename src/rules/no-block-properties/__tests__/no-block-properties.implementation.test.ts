@@ -404,6 +404,40 @@ testRule({
 });
 
 testRule({
+	description: 'Conditional messages for custom presets',
+	config: [true, {
+		presets: ['EXTERNAL_GEOMETRY', 'STACKING_CONTEXT'],
+		customPresets: { STACKING_CONTEXT: ['z-index', 'isolation'] },
+		messages: {
+			unexpected: (property: string, selector: string, context: string, preset: string | undefined) => {
+				if (preset === 'STACKING_CONTEXT') return `Avoid "${property}" on ${context} "${selector}"`;
+			},
+		},
+	}],
+	reject: [
+		{
+			description: 'Uses the custom message only for the matching preset',
+			code: `
+				.card {
+					z-index: 1;
+					margin: 16px;
+				}
+			`,
+			warnings: [
+				{
+					message: 'Avoid "z-index" on block ".card" (@morev/bem/no-block-properties)',
+					line: 2, column: 2,
+				},
+				{
+					message: messages.unexpected('margin', '.card', 'block', 'EXTERNAL_GEOMETRY'),
+					line: 3, column: 2,
+				},
+			],
+		},
+	],
+});
+
+testRule({
 	description: 'Custom property names',
 	config: [true, { disallowProperties: ['--Gap'] }],
 	reject: [
