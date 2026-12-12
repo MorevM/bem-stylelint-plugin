@@ -1,6 +1,6 @@
 export default {
 	plugins: ['@morev/bem-stylelint-plugin'],
-	customSyntax: 'postcss-scss',
+	overrides: [{ files: ['**/*.scss'], customSyntax: 'postcss-scss' }],
 	rules: {
 		'@morev/bem/no-side-effects': [true, {
 			separators: { element: '__' },

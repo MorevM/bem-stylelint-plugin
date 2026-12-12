@@ -1,0 +1,17 @@
+.card {
+	color: navy;
+}
+
+.card__content {
+	& > span {
+		color: teal;
+	}
+
+	& .widget-icon {
+		fill: currentColor;
+	}
+
+	& > a {
+		color: inherit;
+	}
+}
