@@ -8,7 +8,7 @@ export default {
 			allowProperties: ['z-index'],
 			disallowProperties: ['order'],
 			ignoreBlocks: ['layout-*', /^vendor-/u],
-			separators: { modifier: '_is-' },
+			separators: { modifier: '_' },
 			perEntity: {
 				block: { disallowProperties: ['flex'], allowProperties: ['order'] },
 				modifier: { presets: ['CONTEXT_DEPENDENT'], allowProperties: ['isolation'], disallowProperties: ['display'] },

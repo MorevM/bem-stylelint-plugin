@@ -7,7 +7,8 @@
   a selector with a hardcoded block name.
 - Keep the representative fixture small enough to review by eye. \
   Use a realistic component and make it easy to see why each warning or fix is expected.
-- Prefer the plugin's standard BEM separators in new fixtures, as in `block__element--modifier_value`.
+- Use the plugin's standard BEM separators by default, as in `block__element--modifier_value`.
+  When testing custom separators, use an established BEM naming convention.
 - Scale the work the rule actually performs in the stress fixture. \
   If the rule inspects only the first BEM block, grow that block.
   For a rename, add references that the fixer must update throughout the file.

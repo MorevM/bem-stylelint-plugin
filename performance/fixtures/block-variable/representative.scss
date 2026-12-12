@@ -13,12 +13,12 @@
 		&-text { color: teal; }
 	}
 
-	&_is-active {
+	&_active {
 		#{$ref} { color: blue; }
 	}
 
 	&__body {
-		.card_is-active & { color: navy; }
+		.card_active & { color: navy; }
 	}
 }
 
