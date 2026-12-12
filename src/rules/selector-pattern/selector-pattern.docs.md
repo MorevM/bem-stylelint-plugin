@@ -416,7 +416,7 @@ which can complicate mental parsing and tooling logic.
 
 ---
 
-To enforce this model, set the `modifierValuePattern` to `false`.
+To enforce this model, set `patterns.modifierValue` to `false`.
 
 ```js
 export default {
@@ -433,7 +433,7 @@ export default {
 
 This will disallow any BEM selector that contains a separate modifier value. \
 If you're using flattened values, they will be treated as part of the modifier name,
-and validated against `pattern.modifierName`.
+and validated against `patterns.modifierName`.
 
 ##### Example
 
