@@ -40,6 +40,11 @@ type SelectorListAnalysis = {
 	selectors: Map<string, SourceRange>;
 
 	/**
+	 * Unique resolved selectors for the first grouped branch of each BEM target in strict mode.
+	 */
+	groupedSelectorsByTarget?: Map<string, string>;
+
+	/**
 	 * Local variant base of the first grouped branch for each BEM target.
 	 */
 	variantBasesByTarget?: Map<string, string>;
@@ -145,6 +150,7 @@ const getEnclosingBlocks = (scopes: BlockScopes, node: Rule | AtRule, selector: 
  * @param   separators    BEM separators used in the current config.
  * @param   scopes        Lexical block scopes shared with nested rules.
  * @param   allowGroups   Configured exceptions for local groups.
+ * @param   isStrict      Whether to collect selectors for strict diagnostics.
  *
  * @returns               Selector-list analysis, or `null` when no target can be resolved.
  */
@@ -153,6 +159,7 @@ const analyzeSelectorList = (
 	separators: Separators,
 	scopes: BlockScopes,
 	allowGroups: AllowedGroups,
+	isStrict: boolean,
 ): SelectorListAnalysis | null => {
 	const branches = new Map<number, {
 		/**
@@ -229,6 +236,7 @@ const analyzeSelectorList = (
 
 	const orderedBranches = [...branches.values()].toSorted((a, b) => a.range.index - b.range.index);
 	const variantBasesByTarget = orderedBranches.length > 1 ? new Map<string, string>() : undefined;
+	const groupedSelectorsByTarget = isStrict && orderedBranches.length > 1 ? new Map<string, string>() : undefined;
 	for (const { range, paths } of orderedBranches) {
 		if (!paths.every((path) => path !== null)) continue;
 
@@ -237,6 +245,9 @@ const analyzeSelectorList = (
 		if (!targets.has(first.entity)) {
 			targets.set(first.entity, first.range);
 			if (first.variantBase) variantBasesByTarget?.set(first.entity, first.variantBase);
+			if (groupedSelectorsByTarget && paths.every((path) => path.selector === first.selector)) {
+				groupedSelectorsByTarget.set(first.entity, first.selector);
+			}
 		}
 
 		for (const path of paths) {
@@ -254,7 +265,7 @@ const analyzeSelectorList = (
 			|| (hasAllBlockBranches && group.elementBranches.size > 0
 				&& isAllowedGroup(allowGroups, group.blockBranches, group.elementBranches))
 		));
-	return { node, targets, selectors, variantBasesByTarget, isLocalVariantGroup, isAllowed };
+	return { node, targets, selectors, variantBasesByTarget, groupedSelectorsByTarget, isLocalVariantGroup, isAllowed };
 };
 
 export default createRule({
@@ -268,8 +279,8 @@ export default createRule({
 		fixable: false,
 	},
 	messages: {
-		grouped: (entity: string, owner: string) =>
-			`Unexpected BEM entity "${entity}" grouped with "${owner}". Declare each entity in a separate rule.`,
+		grouped: (target: string, owner: string) =>
+			`Unexpected selector "${target}" grouped with "${owner}". Declare each entity in a separate rule.`,
 		redeclared: (target: string, line: number) =>
 			`Unexpected grouped declaration of "${target}" (also declared on line ${line}). Declare it separately.`,
 	},
@@ -286,7 +297,7 @@ export default createRule({
 	root.walk((node) => {
 		if (!isSelectorOwnerNode(node)) return;
 
-		const analysis = analyzeSelectorList(node, separators, scopes, secondary.allowGroups);
+		const analysis = analyzeSelectorList(node, separators, scopes, secondary.allowGroups, secondary.strict);
 		if (analysis) analyses.push(analysis);
 	});
 
@@ -294,19 +305,18 @@ export default createRule({
 		// Use the first distinct target as a reference
 		// and report every later target against it.
 		for (const analysis of analyses) {
-			if (analysis.isAllowed) continue;
+			if (analysis.isAllowed || analysis.targets.size < 2) continue;
 			const targets = [...analysis.targets];
-			const [firstTarget] = targets;
-			if (!firstTarget) continue;
-
-			const [owner] = firstTarget;
+			const [[owner]] = targets;
+			const ownerSelector = analysis.groupedSelectorsByTarget?.get(owner) ?? owner;
 
 			for (const [entity, range] of targets.slice(1)) {
+				const targetSelector = analysis.groupedSelectorsByTarget?.get(entity) ?? entity;
 				report({
 					...range,
 					node: analysis.node,
-					message: messages.grouped(entity, owner),
-					messageArgs: ['grouped', entity, owner],
+					message: () => messages.grouped(targetSelector, ownerSelector),
+					messageArgs: ['grouped', targetSelector, ownerSelector],
 				});
 			}
 		}

@@ -224,8 +224,8 @@ export default {
       messages: {
         redeclared: (target, line) =>
           `Declare ${target} separately (also declared on line ${line}).`,
-        grouped: (entity, owner) =>
-          `Declare ${entity} separately from ${owner}.`,
+        grouped: (target, owner) =>
+          `Declare ${target} separately from ${owner}.`,
       },
     }],
   },
@@ -302,12 +302,12 @@ export type NoGroupedEntitiesOptions = {
     /**
      * Custom message for a BEM entity grouped with another declaration owner.
      *
-     * @param   entity   Grouped BEM entity.
-     * @param   owner    First BEM entity in the selector list.
+     * @param   target   Reported selector branch, or its entity name if it expands to multiple selectors.
+     * @param   owner    First BEM selector branch, or its entity name if it expands to multiple selectors.
      *
      * @returns          The error message to report.
      */
-    grouped?: (entity: string, owner: string) => string;
+    grouped?: (target: string, owner: string) => string;
   };
 }
 ```
@@ -498,8 +498,8 @@ The rule exposes a separate message function for each `strict` value:
 - `redeclared(target, line)` is used when `strict` is disabled.
   `target` is the selector branch or BEM entity shown in the warning.
   `line` is the line of the matching declaration.
-- `grouped(entity, owner)` is used when `strict` is enabled
-  and receives the later distinct entity and the first entity in the selector list.
+- With `strict: true`, `grouped(target, owner)` receives the flagged selector and the first BEM selector in the group.
+  For `.link:hover, .link--active`, the rule calls `grouped('.link--active', '.link:hover')`.
 
 #### Example
 
@@ -511,8 +511,8 @@ export default {
       messages: {
         redeclared: (target, line) =>
           `⛔ Declare "${target}" separately (also declared on line ${line}).`,
-        grouped: (entity, owner) =>
-          `⛔ Declare "${entity}" separately from "${owner}".`,
+        grouped: (target, owner) =>
+          `⛔ Declare "${target}" separately from "${owner}".`,
       },
     }],
   },
@@ -536,12 +536,12 @@ export type MessagesOption = {
   /**
    * Custom message for a BEM entity grouped with another declaration owner.
    *
-   * @param   entity   Grouped BEM entity.
-   * @param   owner    First BEM entity in the selector list.
+   * @param   target   Reported selector branch, or its entity name if it expands to multiple selectors.
+   * @param   owner    First BEM selector branch, or its entity name if it expands to multiple selectors.
    *
    * @returns          The error message to report.
    */
-  grouped?: (entity: string, owner: string) => string;
+  grouped?: (target: string, owner: string) => string;
 };
 ```
 

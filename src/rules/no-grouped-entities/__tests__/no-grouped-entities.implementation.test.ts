@@ -50,6 +50,45 @@ testCssRule({
 	}],
 });
 
+testCssRule({
+	description: 'Names the full first selector in a strict diagnostic',
+	config: [true, { strict: true }],
+	reject: [{
+		code: `
+			.navigation__link:focus-visible,
+			.navigation__link--collapsed { color: navy; }
+		`,
+		warnings: [
+			{
+				message: messages.grouped('.navigation__link--collapsed', '.navigation__link:focus-visible'),
+				line: 2,
+				column: 1,
+				endColumn: 29,
+			},
+		],
+	}],
+});
+
+testCssRule({
+	description: 'Uses BEM entity names for branches with multiple expansions',
+	config: [true, { strict: true }],
+	reject: [{
+		code: `
+			.tile:hover, .tile:focus-visible {
+				& .tile__label, & .tile__caption {}
+			}
+		`,
+		warnings: [
+			{
+				message: messages.grouped('.tile__caption', '.tile__label'),
+				line: 2,
+				column: 20,
+				endColumn: 34,
+			},
+		],
+	}],
+});
+
 testRule({
 	description: 'Allows explicitly grouped elements with a separate declaration in SCSS',
 	config: [true, { allowGroups: [['&__foo', '&__bar']] }],
@@ -650,7 +689,12 @@ testRule({
 				}
 			`,
 			warnings: [
-				{ message: messages.grouped('.widget__body--active', '.widget__body'), line: 2, column: 19, endColumn: 28 },
+				{
+					message: messages.grouped('.theme .widget__body--active', '.theme .widget__body'),
+					line: 2,
+					column: 19,
+					endColumn: 28,
+				},
 			],
 		},
 		{
@@ -673,7 +717,12 @@ testRule({
 				}
 			`,
 			warnings: [
-				{ message: messages.grouped('.icon--active', '.icon'), line: 2, column: 11, endColumn: 20 },
+				{
+					message: messages.grouped('.icon--active', '.icon:hover'),
+					line: 2,
+					column: 11,
+					endColumn: 20,
+				},
 			],
 		},
 		{
@@ -705,9 +754,24 @@ testRule({
 				.block__label {}
 			`,
 			warnings: [
-				{ message: messages.grouped('.block__item', '.block'), line: 2, column: 1, endColumn: 13 },
-				{ message: messages.grouped('.block__item', '.block'), line: 5, column: 1, endColumn: 13 },
-				{ message: messages.grouped('.block__label', '.block__title'), line: 8, column: 1, endColumn: 14 },
+				{
+					message: messages.grouped('.block__item', '.block:is(.block__title,.block__label)'),
+					line: 2,
+					column: 1,
+					endColumn: 13,
+				},
+				{
+					message: messages.grouped('.block__item', '.block:nth-child(2n of :is(.block__title,.block__label))'),
+					line: 5,
+					column: 1,
+					endColumn: 13,
+				},
+				{
+					message: messages.grouped('.block__label', ':is(.dark,.light) .block__title'),
+					line: 8,
+					column: 1,
+					endColumn: 14,
+				},
 			],
 		},
 		{
@@ -780,7 +844,7 @@ testRule({
 			code: `.block__title\\:large, .block__label {}`,
 			warnings: [
 				{
-					message: messages.grouped('.block__label', '.block__title:large'),
+					message: messages.grouped('.block__label', '.block__title\\:large'),
 					line: 1, column: 23,
 					endLine: 1, endColumn: 36,
 				},
@@ -798,7 +862,7 @@ testRule({
 			`,
 			warnings: [
 				{
-					message: messages.grouped('.block__label', '.block__title'),
+					message: messages.grouped('.block .block__label', '.block .block__title'),
 					line: 5, column: 2,
 					endLine: 5, endColumn: 14,
 				},
@@ -879,21 +943,21 @@ testRule({
 });
 
 testRule({
-	description: 'Custom strict message',
+	description: 'Custom strict message receives both full selector branches',
 	config: [true, {
 		strict: true,
 		messages: {
-			grouped: (entity: string, owner: string) => `Separate ${entity} from ${owner}`,
+			grouped: (target: string, owner: string) => `Separate ${target} from ${owner}`,
 		},
 	}],
 	reject: [
 		{
-			code: `.block__title, .block__label {}`,
+			code: '.block__title:hover, .block__label:focus-visible {}',
 			warnings: [
 				{
-					message: `Separate .block__label from .block__title (@morev/bem/no-grouped-entities)`,
-					line: 1, column: 16,
-					endLine: 1, endColumn: 29,
+					message: 'Separate .block__label:focus-visible from .block__title:hover (@morev/bem/no-grouped-entities)',
+					line: 1, column: 22,
+					endLine: 1, endColumn: 35,
 				},
 			],
 		},

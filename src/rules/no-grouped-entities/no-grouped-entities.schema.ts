@@ -79,13 +79,13 @@ export const schema = {
 				/**
 				 * Custom message for a BEM entity grouped with another declaration owner.
 				 *
-				 * @param   entity   Grouped BEM entity.
-				 * @param   owner    First BEM entity in the selector list.
+				 * @param   target   Reported selector branch, or its entity name if it expands to multiple selectors.
+				 * @param   owner    First BEM selector branch, or its entity name if it expands to multiple selectors.
 				 *
 				 * @returns          The error message to report.
 				 */
 				grouped: v.optional(vFunction(
-					[v.string(), v.string()] as [entity: v.StringSchema<undefined>, owner: v.StringSchema<undefined>],
+					[v.string(), v.string()] as [target: v.StringSchema<undefined>, owner: v.StringSchema<undefined>],
 					v.string(),
 				)),
 
