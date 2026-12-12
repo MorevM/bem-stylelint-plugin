@@ -31,5 +31,18 @@
 			"583:6-583:23 Move these styles from .panel__body-56 to .panel__caption-56. (@morev/bem/no-misplaced-relational-styles)",
 			"661:26-661:41 Move these styles to .panel__body-63 on line 654. (@morev/bem/no-misplaced-relational-styles)"
 		]
+	},
+	"stress-css": {
+		"input": "stress.css",
+		"warnings": [
+			"41:26-41:43 Move these styles to .panel__caption-2 on line 33. (@morev/bem/no-misplaced-relational-styles)",
+			"108:20-108:37 Move these styles from .panel__title-8 to .panel__caption-8 on line 113. (@morev/bem/no-misplaced-relational-styles)",
+			"193:27-193:45 Move these styles to .panel__caption-14 on line 185. (@morev/bem/no-misplaced-relational-styles)",
+			"260:20-260:38 Move these styles from .panel__title-20 to .panel__caption-20 on line 265. (@morev/bem/no-misplaced-relational-styles)",
+			"345:27-345:45 Move these styles to .panel__caption-26 on line 337. (@morev/bem/no-misplaced-relational-styles)",
+			"412:20-412:38 Move these styles from .panel__title-32 to .panel__caption-32 on line 417. (@morev/bem/no-misplaced-relational-styles)",
+			"497:27-497:45 Move these styles to .panel__caption-38 on line 489. (@morev/bem/no-misplaced-relational-styles)",
+			"564:20-564:38 Move these styles from .panel__title-44 to .panel__caption-44 on line 569. (@morev/bem/no-misplaced-relational-styles)"
+		]
 	}
 }
