@@ -51,7 +51,8 @@ it establishes a consistent convention across all components and helps avoid the
 ## Rule options
 
 All options are optional and have sensible default values. \
-Almost all rule warnings are auto-fixable, except for multiple references to an element.
+The rule can automatically fix most violations. Exceptions include duplicate block references and
+ambiguous replacements of hardcoded block names. See [`replaceBlockName`](#replaceblockname) for examples.
 
 ::: code-group
 
