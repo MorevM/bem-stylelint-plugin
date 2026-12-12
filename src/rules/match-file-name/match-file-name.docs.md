@@ -99,8 +99,8 @@ export type MatchFileNameOptions = {
   /**
    * Whether the comparison should be case-sensitive.
    *
-   * If `true`, the file or directory name must match the block name exactly,
-   * including character case. If `false`, case is ignored.
+   * If `true`, the file or directory name must start with the exact block name.
+   * If `false`, the names can follow different naming conventions.
    *
    * @default true
    */
@@ -160,8 +160,8 @@ export type MatchFileNameOptions = {
     match?: (entity: 'file' | 'directory', blockName: string) => string;
 
     /**
-     * Custom message for when the name matches the block name structurally
-     * but fails due to case mismatch (if `caseSensitive: true`).
+     * Custom message for a file or directory name that would match
+     * only with `caseSensitive: false`.
      *
      * @param   entity      Either `'file'` or `'directory'`, depending on which name is being checked.
      * @param   blockName   The name of the BEM block.
@@ -182,7 +182,9 @@ export type MatchFileNameOptions = {
 
 ### `caseSensitive`
 
-Requires the beginning of the file name to match the block name exactly, including case sensitivity.
+When `true` (the default), the file or directory name must start with the exact block name.
+When `false`, the names can follow different naming conventions.
+For example, `.TheComponent` matches `the-component.scss`.
 
 ```ts
 /**
@@ -204,7 +206,7 @@ type CaseSensitiveOption = boolean;
 // 📄 the-component.styles.scss
 .the-component {}
 
-// ❌ The file name matches the block name, but case is different.
+// ❌ The file name does not start with the exact prefix `TheComponent`.
 // 📄 the-component.scss
 .TheComponent {}
 
@@ -222,7 +224,7 @@ type CaseSensitiveOption = boolean;
 // 📄 the-component.styles.scss
 .the-component {}
 
-// ✅ The file name matches the block name, but case is different.
+// ✅ `TheComponent` matches `the-component`.
 // 📄 the-component.scss
 .TheComponent {}
 
@@ -261,8 +263,7 @@ type MatchDirectoryOption = boolean;
 #### Notes
 
 - The `caseSensitive` option applies regardless of whether `matchDirectory` is enabled.
-- When both options are enabled, the rule compares the directory name to the block name,
-  respecting case sensitivity if `caseSensitive` is `true`.
+- With `matchDirectory: true`, the same prefix check applies to the directory name.
 
 
 ---
@@ -291,7 +292,7 @@ export default {
         match: (entity, block) =>
           `🚫 The ${entity} name must start with "${block}".`,
         matchCase: (entity, block) =>
-          `🔠 The ${entity} name must exactly match "${block}" including case.`,
+          `🔠 The ${entity} name must start with "${block}" including case.`,
       },
     }],
   },
@@ -313,8 +314,8 @@ export type MessagesOption = {
   match?: (entity: 'file' | 'directory', blockName: string) => string;
 
   /**
-   * Custom message for when the name structurally matches the block name,
-   * but fails due to a case mismatch (if `caseSensitive: true`).
+   * Custom message for a file or directory name that would match
+   * only with `caseSensitive: false`.
    *
    * @param   entity     Either `'file'` or `'directory'`, depending on which name is being checked.
    * @param   blockName  The name of the BEM block.
