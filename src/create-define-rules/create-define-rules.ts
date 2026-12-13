@@ -1,4 +1,4 @@
-import { isUndefined, toArray, tsObject } from '@morev/utils';
+import { arraySwapMutable, isUndefined, toArray, tsObject } from '@morev/utils';
 import type { PluginGlobals, RulesSchema } from '#modules/meta';
 import type {
 	CreateDefineRules,
@@ -31,10 +31,18 @@ const normalizeRules = <
 	const Rules extends DefineRulesInput = EmptyInput,
 >(schema: PluginConfig<Globals, Rules>): DefineRulesResult<Rules, Globals> => {
 	const rules: DefineRulesInput = schema.rules ?? {};
+	const ruleNames = tsObject.keys(rules);
+
+	// Stylelint 16 and 17 can retain a detached-entity warning after the chained-entity fix moves the rule.
+	const chainedIndex = ruleNames.indexOf('@morev/bem/no-chained-entities');
+	const detachedIndex = ruleNames.indexOf('@morev/bem/no-detached-entities');
+	if (detachedIndex !== -1 && chainedIndex > detachedIndex) {
+		arraySwapMutable(ruleNames, detachedIndex, chainedIndex);
+	}
 
 	return tsObject.fromEntries(
-		tsObject.entries(rules).map(([ruleName, setting]) => {
-			const [primary, secondary] = toArray(setting) as [unknown, Record<string, unknown>?];
+		ruleNames.map((ruleName) => {
+			const [primary, secondary] = toArray(rules[ruleName]) as [unknown, Record<string, unknown>?];
 			const options = { ...secondary };
 
 			if (rulesWithSeparators.includes(ruleName)) {
