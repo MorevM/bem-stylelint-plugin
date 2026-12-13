@@ -1,3 +1,4 @@
+import { tsObject } from '@morev/utils';
 import ts from 'typescript';
 import {
 	getTypeScriptCompletionDetails,
@@ -5,7 +6,7 @@ import {
 	getTypeScriptQuickInfo,
 	typeScriptCompletionMarker,
 } from '#modules/test-utils';
-import { createDefineRules } from './create-define-rules';
+import { createDefineRules, defineRules as definePluginRules } from './create-define-rules';
 import type { ProcessedPattern } from '#rules/selector-pattern/selector-pattern.types';
 import type { SelectorVariablePatternContext } from '#rules/selector-variable-pattern/selector-variable-pattern.types';
 
@@ -28,6 +29,55 @@ describe(createDefineRules, () => {
 		expect(rules).toStrictEqual({});
 
 		expectTypeOf<keyof typeof rules>().toEqualTypeOf<never>();
+	});
+
+	it('Runs the chained entity fix before checking for detached entities', () => {
+		const rules = definePluginRules({
+			'@morev/bem/no-detached-entities': [true, { severity: 'warning' }],
+			'@morev/bem/order': true,
+			'@morev/bem/no-chained-entities': [true, { autofix: { enabled: true } }],
+		});
+
+		expect(tsObject.keys(rules)).toStrictEqual([
+			'@morev/bem/no-chained-entities',
+			'@morev/bem/order',
+			'@morev/bem/no-detached-entities',
+		]);
+		expect(rules['@morev/bem/no-detached-entities'][1].severity).toBe('warning');
+	});
+
+	it.each([
+		{ reason: 'autofix is omitted', setting: true },
+		{ reason: 'only empty parent removal is configured', setting: [true, { autofix: { removeEmptyParents: true } }] },
+		{ reason: 'Stylelint disables fixes', setting: [true, { autofix: { enabled: true }, disableFix: true }] },
+		{ reason: 'the rule is disabled', setting: [null, { autofix: { enabled: true } }] },
+	] as const)('Preserves rule order when $reason', ({ setting }) => {
+		const rules = {
+			'@morev/bem/no-detached-entities': true,
+			'@morev/bem/no-chained-entities': setting,
+		} as const;
+
+		expect(tsObject.keys(definePluginRules(rules))).toStrictEqual(tsObject.keys(rules));
+	});
+
+	it('Preserves the order when no-chained-entities already precedes no-detached-entities', () => {
+		const defineRules = createDefineRules({ separators: { element: '__' } });
+		const rules = {
+			'@morev/bem/no-chained-entities': [true, { autofix: { enabled: true } }],
+			'@morev/bem/block-variable': true,
+			'@morev/bem/no-detached-entities': true,
+		} as const;
+
+		expect(tsObject.keys(defineRules(rules))).toStrictEqual(tsObject.keys(rules));
+	});
+
+	it('Keeps no-chained-entities in place when no-detached-entities is absent', () => {
+		const rules = definePluginRules({
+			'@morev/bem/no-chained-entities': [true, { autofix: { enabled: true } }],
+			'@morev/bem/order': true,
+		});
+
+		expect(tsObject.keys(rules)).toStrictEqual(['@morev/bem/no-chained-entities', '@morev/bem/order']);
 	});
 
 	it('Preserves exact rule names and normalized rule values', () => {

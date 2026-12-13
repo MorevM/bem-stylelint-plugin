@@ -1,8 +1,9 @@
-import { tsObject } from '@morev/utils';
+import { fileExtension, isEmpty, tsObject } from '@morev/utils';
 import { resolveBemChain } from '#modules/bem';
 import { getRuleContentMeta, isAtRule, isRule } from '#modules/postcss';
 import { createRule, extractSeparators, isSassSyntax, mergeMessages } from '#modules/rule-utils';
 import { schema } from './no-chained-entities.schema';
+import { getChainedEntityFix } from './utils/get-chained-entity-fix/get-chained-entity-fix';
 import type { Root } from 'postcss';
 import type { Separators } from '#modules/shared';
 import type { RepeatingGroup, RepeatingGroupItem, Violation } from './no-chained-entities.types';
@@ -73,13 +74,11 @@ const collectRepeatingGroups = (
 					i++;
 				}
 
-				const next = chain[i];
-
 				if (repeating.length > 1) {
 					repeatingGroups.push({
 						rule: current.rule,
 						repeating,
-						nextPart: next?.part,
+						ownerSelector: chain[i]?.selector,
 						bemSelector: current.selector,
 					});
 				}
@@ -91,21 +90,19 @@ const collectRepeatingGroups = (
 };
 
 /**
- * Converts repeating BEM entity groups into Violation objects
- * that can later be reported by the rule.
+ * Groups diagnostics by the authored rule so every parent branch shares one move.
  *
  * @param   groups       Repeating groups collected from BEM chains.
  * @param   separators   BEM separators used in the current config.
  *
- * @returns              Flat list of violation objects.
+ * @returns              Distinct diagnostics for each rule in source order.
  */
-const getViolationsFromGroups = (groups: RepeatingGroup[], separators: Separators): Violation[] => {
-	const seen = new Set<string>();
-	const violations: Violation[] = [];
+const getViolationsByRule = (groups: RepeatingGroup[], separators: Separators) => {
+	const violations = new Map<Violation['node'], Map<string, Violation>>();
 	const nestedSeparators = tsObject.values(separators).map((separator) => `&${separator}`);
 
 	for (const group of groups) {
-		const { repeating: [deepestEntity], nextPart } = group;
+		const { repeating: [deepestEntity], ownerSelector, bemSelector } = group;
 		const { type, part } = deepestEntity;
 
 		if (!part.sourceRange) continue;
@@ -119,17 +116,16 @@ const getViolationsFromGroups = (groups: RepeatingGroup[], separators: Separator
 			|| nestedSeparators.some((separator) => separator.startsWith(actual))
 		) continue;
 
+		// Only the owner becomes `&`. In `&--size_extra { &-large {} }`, both the modifier
+		// and its value belong in `&--size_extra-large`. The value alone would lose `--size`.
+		const expected = ownerSelector ? `&${bemSelector.slice(ownerSelector.length)}` : bemSelector;
+
 		// Deduplicating by range alone would lose one suggestion for `&__foo, &__bar { &-item {} }`.
 		// The same `&-item` needs both `&__foo-item` and `&__bar-item`.
-		const key = `${index}-${endIndex}-${part.selector}`;
-		if (seen.has(key)) continue;
-		seen.add(key);
-
-		// In `.card { &__title { &-text {} } }`, `.card` supplies the `&` in `&__title-text`.
-		// When the chain ends at `.card__title`, the sibling needs the full class `.card__title-text`.
-		const expected = nextPart ? `&${part.selector}` : group.bemSelector;
-
-		violations.push({ type, expected, node: group.rule, index, endIndex, actual });
+		const key = `${index}-${endIndex}-${type}-${expected}`;
+		const reports = violations.get(group.rule) ?? new Map<string, Violation>();
+		reports.set(key, { type, expected, node: group.rule, index, endIndex, actual });
+		violations.set(group.rule, reports);
 	}
 
 	return violations;
@@ -143,7 +139,7 @@ export default createRule({
 		isScssOnly: true,
 		description: 'Disallows splitting one BEM entity across chained parent selectors in SCSS.',
 		deprecated: false,
-		fixable: false,
+		fixable: true,
 	},
 	messages: {
 		block: (actual: string, expected: string) => createMessage('block name', actual, expected),
@@ -159,13 +155,25 @@ export default createRule({
 	const messages = mergeMessages(ruleMessages, secondary.messages);
 	const separators = extractSeparators(secondary.separators);
 	const repeatingGroups = collectRepeatingGroups(root, separators);
-	const violations = getViolationsFromGroups(repeatingGroups, separators);
+	const violations = getViolationsByRule(repeatingGroups, separators);
+	if (isEmpty(violations)) return;
 
-	violations.forEach((violation) => {
-		report({
-			...violation,
-			message: messages[violation.type](violation.actual, violation.expected),
-			messageArgs: [violation.type, violation.actual, violation.expected],
-		});
-	});
+	const { autofix } = secondary;
+	const canFix = autofix?.enabled && result.stylelint.config?.fix
+		&& fileExtension(root.source?.input.file ?? result.opts.from ?? '')?.toLowerCase() !== 'sass';
+	const disabledRanges = canFix ? tsObject.values(result.stylelint.disabledRanges).flat() : [];
+
+	for (const reports of violations.values()) {
+		const fix = canFix
+			? getChainedEntityFix([...reports.values()], disabledRanges, autofix.removeEmptyParents)
+			: undefined;
+		for (const violation of reports.values()) {
+			report({
+				...violation,
+				fix,
+				message: messages[violation.type](violation.actual, violation.expected),
+				messageArgs: [violation.type, violation.actual, violation.expected],
+			});
+		}
+	}
 });

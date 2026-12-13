@@ -7,7 +7,15 @@ When more than one rule needs a utility, move it to the appropriate shared modul
 
 Use realistic values in the same format as production inputs.
 Build serialized inputs from readable data when inline strings obscure the case.
-Write multiline CSS and SCSS fixtures as template literals. `createTestRule` applies `stripIndent` automatically.
+Write CSS and SCSS examples as multiline template literals in both `code` and `fixed`.
+Put nested rules and declarations on separate lines so the scope of each edit is visible.
+`createTestRule` applies `stripIndent` automatically.
+
+Use `warnings` even for a single diagnostic. Specify `message`, `line`, `column`, `endLine` and `endColumn`
+for each warning to show the exact range in the original `code` after indentation is stripped.
+In autofix tests, include the surrounding unchanged code in `fixed` so readers can see where the edit starts and ends.
+
+For integration tests that check how rules interact, use `createTestRule` and enable the other rules through `extraRules`.
 
 ## Documentation
 

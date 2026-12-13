@@ -120,9 +120,11 @@
 		}
 	}
 
-	&--layout_list {
-		&-compact {
-			&-only { gap: 4px; }
+	&--layout {
+		&_list {
+			&-compact {
+				&-only { gap: 4px; }
+			}
 		}
 	}
 
@@ -324,9 +326,11 @@
 		}
 	}
 
-	&--layout_table {
-		&-compact {
-			&-only { gap: 4px; }
+	&--layout {
+		&_table {
+			&-compact {
+				&-only { gap: 4px; }
+			}
 		}
 	}
 
@@ -528,9 +532,11 @@
 		}
 	}
 
-	&--layout_carousel {
-		&-compact {
-			&-only { gap: 4px; }
+	&--layout {
+		&_carousel {
+			&-compact {
+				&-only { gap: 4px; }
+			}
 		}
 	}
 
@@ -732,9 +738,11 @@
 		}
 	}
 
-	&--layout_toolbar {
-		&-compact {
-			&-only { gap: 4px; }
+	&--layout {
+		&_toolbar {
+			&-compact {
+				&-only { gap: 4px; }
+			}
 		}
 	}
 

@@ -78,10 +78,10 @@ export type RepeatingGroup = {
 	repeating: RepeatingGroupItem[];
 
 	/**
-	 * Optional entity part that follows the repeating group
-	 * (used to suggest correct form).
+	 * Full selector that supplies `&` after the repeated fragments are joined.
+	 * A chain ending at a standalone class has no such owner.
 	 */
-	nextPart: BemEntityPart | undefined;
+	ownerSelector: string | undefined;
 
 	/**
 	 * The canonical BEM selector associated with the group.

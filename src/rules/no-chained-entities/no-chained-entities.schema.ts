@@ -6,6 +6,25 @@ export const schema = {
 	secondary: v.optional(
 		v.object({
 			/**
+			 * Controls how Stylelint fixes split BEM names in SCSS.
+			 */
+			autofix: v.optional(v.strictObject({
+				/**
+				 * Move trailing nested rules up one level and join their selector fragments.
+				 *
+				 * @default false
+				 */
+				enabled: v.optional(v.boolean(), false),
+
+				/**
+				 * Remove parents left empty by the move when autofix is enabled.
+				 *
+				 * @default false
+				 */
+				removeEmptyParents: v.optional(v.boolean(), false),
+			})),
+
+			/**
 			 * BEM separators used to distinguish blocks, elements, modifiers, and modifier values.
 			 * This allows the rule to work correctly with non-standard BEM naming conventions.
 			 *

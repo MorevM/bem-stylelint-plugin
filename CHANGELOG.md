@@ -26,6 +26,31 @@
   }
   ```
 
+- **no-chained-entities** can now join split BEM names in SCSS with `--fix` or fix on save.
+  Autofix is off by default. Enable `removeEmptyParents` to remove parents left empty by the fix.
+  ([#172](https://github.com/MorevM/bem-stylelint-plugin/pull/172))
+
+  ```js
+  // @morev/bem/no-chained-entities
+  [true, {
+    autofix: { enabled: true, removeEmptyParents: true },
+  }]
+  ```
+
+  ```scss
+  // Before
+  .card {
+    &__title {
+      &-icon { color: blue; }
+    }
+  }
+
+  // After
+  .card {
+    &__title-icon { color: blue; }
+  }
+  ```
+
 ### Bug fixes
 
 - **selector-pattern** now checks BEM names built with Sass interpolation.

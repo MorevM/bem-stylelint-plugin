@@ -44,6 +44,21 @@ testRuleConfig({
 	],
 });
 
+testRuleConfig({
+	description: 'Secondary option > autofix',
+	accept: [
+		{ config: [true, { autofix: {} }] },
+		{ config: [true, { autofix: { enabled: true, removeEmptyParents: false } }] },
+		{ config: [true, { autofix: { removeEmptyParents: true } }] },
+	],
+	reject: [
+		{ config: [true, { autofix: true }] },
+		{ config: [true, { autofix: { enabled: 'true' } }] },
+		{ config: [true, { autofix: { removeEmptyParents: 1 } }] },
+		{ config: [true, { autofix: { unknown: true } }] },
+	],
+});
+
 // Secondary option > messages
 testRuleConfig({
 	description: 'Secondary option > messages',

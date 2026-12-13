@@ -118,6 +118,7 @@ export default {
   plugins: ['@morev/bem-stylelint-plugin'],
   rules: {
     '@morev/bem/no-chained-entities': [true, {
+      autofix: { enabled: true, removeEmptyParents: true },
       separators: {
         element: '__',
         modifier: '--',
@@ -143,6 +144,26 @@ export default {
 
 ```ts
 export type NoChainedEntitiesSecondaryOption = {
+  /**
+   * Controls how Stylelint fixes split BEM names in SCSS.
+   */
+  autofix?: {
+    /**
+     * Allows Stylelint to join split BEM names by moving nested rules up one level.
+     *
+     * @default false
+     */
+    enabled?: boolean;
+
+    /**
+     * Removes the parent rule if moving the nested rule leaves it empty.
+     * Only takes effect when `autofix.enabled` is `true`.
+     *
+     * @default false
+     */
+    removeEmptyParents?: boolean;
+  };
+
   /**
    * Custom message functions for each violation type.
    * If provided, overrides the default error messages.
@@ -223,6 +244,159 @@ export type NoChainedEntitiesSecondaryOption = {
 :::
 
 <!-- @include: @/docs/_parts/stylelint-wide-options.md -->
+
+---
+
+### `autofix`
+
+Controls whether Stylelint applies automatic fixes and how it handles empty parent rules.
+
+```ts
+/**
+ * @default { enabled: false, removeEmptyParents: false }
+ */
+type AutofixOption = {
+  enabled?: boolean;
+  removeEmptyParents?: boolean;
+};
+```
+
+If you omit `autofix` or pass `{}`, the rule only reports split BEM names, even with `--fix`.
+
+**`enabled`**
+
+Set `autofix.enabled` to `true` to allow automatic fixes in SCSS.
+With `--fix` or fix on save, Stylelint moves the nested rule immediately after its parent and joins the selector fragments.
+
+::: code-group
+
+```scss [Before]
+.card {
+  &__title {
+    color: red;
+
+    &-icon {
+      color: blue;
+    }
+  }
+}
+```
+
+```scss [After]
+.card {
+  &__title {
+    color: red;
+  }
+
+  &__title-icon {
+    color: blue;
+  }
+}
+```
+
+:::
+
+**`removeEmptyParents`**
+
+By default, the parent stays in place even if the fix leaves it empty.
+Set `autofix.removeEmptyParents` to `true` to remove it.
+The rule preserves parents with comments and rules that were already empty.
+This option only takes effect when `autofix.enabled` is `true`.
+
+::: code-group
+
+```scss [Before]
+.card {
+  &__title {
+    &-icon { color: blue; }
+  }
+}
+```
+
+```scss [After with removeEmptyParents: false]
+.card {
+  &__title {}
+  &__title-icon { color: blue; }
+}
+```
+
+```scss [After with removeEmptyParents: true]
+.card {
+  &__title-icon { color: blue; }
+}
+```
+
+:::
+
+::: details Why wasn't my code fixed?
+
+When a safe fix isn't possible, the rule still reports the violation.
+
+- Something follows the nested rule. Moving it past a declaration could change the cascade.
+
+  ```scss
+  .card {
+    &__title {
+      &-icon {}
+      color: red;
+    }
+  }
+  ```
+
+- The nested selector must be a single static suffix such as `&-icon`. Selector lists, extra context,
+  multiple `&` references and interpolation prevent the fix.
+
+  ```scss
+  .card {
+    &__title {
+      &-icon, &-label {}
+    }
+  }
+  ```
+
+- The rule can't apply the same fix to every parent selector, or the move would cross an at-rule.
+
+  ```scss
+  .card {
+    &__title {
+      @media screen {
+        &-icon {}
+      }
+    }
+  }
+  ```
+
+- The immediate parent declares a Sass variable or contains a direct at-rule, and the nested rule
+  could depend on that scope. Simple literal declarations such as `color: red` can still move.
+
+  ```scss
+  .card {
+    &__title {
+      $tone: red;
+      &-icon { color: $tone; }
+    }
+  }
+  ```
+
+- A comment could end up attached to the wrong rule, or a Stylelint directive affects the move.
+
+  ```scss
+  .card {
+    &__title {
+      // Only shown on mobile
+      &-icon {}
+    }
+  }
+  ```
+
+:::
+
+::: info Rule order
+If you configure the rules manually, place `no-chained-entities` before
+[`no-detached-entities`](./no-detached-entities) so Stylelint checks the corrected nesting on the first run.
+
+[`defineRules()`](../guide/usage#definerules) handles this for you when you enable both rules in the same call.
+:::
 
 ---
 
