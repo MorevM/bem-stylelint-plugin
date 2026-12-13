@@ -42,8 +42,8 @@ importers:
         specifier: ^9.0.2
         version: 9.0.2(stylelint@18.1.0)(typescript@6.0.3)
       '@morev/stylelint-testing-library':
-        specifier: ^1.2.0
-        version: 1.2.0(stylelint@18.1.0)
+        specifier: ^1.3.0
+        version: 1.3.0(stylelint@18.1.0)
       '@release-it/conventional-changelog':
         specifier: ^12.0.2
         version: 12.0.2(conventional-commits-filter@6.0.1)(conventional-commits-parser@7.1.4)(release-it@21.1.3(@types/node@26.6.10)(magicast@0.5.5)(supports-color@8.1.1))
@@ -1318,8 +1318,8 @@ packages:
     peerDependencies:
       stylelint: '>=16'
 
-  '@morev/stylelint-testing-library@1.2.0':
-    resolution: {integrity: sha512-fIRutkASFhXwqgg9wgejlVTWKT/cTvKdrC6sCWp2bHoDcWqADqbYTDGzyl5IYia760rS71FVdVJJd0pLPvdQqQ==}
+  '@morev/stylelint-testing-library@1.3.0':
+    resolution: {integrity: sha512-FsxuFTsFJHToR92/56mdoVsRvU5GJQ/xA4p5ZIbB79Tgc5igIMGOgMeJuAVqhD+pWYL1ua25qs98ZlWrqdw8OA==}
     engines: {node: '>=18'}
     peerDependencies:
       stylelint: '>=16'
@@ -7208,7 +7208,7 @@ snapshots:
     transitivePeerDependencies:
       - typescript
 
-  '@morev/stylelint-testing-library@1.2.0(stylelint@18.1.0)':
+  '@morev/stylelint-testing-library@1.3.0(stylelint@18.1.0)':
     dependencies:
       '@morev/utils': 3.15.0
       stylelint: 18.1.0
