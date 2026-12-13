@@ -1,5 +1,103 @@
 # Changelog
 
+## Unreleased
+
+### Features
+
+- **order** can sort rules independently across BEM families with `grouping: false`.
+  This lets you use it in projects without BEM as a more flexible alternative to
+  [`stylelint-order`](https://github.com/hudochenkov/stylelint-order).
+  ([#147](https://github.com/MorevM/bem-stylelint-plugin/pull/147))
+- **no-grouped-entities** now accepts `allowGroups` to allow specific selector lists even in strict mode.
+  ([#165](https://github.com/MorevM/bem-stylelint-plugin/pull/165))
+
+  ```js
+  // @morev/bem/no-grouped-entities
+  [true, {
+    strict: true,
+    allowGroups: [['&:hover', '&--current']],
+  }]
+  ```
+
+  ```css
+  .nav-link:hover,
+  .nav-link--current {
+    color: blue;
+  }
+  ```
+
+### Bug fixes
+
+- **selector-pattern** now checks BEM names built with Sass interpolation.
+  ([#149](https://github.com/MorevM/bem-stylelint-plugin/pull/149))
+
+  ```scss
+  .card {
+    $b: #{&};
+
+    &__title {
+      #{$b}--Active & {} // Reports "Active" with the default naming pattern.
+    }
+  }
+  ```
+
+- **no-chained-entities** detects split names under interpolated selectors and skips literal classes in mixed lists.
+  ([#155](https://github.com/MorevM/bem-stylelint-plugin/pull/155), [#170](https://github.com/MorevM/bem-stylelint-plugin/pull/170))
+
+  ```scss
+  .card {
+    $b: #{&};
+
+    #{$b}__title {
+      &-icon {} // Reports &-icon.
+    }
+
+    &-menu, .card-menu {} // Reports only &-menu.
+  }
+  ```
+
+- String patterns in **no-detached-entities**, **no-selectors-in-at-rules** and **no-side-effects**
+  now ignore insignificant whitespace and support literal asterisks (`\\*` in JavaScript strings).
+  ([#154](https://github.com/MorevM/bem-stylelint-plugin/pull/154))
+
+  ```js
+  // @morev/bem/no-side-effects
+  [true, {
+    ignore: ['> span'],
+  }]
+  ```
+
+  ```css
+  .card {
+    >span { color: red; } /* Ignored even without the space. */
+  }
+  ```
+
+- Editors show option documentation again in `defineRules()`.
+  ([#156](https://github.com/MorevM/bem-stylelint-plugin/pull/156))
+
+  ```ts
+  defineRules({
+    '@morev/bem/selector-pattern': [true, {
+      // Hover over ignoreBlocks to see its description, examples and default value.
+      ignoreBlocks: ['ThirdParty'],
+    }],
+  });
+  ```
+
+- Custom message callbacks can once again return `null` or `undefined` to use the built-in message.
+  ([#168](https://github.com/MorevM/bem-stylelint-plugin/pull/168))
+
+  ```js
+  // no-block-properties uses the built-in message for width.
+  [true, {
+    disallowProperties: ['margin', 'width'],
+    messages: {
+      unexpected: (prop) => prop === 'margin' ? 'Use gap' : null,
+    },
+  }]
+  ```
+
 ## [1.1.0](https://github.com/MorevM/bem-stylelint-plugin/compare/v1.0.0...v1.1.0) (2026-12-04)
 
 ### Features

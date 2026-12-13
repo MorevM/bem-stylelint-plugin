@@ -7,9 +7,10 @@ npm:
   publish: false
 
 plugins:
+  # release-it uses the first plugin that provides release notes for the preview.
+  ./scripts/release/release-changelog.mjs: {}
   '@release-it/conventional-changelog':
-    infile: CHANGELOG.md
-    header: '# Changelog'
+    infile: false
     preset:
       name: conventionalcommits
       types:
