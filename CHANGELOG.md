@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+### Features
+
+* **no-chained-entities** now moves simple trailing SCSS rules to the parent level when you run `--fix` or fix on save.
+  For example, `&__title { &-icon {} }` becomes `&__title {} &__title-icon {}`.
+  Set `disableFix: true` on this rule to keep diagnostics without automatic edits. ([#160](https://github.com/MorevM/bem-stylelint-plugin/issues/160))
+
 ## [1.1.0](https://github.com/MorevM/bem-stylelint-plugin/compare/v1.0.0...v1.1.0) (2026-12-04)
 
 ### Features

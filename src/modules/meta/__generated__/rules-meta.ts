@@ -45,7 +45,7 @@ export const rulesMeta = [
 		category: 'Entity structure',
 		categoryOrder: 1,
 		isScssOnly: true,
-		fixable: false,
+		fixable: true,
 		docsPath: 'src/rules/no-chained-entities/no-chained-entities.docs.md',
 		vitepressPath: '/rules/no-chained-entities.md',
 		vitepressLink: '/rules/no-chained-entities.html',
