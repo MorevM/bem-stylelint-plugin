@@ -1,5 +1,29 @@
 # Changelog
 
+## Unreleased
+
+### Features
+
+- **order** can sort rules independently across BEM families. Set `grouping: false` to enable this behavior.
+  ([#147](https://github.com/MorevM/bem-stylelint-plugin/pull/147))
+- **no-grouped-entities** now accepts `allowGroups`. Use it to allow specific selector lists,
+  even with `strict: true`. ([#165](https://github.com/MorevM/bem-stylelint-plugin/pull/165))
+
+### Bug fixes
+
+- **selector-pattern** now checks BEM names built with Sass interpolation.
+  ([#149](https://github.com/MorevM/bem-stylelint-plugin/pull/149))
+- **no-chained-entities** detects split names under interpolated block selectors such as `#{$b}__title`
+  and skips literal classes such as `.card-menu` in `&--active, .card-menu`.
+  ([#155](https://github.com/MorevM/bem-stylelint-plugin/pull/155), [#170](https://github.com/MorevM/bem-stylelint-plugin/pull/170))
+- String patterns in **no-detached-entities**, **no-selectors-in-at-rules** and **no-side-effects**
+  now ignore insignificant whitespace. In JavaScript strings, use `\\*` to match a literal asterisk.
+  ([#154](https://github.com/MorevM/bem-stylelint-plugin/pull/154))
+- Editors show option descriptions again when you hover over configured rule options in `defineRules()`.
+  ([#156](https://github.com/MorevM/bem-stylelint-plugin/pull/156))
+- Custom message callbacks can once again return `null` or `undefined` to use the built-in message.
+  ([#168](https://github.com/MorevM/bem-stylelint-plugin/pull/168))
+
 ## [1.1.0](https://github.com/MorevM/bem-stylelint-plugin/compare/v1.0.0...v1.1.0) (2026-12-04)
 
 ### Features
