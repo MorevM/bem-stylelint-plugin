@@ -26,10 +26,30 @@
   }
   ```
 
-- **no-chained-entities** can now join split BEM names in SCSS. Set `autofix: { enabled: true }`
-  to turn `&__title { &-icon {} }` into `&__title {} &__title-icon {}` with `--fix` or fix on save.
-  Add `removeEmptyParents: true` inside `autofix` to remove parents that become empty.
-  Existing configurations keep reporting violations without changing the code. ([#160](https://github.com/MorevM/bem-stylelint-plugin/issues/160))
+- **no-chained-entities** can now join split BEM names in SCSS with `--fix` or fix on save.
+  Autofix is off by default. Enable `removeEmptyParents` to remove parents left empty by the fix.
+  ([#172](https://github.com/MorevM/bem-stylelint-plugin/pull/172))
+
+  ```js
+  // @morev/bem/no-chained-entities
+  [true, {
+    autofix: { enabled: true, removeEmptyParents: true },
+  }]
+  ```
+
+  ```scss
+  // Before
+  .card {
+    &__title {
+      &-icon { color: blue; }
+    }
+  }
+
+  // After
+  .card {
+    &__title-icon { color: blue; }
+  }
+  ```
 
 ### Bug fixes
 
