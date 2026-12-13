@@ -78,14 +78,16 @@ const outdent = (rule: Rule, parent: Rule) => {
  * Moving the last rule preserves output order. Every diagnostic for its selector
  * shares the same callback, including on Stylelint versions with a single fix pass.
  *
- * @param   violations       Reports for one authored rule.
- * @param   disabledRanges   Disabled lines for all rules in the stylesheet.
+ * @param   violations                 Reports for one authored rule.
+ * @param   disabledRanges             Disabled lines for all rules in the stylesheet.
+ * @param   shouldRemoveEmptyParents   Replace the parent if the moved rule was its only child.
  *
- * @returns                  A deferred move when the suffix can safely become a sibling.
+ * @returns                            A deferred move when the suffix can safely become a sibling.
  */
 export const getChainedEntityFix = (
 	violations: Array<Pick<Violation, 'node' | 'actual' | 'expected'>>,
 	disabledRanges: DisabledRange[],
+	shouldRemoveEmptyParents = false,
 ): (() => void) | undefined => {
 	const { node, actual } = violations[0];
 	if (!isRule(node) || node.selector !== actual || node.raws.selector || !/^&[\w-]+$/u.test(actual)) return;
@@ -124,7 +126,15 @@ export const getChainedEntityFix = (
 		node.selector = selector;
 		outdent(node, parent);
 		node.remove();
-		if (isEmpty(parent.nodes)) parent.raws.after = '';
+		if (isEmpty(parent.nodes)) {
+			// A comment between the selector and the opening brace belongs to the parent.
+			if (shouldRemoveEmptyParents && !parent.raws.between?.trim()) {
+				node.raws.before = parent.raws.before;
+				parent.replaceWith(node);
+				return;
+			}
+			parent.raws.after = '';
+		}
 
 		// PostCSS would otherwise drop the semicolon of a newly trailing declaration or import.
 		if (isDeclaration(parent.last) || (isAtRule(parent.last) && !parent.last.nodes)) parent.raws.semicolon = true;

@@ -158,12 +158,15 @@ export default createRule({
 	const violations = getViolationsByRule(repeatingGroups, separators);
 	if (isEmpty(violations)) return;
 
-	const canFix = result.stylelint.config?.fix
+	const { autofix } = secondary;
+	const canFix = autofix?.enabled && result.stylelint.config?.fix
 		&& fileExtension(root.source?.input.file ?? result.opts.from ?? '')?.toLowerCase() !== 'sass';
 	const disabledRanges = canFix ? tsObject.values(result.stylelint.disabledRanges).flat() : [];
 
 	for (const reports of violations.values()) {
-		const fix = canFix ? getChainedEntityFix([...reports.values()], disabledRanges) : undefined;
+		const fix = canFix
+			? getChainedEntityFix([...reports.values()], disabledRanges, autofix.removeEmptyParents)
+			: undefined;
 		for (const violation of reports.values()) {
 			report({
 				...violation,

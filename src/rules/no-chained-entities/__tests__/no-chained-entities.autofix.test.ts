@@ -5,7 +5,7 @@ const testRule = createTestRule({ ruleName, customSyntax: 'postcss-scss' });
 
 testRule({
 	description: 'Autofix with no-detached-entities',
-	config: [true],
+	config: [true, { autofix: { enabled: true, removeEmptyParents: false } }],
 	extraRules: {
 		[noDetachedEntities.ruleName]: true,
 	},
@@ -53,7 +53,7 @@ testRule({
 
 testRule({
 	description: 'Parent selectors',
-	config: [true],
+	config: [true, { autofix: { enabled: true } }],
 	reject: [
 		{
 			description: 'Keeps an outer selector list intact',
@@ -223,7 +223,7 @@ testRule({
 
 testRule({
 	description: 'Autofix',
-	config: [true],
+	config: [true, { autofix: { enabled: true } }],
 	reject: [
 		{
 			description: 'Writes a complete class at the root',
@@ -400,8 +400,93 @@ testRule({
 });
 
 testRule({
+	description: 'Removing empty parents',
+	config: [true, { autofix: { enabled: true, removeEmptyParents: true } }],
+	reject: [
+		{
+			description: 'Replaces an empty top-level parent without adding a leading newline',
+			code: `
+				.card {
+					&-list {
+						color: red;
+					}
+				}
+			`,
+			fixed: `
+				.card-list {
+					color: red;
+				}
+			`,
+			warnings: [{
+				line: 2, column: 2,
+				endLine: 2, endColumn: 8,
+				message: messages.block('&-list', '.card-list'),
+			}],
+		},
+		{
+			description: 'Removes only parents emptied by successive moves',
+			code: `
+				.card {
+					&__body {}
+
+					&__title {
+						&-text {
+							&-icon {
+								color: red;
+							}
+						}
+					}
+				}
+			`,
+			fixed: `
+				.card {
+					&__body {}
+
+					&__title-text-icon {
+						color: red;
+					}
+				}
+			`,
+			warnings: [
+				{
+					line: 5, column: 3,
+					endLine: 5, endColumn: 9,
+					message: messages.element('&-text', '&__title-text'),
+				},
+				{
+					line: 6, column: 4,
+					endLine: 6, endColumn: 10,
+					message: messages.element('&-icon', '&__title-text-icon'),
+				},
+			],
+		},
+		{
+			description: 'Keeps a comment attached to the parent selector',
+			code: `
+				.card {
+					&__title /* Heading */ {
+						&-icon {}
+					}
+				}
+			`,
+			fixed: `
+				.card {
+					&__title /* Heading */ {}
+					&__title-icon {}
+				}
+			`,
+			warnings: [{
+				line: 3, column: 3,
+				endLine: 3, endColumn: 9,
+				message: messages.element('&-icon', '&__title-icon'),
+			}],
+		},
+	],
+});
+
+testRule({
 	description: 'Diagnostics without autofix',
-	config: [true],
+	config: [true, { autofix: { enabled: true } }],
 	reject: [
 		{
 			description: 'Leaves an interpolated selector list intact',
@@ -621,7 +706,10 @@ testRule({
 
 testRule({
 	description: 'Custom separators',
-	config: [true, { separators: { modifier: '_', modifierValue: '_' } }],
+	config: [true, {
+		autofix: { enabled: true },
+		separators: { modifier: '_', modifierValue: '_' },
+	}],
 	reject: [{
 		description: 'Joins successive suffixes using the authored modifier separator',
 		code: `
@@ -661,7 +749,7 @@ testRule({
 
 testRule({
 	description: 'Stylelint disable comments',
-	config: [true],
+	config: [true, { autofix: { enabled: true } }],
 	reject: [
 		{
 			description: 'Honors disable-next-line for the suffix',
@@ -723,7 +811,7 @@ testRule({
 
 testRule({
 	description: 'Indented Sass',
-	config: [true],
+	config: [true, { autofix: { enabled: true } }],
 	codeFilename: 'card.sass',
 	customSyntax: 'postcss-sass',
 	reject: [{
@@ -743,23 +831,35 @@ testRule({
 	}],
 });
 
-testRule({
-	description: 'Stylelint disableFix',
-	config: [true, { disableFix: true }],
-	reject: [{
-		description: 'Keeps reporting a fixable suffix',
-		code: `
-			.card {
-				&__title {
-					&-icon {}
+for (const { description, config } of [
+	{ description: 'Autofix is off by default', config: [true] },
+	{
+		description: 'Removing empty parents requires explicit opt-in',
+		config: [true, { autofix: { removeEmptyParents: true } }],
+	},
+	{
+		description: 'Stylelint disableFix takes precedence',
+		config: [true, { autofix: { enabled: true }, disableFix: true }],
+	},
+]) {
+	testRule({
+		description,
+		config,
+		reject: [{
+			description: 'Keeps reporting a fixable suffix',
+			code: `
+				.card {
+					&__title {
+						&-icon {}
+					}
 				}
-			}
-		`,
-		fixed: { unchanged: true },
-		warnings: [{
-			line: 3, column: 3,
-			endLine: 3, endColumn: 9,
-			message: messages.element('&-icon', '&__title-icon'),
+			`,
+			fixed: { unchanged: true },
+			warnings: [{
+				line: 3, column: 3,
+				endLine: 3, endColumn: 9,
+				message: messages.element('&-icon', '&__title-icon'),
+			}],
 		}],
-	}],
-});
+	});
+}
