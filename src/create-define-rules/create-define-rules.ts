@@ -1,4 +1,4 @@
-import { arraySwapMutable, isUndefined, toArray, tsObject } from '@morev/utils';
+import { arraySwapMutable, isArray, isUndefined, toArray, tsObject } from '@morev/utils';
 import type { PluginGlobals, RulesSchema } from '#modules/meta';
 import type {
 	CreateDefineRules,
@@ -34,10 +34,15 @@ const normalizeRules = <
 	const ruleNames = tsObject.keys(rules);
 
 	// Stylelint 16 and 17 can retain a detached-entity warning after the chained-entity fix moves the rule.
-	const chainedIndex = ruleNames.indexOf('@morev/bem/no-chained-entities');
-	const detachedIndex = ruleNames.indexOf('@morev/bem/no-detached-entities');
-	if (detachedIndex !== -1 && chainedIndex > detachedIndex) {
-		arraySwapMutable(ruleNames, detachedIndex, chainedIndex);
+	const chained = rules['@morev/bem/no-chained-entities'];
+	const detached = rules['@morev/bem/no-detached-entities'];
+	const isDetachedEnabled = isArray(detached) ? detached[0] : detached;
+	const canFixChained = isArray(chained) && chained[0] === true
+		&& chained[1]?.autofix?.enabled === true && !chained[1].disableFix;
+	if (isDetachedEnabled && canFixChained) {
+		const chainedIndex = ruleNames.indexOf('@morev/bem/no-chained-entities');
+		const detachedIndex = ruleNames.indexOf('@morev/bem/no-detached-entities');
+		if (chainedIndex > detachedIndex) arraySwapMutable(ruleNames, detachedIndex, chainedIndex);
 	}
 
 	return tsObject.fromEntries(
