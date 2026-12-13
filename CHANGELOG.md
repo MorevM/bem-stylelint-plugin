@@ -4,9 +4,10 @@
 
 ### Features
 
-* **no-chained-entities** now moves simple trailing SCSS rules to the parent level when you run `--fix` or fix on save.
-  For example, `&__title { &-icon {} }` becomes `&__title {} &__title-icon {}`.
-  Set `disableFix: true` on this rule to keep diagnostics without automatic edits. ([#160](https://github.com/MorevM/bem-stylelint-plugin/issues/160))
+- **no-chained-entities** can now join split BEM names in SCSS. Set `autofix: { enabled: true }`
+  to turn `&__title { &-icon {} }` into `&__title {} &__title-icon {}` with `--fix` or fix on save.
+  Add `removeEmptyParents: true` inside `autofix` to remove parents that become empty.
+  Existing configurations keep reporting violations without changing the code. ([#160](https://github.com/MorevM/bem-stylelint-plugin/issues/160))
 
 ## [1.1.0](https://github.com/MorevM/bem-stylelint-plugin/compare/v1.0.0...v1.1.0) (2026-12-04)
 
