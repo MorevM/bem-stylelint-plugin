@@ -14,7 +14,7 @@ fi
 
 stylelint_version=${STYLELINT_VERSION:-$(node -p "require('stylelint/package.json').version")}
 node_major=$(node -p 'process.versions.node.split(".")[0]')
-cp scripts/package-consumer/* "$consumer/"
+cp scripts/package-consumer/fixtures/* "$consumer/"
 cd "$consumer"
 npm init --yes > /dev/null
 npm install --engine-strict --no-audit --no-fund \

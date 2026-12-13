@@ -8,6 +8,10 @@
     feat: Add new option `{name}` to rule `{name}`
     fix: Consider `checkRoot` option in `no-unused-variables`
     docs: Fix link to `selector-pattern` rule
+
+  For user-facing changes, add a note under "## Unreleased" in CHANGELOG.md.
+  Create the section above the latest release if needed.
+  Explain what changes for users and any action they need to take.
 -->
 
 #### Description
