@@ -7,6 +7,7 @@ const { createTestRule, createTestRuleConfig } = createTestUtils({
 	testFunctions: { assert, describe, expect, it },
 	plugins,
 	autoStripIndent: true,
+	checkIdempotence: true,
 	testCaseWithoutDescriptionAppearance: 'case-index',
 	testGroupWithoutDescriptionAppearance: 'line-in-file',
 });
