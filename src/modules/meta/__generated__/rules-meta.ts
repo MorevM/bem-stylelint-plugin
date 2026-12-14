@@ -69,7 +69,7 @@ export const rulesMeta = [
 		category: 'Entity structure',
 		categoryOrder: 3,
 		isScssOnly: false,
-		fixable: false,
+		fixable: true,
 		docsPath: 'src/rules/no-grouped-entities/no-grouped-entities.docs.md',
 		vitepressPath: '/rules/no-grouped-entities.md',
 		vitepressLink: '/rules/no-grouped-entities.html',

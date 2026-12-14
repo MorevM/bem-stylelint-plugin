@@ -71,6 +71,19 @@ testRuleConfig({
 });
 
 testRuleConfig({
+	description: 'Secondary option > autofix',
+	accept: [
+		{ config: [true, { autofix: {} }] },
+		{ config: [true, { autofix: { enabled: true } }] },
+	],
+	reject: [
+		{ config: [true, { autofix: true }] },
+		{ config: [true, { autofix: { enabled: 'true' } }] },
+		{ config: [true, { autofix: { unknown: true } }] },
+	],
+});
+
+testRuleConfig({
 	description: 'Secondary option > messages',
 	accept: [
 		{
