@@ -28,10 +28,10 @@ describe('Configured benchmark workloads', () => {
 
 	it('Selects only the scenario using an edited input and both modes of an edited configuration', async () => {
 		await expect(selectFixture('performance/fixtures/no-grouped-entities/stress.scss')).resolves.toStrictEqual([
-			'no-grouped-entities/stress/lint',
+			'no-grouped-entities/stress/fix', 'no-grouped-entities/stress/lint',
 		]);
 		await expect(selectFixture('performance/fixtures/no-grouped-entities/strict/stress.scss')).resolves.toStrictEqual([
-			'no-grouped-entities/strict/stress/lint',
+			'no-grouped-entities/strict/stress/fix', 'no-grouped-entities/strict/stress/lint',
 		]);
 		await expect(selectFixture('performance/fixtures/order/flat/stylelint.config.mjs')).resolves.toStrictEqual([
 			'order/flat/representative/fix', 'order/flat/representative/lint',

@@ -15,6 +15,10 @@
 		}
 	}
 
+	&__heading, &__label {
+		font-weight: 700;
+	}
+
 	&__previous, &__next {
 		color: teal;
 	}

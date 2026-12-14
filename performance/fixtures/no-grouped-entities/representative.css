@@ -1,0 +1,31 @@
+.invoice__link:is(:hover, :focus-visible) {
+	text-decoration: underline;
+}
+
+.invoice__link:is(:hover, :focus-visible),
+.invoice__label {
+	color: navy;
+}
+
+.invoice__subtotal,
+.invoice__total {
+	text-align: end;
+}
+
+.muted {
+	text-align: start;
+}
+
+.invoice__total {
+	font-weight: 700;
+}
+
+.invoice__download:hover,
+.invoice__download:focus-visible,
+.invoice__action {
+	color: teal;
+}
+
+.invoice__download:hover {
+	text-decoration: underline;
+}

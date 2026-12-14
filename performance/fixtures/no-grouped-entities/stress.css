@@ -1,0 +1,115 @@
+.invoice__subtotal-0, .invoice__total-0 { text-align: end; }
+.invoice__line-0 { text-align: start; }
+.invoice__total-0 { font-weight: 700; }
+
+.invoice__link-1:is(:hover, :focus-visible) { text-decoration: underline; }
+.invoice__link-1:is(:hover, :focus-visible), .invoice__label-1 { color: navy; }
+
+.invoice__subtotal-2, .invoice__total-2 { text-align: end; }
+.invoice__line-2 { text-align: start; }
+.invoice__total-2 { font-weight: 700; }
+
+.invoice__subtotal-3, .invoice__total-3 { text-align: end; }
+.muted { text-align: start; }
+.invoice__total-3 { font-weight: 700; }
+
+.invoice__subtotal-4, .invoice__total-4 { text-align: end; }
+.invoice__line-4 { text-align: start; }
+.invoice__total-4 { font-weight: 700; }
+
+.invoice__download-5:hover, .invoice__download-5:focus-visible, .invoice__action-5 { color: teal; }
+.invoice__download-5:hover { text-decoration: underline; }
+
+.invoice__subtotal-6, .invoice__total-6 { text-align: end; }
+.invoice__line-6 { text-align: start; }
+.invoice__total-6 { font-weight: 700; }
+
+.invoice__link-7:is(:hover, :focus-visible), .invoice__label-7 { color: navy; }
+.invoice__link-7:is(:hover, :focus-visible) { text-decoration: underline; }
+
+.invoice__subtotal-8, .invoice__total-8 { text-align: end; }
+.invoice__line-8 { text-align: start; }
+.invoice__total-8 { font-weight: 700; }
+
+.invoice__link-9:is(:hover, :focus-visible) { text-decoration: underline; }
+.invoice__link-9:is(:hover, :focus-visible), .invoice__label-9 { color: navy; }
+
+.invoice__subtotal-10, .invoice__total-10 { text-align: end; }
+.invoice__line-10 { text-align: start; }
+.invoice__total-10 { font-weight: 700; }
+
+.invoice__subtotal-11, .invoice__total-11 { text-align: end; }
+.muted { text-align: start; }
+.invoice__total-11 { font-weight: 700; }
+
+.invoice__subtotal-12, .invoice__total-12 { text-align: end; }
+.invoice__line-12 { text-align: start; }
+.invoice__total-12 { font-weight: 700; }
+
+.invoice__download-13:hover, .invoice__download-13:focus-visible, .invoice__action-13 { color: teal; }
+.invoice__download-13:hover { text-decoration: underline; }
+
+.invoice__subtotal-14, .invoice__total-14 { text-align: end; }
+.invoice__line-14 { text-align: start; }
+.invoice__total-14 { font-weight: 700; }
+
+.invoice__link-15:is(:hover, :focus-visible), .invoice__label-15 { color: navy; }
+.invoice__link-15:is(:hover, :focus-visible) { text-decoration: underline; }
+
+.invoice__subtotal-16, .invoice__total-16 { text-align: end; }
+.invoice__line-16 { text-align: start; }
+.invoice__total-16 { font-weight: 700; }
+
+.invoice__link-17:is(:hover, :focus-visible) { text-decoration: underline; }
+.invoice__link-17:is(:hover, :focus-visible), .invoice__label-17 { color: navy; }
+
+.invoice__subtotal-18, .invoice__total-18 { text-align: end; }
+.invoice__line-18 { text-align: start; }
+.invoice__total-18 { font-weight: 700; }
+
+.invoice__subtotal-19, .invoice__total-19 { text-align: end; }
+.muted { text-align: start; }
+.invoice__total-19 { font-weight: 700; }
+
+.invoice__subtotal-20, .invoice__total-20 { text-align: end; }
+.invoice__line-20 { text-align: start; }
+.invoice__total-20 { font-weight: 700; }
+
+.invoice__download-21:hover, .invoice__download-21:focus-visible, .invoice__action-21 { color: teal; }
+.invoice__download-21:hover { text-decoration: underline; }
+
+.invoice__subtotal-22, .invoice__total-22 { text-align: end; }
+.invoice__line-22 { text-align: start; }
+.invoice__total-22 { font-weight: 700; }
+
+.invoice__link-23:is(:hover, :focus-visible), .invoice__label-23 { color: navy; }
+.invoice__link-23:is(:hover, :focus-visible) { text-decoration: underline; }
+
+.invoice__subtotal-24, .invoice__total-24 { text-align: end; }
+.invoice__line-24 { text-align: start; }
+.invoice__total-24 { font-weight: 700; }
+
+.invoice__link-25:is(:hover, :focus-visible) { text-decoration: underline; }
+.invoice__link-25:is(:hover, :focus-visible), .invoice__label-25 { color: navy; }
+
+.invoice__subtotal-26, .invoice__total-26 { text-align: end; }
+.invoice__line-26 { text-align: start; }
+.invoice__total-26 { font-weight: 700; }
+
+.invoice__subtotal-27, .invoice__total-27 { text-align: end; }
+.muted { text-align: start; }
+.invoice__total-27 { font-weight: 700; }
+
+.invoice__subtotal-28, .invoice__total-28 { text-align: end; }
+.invoice__line-28 { text-align: start; }
+.invoice__total-28 { font-weight: 700; }
+
+.invoice__download-29:hover, .invoice__download-29:focus-visible, .invoice__action-29 { color: teal; }
+.invoice__download-29:hover { text-decoration: underline; }
+
+.invoice__subtotal-30, .invoice__total-30 { text-align: end; }
+.invoice__line-30 { text-align: start; }
+.invoice__total-30 { font-weight: 700; }
+
+.invoice__link-31:is(:hover, :focus-visible), .invoice__label-31 { color: navy; }
+.invoice__link-31:is(:hover, :focus-visible) { text-decoration: underline; }

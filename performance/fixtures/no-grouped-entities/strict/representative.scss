@@ -1,25 +1,13 @@
 .card {
-	$ref: #{&}__title;
-	$unused: 8px;
+	$b: #{&};
 
-	color: navy;
-	margin: 8px;
-
-	&__title, &__caption {
-		font-weight: bold;
+	&__link:is(:hover, :focus-visible),
+	&__icon[src^='data:image/svg+xml,'],
+	&__label {
+		opacity: 1;
 	}
 
-	&__title {
-		&-text { color: teal; }
+	&__link:is(:hover, :focus-visible) {
+		text-decoration: underline;
 	}
-
-	&--active {
-		#{$ref} { color: blue; }
-	}
-
-	a { color: inherit; }
-}
-
-@media (width > 800px) {
-	.card__BadName { color: black; }
 }

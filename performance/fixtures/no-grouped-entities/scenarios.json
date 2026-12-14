@@ -1,17 +1,111 @@
 {
 	"representative": {
 		"input": "representative.scss",
+		"fixed": "representative.fixed.scss",
 		"warnings": [
-			"8:2-8:10 Unexpected grouped declaration of \".card__title\" (also declared on line 12). Declare it separately. (@morev/bem/no-grouped-entities)"
+			"5:2-5:10 Unexpected grouped declaration of \".invoice__total\" (also declared on line 13). Declare it separately. (@morev/bem/no-grouped-entities)",
+			"18:3-18:18 Unexpected grouped declaration of \"&:focus-visible\" (also declared on line 22). Declare it separately. (@morev/bem/no-grouped-entities)"
+		]
+	},
+	"native-css": {
+		"input": "representative.css",
+		"fixed": "representative.fixed.css",
+		"warnings": [
+			"5:1-5:15 Unexpected grouped declaration of \".invoice__link\" (also declared on line 1). Declare it separately. (@morev/bem/no-grouped-entities)",
+			"11:1-11:16 Unexpected grouped declaration of \".invoice__total\" (also declared on line 19). Declare it separately. (@morev/bem/no-grouped-entities)",
+			"23:1-23:19 Unexpected grouped declaration of \".invoice__download\" (also declared on line 29). Declare it separately. (@morev/bem/no-grouped-entities)"
+		],
+		"fixedWarnings": [
+			"11:1-11:16 Unexpected grouped declaration of \".invoice__total\" (also declared on line 19). Declare it separately. (@morev/bem/no-grouped-entities)",
+			"23:1-23:19 Unexpected grouped declaration of \".invoice__download\" (also declared on line 29). Declare it separately. (@morev/bem/no-grouped-entities)"
 		]
 	},
 	"stress": {
 		"input": "stress.scss",
+		"fixed": "stress.fixed.scss",
 		"warnings": [
-			"4:2-4:12 Unexpected grouped declaration of \".panel__title-0\" (also declared on line 649). Declare it separately. (@morev/bem/no-grouped-entities)",
-			"166:2-166:13 Unexpected grouped declaration of \".panel__title-16\" (also declared on line 326). Declare it separately. (@morev/bem/no-grouped-entities)",
-			"328:15-328:28 Unexpected grouped declaration of \".panel__caption-32\" (also declared on line 568). Declare it separately. (@morev/bem/no-grouped-entities)",
-			"488:15-488:28 Unexpected grouped declaration of \".panel__caption-48\" (also declared on line 84). Declare it separately. (@morev/bem/no-grouped-entities)"
+			"4:2-4:12 Unexpected grouped declaration of \".panel__title-0\" (also declared on line 777). Declare it separately. (@morev/bem/no-grouped-entities)",
+			"34:14-34:26 Unexpected grouped declaration of \".panel__caption-3\" (also declared on line 40). Declare it separately. (@morev/bem/no-grouped-entities)",
+			"80:14-80:26 Unexpected grouped declaration of \".panel__caption-7\" (also declared on line 86). Declare it separately. (@morev/bem/no-grouped-entities)",
+			"91:3-91:18 Unexpected grouped declaration of \"&:focus-visible\" (also declared on line 95). Declare it separately. (@morev/bem/no-grouped-entities)",
+			"132:15-132:28 Unexpected grouped declaration of \".panel__caption-11\" (also declared on line 138). Declare it separately. (@morev/bem/no-grouped-entities)",
+			"178:15-178:28 Unexpected grouped declaration of \".panel__caption-15\" (also declared on line 184). Declare it separately. (@morev/bem/no-grouped-entities)",
+			"189:3-189:18 Unexpected grouped declaration of \"&:focus-visible\" (also declared on line 193). Declare it separately. (@morev/bem/no-grouped-entities)",
+			"198:2-198:13 Unexpected grouped declaration of \".panel__title-16\" (also declared on line 390). Declare it separately. (@morev/bem/no-grouped-entities)",
+			"228:15-228:28 Unexpected grouped declaration of \".panel__caption-19\" (also declared on line 234). Declare it separately. (@morev/bem/no-grouped-entities)",
+			"274:15-274:28 Unexpected grouped declaration of \".panel__caption-23\" (also declared on line 280). Declare it separately. (@morev/bem/no-grouped-entities)",
+			"285:3-285:18 Unexpected grouped declaration of \"&:focus-visible\" (also declared on line 289). Declare it separately. (@morev/bem/no-grouped-entities)",
+			"324:15-324:28 Unexpected grouped declaration of \".panel__caption-27\" (also declared on line 330). Declare it separately. (@morev/bem/no-grouped-entities)",
+			"370:15-370:28 Unexpected grouped declaration of \".panel__caption-31\" (also declared on line 376). Declare it separately. (@morev/bem/no-grouped-entities)",
+			"381:3-381:18 Unexpected grouped declaration of \"&:focus-visible\" (also declared on line 385). Declare it separately. (@morev/bem/no-grouped-entities)",
+			"392:15-392:28 Unexpected grouped declaration of \".panel__caption-32\" (also declared on line 680). Declare it separately. (@morev/bem/no-grouped-entities)",
+			"422:15-422:28 Unexpected grouped declaration of \".panel__caption-35\" (also declared on line 428). Declare it separately. (@morev/bem/no-grouped-entities)",
+			"468:15-468:28 Unexpected grouped declaration of \".panel__caption-39\" (also declared on line 474). Declare it separately. (@morev/bem/no-grouped-entities)",
+			"479:3-479:18 Unexpected grouped declaration of \"&:focus-visible\" (also declared on line 483). Declare it separately. (@morev/bem/no-grouped-entities)",
+			"518:15-518:28 Unexpected grouped declaration of \".panel__caption-43\" (also declared on line 524). Declare it separately. (@morev/bem/no-grouped-entities)",
+			"564:15-564:28 Unexpected grouped declaration of \".panel__caption-47\" (also declared on line 570). Declare it separately. (@morev/bem/no-grouped-entities)",
+			"575:3-575:18 Unexpected grouped declaration of \"&:focus-visible\" (also declared on line 579). Declare it separately. (@morev/bem/no-grouped-entities)",
+			"584:15-584:28 Unexpected grouped declaration of \".panel__caption-48\" (also declared on line 100). Declare it separately. (@morev/bem/no-grouped-entities)",
+			"614:15-614:28 Unexpected grouped declaration of \".panel__caption-51\" (also declared on line 620). Declare it separately. (@morev/bem/no-grouped-entities)",
+			"660:15-660:28 Unexpected grouped declaration of \".panel__caption-55\" (also declared on line 666). Declare it separately. (@morev/bem/no-grouped-entities)",
+			"671:3-671:18 Unexpected grouped declaration of \"&:focus-visible\" (also declared on line 675). Declare it separately. (@morev/bem/no-grouped-entities)",
+			"712:15-712:28 Unexpected grouped declaration of \".panel__caption-59\" (also declared on line 718). Declare it separately. (@morev/bem/no-grouped-entities)",
+			"758:15-758:28 Unexpected grouped declaration of \".panel__caption-63\" (also declared on line 764). Declare it separately. (@morev/bem/no-grouped-entities)",
+			"769:3-769:18 Unexpected grouped declaration of \"&:focus-visible\" (also declared on line 773). Declare it separately. (@morev/bem/no-grouped-entities)"
+		],
+		"fixedWarnings": [
+			"4:2-4:12 Unexpected grouped declaration of \".panel__title-0\" (also declared on line 801). Declare it separately. (@morev/bem/no-grouped-entities)",
+			"204:2-204:13 Unexpected grouped declaration of \".panel__title-16\" (also declared on line 402). Declare it separately. (@morev/bem/no-grouped-entities)",
+			"404:15-404:28 Unexpected grouped declaration of \".panel__caption-32\" (also declared on line 701). Declare it separately. (@morev/bem/no-grouped-entities)",
+			"602:15-602:28 Unexpected grouped declaration of \".panel__caption-48\" (also declared on line 103). Declare it separately. (@morev/bem/no-grouped-entities)"
+		]
+	},
+	"stress-css": {
+		"input": "stress.css",
+		"fixed": "stress.fixed.css",
+		"warnings": [
+			"1:23-1:40 Unexpected grouped declaration of \".invoice__total-0\" (also declared on line 3). Declare it separately. (@morev/bem/no-grouped-entities)",
+			"6:1-6:17 Unexpected grouped declaration of \".invoice__link-1\" (also declared on line 5). Declare it separately. (@morev/bem/no-grouped-entities)",
+			"8:23-8:40 Unexpected grouped declaration of \".invoice__total-2\" (also declared on line 10). Declare it separately. (@morev/bem/no-grouped-entities)",
+			"12:23-12:40 Unexpected grouped declaration of \".invoice__total-3\" (also declared on line 14). Declare it separately. (@morev/bem/no-grouped-entities)",
+			"16:23-16:40 Unexpected grouped declaration of \".invoice__total-4\" (also declared on line 18). Declare it separately. (@morev/bem/no-grouped-entities)",
+			"20:1-20:21 Unexpected grouped declaration of \".invoice__download-5\" (also declared on line 21). Declare it separately. (@morev/bem/no-grouped-entities)",
+			"23:23-23:40 Unexpected grouped declaration of \".invoice__total-6\" (also declared on line 25). Declare it separately. (@morev/bem/no-grouped-entities)",
+			"27:1-27:17 Unexpected grouped declaration of \".invoice__link-7\" (also declared on line 28). Declare it separately. (@morev/bem/no-grouped-entities)",
+			"30:23-30:40 Unexpected grouped declaration of \".invoice__total-8\" (also declared on line 32). Declare it separately. (@morev/bem/no-grouped-entities)",
+			"35:1-35:17 Unexpected grouped declaration of \".invoice__link-9\" (also declared on line 34). Declare it separately. (@morev/bem/no-grouped-entities)",
+			"37:24-37:42 Unexpected grouped declaration of \".invoice__total-10\" (also declared on line 39). Declare it separately. (@morev/bem/no-grouped-entities)",
+			"41:24-41:42 Unexpected grouped declaration of \".invoice__total-11\" (also declared on line 43). Declare it separately. (@morev/bem/no-grouped-entities)",
+			"45:24-45:42 Unexpected grouped declaration of \".invoice__total-12\" (also declared on line 47). Declare it separately. (@morev/bem/no-grouped-entities)",
+			"49:1-49:22 Unexpected grouped declaration of \".invoice__download-13\" (also declared on line 50). Declare it separately. (@morev/bem/no-grouped-entities)",
+			"52:24-52:42 Unexpected grouped declaration of \".invoice__total-14\" (also declared on line 54). Declare it separately. (@morev/bem/no-grouped-entities)",
+			"56:1-56:18 Unexpected grouped declaration of \".invoice__link-15\" (also declared on line 57). Declare it separately. (@morev/bem/no-grouped-entities)",
+			"59:24-59:42 Unexpected grouped declaration of \".invoice__total-16\" (also declared on line 61). Declare it separately. (@morev/bem/no-grouped-entities)",
+			"64:1-64:18 Unexpected grouped declaration of \".invoice__link-17\" (also declared on line 63). Declare it separately. (@morev/bem/no-grouped-entities)",
+			"66:24-66:42 Unexpected grouped declaration of \".invoice__total-18\" (also declared on line 68). Declare it separately. (@morev/bem/no-grouped-entities)",
+			"70:24-70:42 Unexpected grouped declaration of \".invoice__total-19\" (also declared on line 72). Declare it separately. (@morev/bem/no-grouped-entities)",
+			"74:24-74:42 Unexpected grouped declaration of \".invoice__total-20\" (also declared on line 76). Declare it separately. (@morev/bem/no-grouped-entities)",
+			"78:1-78:22 Unexpected grouped declaration of \".invoice__download-21\" (also declared on line 79). Declare it separately. (@morev/bem/no-grouped-entities)",
+			"81:24-81:42 Unexpected grouped declaration of \".invoice__total-22\" (also declared on line 83). Declare it separately. (@morev/bem/no-grouped-entities)",
+			"85:1-85:18 Unexpected grouped declaration of \".invoice__link-23\" (also declared on line 86). Declare it separately. (@morev/bem/no-grouped-entities)",
+			"88:24-88:42 Unexpected grouped declaration of \".invoice__total-24\" (also declared on line 90). Declare it separately. (@morev/bem/no-grouped-entities)",
+			"93:1-93:18 Unexpected grouped declaration of \".invoice__link-25\" (also declared on line 92). Declare it separately. (@morev/bem/no-grouped-entities)",
+			"95:24-95:42 Unexpected grouped declaration of \".invoice__total-26\" (also declared on line 97). Declare it separately. (@morev/bem/no-grouped-entities)",
+			"99:24-99:42 Unexpected grouped declaration of \".invoice__total-27\" (also declared on line 101). Declare it separately. (@morev/bem/no-grouped-entities)",
+			"103:24-103:42 Unexpected grouped declaration of \".invoice__total-28\" (also declared on line 105). Declare it separately. (@morev/bem/no-grouped-entities)",
+			"107:1-107:22 Unexpected grouped declaration of \".invoice__download-29\" (also declared on line 108). Declare it separately. (@morev/bem/no-grouped-entities)",
+			"110:24-110:42 Unexpected grouped declaration of \".invoice__total-30\" (also declared on line 112). Declare it separately. (@morev/bem/no-grouped-entities)",
+			"114:1-114:18 Unexpected grouped declaration of \".invoice__link-31\" (also declared on line 115). Declare it separately. (@morev/bem/no-grouped-entities)"
+		],
+		"fixedWarnings": [
+			"12:23-12:40 Unexpected grouped declaration of \".invoice__total-3\" (also declared on line 14). Declare it separately. (@morev/bem/no-grouped-entities)",
+			"20:1-20:21 Unexpected grouped declaration of \".invoice__download-5\" (also declared on line 21). Declare it separately. (@morev/bem/no-grouped-entities)",
+			"41:24-41:42 Unexpected grouped declaration of \".invoice__total-11\" (also declared on line 43). Declare it separately. (@morev/bem/no-grouped-entities)",
+			"49:1-49:22 Unexpected grouped declaration of \".invoice__download-13\" (also declared on line 50). Declare it separately. (@morev/bem/no-grouped-entities)",
+			"70:24-70:42 Unexpected grouped declaration of \".invoice__total-19\" (also declared on line 72). Declare it separately. (@morev/bem/no-grouped-entities)",
+			"78:1-78:22 Unexpected grouped declaration of \".invoice__download-21\" (also declared on line 79). Declare it separately. (@morev/bem/no-grouped-entities)",
+			"99:24-99:42 Unexpected grouped declaration of \".invoice__total-27\" (also declared on line 101). Declare it separately. (@morev/bem/no-grouped-entities)",
+			"107:1-107:22 Unexpected grouped declaration of \".invoice__download-29\" (also declared on line 108). Declare it separately. (@morev/bem/no-grouped-entities)"
 		]
 	}
 }

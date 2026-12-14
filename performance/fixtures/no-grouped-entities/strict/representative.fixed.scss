@@ -1,0 +1,16 @@
+.card {
+	$b: #{&};
+
+	&__icon[src^='data:image/svg+xml,'] {
+		opacity: 1;
+	}
+
+	&__label {
+		opacity: 1;
+	}
+
+	&__link:is(:hover, :focus-visible) {
+		opacity: 1;
+		text-decoration: underline;
+	}
+}
