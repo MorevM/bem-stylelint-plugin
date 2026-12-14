@@ -19,13 +19,13 @@ Prevents BEM entities from having both grouped and separate declarations.
 
 ```scss [✅ Independent entity declarations]
 .block {
-  &__title {
-    font-size: 16px;
+  &__table-heading {
     font-weight: 700;
   }
 
-  &__table-heading {
+  &__title {
     font-weight: 700;
+    font-size: 16px;
   }
 }
 ```
@@ -34,7 +34,7 @@ Prevents BEM entities from having both grouped and separate declarations.
 
 :::: info Default behavior vs `strict`
 By default, different BEM entities may share a selector list **while that group remains their only declaration owner.**
-Enable [`strict`](#strict) to disallow such groups and use [`allowGroups`][allow-groups] for explicit exceptions.
+Enable [`strict`][strict] to disallow such groups and use [`allowGroups`][allow-groups] for explicit exceptions.
 
 ::: code-group
 
@@ -258,6 +258,19 @@ export type NoGroupedEntitiesOptions = {
   )[];
 
   /**
+   * Controls how Stylelint fixes grouped declarations.
+   */
+  autofix?: {
+    /**
+     * Merge shared declarations in source order.
+     * In strict mode, also create separate rules for branches without an existing owner.
+     *
+     * @default false
+     */
+    enabled?: boolean;
+  };
+
+  /**
    * Object that defines BEM separators used to distinguish blocks, elements, modifiers, and modifier values. \
    * This allows the rule to work correctly with non-standard BEM naming conventions.
    */
@@ -367,7 +380,7 @@ Groups matched by [`allowGroups`][allow-groups] are exempt.
 }
 ```
 
-Use this option when each BEM entity must have an independent rule even if declarations have to be duplicated or extracted into a mixin.
+Enable [`autofix`][autofix] to split simple groups into separate rules.
 
 ---
 
@@ -483,6 +496,235 @@ Omit it to allow any number of additional branches on the same base.
 
 ---
 
+### `autofix`
+
+Autofix is **off by default**, even with `--fix` or fix on save. \
+Set `autofix.enabled` to `true` to merge shared declarations into the existing rule for each repeated selector.
+Groups matched by [`allowGroups`][allow-groups] stay intact in both modes.
+
+```js{3}
+rules: {
+  '@morev/bem/no-grouped-entities': [true, {
+    autofix: { enabled: true },
+  }],
+},
+```
+
+#### Merging existing rules
+
+In both modes, Stylelint removes the repeated branch from the group and keeps the declarations in source order.
+
+::: code-group
+
+```scss [Before]
+.invoice {
+  &__subtotal,
+  &__total { // [!code error]
+    text-align: end;
+  }
+
+  &__line {
+    text-align: start;
+  }
+
+  &__total {
+    font-weight: 700;
+  }
+}
+```
+
+```scss [After]
+.invoice {
+  &__subtotal {
+    text-align: end;
+  }
+
+  &__line {
+    text-align: start;
+  }
+
+  &__total {
+    text-align: end; // [!code highlight]
+    font-weight: 700;
+  }
+}
+```
+
+:::
+
+The rule moves declarations past another rule only when it can do so without changing which styles apply.
+It assumes that **you never combine classes for different elements of the same BEM block on a single HTML element**.
+
+:::: details Examples where autofix leaves the group unchanged
+
+::: code-group
+
+```css [Utility class]
+/* Moving the color would turn .invoice__total.muted from gray to navy. */
+.invoice__subtotal,
+.invoice__total { /* [!code error] */
+  color: navy;
+}
+
+.muted { /* [!code highlight] */
+  color: gray;
+}
+
+.invoice__total {
+  font-weight: 700;
+}
+```
+
+```scss [Contextual selector]
+// The intervening rule also sets text-align on totals inside invoice lines.
+.invoice {
+  &__subtotal,
+  &__total { // [!code error]
+    text-align: end;
+  }
+
+  &__line &__total { // [!code highlight]
+    text-align: start;
+  }
+
+  &__total {
+    font-weight: 700;
+  }
+}
+```
+
+:::
+
+::::
+
+#### Splitting groups in strict mode
+
+With [`strict: true`][strict], Stylelint creates a separate rule for each selector that doesn't already have one.
+The new rules replace the group in the original selector order.
+
+::: code-group
+
+```css [Before]
+.card__title,
+.card__caption:is(:hover, :focus-visible),
+.card__label {
+  color: navy;
+}
+
+.card__title {
+  font-weight: 700;
+}
+```
+
+```css [After]
+.card__caption:is(:hover, :focus-visible) {
+  color: navy;
+}
+
+.card__label {
+  color: navy;
+}
+
+.card__title {
+  color: navy;
+  font-weight: 700;
+}
+```
+
+:::
+
+If a browser does not support one of the selectors, it ignores the entire original list.
+After a split, the browser can still apply the rules for the selectors it supports.
+
+::: details Why wasn't my code fixed?
+
+If any branch can't be fixed safely, the rule leaves the whole group unchanged and reports the violation.
+
+- In default mode, the group stays intact because `.nav__link:focus-visible` has no exact match.
+  The only separate rule uses `.nav__link`.
+
+  ```css
+  .nav__link:focus-visible,
+  .nav__label { color: navy; }
+
+  .nav__link { font-weight: 700; }
+  ```
+
+- Selectors with pseudo-classes, attributes or other conditions can merge only with an adjacent rule.
+
+  ```css
+  .card__link:hover,
+  .card__label { color: navy; }
+
+  .card__badge { color: teal; }
+
+  .card__link:hover { text-decoration: underline; }
+  ```
+
+- In SCSS, you can nest simple `&` suffixes at any depth under one class.
+  Here, moving `color` past `&--disabled` could change the color of an item that is both active and disabled.
+
+  ```scss
+  .card {
+    &__item {
+      &--active, &--pinned { color: navy; }
+      &--disabled { color: gray; }
+      &--active { font-weight: 700; }
+    }
+  }
+  ```
+
+- The group and the separate rule must have the same direct parent.
+  Autofix works inside `@media`, `@container`, `@supports` and `@layer` blocks,
+  but never moves declarations between blocks, even when their conditions match.
+
+  ```css
+  @media print {
+    .invoice__subtotal, .invoice__total { text-align: end; }
+  }
+
+  @media print {
+    .invoice__total { font-weight: 700; }
+  }
+  ```
+
+- The group and any existing rule it merges with must contain only declarations.
+  A nested rule also prevents splitting the group in `strict` mode.
+
+  ```scss
+  .card {
+    &__title, &__caption {
+      &:hover, &:focus { color: teal; }
+    }
+  }
+  ```
+
+- The group uses selector interpolation, or its shared declarations use Sass variables or functions.
+  Here, moving `color` into `&__title` would make the title teal because `$ink` has a new value there.
+
+  ```scss
+  .card {
+    $ink: navy;
+    &__title, &__label { color: $ink; }
+
+    $ink: teal;
+    &__title { font-weight: 700; }
+  }
+  ```
+
+- An `@extend` anywhere in the stylesheet disables autofix because it can change which selectors match.
+
+  ```scss
+  .card__title, .card__label { color: navy; }
+  .card__title { font-weight: 700; }
+
+  .heading { @extend .card__title; }
+  ```
+
+:::
+
+---
+
 ### `separators`
 
 <!-- @include: @/docs/_parts/separators.md#header -->
@@ -550,3 +792,5 @@ export type MessagesOption = {
 <!-- @include: @/docs/_parts/custom-messages.md#formatting -->
 
 [allow-groups]: #allowgroups
+[autofix]: #autofix
+[strict]: #strict
