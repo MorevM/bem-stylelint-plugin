@@ -2,6 +2,7 @@ import { isEmpty, isUndefined } from '@morev/utils';
 import { parseBemClassName } from '#modules/bem';
 import { isAtRule, isDeclaration, isRoot, isRule } from '#modules/postcss';
 import { isStylelintDirective } from '#modules/rule-utils';
+import { parseSelectors, selectorNodesToString } from '#modules/selectors';
 import type { AtRule, Rule } from 'postcss';
 import type { Separators } from '#modules/shared';
 
@@ -25,10 +26,10 @@ type FixOptions = {
 	isDisabled: (node: Rule) => boolean;
 
 	/**
-	 * In strict mode, track separate owners, including those created by earlier splits.
+	 * In strict mode, track full selectors, including those created by earlier splits.
 	 * Default mode keeps branches without a separate owner together.
 	 */
-	standaloneTargets?: Set<string>;
+	standaloneSelectors?: Set<string>;
 };
 
 const simpleClass = /^\.(?:-?[a-z_]|--)[\w-]*$/iu;
@@ -77,7 +78,7 @@ const hasOnlyDeclarations = (rule: Rule) => !rule.raws.selector && !rule.raws.be
  * Only different elements of the same block are assumed to be mutually exclusive.
  *
  * @param   group      Rule containing the shared declarations.
- * @param   selector   Exact class that must receive those declarations.
+ * @param   selector   Complete authored selector that must receive those declarations.
  * @param   parent     Class to substitute for the SCSS parent reference.
  * @param   options    BEM separators and disabled regions for this stylesheet.
  *
@@ -85,21 +86,24 @@ const hasOnlyDeclarations = (rule: Rule) => !rule.raws.selector && !rule.raws.be
  */
 const findDestination = (group: Rule, selector: string, parent: string, options: FixOptions) => {
 	if (!group.parent) return;
-	const target = parseBemClassName(selector.slice(1), options.separators);
+	const resolved = resolveClass(selector, parent);
+	const target = resolved ? parseBemClassName(resolved.slice(1), options.separators) : undefined;
 	const siblings = group.parent.nodes;
 	const start = siblings.indexOf(group);
 	const search = (step: -1 | 1) => {
 		for (let index = start + step; index >= 0 && index < siblings.length; index += step) {
 			const sibling = siblings[index];
 			if (!isRule(sibling) || !hasOnlyDeclarations(sibling) || options.isDisabled(sibling)) return;
-			const resolved = resolveClass(sibling.selector, parent);
-			if (resolved === selector) {
+			// Siblings share the same parent, so identical branches also match in nested SCSS.
+			if (sibling.selector === selector) {
 				if (isStylelintDirective(sibling.prev())) return;
 				return { rule: sibling, shouldPrepend: step === 1 };
 			}
 
-			if (!target?.element || !resolved) return;
-			const other = parseBemClassName(resolved.slice(1), options.separators);
+			// Only simple classes can justify crossing an intervening rule.
+			const otherSelector = resolveClass(sibling.selector, parent);
+			if (!target?.element || !otherSelector) return;
+			const other = parseBemClassName(otherSelector.slice(1), options.separators);
 			if (!other?.element || other.block?.value !== target.block?.value
 				|| other.element.value === target.element.value) return;
 		}
@@ -111,13 +115,13 @@ const findDestination = (group: Rule, selector: string, parent: string, options:
  * Plan the entire group before editing it. Removing just one branch could silence
  * another diagnostic by leaving that entity alone with two separate declaration lists.
  *
- * @param   node      Authored group that owns the shared declarations.
- * @param   targets   Repeated targets in default mode, or every target in strict mode.
- * @param   options   Syntax, BEM separators and disabled regions for this stylesheet.
+ * @param   node        Authored group that owns the shared declarations.
+ * @param   selectors   Authored branches mapped to their resolved selectors, limited to repeats in default mode.
+ * @param   options     Syntax, BEM separators and disabled regions for this stylesheet.
  *
- * @returns           One deferred edit shared by all reports, if every move is safe.
+ * @returns             One deferred edit shared by all reports, if every move is safe.
  */
-export const getGroupedEntityFix = (node: Rule | AtRule, targets: string[], options: FixOptions) => {
+export const getGroupedEntityFix = (node: Rule | AtRule, selectors: Map<string, string>, options: FixOptions) => {
 	if (!isRule(node) || !node.first || !hasOnlyDeclarations(node)) return;
 	if (options.isDisabled(node) || isStylelintDirective(node.prev())) return;
 	const parent = getParentSelector(node, options.isScss);
@@ -128,26 +132,32 @@ export const getGroupedEntityFix = (node: Rule | AtRule, targets: string[], opti
 	if (options.isScss && node.nodes.some((child) => /[$&(]|#\{/u.test(child.toString()))) return;
 
 	const { selector } = node;
-	const { standaloneTargets } = options;
-	const toMerge = standaloneTargets ? targets.filter((target) => standaloneTargets.has(target)) : targets;
+	if (isEmpty(selectors) || selector.includes('#{')) return;
+	const { standaloneSelectors } = options;
+	// Commas inside functional pseudo-classes or attribute values belong to the branch.
+	const branches = parseSelectors(selector).map((nodes) => selectorNodesToString(nodes, { trim: false }));
+	if (branches.length < 2 || branches.join(',') !== selector) return;
+
 	const remaining: string[] = [];
 	const moves: Array<NonNullable<ReturnType<typeof findDestination>>> = [];
 	const seen = new Set<string>();
-	for (const branch of selector.split(',')) {
-		const resolved = resolveClass(branch.trim(), parent);
-		if (!resolved || seen.has(resolved)) return;
-		seen.add(resolved);
-		if (!toMerge.includes(resolved)) {
+	for (const branch of branches) {
+		const source = branch.trim();
+		if (!source || seen.has(source)) return;
+		seen.add(source);
+		const resolved = selectors.get(source);
+		if (!resolved || (standaloneSelectors && !standaloneSelectors.has(resolved))) {
 			remaining.push(branch);
 			continue;
 		}
 
-		const move = findDestination(node, resolved, parent, options);
+		const move = findDestination(node, source, parent, options);
 		if (!move) return;
 		moves.push(move);
 	}
-	if (moves.length !== toMerge.length) return;
-	if (standaloneTargets && seen.size !== targets.length) return;
+	for (const source of selectors.keys()) {
+		if (!seen.has(source)) return;
+	}
 
 	return () => {
 		if (!node.parent || node.selector !== selector) return;
@@ -168,7 +178,7 @@ export const getGroupedEntityFix = (node: Rule | AtRule, targets: string[], opti
 			node.remove();
 			return;
 		}
-		if (!standaloneTargets) {
+		if (!standaloneSelectors) {
 			node.selector = remaining.join(',').trim();
 			return;
 		}
@@ -187,6 +197,6 @@ export const getGroupedEntityFix = (node: Rule | AtRule, targets: string[], opti
 			previous = previous.cloneAfter({ selector: branch.trim() });
 			previous.raws.before = before;
 		}
-		for (const target of targets) standaloneTargets.add(target);
+		for (const resolved of selectors.values()) standaloneSelectors.add(resolved);
 	};
 };

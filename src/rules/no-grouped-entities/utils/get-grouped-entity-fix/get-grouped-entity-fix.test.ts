@@ -5,6 +5,8 @@ import { getGroupedEntityFix } from './get-grouped-entity-fix';
 import type { Rule } from 'postcss';
 
 const options = { separators: DEFAULT_SEPARATORS, isScss: true, isDisabled: () => false };
+const title = new Map([['&__title', '.card__title']]);
+const titleAndLabel = new Map([...title, ['&__label', '.card__label']]);
 
 describe(getGroupedEntityFix, () => {
 	it('Splits a strict group without moving declarations past another rule', () => {
@@ -18,9 +20,10 @@ describe(getGroupedEntityFix, () => {
 				color: teal;
 			}
 		`));
-		const standaloneTargets = new Set(['.muted']);
-		const fix = getGroupedEntityFix(root.first as Rule, ['.card__label', '.badge'], {
-			...options, isScss: false, standaloneTargets,
+		const standaloneSelectors = new Set(['.muted']);
+		const selectors = new Map([['.card__label', '.card__label'], ['.badge', '.badge']]);
+		const fix = getGroupedEntityFix(root.first as Rule, selectors, {
+			...options, isScss: false, standaloneSelectors,
 		});
 
 		fix?.();
@@ -38,7 +41,7 @@ describe(getGroupedEntityFix, () => {
 				color: teal;
 			}
 		`));
-		expect(standaloneTargets).toStrictEqual(new Set(['.muted', '.card__label', '.badge']));
+		expect(standaloneSelectors).toStrictEqual(new Set(['.muted', '.card__label', '.badge']));
 	});
 
 	it('Defers the move and preserves line endings, branch spacing and declaration order', () => {
@@ -57,7 +60,7 @@ describe(getGroupedEntityFix, () => {
 		`).replaceAll('\n', '\r\n');
 		const root = postcssScss.parse(code);
 		const group = (root.first as Rule).first as Rule;
-		const fix = getGroupedEntityFix(group, ['.card__title'], options);
+		const fix = getGroupedEntityFix(group, title, options);
 
 		expect(root.toString()).toBe(code);
 
@@ -94,7 +97,7 @@ describe(getGroupedEntityFix, () => {
 			}
 		`));
 		const group = (root.first as Rule).first as Rule;
-		const fix = getGroupedEntityFix(group, ['.card__title', '.card__label'], options);
+		const fix = getGroupedEntityFix(group, titleAndLabel, options);
 
 		fix?.();
 
@@ -124,8 +127,9 @@ describe(getGroupedEntityFix, () => {
 				}
 			`);
 			const item = (root.first as Rule).first as Rule;
-			const fix = getGroupedEntityFix(item.first as Rule, ['.card__item--active', '.card__item--pinned'], {
-				...options, standaloneTargets: new Set(),
+			const selectors = new Map([['&--active', '.card__item--active'], ['&--pinned', '.card__item--pinned']]);
+			const fix = getGroupedEntityFix(item.first as Rule, selectors, {
+				...options, standaloneSelectors: new Set(),
 			});
 
 			expect(fix).toBeUndefined();
@@ -144,7 +148,8 @@ describe(getGroupedEntityFix, () => {
 				color: navy;
 			}
 		`);
-		const fix = getGroupedEntityFix(root.first as Rule, ['.card__title', '.card__label'], options);
+		const selectors = new Map([['.card__title', '.card__title'], ['.card__label', '.card__label']]);
+		const fix = getGroupedEntityFix(root.first as Rule, selectors, options);
 
 		expect(fix).toBeUndefined();
 	});
@@ -171,9 +176,9 @@ describe(getGroupedEntityFix, () => {
 		`);
 		const group = (root.first as Rule).first as Rule;
 
-		expect(getGroupedEntityFix(group, ['.card__title'], options)).toBeUndefined();
-		expect(getGroupedEntityFix(group, ['.card__title', '.card__label'], {
-			...options, standaloneTargets: new Set(['.card__title']),
+		expect(getGroupedEntityFix(group, title, options)).toBeUndefined();
+		expect(getGroupedEntityFix(group, titleAndLabel, {
+			...options, standaloneSelectors: new Set(['.card__title']),
 		})).toBeUndefined();
 	});
 
@@ -197,9 +202,9 @@ describe(getGroupedEntityFix, () => {
 		`);
 		const group = (root.first as Rule).first as Rule;
 
-		expect(getGroupedEntityFix(group, ['.card__title'], options)).toBeUndefined();
-		expect(getGroupedEntityFix(group, ['.card__title', '.card__label'], {
-			...options, standaloneTargets: new Set(),
+		expect(getGroupedEntityFix(group, title, options)).toBeUndefined();
+		expect(getGroupedEntityFix(group, titleAndLabel, {
+			...options, standaloneSelectors: new Set(),
 		})).toBeUndefined();
 	});
 });

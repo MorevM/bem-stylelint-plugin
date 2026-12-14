@@ -156,10 +156,143 @@ testRule({
 	}],
 });
 
+testRule({
+	description: 'Splits a state and a modifier without moving the state into the parent element',
+	config: [true, { autofix, strict: true }],
+	reject: [{
+		code: `
+			.nav {
+				&__link {
+					&:focus-visible,
+					&--collapsed {
+						color: navy;
+					}
+				}
+			}
+		`,
+		fixed: `
+			.nav {
+				&__link {
+					&:focus-visible {
+						color: navy;
+					}
+					&--collapsed {
+						color: navy;
+					}
+				}
+			}
+		`,
+		warnings: [{
+			message: messages.grouped('.nav__link--collapsed', '.nav__link:focus-visible'),
+			line: 4, column: 3,
+			endLine: 4, endColumn: 15,
+		}],
+	}],
+});
+
 testCssRule({
 	description: 'Strict groups in flat CSS',
 	config: [true, { autofix, strict: true }],
 	reject: [
+		{
+			description: 'Preserves commas in functions and attributes and splits all top-level branches',
+			code: `
+				.theme .nav__link:is(:hover, :focus),
+				.nav__link[data-label="a,b"],
+				.nav__link--active,
+				button {
+					color: navy;
+				}
+			`,
+			fixed: `
+				.theme .nav__link:is(:hover, :focus) {
+					color: navy;
+				}
+				.nav__link[data-label="a,b"] {
+					color: navy;
+				}
+				.nav__link--active {
+					color: navy;
+				}
+				button {
+					color: navy;
+				}
+			`,
+			warnings: [{
+				message: messages.grouped('.nav__link--active', '.theme .nav__link:is(:hover,:focus)'),
+				line: 3, column: 1,
+				endLine: 3, endColumn: 19,
+			}],
+		},
+		{
+			description: 'Keeps an existing list of states separate from a new standalone state',
+			code: `
+				.nav__link:hover,
+				.nav__link:focus-visible {
+					color: gray;
+				}
+
+				.nav__link:focus-visible,
+				.nav__link--collapsed {
+					color: navy;
+				}
+			`,
+			fixed: `
+				.nav__link:hover,
+				.nav__link:focus-visible {
+					color: gray;
+				}
+
+				.nav__link:focus-visible {
+					color: navy;
+				}
+
+				.nav__link--collapsed {
+					color: navy;
+				}
+			`,
+			warnings: [{
+				message: messages.grouped('.nav__link--collapsed', '.nav__link:focus-visible'),
+				line: 7, column: 1,
+				endLine: 7, endColumn: 22,
+			}],
+		},
+		{
+			description: 'Merges only the matching state and leaves the base rule alone',
+			code: `
+				.nav__link {
+					color: gray;
+				}
+
+				.nav__link:focus-visible,
+				.nav__link--collapsed {
+					color: navy;
+				}
+
+				.nav__link:focus-visible {
+					outline: solid;
+				}
+			`,
+			fixed: `
+				.nav__link {
+					color: gray;
+				}
+
+				.nav__link--collapsed {
+					color: navy;
+				}
+
+				.nav__link:focus-visible {
+					color: navy;
+					outline: solid;
+				}
+			`,
+			warnings: [{
+				message: messages.grouped('.nav__link--collapsed', '.nav__link:focus-visible'),
+				line: 6, column: 1,
+				endLine: 6, endColumn: 22,
+			}],
+		},
 		{
 			description: 'Merges the first branch and creates one rule for each remaining branch in order',
 			code: `
@@ -234,6 +367,42 @@ testRule({
 	description: 'Consolidates declarations in SCSS',
 	config: [true, { autofix }],
 	reject: [
+		{
+			description: 'Merges an exact nested state in a local variant group',
+			code: `
+				.nav {
+					&__link {
+						&:focus-visible,
+						&--collapsed {
+							color: navy;
+						}
+
+						&:focus-visible {
+							outline: solid;
+						}
+					}
+				}
+			`,
+			fixed: `
+				.nav {
+					&__link {
+						&--collapsed {
+							color: navy;
+						}
+
+						&:focus-visible {
+							color: navy;
+							outline: solid;
+						}
+					}
+				}
+			`,
+			warnings: [{
+				message: messages.redeclared('&:focus-visible', 8),
+				line: 3, column: 3,
+				endLine: 3, endColumn: 18,
+			}],
+		},
 		{
 			description: 'Merges a repeated modifier inside its element rule',
 			code: `
@@ -522,6 +691,54 @@ testCssRule({
 	description: 'Consolidates declarations in flat CSS',
 	config: [true, { autofix }],
 	reject: [
+		{
+			description: 'Keeps the whole group when only one state of a repeated element can move',
+			code: `
+				.nav__link:hover,
+				.nav__link:focus-visible,
+				.nav__label {
+					color: navy;
+				}
+
+				.nav__link:hover {
+					outline: solid;
+				}
+			`,
+			fixed: { unchanged: true },
+			warnings: [{
+				message: messages.redeclared('.nav__link', 7),
+				line: 1, column: 1,
+				endLine: 1, endColumn: 11,
+			}],
+		},
+		{
+			description: 'Matches the complete state selector even when the diagnostic identifies an element',
+			code: `
+				.card__link:hover,
+				.card__label {
+					color: navy;
+				}
+
+				.card__link:hover {
+					outline: solid;
+				}
+			`,
+			fixed: `
+				.card__label {
+					color: navy;
+				}
+
+				.card__link:hover {
+					color: navy;
+					outline: solid;
+				}
+			`,
+			warnings: [{
+				message: messages.redeclared('.card__link', 6),
+				line: 1, column: 1,
+				endLine: 1, endColumn: 12,
+			}],
+		},
 		{
 			description: 'Appends declarations to an earlier rule and preserves both lists in source order',
 			code: `
