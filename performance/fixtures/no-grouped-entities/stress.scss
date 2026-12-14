@@ -32,7 +32,13 @@
 	}
 
 	&__title-3, &__caption-3 {
-		&:hover, &:focus { color: teal; }
+		color: teal;
+	}
+
+	&__label-3 { color: navy; }
+
+	&__caption-3 {
+		font-style: italic;
 	}
 
 	&__body-3 {
@@ -72,12 +78,22 @@
 	}
 
 	&__title-7, &__caption-7 {
-		&:hover, &:focus { color: teal; }
+		color: teal;
 	}
 
-	&__body-7 {
-		&--wide {
-			#{$b}--expanded & { display: grid; }
+	&__label-7 { color: navy; }
+
+	&__caption-7 {
+		font-style: italic;
+	}
+
+	&__link-7 {
+		&:focus-visible, &--current {
+			color: navy;
+		}
+
+		&:focus-visible {
+			outline: solid;
 		}
 	}
 
@@ -114,7 +130,13 @@
 	}
 
 	&__title-11, &__caption-11 {
-		&:hover, &:focus { color: teal; }
+		color: teal;
+	}
+
+	&__label-11 { color: navy; }
+
+	&__caption-11 {
+		font-style: italic;
 	}
 
 	&__body-11 {
@@ -154,12 +176,22 @@
 	}
 
 	&__title-15, &__caption-15 {
-		&:hover, &:focus { color: teal; }
+		color: teal;
 	}
 
-	&__body-15 {
-		&--wide {
-			#{$b}--expanded & { display: grid; }
+	&__label-15 { color: navy; }
+
+	&__caption-15 {
+		font-style: italic;
+	}
+
+	&__link-15 {
+		&:focus-visible, &--current {
+			color: navy;
+		}
+
+		&:focus-visible {
+			outline: solid;
 		}
 	}
 
@@ -194,7 +226,13 @@
 	}
 
 	&__title-19, &__caption-19 {
-		&:hover, &:focus { color: teal; }
+		color: teal;
+	}
+
+	&__label-19 { color: navy; }
+
+	&__caption-19 {
+		font-style: italic;
 	}
 
 	&__body-19 {
@@ -234,12 +272,22 @@
 	}
 
 	&__title-23, &__caption-23 {
-		&:hover, &:focus { color: teal; }
+		color: teal;
 	}
 
-	&__body-23 {
-		&--wide {
-			#{$b}--expanded & { display: grid; }
+	&__label-23 { color: navy; }
+
+	&__caption-23 {
+		font-style: italic;
+	}
+
+	&__link-23 {
+		&:focus-visible, &--current {
+			color: navy;
+		}
+
+		&:focus-visible {
+			outline: solid;
 		}
 	}
 
@@ -274,7 +322,13 @@
 	}
 
 	&__title-27, &__caption-27 {
-		&:hover, &:focus { color: teal; }
+		color: teal;
+	}
+
+	&__label-27 { color: navy; }
+
+	&__caption-27 {
+		font-style: italic;
 	}
 
 	&__body-27 {
@@ -314,12 +368,22 @@
 	}
 
 	&__title-31, &__caption-31 {
-		&:hover, &:focus { color: teal; }
+		color: teal;
 	}
 
-	&__body-31 {
-		&--wide {
-			#{$b}--expanded & { display: grid; }
+	&__label-31 { color: navy; }
+
+	&__caption-31 {
+		font-style: italic;
+	}
+
+	&__link-31 {
+		&:focus-visible, &--current {
+			color: navy;
+		}
+
+		&:focus-visible {
+			outline: solid;
 		}
 	}
 
@@ -356,7 +420,13 @@
 	}
 
 	&__title-35, &__caption-35 {
-		&:hover, &:focus { color: teal; }
+		color: teal;
+	}
+
+	&__label-35 { color: navy; }
+
+	&__caption-35 {
+		font-style: italic;
 	}
 
 	&__body-35 {
@@ -396,12 +466,22 @@
 	}
 
 	&__title-39, &__caption-39 {
-		&:hover, &:focus { color: teal; }
+		color: teal;
 	}
 
-	&__body-39 {
-		&--wide {
-			#{$b}--expanded & { display: grid; }
+	&__label-39 { color: navy; }
+
+	&__caption-39 {
+		font-style: italic;
+	}
+
+	&__link-39 {
+		&:focus-visible, &--current {
+			color: navy;
+		}
+
+		&:focus-visible {
+			outline: solid;
 		}
 	}
 
@@ -436,7 +516,13 @@
 	}
 
 	&__title-43, &__caption-43 {
-		&:hover, &:focus { color: teal; }
+		color: teal;
+	}
+
+	&__label-43 { color: navy; }
+
+	&__caption-43 {
+		font-style: italic;
 	}
 
 	&__body-43 {
@@ -476,12 +562,22 @@
 	}
 
 	&__title-47, &__caption-47 {
-		&:hover, &:focus { color: teal; }
+		color: teal;
 	}
 
-	&__body-47 {
-		&--wide {
-			#{$b}--expanded & { display: grid; }
+	&__label-47 { color: navy; }
+
+	&__caption-47 {
+		font-style: italic;
+	}
+
+	&__link-47 {
+		&:focus-visible, &--current {
+			color: navy;
+		}
+
+		&:focus-visible {
+			outline: solid;
 		}
 	}
 
@@ -516,7 +612,13 @@
 	}
 
 	&__title-51, &__caption-51 {
-		&:hover, &:focus { color: teal; }
+		color: teal;
+	}
+
+	&__label-51 { color: navy; }
+
+	&__caption-51 {
+		font-style: italic;
 	}
 
 	&__body-51 {
@@ -556,12 +658,22 @@
 	}
 
 	&__title-55, &__caption-55 {
-		&:hover, &:focus { color: teal; }
+		color: teal;
 	}
 
-	&__body-55 {
-		&--wide {
-			#{$b}--expanded & { display: grid; }
+	&__label-55 { color: navy; }
+
+	&__caption-55 {
+		font-style: italic;
+	}
+
+	&__link-55 {
+		&:focus-visible, &--current {
+			color: navy;
+		}
+
+		&:focus-visible {
+			outline: solid;
 		}
 	}
 
@@ -598,7 +710,13 @@
 	}
 
 	&__title-59, &__caption-59 {
-		&:hover, &:focus { color: teal; }
+		color: teal;
+	}
+
+	&__label-59 { color: navy; }
+
+	&__caption-59 {
+		font-style: italic;
 	}
 
 	&__body-59 {
@@ -638,12 +756,22 @@
 	}
 
 	&__title-63, &__caption-63 {
-		&:hover, &:focus { color: teal; }
+		color: teal;
 	}
 
-	&__body-63 {
-		&--wide {
-			#{$b}--expanded & { display: grid; }
+	&__label-63 { color: navy; }
+
+	&__caption-63 {
+		font-style: italic;
+	}
+
+	&__link-63 {
+		&:focus-visible, &--current {
+			color: navy;
+		}
+
+		&:focus-visible {
+			outline: solid;
 		}
 	}
 	&__title-0 { color: navy; }

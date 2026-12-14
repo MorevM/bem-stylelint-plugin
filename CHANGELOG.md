@@ -51,6 +51,26 @@
   }
   ```
 
+- **no-grouped-entities** can now merge shared declarations into an existing rule for the same selector. \
+  With `strict: true`, it also splits the remaining branches into separate rules in place. \
+  Set `autofix: { enabled: true }` in the rule options to use `--fix` or fix on save.
+  ([#161](https://github.com/MorevM/bem-stylelint-plugin/issues/161))
+
+  ```css
+  /* Before */
+  .card__title, .card__caption, .card__label { color: navy; }
+  .card__title { font-weight: 700; }
+
+  /* After (strict: false, default) */
+  .card__caption, .card__label { color: navy; }
+  .card__title { color: navy; font-weight: 700; }
+
+  /* After (strict: true) */
+  .card__caption { color: navy; }
+  .card__label { color: navy; }
+  .card__title { color: navy; font-weight: 700; }
+  ```
+
 ### Bug fixes
 
 - **selector-pattern** now checks BEM names built with Sass interpolation.

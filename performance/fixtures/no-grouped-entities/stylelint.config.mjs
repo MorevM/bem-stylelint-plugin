@@ -1,10 +1,11 @@
 export default {
 	plugins: ['@morev/bem-stylelint-plugin'],
-	customSyntax: 'postcss-scss',
+	overrides: [{ files: ['**/*.scss'], customSyntax: 'postcss-scss' }],
 	rules: {
 		'@morev/bem/no-grouped-entities': [true, {
 			separators: { element: '__' },
 			strict: false,
+			autofix: { enabled: true },
 		}],
 	},
 };

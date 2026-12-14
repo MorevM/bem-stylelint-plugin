@@ -66,6 +66,19 @@ export const schema = {
 			allowGroups: v.optional(vAllowGroups, []),
 
 			/**
+			 * Controls how Stylelint fixes grouped declarations.
+			 */
+			autofix: v.optional(v.strictObject({
+				/**
+				 * Merge shared declarations in source order.
+				 * In strict mode, also create separate rules for branches without an existing owner.
+				 *
+				 * @default false
+				 */
+				enabled: v.optional(v.boolean(), false),
+			})),
+
+			/**
 			 * BEM separators used to distinguish blocks, elements, modifiers, and modifier values.
 			 *
 			 * @default { element: '__', modifier: '--', modifierValue: '_' }

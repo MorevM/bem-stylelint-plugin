@@ -70,6 +70,10 @@
 	outline-color: navy;
 }
 
+.panel__heading-11, .panel__label-11 {
+	font-weight: 700;
+}
+
 .panel__link-12--current,
 .panel__link-12:hover {
 	color: teal;
@@ -138,6 +142,10 @@
 	outline-color: navy;
 }
 
+.panel__heading-23, .panel__label-23 {
+	font-weight: 700;
+}
+
 .panel__link-24:hover,
 .panel__link-24--current {
 	color: teal;
@@ -201,6 +209,10 @@
 .panel__link-35--active,
 .panel__link-35:hover {
 	text-decoration: underline;
+}
+
+.panel__heading-35, .panel__label-35 {
+	font-weight: 700;
 }
 
 .panel__link-36--expanded,
@@ -270,6 +282,10 @@
 	color: gray;
 }
 
+.panel__heading-47, .panel__label-47 {
+	font-weight: 700;
+}
+
 .panel__link-48:hover,
 .panel__link-48--current {
 	color: teal;
@@ -333,6 +349,10 @@
 .panel__link-59--active,
 .panel__link-59:hover {
 	text-decoration: underline;
+}
+
+.panel__heading-59, .panel__label-59 {
+	font-weight: 700;
 }
 
 .panel__link-60--expanded,
@@ -402,6 +422,10 @@
 	color: gray;
 }
 
+.panel__heading-71, .panel__label-71 {
+	font-weight: 700;
+}
+
 .panel__link-72:hover,
 .panel__link-72--current {
 	color: teal;
@@ -465,6 +489,10 @@
 .panel__link-83--active,
 .panel__link-83:hover {
 	text-decoration: underline;
+}
+
+.panel__heading-83, .panel__label-83 {
+	font-weight: 700;
 }
 
 .panel__link-84--expanded,
@@ -534,6 +562,10 @@
 	color: gray;
 }
 
+.panel__heading-95, .panel__label-95 {
+	font-weight: 700;
+}
+
 .panel__link-96:hover,
 .panel__link-96--current {
 	color: teal;
@@ -597,6 +629,10 @@
 .panel__link-107--active,
 .panel__link-107:hover {
 	text-decoration: underline;
+}
+
+.panel__heading-107, .panel__label-107 {
+	font-weight: 700;
 }
 
 .panel__link-108--expanded,
@@ -666,6 +702,10 @@
 	color: gray;
 }
 
+.panel__heading-119, .panel__label-119 {
+	font-weight: 700;
+}
+
 .panel__link-120:hover,
 .panel__link-120--current {
 	color: teal;
@@ -729,6 +769,10 @@
 .panel__link-131--active,
 .panel__link-131:hover {
 	text-decoration: underline;
+}
+
+.panel__heading-131, .panel__label-131 {
+	font-weight: 700;
 }
 
 .panel__link-132--expanded,
@@ -796,6 +840,10 @@
 .panel__link-143:hover,
 .panel__link-143--disabled {
 	color: gray;
+}
+
+.panel__heading-143, .panel__label-143 {
+	font-weight: 700;
 }
 
 .panel__previous,

@@ -1,25 +1,26 @@
-.card {
-	$ref: #{&}__title;
-	$unused: 8px;
+.invoice {
+	$b: #{&};
 
-	color: navy;
-	margin: 8px;
-
-	&__title, &__caption {
-		font-weight: bold;
+	&__subtotal,
+	&__total {
+		text-align: end;
 	}
 
-	&__title {
-		&-text { color: teal; }
+	&__line {
+		text-align: start;
 	}
 
-	&--active {
-		#{$ref} { color: blue; }
+	&__total {
+		font-weight: 700;
 	}
 
-	a { color: inherit; }
-}
+	&__link {
+		&:focus-visible, &--current {
+			color: navy;
+		}
 
-@media (width > 800px) {
-	.card__BadName { color: black; }
+		&:focus-visible {
+			outline: solid;
+		}
+	}
 }

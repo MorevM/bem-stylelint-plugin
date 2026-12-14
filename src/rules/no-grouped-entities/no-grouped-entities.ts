@@ -1,9 +1,11 @@
+import { fileExtension, isEmpty } from '@morev/utils';
 import selectorParser from 'postcss-selector-parser';
 import { resolveBemSelectorTarget } from '#modules/bem';
-import { getRuleContentMeta, isNodeWithin, isSelectorOwnerNode } from '#modules/postcss';
-import { createRule, extractSeparators, mergeMessages } from '#modules/rule-utils';
+import { getRuleContentMeta, isAtRule, isNodeWithin, isRule, isSelectorOwnerNode } from '#modules/postcss';
+import { createDisabledRangeChecker, createRule, extractSeparators, isSassSyntax, mergeMessages } from '#modules/rule-utils';
 import { getResolvedNodesSourceRange, parseSelectors, resolveSelectorNodes, selectorNodesToString } from '#modules/selectors';
 import { schema } from './no-grouped-entities.schema';
+import { getGroupedEntityFix } from './utils/get-grouped-entity-fix/get-grouped-entity-fix';
 import { isAllowedGroup } from './utils/is-allowed-group/is-allowed-group';
 import { normalizeAllowedBranch } from './utils/normalize-allowed-branch/normalize-allowed-branch';
 import type { AtRule, Node, Rule } from 'postcss';
@@ -35,9 +37,14 @@ type SelectorListAnalysis = {
 	targets: Map<string, SourceRange>;
 
 	/**
-	 * First authored branch for each fully resolved selector.
+	 * First authored branch for each fully resolved selector, including its BEM target.
 	 */
-	selectors: Map<string, SourceRange>;
+	selectors: Map<string, SourceRange & {
+		/**
+		 * Several states of one entity can share a single diagnostic.
+		 */
+		entity: string;
+	}>;
 
 	/**
 	 * Unique resolved selectors for the first grouped branch of each BEM target in strict mode.
@@ -231,7 +238,7 @@ const analyzeSelectorList = (
 	}
 
 	const targets = new Map<string, SourceRange>();
-	const selectors = new Map<string, SourceRange>();
+	const selectors: SelectorListAnalysis['selectors'] = new Map();
 	const variantBases = new Set<string | null>();
 
 	const orderedBranches = [...branches.values()].toSorted((a, b) => a.range.index - b.range.index);
@@ -251,7 +258,7 @@ const analyzeSelectorList = (
 		}
 
 		for (const path of paths) {
-			if (!selectors.has(path.selector)) selectors.set(path.selector, range);
+			if (!selectors.has(path.selector)) selectors.set(path.selector, { ...range, entity: path.entity });
 			variantBases.add(path.variantBase);
 		}
 	}
@@ -268,6 +275,25 @@ const analyzeSelectorList = (
 	return { node, targets, selectors, variantBasesByTarget, groupedSelectorsByTarget, isLocalVariantGroup, isAllowed };
 };
 
+/**
+ * Siblings must match the complete authored selector, including any state.
+ * When a diagnostic covers a BEM entity, all its branches must move together.
+ *
+ * @param   analysis   Group with the source range of each resolved selector.
+ * @param   repeated   Declarations to consolidate in default mode. Strict mode considers every branch.
+ *
+ * @returns            Resolved selectors keyed by their original spelling.
+ */
+const getFixSelectors = (analysis: SelectorListAnalysis, repeated?: Map<string, SelectorListAnalysis>) => {
+	const { raw } = getRuleContentMeta(analysis.node);
+	const selectors = new Map<string, string>();
+	for (const [selector, { index, endIndex, entity }] of analysis.selectors) {
+		if (repeated && !repeated.has(analysis.isLocalVariantGroup ? selector : entity)) continue;
+		selectors.set(raw.slice(index, endIndex), selector);
+	}
+	return selectors;
+};
+
 export default createRule({
 	name: 'no-grouped-entities',
 	meta: {
@@ -276,7 +302,7 @@ export default createRule({
 		isScssOnly: false,
 		description: 'Prevents BEM entities from having both grouped and separate declarations.',
 		deprecated: false,
-		fixable: false,
+		fixable: true,
 	},
 	messages: {
 		grouped: (target: string, owner: string) =>
@@ -285,21 +311,40 @@ export default createRule({
 			`Unexpected grouped declaration of "${target}" (also declared on line ${line}). Declare it separately.`,
 	},
 	schema,
-}, (primary, secondary, { report, messages: ruleMessages, root }) => {
+}, (primary, secondary, { report, messages: ruleMessages, root, result }) => {
 	const messages = mergeMessages(ruleMessages, secondary.messages);
 	const separators = extractSeparators(secondary.separators);
 	const analyses: SelectorListAnalysis[] = [];
 	const scopes: BlockScopes = new Map();
+	let canFix = secondary.autofix?.enabled && result.stylelint.config?.fix
+		&& fileExtension(root.source?.input.file ?? result.opts.from ?? '')?.toLowerCase() !== 'sass';
+	const standaloneSelectors = canFix && secondary.strict ? new Set<string>() : undefined;
 
 	// Collect all selector-list analyses before reporting.
 	// Default behavior needs the complete registry
 	// to find declarations outside each group.
 	root.walk((node) => {
+		// An extension elsewhere in the stylesheet can add selectors to any of the rules we cross.
+		if (canFix && isAtRule(node, ['extend'])) canFix = false;
 		if (!isSelectorOwnerNode(node)) return;
 
 		const analysis = analyzeSelectorList(node, separators, scopes, secondary.allowGroups, secondary.strict);
-		if (analysis) analyses.push(analysis);
+		if (!analysis) return;
+		analyses.push(analysis);
+		// Even an unreachable declaration must prevent a duplicate rule in strict mode.
+		if (standaloneSelectors && isRule(node) && node.selectors.length === 1) {
+			analysis.selectors.forEach((range, selector) => standaloneSelectors.add(selector));
+		}
 	});
+
+	const fixOptions = canFix
+		? {
+			separators,
+			standaloneSelectors,
+			isScss: isSassSyntax(root, result),
+			isDisabled: createDisabledRangeChecker(result.stylelint, '@morev/bem/no-grouped-entities'),
+		}
+		: undefined;
 
 	if (secondary.strict) {
 		// Use the first distinct target as a reference
@@ -309,12 +354,15 @@ export default createRule({
 			const targets = [...analysis.targets];
 			const [[owner]] = targets;
 			const ownerSelector = analysis.groupedSelectorsByTarget?.get(owner) ?? owner;
+			// The first branch has no diagnostic of its own but may also have a separate declaration.
+			const fix = fixOptions && getGroupedEntityFix(analysis.node, getFixSelectors(analysis), fixOptions);
 
 			for (const [entity, range] of targets.slice(1)) {
 				const targetSelector = analysis.groupedSelectorsByTarget?.get(entity) ?? entity;
 				report({
 					...range,
 					node: analysis.node,
+					fix,
 					message: () => messages.grouped(targetSelector, ownerSelector),
 					messageArgs: ['grouped', targetSelector, ownerSelector],
 				});
@@ -329,6 +377,7 @@ export default createRule({
 		if (analysis.isAllowed || analysis.targets.size < 2) continue;
 
 		const matchBy = analysis.isLocalVariantGroup ? 'selectors' : 'targets';
+		const redeclarations = new Map<string, SelectorListAnalysis>();
 		// Multiple parent selectors can expand the same authored branch.
 		const reported = new Set<number>();
 		analysis[matchBy].forEach((range, key) => {
@@ -343,7 +392,15 @@ export default createRule({
 					&& !isNodeWithin(candidate.node, analysis.node, { inclusive: true });
 			});
 			if (!redeclaration) return;
+			redeclarations.set(key, redeclaration);
+			reported.add(range.index);
+		});
+		if (isEmpty(redeclarations)) continue;
 
+		const fix = fixOptions && getGroupedEntityFix(analysis.node, getFixSelectors(analysis, redeclarations), fixOptions);
+		const { raw } = getRuleContentMeta(analysis.node);
+		redeclarations.forEach((redeclaration, key) => {
+			const range = analysis[matchBy].get(key)!;
 			const redeclarationRange = redeclaration[matchBy].get(key)!;
 			const redeclarationLine = redeclaration.node.positionBy({ index: redeclarationRange.index }).line;
 			let selectorRange = analysis.isLocalVariantGroup ? range : undefined;
@@ -365,17 +422,16 @@ export default createRule({
 					break;
 				}
 			}
-			const target = selectorRange
-				? getRuleContentMeta(analysis.node).raw.slice(selectorRange.index, selectorRange.endIndex)
-				: key;
+			const target = selectorRange ? raw.slice(selectorRange.index, selectorRange.endIndex) : key;
 
+			const { index, endIndex } = selectorRange ?? range;
 			report({
-				...(selectorRange ?? range),
+				index, endIndex,
 				node: analysis.node,
+				fix,
 				message: messages.redeclared(target, redeclarationLine),
 				messageArgs: ['redeclared', target, redeclarationLine],
 			});
-			reported.add(range.index);
 		});
 	}
 });

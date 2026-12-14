@@ -4,6 +4,7 @@ export default {
 	rules: {
 		'@morev/bem/no-grouped-entities': [true, {
 			strict: true,
+			autofix: { enabled: true },
 			allowGroups: [
 				['&:hover', ['&--current', '&--active']],
 				{ includes: ['&:focus-visible', '&--expanded'], maxSize: 3 },

@@ -1,0 +1,27 @@
+.invoice {
+	$b: #{&};
+
+	&__subtotal {
+		text-align: end;
+	}
+
+	&__line {
+		text-align: start;
+	}
+
+	&__total {
+		text-align: end;
+		font-weight: 700;
+	}
+
+	&__link {
+		&--current {
+			color: navy;
+		}
+
+		&:focus-visible {
+			color: navy;
+			outline: solid;
+		}
+	}
+}

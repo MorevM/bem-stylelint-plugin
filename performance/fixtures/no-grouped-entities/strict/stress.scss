@@ -12,7 +12,7 @@
 	}
 
 	&__title-1, &__caption-1 {
-		&:hover, &:focus { color: teal; }
+		color: teal;
 	}
 
 	&__body-1 {
@@ -31,8 +31,14 @@
 		}
 	}
 
-	&__title-3, &__caption-3 {
-		&:hover, &:focus { color: teal; }
+	&__link-3:is(:hover, :focus-visible),
+	&__icon-3[src^='data:image/svg+xml,'],
+	&__label-3 {
+		opacity: 1;
+	}
+
+	&__link-3:is(:hover, :focus-visible) {
+		text-decoration: underline;
 	}
 
 	&__body-3 {
@@ -52,7 +58,7 @@
 	}
 
 	&__title-5, &__caption-5 {
-		&:hover, &:focus { color: teal; }
+		color: teal;
 	}
 
 	&__body-5 {
@@ -71,8 +77,14 @@
 		}
 	}
 
-	&__title-7, &__caption-7 {
-		&:hover, &:focus { color: teal; }
+	&__link-7:is(:hover, :focus-visible),
+	&__icon-7[src^='data:image/svg+xml,'],
+	&__label-7 {
+		opacity: 1;
+	}
+
+	&__link-7:is(:hover, :focus-visible) {
+		text-decoration: underline;
 	}
 
 	&__body-7 {
@@ -92,7 +104,7 @@
 	}
 
 	&__title-9, &__caption-9 {
-		&:hover, &:focus { color: teal; }
+		color: teal;
 	}
 
 	&__body-9 {
@@ -111,8 +123,14 @@
 		}
 	}
 
-	&__title-11, &__caption-11 {
-		&:hover, &:focus { color: teal; }
+	&__link-11:is(:hover, :focus-visible),
+	&__icon-11[src^='data:image/svg+xml,'],
+	&__label-11 {
+		opacity: 1;
+	}
+
+	&__link-11:is(:hover, :focus-visible) {
+		text-decoration: underline;
 	}
 
 	&__body-11 {
@@ -132,7 +150,7 @@
 	}
 
 	&__title-13, &__caption-13 {
-		&:hover, &:focus { color: teal; }
+		color: teal;
 	}
 
 	&__body-13 {
@@ -151,8 +169,14 @@
 		}
 	}
 
-	&__title-15, &__caption-15 {
-		&:hover, &:focus { color: teal; }
+	&__link-15:is(:hover, :focus-visible),
+	&__icon-15[src^='data:image/svg+xml,'],
+	&__label-15 {
+		opacity: 1;
+	}
+
+	&__link-15:is(:hover, :focus-visible) {
+		text-decoration: underline;
 	}
 
 	&__body-15 {
@@ -172,7 +196,7 @@
 	}
 
 	&__title-17, &__caption-17 {
-		&:hover, &:focus { color: teal; }
+		color: teal;
 	}
 
 	&__body-17 {
@@ -191,8 +215,14 @@
 		}
 	}
 
-	&__title-19, &__caption-19 {
-		&:hover, &:focus { color: teal; }
+	&__link-19:is(:hover, :focus-visible),
+	&__icon-19[src^='data:image/svg+xml,'],
+	&__label-19 {
+		opacity: 1;
+	}
+
+	&__link-19:is(:hover, :focus-visible) {
+		text-decoration: underline;
 	}
 
 	&__body-19 {
@@ -212,7 +242,7 @@
 	}
 
 	&__title-21, &__caption-21 {
-		&:hover, &:focus { color: teal; }
+		color: teal;
 	}
 
 	&__body-21 {
@@ -231,8 +261,14 @@
 		}
 	}
 
-	&__title-23, &__caption-23 {
-		&:hover, &:focus { color: teal; }
+	&__link-23:is(:hover, :focus-visible),
+	&__icon-23[src^='data:image/svg+xml,'],
+	&__label-23 {
+		opacity: 1;
+	}
+
+	&__link-23:is(:hover, :focus-visible) {
+		text-decoration: underline;
 	}
 
 	&__body-23 {
@@ -252,7 +288,7 @@
 	}
 
 	&__title-25, &__caption-25 {
-		&:hover, &:focus { color: teal; }
+		color: teal;
 	}
 
 	&__body-25 {
@@ -271,8 +307,14 @@
 		}
 	}
 
-	&__title-27, &__caption-27 {
-		&:hover, &:focus { color: teal; }
+	&__link-27:is(:hover, :focus-visible),
+	&__icon-27[src^='data:image/svg+xml,'],
+	&__label-27 {
+		opacity: 1;
+	}
+
+	&__link-27:is(:hover, :focus-visible) {
+		text-decoration: underline;
 	}
 
 	&__body-27 {
@@ -292,7 +334,7 @@
 	}
 
 	&__title-29, &__caption-29 {
-		&:hover, &:focus { color: teal; }
+		color: teal;
 	}
 
 	&__body-29 {
@@ -311,8 +353,14 @@
 		}
 	}
 
-	&__title-31, &__caption-31 {
-		&:hover, &:focus { color: teal; }
+	&__link-31:is(:hover, :focus-visible),
+	&__icon-31[src^='data:image/svg+xml,'],
+	&__label-31 {
+		opacity: 1;
+	}
+
+	&__link-31:is(:hover, :focus-visible) {
+		text-decoration: underline;
 	}
 
 	&__body-31 {
@@ -332,7 +380,7 @@
 	}
 
 	&__title-33, &__caption-33 {
-		&:hover, &:focus { color: teal; }
+		color: teal;
 	}
 
 	&__body-33 {
@@ -351,8 +399,14 @@
 		}
 	}
 
-	&__title-35, &__caption-35 {
-		&:hover, &:focus { color: teal; }
+	&__link-35:is(:hover, :focus-visible),
+	&__icon-35[src^='data:image/svg+xml,'],
+	&__label-35 {
+		opacity: 1;
+	}
+
+	&__link-35:is(:hover, :focus-visible) {
+		text-decoration: underline;
 	}
 
 	&__body-35 {
@@ -372,7 +426,7 @@
 	}
 
 	&__title-37, &__caption-37 {
-		&:hover, &:focus { color: teal; }
+		color: teal;
 	}
 
 	&__body-37 {
@@ -391,8 +445,14 @@
 		}
 	}
 
-	&__title-39, &__caption-39 {
-		&:hover, &:focus { color: teal; }
+	&__link-39:is(:hover, :focus-visible),
+	&__icon-39[src^='data:image/svg+xml,'],
+	&__label-39 {
+		opacity: 1;
+	}
+
+	&__link-39:is(:hover, :focus-visible) {
+		text-decoration: underline;
 	}
 
 	&__body-39 {
@@ -412,7 +472,7 @@
 	}
 
 	&__title-41, &__caption-41 {
-		&:hover, &:focus { color: teal; }
+		color: teal;
 	}
 
 	&__body-41 {
@@ -431,8 +491,14 @@
 		}
 	}
 
-	&__title-43, &__caption-43 {
-		&:hover, &:focus { color: teal; }
+	&__link-43:is(:hover, :focus-visible),
+	&__icon-43[src^='data:image/svg+xml,'],
+	&__label-43 {
+		opacity: 1;
+	}
+
+	&__link-43:is(:hover, :focus-visible) {
+		text-decoration: underline;
 	}
 
 	&__body-43 {
@@ -452,7 +518,7 @@
 	}
 
 	&__title-45, &__caption-45 {
-		&:hover, &:focus { color: teal; }
+		color: teal;
 	}
 
 	&__body-45 {
@@ -471,8 +537,14 @@
 		}
 	}
 
-	&__title-47, &__caption-47 {
-		&:hover, &:focus { color: teal; }
+	&__link-47:is(:hover, :focus-visible),
+	&__icon-47[src^='data:image/svg+xml,'],
+	&__label-47 {
+		opacity: 1;
+	}
+
+	&__link-47:is(:hover, :focus-visible) {
+		text-decoration: underline;
 	}
 
 	&__body-47 {
@@ -492,7 +564,7 @@
 	}
 
 	&__title-49, &__caption-49 {
-		&:hover, &:focus { color: teal; }
+		color: teal;
 	}
 
 	&__body-49 {
@@ -511,8 +583,14 @@
 		}
 	}
 
-	&__title-51, &__caption-51 {
-		&:hover, &:focus { color: teal; }
+	&__link-51:is(:hover, :focus-visible),
+	&__icon-51[src^='data:image/svg+xml,'],
+	&__label-51 {
+		opacity: 1;
+	}
+
+	&__link-51:is(:hover, :focus-visible) {
+		text-decoration: underline;
 	}
 
 	&__body-51 {
@@ -532,7 +610,7 @@
 	}
 
 	&__title-53, &__caption-53 {
-		&:hover, &:focus { color: teal; }
+		color: teal;
 	}
 
 	&__body-53 {
@@ -551,8 +629,14 @@
 		}
 	}
 
-	&__title-55, &__caption-55 {
-		&:hover, &:focus { color: teal; }
+	&__link-55:is(:hover, :focus-visible),
+	&__icon-55[src^='data:image/svg+xml,'],
+	&__label-55 {
+		opacity: 1;
+	}
+
+	&__link-55:is(:hover, :focus-visible) {
+		text-decoration: underline;
 	}
 
 	&__body-55 {
@@ -572,7 +656,7 @@
 	}
 
 	&__title-57, &__caption-57 {
-		&:hover, &:focus { color: teal; }
+		color: teal;
 	}
 
 	&__body-57 {
@@ -591,8 +675,14 @@
 		}
 	}
 
-	&__title-59, &__caption-59 {
-		&:hover, &:focus { color: teal; }
+	&__link-59:is(:hover, :focus-visible),
+	&__icon-59[src^='data:image/svg+xml,'],
+	&__label-59 {
+		opacity: 1;
+	}
+
+	&__link-59:is(:hover, :focus-visible) {
+		text-decoration: underline;
 	}
 
 	&__body-59 {
@@ -612,7 +702,7 @@
 	}
 
 	&__title-61, &__caption-61 {
-		&:hover, &:focus { color: teal; }
+		color: teal;
 	}
 
 	&__body-61 {
@@ -631,8 +721,14 @@
 		}
 	}
 
-	&__title-63, &__caption-63 {
-		&:hover, &:focus { color: teal; }
+	&__link-63:is(:hover, :focus-visible),
+	&__icon-63[src^='data:image/svg+xml,'],
+	&__label-63 {
+		opacity: 1;
+	}
+
+	&__link-63:is(:hover, :focus-visible) {
+		text-decoration: underline;
 	}
 
 	&__body-63 {
