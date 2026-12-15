@@ -77,9 +77,9 @@ const nestingSchema = v.strictObject({
 	]),
 });
 
-const ownersSchema = vReadonly(v.array(vReadonly(v.object({
+const selectorsSchema = vReadonly(v.array(vReadonly(v.object({
 	/**
-	 * Canonical BEM selector of an owner.
+	 * Full BEM selector in the ownership data or a display selector in the suggestion.
 	 */
 	selector: v.string(),
 
@@ -88,6 +88,28 @@ const ownersSchema = vReadonly(v.array(vReadonly(v.object({
 	 */
 	line: v.optional(v.number()),
 }))));
+
+const suggestionSchema = vReadonly(v.object({
+	/**
+	 * Selector or condition to move, without surrounding quotes.
+	 */
+	target: v.string(),
+
+	/**
+	 * Suggested immediate parents. A nesting path selects one of them.
+	 */
+	parents: selectorsSchema,
+
+	/**
+	 * Remaining nesting steps including the target. Empty when a single step suffices.
+	 */
+	steps: selectorsSchema,
+}));
+
+/**
+ * Display selectors and locations shared by built-in and custom messages.
+ */
+export type NestingSuggestion = v.InferOutput<typeof suggestionSchema>;
 
 export const schema = {
 	primary: v.literal(true),
@@ -124,17 +146,21 @@ export const schema = {
 				/**
 				 * Custom message for a BEM entity or local extension declared outside its lexical owner.
 				 *
-				 * @param   selector   Complete resolved local selector, including extensions.
-				 * @param   owners     Allowed canonical BEM owners and their compatible declaration locations.
-				 * @param   path       Shortest configured nesting path when intermediate owners are missing; otherwise empty.
+				 * @param   selector     Complete resolved local selector, including extensions.
+				 * @param   owners       Allowed canonical BEM owners and their compatible declaration locations.
+				 * @param   path         Shortest configured nesting path when intermediate owners are missing.
+				 * @param   suggestion   Display selectors and locations used by the built-in message.
 				 *
-				 * @returns            The error message to report.
+				 * @returns              The error message to report.
 				 */
 				detached: v.optional(vMessage(
-					[v.string(), ownersSchema, ownersSchema] as [
+					// TODO[v2] Consider `detached({ selector, owners, path, suggestion })` in the next major release.
+					// Translators could destructure just `suggestion`. Existing positional callbacks would need migration.
+					[v.string(), selectorsSchema, selectorsSchema, suggestionSchema] as [
 						selector: v.StringSchema<undefined>,
-						owners: typeof ownersSchema,
-						path: typeof ownersSchema,
+						owners: typeof selectorsSchema,
+						path: typeof selectorsSchema,
+						suggestion: typeof suggestionSchema,
 					],
 				)),
 			})),

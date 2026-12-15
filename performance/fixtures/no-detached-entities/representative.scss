@@ -17,6 +17,8 @@
 		#{$ref} { color: blue; }
 	}
 
+	&--active:not(.is-disabled) { cursor: pointer; }
+
 	a { color: inherit; }
 }
 

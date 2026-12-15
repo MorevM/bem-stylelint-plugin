@@ -77,8 +77,8 @@
 		"7:1-7:9 Expected \".catalog\" to come before \"@custom-media --less-tablet-small (width < 768px)\". (@morev/bem/order)"
 	],
 	"header-nav.scss": [
-		"140:3-140:36 Expected \".header-nav__item--depth-1:has(.header-nav__link--current)\" to be declared within \".header-nav__item--depth-1\" (declared at line 125). (@morev/bem/no-detached-entities)",
-		"148:3-148:49 Expected nesting for \".header-nav__item--depth-2:has(.header-nav__dropdown .header-nav__link--current)\": \".header-nav__item\" (declared at line 118) > \".header-nav__item--depth-2\" > \".header-nav__item--depth-2:has(.header-nav__dropdown .header-nav__link--current)\". (@morev/bem/no-detached-entities)",
+		"140:13-140:36 Expected \":has(.header-nav__link--current)\" to be nested inside \"&--depth-1\" (line 125). (@morev/bem/no-detached-entities)",
+		"148:13-148:49 Expected \":has(.header-nav__dropdown .header-nav__link--current)\" to be nested inside \"&--depth-2\". (@morev/bem/no-detached-entities)",
 		"152:37-152:47 Expected relational styles to be nested inside \".header-nav__item--depth-2\". (@morev/bem/no-misplaced-relational-styles)",
 		"194:3-194:37 Expected \"#{$item}:hover > &:not(&--current)\" to come after \"&--depth-3\". (@morev/bem/order)",
 		"234:2-234:10 Expected rules \"&__arrow\", \"&__dropdown\" to come before \"&__sandwich\". (@morev/bem/order)",
@@ -92,7 +92,7 @@
 		"14:2-14:9 Expected \"&__link\" to come before \"&__title\". (@morev/bem/order)"
 	],
 	"price.css": [
-		"29:1-29:23 Expected \".price__period::before\" to be declared within \".price__period\" (declared at line 25). (@morev/bem/no-detached-entities)",
+		"29:15-29:23 Expected \"::before\" to be nested inside \".price__period\" (line 25). (@morev/bem/no-detached-entities)",
 		"43:2-43:24 Unexpected grouped declaration of \".price__originalAmount\" (also declared on line 16). Declare it separately. (@morev/bem/no-grouped-entities)",
 		"44:2-44:14 Unexpected grouped declaration of \".price__note\" (also declared on line 33). Declare it separately. (@morev/bem/no-grouped-entities)",
 		"21:20-21:34 Expected relational styles to be nested inside \".price__amount\" (line 8). (@morev/bem/no-misplaced-relational-styles)",
@@ -107,7 +107,7 @@
 	],
 	"product-card.scss": [
 		"127:3-127:9 Unexpected chained BEM element name \"&-icon\". Move it to the parent level as \"&__favorite-icon\" (@morev/bem/no-chained-entities)",
-		"127:3-127:9 Expected \".product-card__favorite-icon\" to be declared within \".product-card\" (declared at line 1). (@morev/bem/no-detached-entities)",
+		"127:3-127:9 Expected \"&__favorite-icon\" to be nested inside \".product-card\" (line 1). (@morev/bem/no-detached-entities)",
 		"43:4-43:47 Unexpected rule \"#{$media-link}:is(:hover, :focus-visible) &\" inside at-rule \"media\". (@morev/bem/no-selectors-in-at-rules)",
 		"132:3-132:25 Expected \"&[aria-pressed='true']\" to come before \"&-icon\". (@morev/bem/order)",
 		"114:2-114:12 Expected \"&__actions\" to come before \"&__badge\". (@morev/bem/order)",
@@ -119,11 +119,11 @@
 		"3:2-3:11 Expected variable \"$featured\" to be named \"$b--featured\" for BEM selector \".product-card--featured\". (@morev/bem/selector-variable-pattern)"
 	],
 	"registration-list.css": [
-		"18:1-18:42 Expected \".registration-list__selection-count:empty\" to be declared within \".registration-list__selection-count\" (declared at line 14). (@morev/bem/no-detached-entities)",
-		"19:1-19:36 Expected \".registration-list__actions[hidden]\" to be declared within \".registration-list__actions\". (@morev/bem/no-detached-entities)",
-		"43:1-43:37 Expected \".registration-list__row:focus-within\" to be declared within \".registration-list__row\". (@morev/bem/no-detached-entities)",
-		"48:1-48:64 Expected \".registration-list__row:has(.registration-list__select:checked)\" to be declared within \".registration-list__row\". (@morev/bem/no-detached-entities)",
-		"85:1-85:65 Expected \".registration-list__card:has(.registration-list__select:checked)\" to be declared within \".registration-list__card\" (declared at line 77). (@morev/bem/no-detached-entities)",
+		"18:36-18:42 Expected \":empty\" to be nested inside \".registration-list__selection-count\" (line 14). (@morev/bem/no-detached-entities)",
+		"19:28-19:36 Expected \"[hidden]\" to be nested inside \".registration-list__actions\". (@morev/bem/no-detached-entities)",
+		"43:24-43:37 Expected \":focus-within\" to be nested inside \".registration-list__row\". (@morev/bem/no-detached-entities)",
+		"48:24-48:64 Expected \":has(.registration-list__select:checked)\" to be nested inside \".registration-list__row\". (@morev/bem/no-detached-entities)",
+		"85:25-85:65 Expected \":has(.registration-list__select:checked)\" to be nested inside \".registration-list__card\" (line 77). (@morev/bem/no-detached-entities)",
 		"18:1-18:36 Unexpected grouped declaration of \".registration-list__selection-count\" (also declared on line 14). Declare it separately. (@morev/bem/no-grouped-entities)",
 		"114:2-114:27 Unexpected grouped declaration of \".registration-list__cards\" (also declared on line 73). Declare it separately. (@morev/bem/no-grouped-entities)",
 		"115:2-115:29 Unexpected grouped declaration of \".registration-list__toolbar\" (also declared on line 7). Declare it separately. (@morev/bem/no-grouped-entities)",

@@ -284,6 +284,27 @@ describe(createDefineRules, () => {
 		})).toHaveProperty('@morev/bem/selector-variable-pattern');
 	});
 
+	it('Exposes the target, parents and steps together in nesting suggestions', () => {
+		const defineRules = createDefineRules();
+
+		expect(defineRules({
+			'@morev/bem/no-detached-entities': [true, {
+				messages: {
+					detached: (selector, owners, path, suggestion) => {
+						expectTypeOf(selector).toEqualTypeOf<string>();
+						expectTypeOf(suggestion).toEqualTypeOf<{
+							readonly target: string;
+							readonly parents: typeof owners;
+							readonly steps: typeof path;
+						}>();
+
+						return suggestion.target;
+					},
+				},
+			}],
+		})).toHaveProperty('@morev/bem/no-detached-entities');
+	});
+
 	it('Infers complete selector-pattern message arguments', () => {
 		const defineRules = createDefineRules();
 
