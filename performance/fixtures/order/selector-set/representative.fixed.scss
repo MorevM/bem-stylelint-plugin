@@ -1,0 +1,22 @@
+.toolbar {
+	$b: #{&};
+
+	&__action {
+		&:focus, &:hover {
+			text-decoration: underline;
+		}
+
+		// The repeated hover leaves two distinct branches.
+		&:hover, &:focus-visible, &:hover {
+			outline-offset: 2px;
+		}
+
+		&:hover, &:focus, &:focus-visible {
+			color: white;
+		}
+
+		&:hover, &:active {
+			background-color: navy;
+		}
+	}
+}

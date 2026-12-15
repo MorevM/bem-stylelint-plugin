@@ -1,0 +1,436 @@
+.toolbar {
+	$b: #{&};
+
+	&__save {
+		&:hover, &:focus, &:focus-visible {
+			color: white;
+		}
+
+		&:hover, &:active {
+			background-color: navy;
+		}
+
+		&:focus, &:hover {
+			text-decoration: underline;
+		}
+
+		// The repeated hover leaves two distinct branches.
+		&:hover, &:focus-visible, &:hover {
+			outline-offset: 2px;
+		}
+	}
+
+	&__undo {
+		&:focus, &:hover {
+			text-decoration: underline;
+		}
+
+		&:hover, &:focus-visible, &:hover {
+			outline-offset: 2px;
+		}
+
+		&:hover, &:focus, &:focus-visible {
+			color: white;
+		}
+
+		&:hover, &:active {
+			background-color: navy;
+		}
+	}
+
+	&__redo {
+		&:focus, &:hover {
+			text-decoration: underline;
+		}
+
+		&:hover, &:focus-visible, &:hover {
+			outline-offset: 2px;
+		}
+
+		&:hover, &:focus, &:focus-visible {
+			color: white;
+		}
+
+		&:hover, &:active {
+			background-color: navy;
+		}
+	}
+
+	&__copy {
+		&:focus, &:hover {
+			text-decoration: underline;
+		}
+
+		&:hover, &:focus-visible, &:hover {
+			outline-offset: 2px;
+		}
+
+		&:hover, &:focus, &:focus-visible {
+			color: white;
+		}
+
+		&:hover, &:active {
+			background-color: navy;
+		}
+	}
+
+	&__paste {
+		&:focus, &:hover {
+			text-decoration: underline;
+		}
+
+		&:hover, &:focus-visible, &:hover {
+			outline-offset: 2px;
+		}
+
+		&:hover, &:focus, &:focus-visible {
+			color: white;
+		}
+
+		&:hover, &:active {
+			background-color: navy;
+		}
+	}
+
+	&__cut {
+		&:hover, &:focus, &:focus-visible {
+			color: white;
+		}
+
+		&:hover, &:active {
+			background-color: navy;
+		}
+
+		&:focus, &:hover {
+			text-decoration: underline;
+		}
+
+		&:hover, &:focus-visible, &:hover {
+			outline-offset: 2px;
+		}
+	}
+
+	&__delete {
+		&:focus, &:hover {
+			text-decoration: underline;
+		}
+
+		&:hover, &:focus-visible, &:hover {
+			outline-offset: 2px;
+		}
+
+		&:hover, &:focus, &:focus-visible {
+			color: white;
+		}
+
+		&:hover, &:active {
+			background-color: navy;
+		}
+	}
+
+	&__duplicate {
+		&:focus, &:hover {
+			text-decoration: underline;
+		}
+
+		&:hover, &:focus-visible, &:hover {
+			outline-offset: 2px;
+		}
+
+		&:hover, &:focus, &:focus-visible {
+			color: white;
+		}
+
+		&:hover, &:active {
+			background-color: navy;
+		}
+	}
+
+	&__rename {
+		&:focus, &:hover {
+			text-decoration: underline;
+		}
+
+		&:hover, &:focus-visible, &:hover {
+			outline-offset: 2px;
+		}
+
+		&:hover, &:focus, &:focus-visible {
+			color: white;
+		}
+
+		&:hover, &:active {
+			background-color: navy;
+		}
+	}
+
+	&__share {
+		&:focus, &:hover {
+			text-decoration: underline;
+		}
+
+		&:hover, &:focus-visible, &:hover {
+			outline-offset: 2px;
+		}
+
+		&:hover, &:focus, &:focus-visible {
+			color: white;
+		}
+
+		&:hover, &:active {
+			background-color: navy;
+		}
+	}
+
+	&__publish {
+		&:hover, &:focus, &:focus-visible {
+			color: white;
+		}
+
+		&:hover, &:active {
+			background-color: navy;
+		}
+
+		&:focus, &:hover {
+			text-decoration: underline;
+		}
+
+		&:hover, &:focus-visible, &:hover {
+			outline-offset: 2px;
+		}
+	}
+
+	&__export {
+		&:focus, &:hover {
+			text-decoration: underline;
+		}
+
+		&:hover, &:focus-visible, &:hover {
+			outline-offset: 2px;
+		}
+
+		&:hover, &:focus, &:focus-visible {
+			color: white;
+		}
+
+		&:hover, &:active {
+			background-color: navy;
+		}
+	}
+
+	&__download {
+		&:focus, &:hover {
+			text-decoration: underline;
+		}
+
+		&:hover, &:focus-visible, &:hover {
+			outline-offset: 2px;
+		}
+
+		&:hover, &:focus, &:focus-visible {
+			color: white;
+		}
+
+		&:hover, &:active {
+			background-color: navy;
+		}
+	}
+
+	&__upload {
+		&:focus, &:hover {
+			text-decoration: underline;
+		}
+
+		&:hover, &:focus-visible, &:hover {
+			outline-offset: 2px;
+		}
+
+		&:hover, &:focus, &:focus-visible {
+			color: white;
+		}
+
+		&:hover, &:active {
+			background-color: navy;
+		}
+	}
+
+	&__print {
+		&:focus, &:hover {
+			text-decoration: underline;
+		}
+
+		&:hover, &:focus-visible, &:hover {
+			outline-offset: 2px;
+		}
+
+		&:hover, &:focus, &:focus-visible {
+			color: white;
+		}
+
+		&:hover, &:active {
+			background-color: navy;
+		}
+	}
+
+	&__search {
+		&:hover, &:focus, &:focus-visible {
+			color: white;
+		}
+
+		&:hover, &:active {
+			background-color: navy;
+		}
+
+		&:focus, &:hover {
+			text-decoration: underline;
+		}
+
+		&:hover, &:focus-visible, &:hover {
+			outline-offset: 2px;
+		}
+	}
+
+	&__filter {
+		&:focus, &:hover {
+			text-decoration: underline;
+		}
+
+		&:hover, &:focus-visible, &:hover {
+			outline-offset: 2px;
+		}
+
+		&:hover, &:focus, &:focus-visible {
+			color: white;
+		}
+
+		&:hover, &:active {
+			background-color: navy;
+		}
+	}
+
+	&__sort {
+		&:focus, &:hover {
+			text-decoration: underline;
+		}
+
+		&:hover, &:focus-visible, &:hover {
+			outline-offset: 2px;
+		}
+
+		&:hover, &:focus, &:focus-visible {
+			color: white;
+		}
+
+		&:hover, &:active {
+			background-color: navy;
+		}
+	}
+
+	&__refresh {
+		&:focus, &:hover {
+			text-decoration: underline;
+		}
+
+		&:hover, &:focus-visible, &:hover {
+			outline-offset: 2px;
+		}
+
+		&:hover, &:focus, &:focus-visible {
+			color: white;
+		}
+
+		&:hover, &:active {
+			background-color: navy;
+		}
+	}
+
+	&__preview {
+		&:focus, &:hover {
+			text-decoration: underline;
+		}
+
+		&:hover, &:focus-visible, &:hover {
+			outline-offset: 2px;
+		}
+
+		&:hover, &:focus, &:focus-visible {
+			color: white;
+		}
+
+		&:hover, &:active {
+			background-color: navy;
+		}
+	}
+
+	&__settings {
+		&:hover, &:focus, &:focus-visible {
+			color: white;
+		}
+
+		&:hover, &:active {
+			background-color: navy;
+		}
+
+		&:focus, &:hover {
+			text-decoration: underline;
+		}
+
+		&:hover, &:focus-visible, &:hover {
+			outline-offset: 2px;
+		}
+	}
+
+	&__help {
+		&:focus, &:hover {
+			text-decoration: underline;
+		}
+
+		&:hover, &:focus-visible, &:hover {
+			outline-offset: 2px;
+		}
+
+		&:hover, &:focus, &:focus-visible {
+			color: white;
+		}
+
+		&:hover, &:active {
+			background-color: navy;
+		}
+	}
+
+	&__close {
+		&:focus, &:hover {
+			text-decoration: underline;
+		}
+
+		&:hover, &:focus-visible, &:hover {
+			outline-offset: 2px;
+		}
+
+		&:hover, &:focus, &:focus-visible {
+			color: white;
+		}
+
+		&:hover, &:active {
+			background-color: navy;
+		}
+	}
+
+	&__reset {
+		&:hover, &:focus, &:focus-visible {
+			color: white;
+		}
+
+		&:hover, &:active {
+			background-color: navy;
+		}
+
+		&:focus, &:hover {
+			text-decoration: underline;
+		}
+
+		&:hover, &:focus-visible, &:hover {
+			outline-offset: 2px;
+		}
+	}
+}

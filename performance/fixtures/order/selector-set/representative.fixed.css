@@ -1,0 +1,14 @@
+.toolbar__action:hover,
+.toolbar__action:focus-visible {
+	outline-offset: 2px;
+}
+
+.toolbar__action:focus,
+.toolbar__action:hover {
+	color: white;
+}
+
+.toolbar__action:hover,
+.toolbar__action:active {
+	background-color: navy;
+}
