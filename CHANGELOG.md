@@ -76,6 +76,12 @@
   Add `maxSize: 2` to exclude lists with extra branches.
   ([#179](https://github.com/MorevM/bem-stylelint-plugin/pull/179))
 
+- **no-detached-entities** now highlights the part of the selector to move and shows the missing nesting steps.
+  For example, inside `.card`, it highlights just `:hover` in `&__title:hover` and suggests nesting it inside `&__title`.
+  To translate the warning, use the selectors and line numbers in the new fourth argument of `messages.detached`.
+  Existing callbacks continue to work unchanged.
+  ([#181](https://github.com/MorevM/bem-stylelint-plugin/pull/181))
+
 ### Bug fixes
 
 - **selector-pattern** now checks BEM names built with Sass interpolation.

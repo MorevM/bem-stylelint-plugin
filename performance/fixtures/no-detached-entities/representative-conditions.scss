@@ -1,0 +1,7 @@
+.button {
+	&--active {
+		color: navy;
+	}
+
+	&--active:not(.is-disabled) { cursor: pointer; }
+}

@@ -151,13 +151,25 @@ type Policy<Parent extends string> = Array<Parent | {
   when: Condition | Condition[];
 }>;
 
-/** Canonical owner or nesting-path entry with a compatible declaration location. */
+/** Selector and its nearest compatible declaration location. */
 type Owner = {
-  /** Canonical BEM selector of an owner. */
+  /** Full BEM selector in owners and path, display selector in suggestion. */
   readonly selector: string;
 
   /** Nearest compatible declaration line; absent when no suitable declaration exists. */
   readonly line?: number;
+};
+
+/** Unquoted selectors used by the built-in message. */
+type NestingSuggestion = {
+  /** Selector or condition to move, without surrounding quotes. */
+  readonly target: string;
+
+  /** Suggested immediate parents, limited to the selected parent when a path is present. */
+  readonly parents: readonly Owner[];
+
+  /** Remaining nesting steps including the target. Empty when a single step suffices. */
+  readonly steps: readonly Owner[];
 };
 
 type SecondaryOption = {
@@ -196,15 +208,17 @@ type SecondaryOption = {
   /** Custom messages for ownership violations. */
   messages?: {
     /**
-     * @param selector Complete resolved local selector, including extensions.
-     * @param owners   Allowed canonical BEM owners and their compatible declaration locations.
-     * @param path     Shortest configured nesting path when intermediate owners are missing; otherwise empty.
-     * @returns        The diagnostic message.
+     * @param selector   Complete resolved local selector, including extensions.
+     * @param owners     Allowed canonical BEM owners and their compatible declaration locations.
+     * @param path       Shortest configured nesting path when intermediate owners are missing; otherwise empty.
+     * @param suggestion Display selectors and locations used by the built-in message.
+     * @returns          The diagnostic message.
      */
     detached?: (
       selector: string,
       owners: readonly Owner[],
       path: readonly Owner[],
+      suggestion: NestingSuggestion,
     ) => string;
   };
 };
@@ -662,20 +676,51 @@ Ignoring an entity does not disable checks for everything nested inside it.
 
 <!-- @include: @/docs/_parts/custom-messages.md#header -->
 
-The `detached` function receives the selector, its allowed parents, and a suggested nesting path when several wrappers are needed.
-Parent entries include their declaration line when available.
+By default, the warning names the parent to nest inside and gives its line number when the parent exists.
+For several missing levels, it shows the remaining nesting path.
 
-#### Example
+```scss
+.card {
+  // Expected ":hover" to be nested inside "&__title".
+  &__title:hover {} // [!code error]
+
+  // Expected nesting: "&__title" → "&--active" → "&:focus".
+  &__title--active:focus {} // [!code error]
+}
+```
+
+In native CSS, the parent retains its full class name, such as `.card__title--active`.
+
+#### Translating the built-in message
+
+Use the fourth argument of `messages.detached` to keep the same selectors and line numbers in another language.
+The rule supplies unquoted selectors so you can choose the punctuation.
+
+Every suggestion includes `target`, `parents` and `steps`. You can show the immediate parent,
+the remaining nesting path, or both.
+
+| Selector inside `.card`  | `target` | Selectors in `parents` | Selectors in `steps`                 |
+| ------------------------ | -------- | ---------------------- | ------------------------------------ |
+| `&__title:hover`         | `:hover` | `&__title`             | Empty                                |
+| `&__title--active:focus` | `:focus` | `&--active`            | `&__title` → `&--active` → `&:focus` |
+
 
 ```js
+// Example of Russian translation
+
+const format = ({ selector, line }) => line ? `«${selector}» (строка ${line})` : `«${selector}»`;
+
 export default {
   plugins: ['@morev/bem-stylelint-plugin'],
   rules: {
     '@morev/bem/no-detached-entities': [true, {
       messages: {
-        detached: (selector, owners) => {
-          const ownerSelectors = owners.map((owner) => owner.selector);
-          return `⛔ Move "${selector}" into ${ownerSelectors.join(' or ')}.`;
+        detached: (_selector, _owners, _path, { target, parents, steps }) => {
+          if (steps.length) {
+            return `Ожидаемая вложенность: ${steps.map(format).join(' → ')}.`;
+          }
+
+          return `Вложите «${target}» в ${parents.map(format).join(' или ')}.`;
         },
       },
     }],
@@ -683,15 +728,16 @@ export default {
 };
 ```
 
+
 ::: details Show function signature
 
 ```ts
 /**
- * BEM parent used in a diagnostic or suggested nesting path.
+ * Selector and its nearest compatible declaration location.
  */
 type Owner = {
   /**
-   * Full BEM class selector without local extensions.
+   * Full BEM selector in owners and path, display selector in suggestion.
    */
   readonly selector: string;
 
@@ -701,20 +747,36 @@ type Owner = {
   readonly line?: number;
 };
 
-/**
- * Custom messages for nesting violations.
- */
+/** Unquoted selectors used by the built-in message. */
+type NestingSuggestion = {
+  /** Selector or condition to move, without surrounding quotes. */
+  readonly target: string;
+
+  /** Suggested immediate parents, limited to the selected parent when a path is present. */
+  readonly parents: readonly Owner[];
+
+  /** Remaining nesting steps including the target. Empty when a single step suffices. */
+  readonly steps: readonly Owner[];
+};
+
+/** Custom messages for nesting violations. */
 export type MessagesOption = {
   /**
    * Custom message for a BEM entity or local extension declared outside its required parent.
    *
-   * @param   selector   Complete resolved selector, including local extensions.
-   * @param   owners     Allowed immediate parents and their declaration lines when available.
-   * @param   path       Suggested parent chain, from outermost to innermost; empty when no chain is needed.
+   * @param   selector     Complete resolved selector, including local extensions.
+   * @param   owners       Allowed immediate parents and their declaration lines when available.
+   * @param   path         Suggested parent chain, from outermost to innermost; empty when no chain is needed.
+   * @param   suggestion   Display selectors and locations used by the built-in message.
    *
-   * @returns            The error message to report.
+   * @returns              The error message to report.
    */
-  detached?: (selector: string, owners: readonly Owner[], path: readonly Owner[]) => string;
+  detached?: (
+    selector: string,
+    owners: readonly Owner[],
+    path: readonly Owner[],
+    suggestion: NestingSuggestion,
+  ) => string;
 };
 ```
 

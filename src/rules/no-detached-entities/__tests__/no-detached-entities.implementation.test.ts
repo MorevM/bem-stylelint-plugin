@@ -1,5 +1,5 @@
 import rule from '../no-detached-entities';
-import type { SecondaryOption } from '../no-detached-entities.types';
+import type { Owner, SecondaryOption } from '../no-detached-entities.types';
 
 const { ruleName, messages } = rule;
 const testRule = createTestRule({ ruleName, customSyntax: 'postcss-scss' });
@@ -8,6 +8,193 @@ const ungroupedValuesNesting = {
 	blockModifierValue: ['block', 'blockModifier'],
 	elementModifierValue: ['element', 'elementModifier'],
 } satisfies SecondaryOption['nesting'];
+
+testRule({
+	description: 'SCSS nesting suggestions',
+	config: true,
+	reject: [
+		{
+			description: 'Names only the condition and its missing parent',
+			code: `
+				.base-image {
+					&--preloader:not(.is-loaded) {}
+				}
+			`,
+			warnings: [{
+				message: `Expected ":not(.is-loaded)" to be nested inside "&--preloader". (${ruleName})`,
+				line: 2, column: 14, endLine: 2, endColumn: 30,
+			}],
+		},
+		{
+			description: 'Highlights the entire condition when several qualifiers must move together',
+			code: `
+				.card {
+					&__title[hidden]:not(.is-loading)::before {}
+				}
+			`,
+			warnings: [{
+				message: `Expected "[hidden]:not(.is-loading)::before" to be nested inside "&__title". (${ruleName})`,
+				line: 2, column: 10, endLine: 2, endColumn: 43,
+			}],
+		},
+		{
+			description: 'Points to the existing modifier',
+			code: `
+				.base-image {
+					&--preloader {}
+					&--preloader:not(.is-loaded) {}
+				}
+			`,
+			warnings: [{
+				message: `Expected ":not(.is-loaded)" to be nested inside "&--preloader" (line 2). (${ruleName})`,
+				line: 3, column: 14, endLine: 3, endColumn: 30,
+			}],
+		},
+		{
+			description: 'Starts the path inside the enclosing block',
+			code: `
+				.card {
+					&__title--active:hover {}
+				}
+			`,
+			warnings: [{
+				message: `Expected nesting: "&__title" → "&--active" → "&:hover". (${ruleName})`,
+				line: 2, column: 2, endLine: 2, endColumn: 24,
+			}],
+		},
+		{
+			description: 'Includes the block when the entire path is missing',
+			code: `
+				.card__title--active:hover {}
+			`,
+			warnings: [{
+				message: `Expected nesting: ".card" → "&__title" → "&--active" → "&:hover". (${ruleName})`,
+				line: 1, column: 1, endLine: 1, endColumn: 27,
+			}],
+		},
+		{
+			description: 'Keeps a sibling element name intact when it shares a prefix',
+			code: `
+				.card {
+					&__title-text {}
+					&__title {
+						&-text:hover {}
+					}
+				}
+			`,
+			warnings: [{
+				message: `Expected ":hover" to be nested inside ".card__title-text" (line 2). (${ruleName})`,
+				line: 4, column: 9, endLine: 4, endColumn: 15,
+			}],
+		},
+	],
+});
+
+testRule({
+	description: 'Custom nesting messages',
+	config: [true, {
+		messages: {
+			detached: (selector, owners, path) => {
+				const chain = path.map((owner) => `${owner.selector}@${owner.line ?? '?'}`);
+				return `${selector} inside ${owners[0].selector} via ${chain.join(' > ')}`;
+			},
+		},
+	} satisfies SecondaryOption],
+	reject: [{
+		description: 'Preserves resolved selectors and the enclosing block in the callback path',
+		code: `
+			.card {
+				&__title:hover {}
+			}
+		`,
+		warnings: [{
+			message: `.card__title:hover inside .card__title via .card@1 > .card__title@? (${ruleName})`,
+			line: 2, column: 10, endLine: 2, endColumn: 16,
+		}],
+	}],
+});
+
+const formatOwner = ({ selector, line }: Owner) => line ? `«${selector}» (строка ${line})` : `«${selector}»`;
+
+testRule({
+	description: 'Localized nesting suggestions',
+	config: [true, {
+		messages: {
+			detached: (_selector, _owners, _path, suggestion) => {
+				if (suggestion.steps.length) {
+					const steps = suggestion.steps.map((step) => formatOwner(step));
+					return `Ожидаемая вложенность: ${steps.join(' → ')}.`;
+				}
+
+				const parents = suggestion.parents.map((parent) => formatOwner(parent)).join(' или ');
+				return `Вложите «${suggestion.target}» в ${parents}.`;
+			},
+		},
+	} satisfies SecondaryOption],
+	reject: [
+		{
+			description: 'Names the missing parent inside the current block',
+			code: `
+				.card {
+					&__title:hover {}
+				}
+			`,
+			warnings: [{
+				message: `Вложите «:hover» в «&__title». (${ruleName})`,
+				line: 2, column: 10, endLine: 2, endColumn: 16,
+			}],
+		},
+		{
+			description: 'Includes the declared block and its line outside the block',
+			code: `
+				.card {}
+				.card__title:hover {}
+			`,
+			warnings: [{
+				message: `Ожидаемая вложенность: «.card» (строка 1) → «&__title» → «&:hover». (${ruleName})`,
+				line: 2, column: 1, endLine: 2, endColumn: 19,
+			}],
+		},
+		{
+			description: 'Identifies the failing branch in a parent list',
+			code: `
+				.card, .button {
+					&__title:hover {}
+				}
+			`,
+			warnings: [{
+				message: `Вложите «:hover» в «.card__title». (${ruleName})`,
+				line: 2, column: 10, endLine: 2, endColumn: 16,
+			}],
+		},
+	],
+});
+
+testRule({
+	description: 'Immediate parent and nesting path in one message',
+	config: [true, {
+		nesting: ungroupedValuesNesting,
+		messages: {
+			detached: (_selector, owners, _path, { target, parents, steps }) => {
+				const destinations = parents.map((parent) => parent.selector).join(' or ');
+				const chain = steps.map((step) => step.selector).join(' → ');
+				return `Move ${target} inside ${destinations} (one of ${owners.length} allowed parents). ${chain}.`;
+			},
+		},
+	} satisfies SecondaryOption],
+	reject: [{
+		description: 'Names the parent selected by the shortest path and preserves both allowed owners',
+		code: `
+			.card {}
+			.card__title--theme_dark {}
+		`,
+		warnings: [{
+			message: 'Move &--theme_dark inside &__title (one of 2 allowed parents). '
+				+ `.card → &__title → &--theme_dark. (${ruleName})`,
+			line: 2, column: 1, endLine: 2, endColumn: 25,
+		}],
+	}],
+});
 
 testRule({
 	description: 'SCSS entity ownership with default options',
@@ -253,12 +440,14 @@ testRule({
 				.card__label:hover {}
 			`,
 			warnings: [
-				{ message: messages.detached('.card__title:hover', [{ selector: '.card__title' }], [
-					{ selector: '.card', line: 3 }, { selector: '.card__title' },
-				]) },
-				{ message: messages.detached('.card__label:hover', [{ selector: '.card__label' }], [
-					{ selector: '.card', line: 8 }, { selector: '.card__label' },
-				]) },
+				{
+					message: `Expected ":hover" to be nested inside "&__title". (${ruleName})`,
+					line: 5, column: 10, endLine: 5, endColumn: 16,
+				},
+				{
+					message: `Expected nesting: ".card" (line 8) → "&__label" → "&:hover". (${ruleName})`,
+					line: 10, column: 1, endLine: 10, endColumn: 19,
+				},
 			],
 		},
 		{
@@ -275,13 +464,18 @@ testRule({
 				}
 			`,
 			warnings: [
-				{ message: messages.detached('.card--size_large', [{ selector: '.card--size', line: 1 }], []) },
-				{ message: messages.detached('.card--theme_dark', [{ selector: '.card--theme' }], [
-					{ selector: '.card', line: 4 }, { selector: '.card--theme' },
-				]) },
-				{ message: messages.detached('.card--theme_light', [{ selector: '.card--theme' }], [
-					{ selector: '.card', line: 4 }, { selector: '.card--theme' },
-				]) },
+				{
+					message: `Expected "&_large" to be nested inside "&--size" (line 1). (${ruleName})`,
+					line: 5, column: 3, endLine: 5, endColumn: 16,
+				},
+				{
+					message: `Expected "&_dark" to be nested inside "&--theme". (${ruleName})`,
+					line: 6, column: 3, endLine: 6, endColumn: 16,
+				},
+				{
+					message: `Expected "&_light" to be nested inside "&--theme". (${ruleName})`,
+					line: 7, column: 3, endLine: 7, endColumn: 17,
+				},
 			],
 		},
 		{
@@ -291,10 +485,10 @@ testRule({
 					&__title:hover {}
 				}
 			`,
-			message: messages.detached('.block__title:hover', [{ selector: '.block__title' }], [
-				{ selector: '.block', line: 1 }, { selector: '.block__title' },
-			]),
-			line: 2, column: 2, endLine: 2, endColumn: 16,
+			warnings: [{
+				message: `Expected ":hover" to be nested inside "&__title". (${ruleName})`,
+				line: 2, column: 10, endLine: 2, endColumn: 16,
+			}],
 		},
 		{
 			description: 'Counts existing and shared modifier groups under inherited context',
@@ -307,13 +501,18 @@ testRule({
 				}
 			`,
 			warnings: [
-				{ message: messages.detached('.block--size_large', [{ selector: '.block--size', line: 3 }], []) },
-				{ message: messages.detached('.block--theme_dark', [{ selector: '.block--theme' }], [
-					{ selector: '.block', line: 1 }, { selector: '.block--theme' },
-				]) },
-				{ message: messages.detached('.block--theme_light', [{ selector: '.block--theme' }], [
-					{ selector: '.block', line: 1 }, { selector: '.block--theme' },
-				]) },
+				{
+					message: `Expected "&_large" to be nested inside "&--size" (line 3). (${ruleName})`,
+					line: 2, column: 2, endLine: 2, endColumn: 15,
+				},
+				{
+					message: `Expected "&_dark" to be nested inside "&--theme". (${ruleName})`,
+					line: 4, column: 2, endLine: 4, endColumn: 15,
+				},
+				{
+					message: `Expected "&_light" to be nested inside "&--theme". (${ruleName})`,
+					line: 5, column: 2, endLine: 5, endColumn: 16,
+				},
 			],
 		},
 		{
@@ -370,11 +569,18 @@ testRule({
 				}
 			`,
 			warnings: [
-				{ message: messages.detached('.block__title--active', [{ selector: '.block__title', line: 4 }], []) },
-				{ message: messages.detached('.block__title--theme_dark', [{ selector: '.block__title', line: 4 }], []) },
-				{ message: messages.detached(
-					'.block__title--active:hover', [{ selector: '.block__title--active', line: 5 }], [],
-				) },
+				{
+					message: `Expected "&--active" to be nested inside "&__title" (line 4). (${ruleName})`,
+					line: 5, column: 2, endLine: 5, endColumn: 18,
+				},
+				{
+					message: `Expected "&--theme_dark" to be nested inside "&__title" (line 4). (${ruleName})`,
+					line: 6, column: 2, endLine: 6, endColumn: 22,
+				},
+				{
+					message: `Expected ":hover" to be nested inside "&__title--active" (line 5). (${ruleName})`,
+					line: 7, column: 18, endLine: 7, endColumn: 24,
+				},
 			],
 		},
 		{
@@ -390,10 +596,14 @@ testRule({
 				}
 			`,
 			warnings: [
-				{ message: messages.detached('.block--theme_dark', [{ selector: '.block--theme', line: 3 }], []) },
-				{ message: messages.detached(
-					'.block__title--theme_dark', [{ selector: '.block__title--theme', line: 6 }], [],
-				) },
+				{
+					message: `Expected "&_dark" to be nested inside "&--theme" (line 3). (${ruleName})`,
+					line: 2, column: 2, endLine: 2, endColumn: 15,
+				},
+				{
+					message: `Expected "&_dark" to be nested inside "&--theme" (line 6). (${ruleName})`,
+					line: 5, column: 3, endLine: 5, endColumn: 16,
+				},
 			],
 		},
 		{
@@ -409,18 +619,22 @@ testRule({
 				}
 			`,
 			warnings: [
-				{ message: messages.detached('.block--theme_dark', [{ selector: '.block--theme' }], [
-					{ selector: '.block', line: 1 }, { selector: '.block--theme' },
-				]) },
-				{ message: messages.detached('.block--theme_light', [{ selector: '.block--theme' }], [
-					{ selector: '.block', line: 1 }, { selector: '.block--theme' },
-				]) },
-				{ message: messages.detached('.block__title--theme_dark', [{ selector: '.block__title--theme' }], [
-					{ selector: '.block__title', line: 4 }, { selector: '.block__title--theme' },
-				]) },
-				{ message: messages.detached('.block__title--theme_light', [{ selector: '.block__title--theme' }], [
-					{ selector: '.block__title', line: 4 }, { selector: '.block__title--theme' },
-				]) },
+				{
+					message: `Expected "&_dark" to be nested inside "&--theme". (${ruleName})`,
+					line: 2, column: 2, endLine: 2, endColumn: 15,
+				},
+				{
+					message: `Expected "&_light" to be nested inside "&--theme". (${ruleName})`,
+					line: 3, column: 2, endLine: 3, endColumn: 16,
+				},
+				{
+					message: `Expected "&_dark" to be nested inside "&--theme". (${ruleName})`,
+					line: 5, column: 3, endLine: 5, endColumn: 16,
+				},
+				{
+					message: `Expected "&_light" to be nested inside "&--theme". (${ruleName})`,
+					line: 6, column: 3, endLine: 6, endColumn: 17,
+				},
 			],
 		},
 		{
@@ -489,10 +703,10 @@ testRule({
 					}
 				}
 			`,
-			message: messages.detached('.block__title:hover', [{ selector: '.block__title' }], [
-				{ selector: '.block', line: 1 }, { selector: '.block__title' },
-			]),
-			line: 3, column: 3, endLine: 3, endColumn: 22,
+			warnings: [{
+				message: `Expected ":hover" to be nested inside "&__title". (${ruleName})`,
+				line: 3, column: 16, endLine: 3, endColumn: 22,
+			}],
 		},
 		{
 			description: 'Preserves source ranges after a nest at-rule prefix',
@@ -501,10 +715,10 @@ testRule({
 					@nest &__title:hover {}
 				}
 			`,
-			message: messages.detached('.block__title:hover', [{ selector: '.block__title' }], [
-				{ selector: '.block', line: 1 }, { selector: '.block__title' },
-			]),
-			line: 2, column: 8, endLine: 2, endColumn: 22,
+			warnings: [{
+				message: `Expected ":hover" to be nested inside "&__title". (${ruleName})`,
+				line: 2, column: 16, endLine: 2, endColumn: 22,
+			}],
 		},
 		{
 			description: 'Reports only the first failing expansion of one authored branch',
@@ -513,9 +727,10 @@ testRule({
 					&__title:hover {}
 				}
 			`,
-			message: messages.detached('.alpha__title:hover', [{ selector: '.alpha__title' }], [
-				{ selector: '.alpha', line: 1 }, { selector: '.alpha__title' },
-			]),
+			warnings: [{
+				message: `Expected ":hover" to be nested inside ".alpha__title". (${ruleName})`,
+				line: 2, column: 10, endLine: 2, endColumn: 16,
+			}],
 		},
 		{
 			description: 'Checks every lexical owner when hoisted selector expansions coincide',
@@ -534,12 +749,14 @@ testRule({
 				}
 			`,
 			warnings: [
-				{ message: messages.detached('.block__title:hover', [{ selector: '.block__title' }], [
-					{ selector: '.block', line: 1 }, { selector: '.block__title' },
-				]), line: 2, column: 2, endLine: 2, endColumn: 16 },
-				{ message: messages.detached('.block__title:hover', [{ selector: '.block__title' }], [
-					{ selector: '.block', line: 1 }, { selector: '.block__title' },
-				]), line: 2, column: 18, endLine: 2, endColumn: 32 },
+				{
+					message: `Expected ":hover" to be nested inside "&__title". (${ruleName})`,
+					line: 2, column: 10, endLine: 2, endColumn: 16,
+				},
+				{
+					message: `Expected ":hover" to be nested inside "&__title". (${ruleName})`,
+					line: 2, column: 26, endLine: 2, endColumn: 32,
+				},
 			],
 		},
 	],
@@ -606,16 +823,12 @@ testRule({
 			`,
 			warnings: [
 				{
-					message: 'Expected nesting for ".block__title--theme_dark": '
-						+ '".block" (declared at line 1) > ".block__title" > ".block__title--theme_dark".'
-						+ ' (@morev/bem/no-detached-entities)',
+					message: `Expected nesting: ".block" (line 1) → "&__title" → "&--theme_dark". (${ruleName})`,
+					line: 3, column: 1, endLine: 3, endColumn: 26,
 				},
 				{
-					message: messages.detached('.block__label--theme_dark:hover', [{ selector: '.block__label--theme_dark' }], [
-						{ selector: '.block', line: 1 },
-						{ selector: '.block__label' },
-						{ selector: '.block__label--theme_dark' },
-					]),
+					message: `Expected nesting: ".block" (line 1) → "&__label" → "&--theme_dark" → "&:hover". (${ruleName})`,
+					line: 5, column: 1, endLine: 5, endColumn: 32,
 				},
 			],
 		},
@@ -681,13 +894,13 @@ testRule({
 			`,
 			warnings: [
 				{
-					message: messages.detached('.block__title--theme_dark', [
-						{ selector: '.block__title', line: 6 }, { selector: '.block__title--theme', line: 10 },
-					], []),
+					message: 'Expected "&__title--theme_dark" to be nested inside "&__title" (line 6)'
+						+ ` or "&__title--theme" (line 10). (${ruleName})`,
+					line: 4, column: 2, endLine: 4, endColumn: 22,
 				},
 				{
-					message: 'Expected ".block__label:hover" to be declared within ".block__label" (declared at line 7).'
-						+ ' (@morev/bem/no-detached-entities)',
+					message: `Expected ":hover" to be nested inside "&__label" (line 7). (${ruleName})`,
+					line: 13, column: 10, endLine: 13, endColumn: 16,
 				},
 			],
 		},
@@ -738,6 +951,24 @@ testCssRule({
 		},
 	],
 	reject: [
+		{
+			description: 'Keeps complete CSS parents and locates only declared ones',
+			code: `
+				.base-image--preloader {}
+				.base-image--preloader:not(.is-loaded) {}
+				.card__title--active:hover {}
+			`,
+			warnings: [
+				{
+					message: `Expected ":not(.is-loaded)" to be nested inside ".base-image--preloader" (line 1). (${ruleName})`,
+					line: 2, column: 23, endLine: 2, endColumn: 39,
+				},
+				{
+					message: `Expected ":hover" to be nested inside ".card__title--active". (${ruleName})`,
+					line: 3, column: 21, endLine: 3, endColumn: 27,
+				},
+			],
+		},
 		{
 			description: 'Points a detached extension to the original declaration when it contains a bare nesting selector',
 			code: `
@@ -1128,9 +1359,18 @@ testRule({
 				}
 			`,
 			warnings: [
-				{ message: messages.detached('.block__title--active', [{ selector: '.block__title', line: 6 }], []) },
-				{ message: messages.detached('.block__title--theme', [{ selector: '.block__title', line: 6 }], []) },
-				{ message: messages.detached('.block__title--theme_dark', [{ selector: '.block__title', line: 6 }], []) },
+				{
+					message: `Expected "&--active" to be nested inside "&__title" (line 6). (${ruleName})`,
+					line: 2, column: 2, endLine: 2, endColumn: 18,
+				},
+				{
+					message: `Expected "&--theme" to be nested inside "&__title" (line 6). (${ruleName})`,
+					line: 3, column: 2, endLine: 3, endColumn: 17,
+				},
+				{
+					message: `Expected "&--theme_dark" to be nested inside ".block__title" (line 6). (${ruleName})`,
+					line: 4, column: 3, endLine: 4, endColumn: 9,
+				},
 			],
 		},
 		{
@@ -1144,8 +1384,10 @@ testRule({
 					&__title {}
 				}
 			`,
-			message: messages.detached('.beta__title--active', [{ selector: '.beta__title', line: 6 }], []),
-			line: 2, column: 2, endLine: 2, endColumn: 18,
+			warnings: [{
+				message: `Expected "&--active" to be nested inside ".beta__title" (line 6). (${ruleName})`,
+				line: 2, column: 2, endLine: 2, endColumn: 18,
+			}],
 		},
 		{
 			description: 'Rejects an unrelated selector owner when a fallback requires the block',

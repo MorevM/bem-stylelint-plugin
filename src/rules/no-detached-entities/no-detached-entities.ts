@@ -1,4 +1,4 @@
-import { isEmpty, isUndefined } from '@morev/utils';
+import { isEmpty, isUndefined, quote } from '@morev/utils';
 import { resolveBemSelectorTarget } from '#modules/bem';
 import { isSelectorOwnerNode } from '#modules/postcss';
 import { createRule, extractSeparators, isSassSyntax, mergeMessages } from '#modules/rule-utils';
@@ -7,7 +7,9 @@ import { createPatternMatcher, normalizeSelectorWhitespace } from '#modules/shar
 import { schema } from './no-detached-entities.schema';
 import { createDeclarationContexts } from './utils/create-declaration-contexts';
 import { createNestingContext } from './utils/create-nesting-context';
+import { createNestingSuggestion } from './utils/create-nesting-suggestion/create-nesting-suggestion';
 import type { BemEntity } from '#modules/bem';
+import type { NestingSuggestion } from './no-detached-entities.schema';
 import type { Owner } from './no-detached-entities.types';
 import type { DeclarationContext } from './utils/create-declaration-contexts';
 
@@ -34,15 +36,15 @@ const getModifierNameSelector = (entity: BemEntity) => {
 };
 
 /**
- * Formats an owner with its declaration location when known.
+ * Formats a parent with its declaration location when known.
  *
- * @param   owner   Canonical owner and its nearest compatible declaration location.
+ * @param   owner   Display selector and its nearest compatible declaration location.
  *
  * @returns         Owner description for a diagnostic or nesting path.
  */
 const formatOwner = (owner: Owner) => {
-	const { selector, line } = owner;
-	return isUndefined(line) ? `"${selector}"` : `"${selector}" (declared at line ${line})`;
+	const selector = quote(owner.selector);
+	return isUndefined(owner.line) ? selector : `${selector} (line ${owner.line})`;
 };
 
 export default createRule({
@@ -60,19 +62,26 @@ export default createRule({
 			selector: string,
 			owners: readonly Owner[],
 			path: readonly Owner[],
+			suggestion: NestingSuggestion = createNestingSuggestion(selector, owners, path),
 		) => {
-			if (!isEmpty(path)) {
-				const expectedPath = path.map((owner) => formatOwner(owner)).join(' > ');
-				return `Expected nesting for "${selector}": ${expectedPath} > "${selector}".`;
+			if (!isEmpty(suggestion.steps)) {
+				const steps = suggestion.steps.map((step) => formatOwner(step));
+				return `Expected nesting: ${steps.join(' → ')}.`;
 			}
 
-			const expectedOwners = owners.map((owner) => formatOwner(owner)).join(' or ');
-			return `Expected "${selector}" to be declared within ${expectedOwners}.`;
+			const expected = suggestion.parents.map((parent) => formatOwner(parent)).join(' or ');
+			return `Expected ${quote(suggestion.target)} to be nested inside ${expected}.`;
 		},
 	},
 	schema,
 }, (primary, secondary, { report, messages: ruleMessages, result, root }) => {
-	const messages = mergeMessages(ruleMessages, secondary.messages);
+	/**
+	 * Direct calls to `rule.messages.detached` can omit the suggestion.
+	 * The rule always supplies it to custom callbacks.
+	 */
+	type DetachedMessage = (...args: Required<Parameters<typeof ruleMessages.detached>>) => string;
+
+	const messages = mergeMessages<{ detached: DetachedMessage }>(ruleMessages, secondary.messages);
 	const separators = extractSeparators(secondary.separators);
 	const isIgnored = createPatternMatcher(secondary.ignore, normalizeSelectorWhitespace);
 
@@ -89,6 +98,7 @@ export default createRule({
 		if (!isSelectorOwnerNode(node)) return;
 
 		const reportedViolations = new Set<string>();
+		const lexicalOwners = new Set<string>();
 
 		const branches = resolveSelectorNodes({ node }, ['lexicalParent', 'source']);
 		branches.forEach(({ lexicalParent, replacements, resolved, source }) => {
@@ -124,12 +134,13 @@ export default createRule({
 			if (entity.modifierName) ancestorEntitySelectors.add(getBaseEntitySelector(entity));
 			if (entity.modifierValue) ancestorEntitySelectors.add(getModifierNameSelector(entity));
 
-			const hasLocalExtension = compound.some((compoundNode) => {
+			const localExtensions = compound.filter((compoundNode) => {
 				if (compoundNode === entityNode || compoundNode.type === 'comment') return false;
 
 				return compoundNode.type !== 'class'
 					|| !ancestorEntitySelectors.has(`.${compoundNode.value}`);
 			});
+			const hasLocalExtension = !isEmpty(localExtensions);
 
 			// Only explicit entity targets supply locations; context classes and states do not.
 			// Unmapped inherited targets are not new declarations of their ancestor.
@@ -150,6 +161,7 @@ export default createRule({
 				if (ownerTarget.status === 'unknown') return;
 
 				owner = ownerTarget.status === 'resolved' ? ownerTarget.entity.bemSelector : undefined;
+				if (owner) lexicalOwners.add(owner);
 			}
 
 			// Capture this branch's lexical owner now, then evaluate its policy against the completed registry.
@@ -158,12 +170,12 @@ export default createRule({
 				if (isEmpty(expectedOwners)) return;
 				if (owner && expectedOwners.includes(owner)) return;
 
-				const sourceRange = getResolvedNodesSourceRange(compound);
-				if (!sourceRange) return;
+				const compoundRange = getResolvedNodesSourceRange(compound);
+				if (!compoundRange) return;
 
 				// One authored selector can expand under several parents; report it once if any expansion fails.
 				const selector = selectorNodesToString(compound);
-				const violationKey = [sourceRange.index, sourceRange.endIndex].join(':');
+				const violationKey = [compoundRange.index, compoundRange.endIndex].join(':');
 				if (reportedViolations.has(violationKey)) return;
 				reportedViolations.add(violationKey);
 
@@ -178,11 +190,22 @@ export default createRule({
 					? nestingContext.getOwnerChain(entity.bemSelector, hasLocalExtension, node)
 					: [];
 
+				// A shared prefix alone does not imply ancestry (`.card__title` and `.card__title-text`).
+				const enclosing = isSass && owner && (owner === entity.block.selector || ancestorEntitySelectors.has(owner))
+					? owner
+					: undefined;
+				const suggestion = createNestingSuggestion(selector, owners, path, enclosing, lexicalOwners.size > 1);
+
+				// A longer path means the entity itself also needs to move.
+				// Inherited qualifiers may have no source range of their own.
+				const extensionRange = hasLocalExtension && isEmpty(suggestion.steps)
+					? getResolvedNodesSourceRange(localExtensions)
+					: null;
 				report({
-					...sourceRange,
+					...(extensionRange ?? compoundRange),
 					node,
-					message: messages.detached(selector, owners, path),
-					messageArgs: ['detached', selector, owners, path],
+					message: messages.detached(selector, owners, path, suggestion),
+					messageArgs: ['detached', selector, owners, path, suggestion],
 				});
 			});
 		});
