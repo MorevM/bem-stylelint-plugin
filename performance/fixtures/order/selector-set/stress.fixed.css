@@ -1,0 +1,359 @@
+.toolbar__save:hover,
+.toolbar__save:focus-visible {
+	outline-offset: 2px;
+}
+
+.toolbar__undo:hover,
+.toolbar__undo:focus-visible {
+	outline-offset: 2px;
+}
+
+.toolbar__redo:hover,
+.toolbar__redo:focus-visible {
+	outline-offset: 2px;
+}
+
+.toolbar__copy:hover,
+.toolbar__copy:focus-visible {
+	outline-offset: 2px;
+}
+
+.toolbar__paste:hover,
+.toolbar__paste:focus-visible {
+	outline-offset: 2px;
+}
+
+.toolbar__cut:hover,
+.toolbar__cut:focus-visible {
+	outline-offset: 2px;
+}
+
+.toolbar__delete:hover,
+.toolbar__delete:focus-visible {
+	outline-offset: 2px;
+}
+
+.toolbar__duplicate:hover,
+.toolbar__duplicate:focus-visible {
+	outline-offset: 2px;
+}
+
+.toolbar__rename:hover,
+.toolbar__rename:focus-visible {
+	outline-offset: 2px;
+}
+
+.toolbar__share:hover,
+.toolbar__share:focus-visible {
+	outline-offset: 2px;
+}
+
+.toolbar__publish:hover,
+.toolbar__publish:focus-visible {
+	outline-offset: 2px;
+}
+
+.toolbar__export:hover,
+.toolbar__export:focus-visible {
+	outline-offset: 2px;
+}
+
+.toolbar__download:hover,
+.toolbar__download:focus-visible {
+	outline-offset: 2px;
+}
+
+.toolbar__upload:hover,
+.toolbar__upload:focus-visible {
+	outline-offset: 2px;
+}
+
+.toolbar__print:hover,
+.toolbar__print:focus-visible {
+	outline-offset: 2px;
+}
+
+.toolbar__search:hover,
+.toolbar__search:focus-visible {
+	outline-offset: 2px;
+}
+
+.toolbar__filter:hover,
+.toolbar__filter:focus-visible {
+	outline-offset: 2px;
+}
+
+.toolbar__sort:hover,
+.toolbar__sort:focus-visible {
+	outline-offset: 2px;
+}
+
+.toolbar__refresh:hover,
+.toolbar__refresh:focus-visible {
+	outline-offset: 2px;
+}
+
+.toolbar__preview:hover,
+.toolbar__preview:focus-visible {
+	outline-offset: 2px;
+}
+
+.toolbar__settings:hover,
+.toolbar__settings:focus-visible {
+	outline-offset: 2px;
+}
+
+.toolbar__help:hover,
+.toolbar__help:focus-visible {
+	outline-offset: 2px;
+}
+
+.toolbar__close:hover,
+.toolbar__close:focus-visible {
+	outline-offset: 2px;
+}
+
+.toolbar__reset:hover,
+.toolbar__reset:focus-visible {
+	outline-offset: 2px;
+}
+
+.toolbar__save:focus,
+.toolbar__save:hover {
+	color: white;
+}
+
+.toolbar__undo:focus,
+.toolbar__undo:hover {
+	color: white;
+}
+
+.toolbar__redo:focus,
+.toolbar__redo:hover {
+	color: white;
+}
+
+.toolbar__copy:focus,
+.toolbar__copy:hover {
+	color: white;
+}
+
+.toolbar__paste:focus,
+.toolbar__paste:hover {
+	color: white;
+}
+
+.toolbar__cut:focus,
+.toolbar__cut:hover {
+	color: white;
+}
+
+.toolbar__delete:focus,
+.toolbar__delete:hover {
+	color: white;
+}
+
+.toolbar__duplicate:focus,
+.toolbar__duplicate:hover {
+	color: white;
+}
+
+.toolbar__rename:focus,
+.toolbar__rename:hover {
+	color: white;
+}
+
+.toolbar__share:focus,
+.toolbar__share:hover {
+	color: white;
+}
+
+.toolbar__publish:focus,
+.toolbar__publish:hover {
+	color: white;
+}
+
+.toolbar__export:focus,
+.toolbar__export:hover {
+	color: white;
+}
+
+.toolbar__download:focus,
+.toolbar__download:hover {
+	color: white;
+}
+
+.toolbar__upload:focus,
+.toolbar__upload:hover {
+	color: white;
+}
+
+.toolbar__print:focus,
+.toolbar__print:hover {
+	color: white;
+}
+
+.toolbar__search:focus,
+.toolbar__search:hover {
+	color: white;
+}
+
+.toolbar__filter:focus,
+.toolbar__filter:hover {
+	color: white;
+}
+
+.toolbar__sort:focus,
+.toolbar__sort:hover {
+	color: white;
+}
+
+.toolbar__refresh:focus,
+.toolbar__refresh:hover {
+	color: white;
+}
+
+.toolbar__preview:focus,
+.toolbar__preview:hover {
+	color: white;
+}
+
+.toolbar__settings:focus,
+.toolbar__settings:hover {
+	color: white;
+}
+
+.toolbar__help:focus,
+.toolbar__help:hover {
+	color: white;
+}
+
+.toolbar__close:focus,
+.toolbar__close:hover {
+	color: white;
+}
+
+.toolbar__reset:focus,
+.toolbar__reset:hover {
+	color: white;
+}
+
+.toolbar__save:hover,
+.toolbar__save:active {
+	background-color: navy;
+}
+
+.toolbar__undo:hover,
+.toolbar__undo:active {
+	background-color: navy;
+}
+
+.toolbar__redo:hover,
+.toolbar__redo:active {
+	background-color: navy;
+}
+
+.toolbar__copy:hover,
+.toolbar__copy:active {
+	background-color: navy;
+}
+
+.toolbar__paste:hover,
+.toolbar__paste:active {
+	background-color: navy;
+}
+
+.toolbar__cut:hover,
+.toolbar__cut:active {
+	background-color: navy;
+}
+
+.toolbar__delete:hover,
+.toolbar__delete:active {
+	background-color: navy;
+}
+
+.toolbar__duplicate:hover,
+.toolbar__duplicate:active {
+	background-color: navy;
+}
+
+.toolbar__rename:hover,
+.toolbar__rename:active {
+	background-color: navy;
+}
+
+.toolbar__share:hover,
+.toolbar__share:active {
+	background-color: navy;
+}
+
+.toolbar__publish:hover,
+.toolbar__publish:active {
+	background-color: navy;
+}
+
+.toolbar__export:hover,
+.toolbar__export:active {
+	background-color: navy;
+}
+
+.toolbar__download:hover,
+.toolbar__download:active {
+	background-color: navy;
+}
+
+.toolbar__upload:hover,
+.toolbar__upload:active {
+	background-color: navy;
+}
+
+.toolbar__print:hover,
+.toolbar__print:active {
+	background-color: navy;
+}
+
+.toolbar__search:hover,
+.toolbar__search:active {
+	background-color: navy;
+}
+
+.toolbar__filter:hover,
+.toolbar__filter:active {
+	background-color: navy;
+}
+
+.toolbar__sort:hover,
+.toolbar__sort:active {
+	background-color: navy;
+}
+
+.toolbar__refresh:hover,
+.toolbar__refresh:active {
+	background-color: navy;
+}
+
+.toolbar__preview:hover,
+.toolbar__preview:active {
+	background-color: navy;
+}
+
+.toolbar__settings:hover,
+.toolbar__settings:active {
+	background-color: navy;
+}
+
+.toolbar__help:hover,
+.toolbar__help:active {
+	background-color: navy;
+}
+
+.toolbar__close:hover,
+.toolbar__close:active {
+	background-color: navy;
+}
+
+.toolbar__reset:hover,
+.toolbar__reset:active {
+	background-color: navy;
+}

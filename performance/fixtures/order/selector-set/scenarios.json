@@ -1,0 +1,83 @@
+{
+	"representative": {
+		"input": "representative.css",
+		"warnings": [
+			"11:1-12:31 Expected \".toolbar__action:hover,\n.toolbar__action:focus-visible\" to come before \".toolbar__action:hover,\n.toolbar__action:active\". (@morev/bem/order)",
+			"6:1-7:23 Expected \".toolbar__action:focus,\n.toolbar__action:hover\" to come before \".toolbar__action:hover,\n.toolbar__action:active\". (@morev/bem/order)"
+		],
+		"fixed": "representative.fixed.css"
+	},
+	"stress": {
+		"input": "stress.css",
+		"warnings": [
+			"11:1-12:29 Expected \".toolbar__save:hover,\n.toolbar__save:focus-visible\" to come before \".toolbar__save:hover,\n.toolbar__save:active\". (@morev/bem/order)",
+			"26:1-27:29 Expected \".toolbar__undo:hover,\n.toolbar__undo:focus-visible\" to come before \".toolbar__save:hover,\n.toolbar__save:active\". (@morev/bem/order)",
+			"41:1-42:29 Expected \".toolbar__redo:hover,\n.toolbar__redo:focus-visible\" to come before \".toolbar__save:hover,\n.toolbar__save:active\". (@morev/bem/order)",
+			"56:1-57:29 Expected \".toolbar__copy:hover,\n.toolbar__copy:focus-visible\" to come before \".toolbar__save:hover,\n.toolbar__save:active\". (@morev/bem/order)",
+			"71:1-72:30 Expected \".toolbar__paste:hover,\n.toolbar__paste:focus-visible\" to come before \".toolbar__save:hover,\n.toolbar__save:active\". (@morev/bem/order)",
+			"86:1-87:28 Expected \".toolbar__cut:hover,\n.toolbar__cut:focus-visible\" to come before \".toolbar__save:hover,\n.toolbar__save:active\". (@morev/bem/order)",
+			"101:1-102:31 Expected \".toolbar__delete:hover,\n.toolbar__delete:focus-visible\" to come before \".toolbar__save:hover,\n.toolbar__save:active\". (@morev/bem/order)",
+			"116:1-117:34 Expected \".toolbar__duplicate:hover,\n.toolbar__duplicate:focus-visible\" to come before \".toolbar__save:hover,\n.toolbar__save:active\". (@morev/bem/order)",
+			"131:1-132:31 Expected \".toolbar__rename:hover,\n.toolbar__rename:focus-visible\" to come before \".toolbar__save:hover,\n.toolbar__save:active\". (@morev/bem/order)",
+			"146:1-147:30 Expected \".toolbar__share:hover,\n.toolbar__share:focus-visible\" to come before \".toolbar__save:hover,\n.toolbar__save:active\". (@morev/bem/order)",
+			"161:1-162:32 Expected \".toolbar__publish:hover,\n.toolbar__publish:focus-visible\" to come before \".toolbar__save:hover,\n.toolbar__save:active\". (@morev/bem/order)",
+			"176:1-177:31 Expected \".toolbar__export:hover,\n.toolbar__export:focus-visible\" to come before \".toolbar__save:hover,\n.toolbar__save:active\". (@morev/bem/order)",
+			"191:1-192:33 Expected \".toolbar__download:hover,\n.toolbar__download:focus-visible\" to come before \".toolbar__save:hover,\n.toolbar__save:active\". (@morev/bem/order)",
+			"206:1-207:31 Expected \".toolbar__upload:hover,\n.toolbar__upload:focus-visible\" to come before \".toolbar__save:hover,\n.toolbar__save:active\". (@morev/bem/order)",
+			"221:1-222:30 Expected \".toolbar__print:hover,\n.toolbar__print:focus-visible\" to come before \".toolbar__save:hover,\n.toolbar__save:active\". (@morev/bem/order)",
+			"236:1-237:31 Expected \".toolbar__search:hover,\n.toolbar__search:focus-visible\" to come before \".toolbar__save:hover,\n.toolbar__save:active\". (@morev/bem/order)",
+			"251:1-252:31 Expected \".toolbar__filter:hover,\n.toolbar__filter:focus-visible\" to come before \".toolbar__save:hover,\n.toolbar__save:active\". (@morev/bem/order)",
+			"266:1-267:29 Expected \".toolbar__sort:hover,\n.toolbar__sort:focus-visible\" to come before \".toolbar__save:hover,\n.toolbar__save:active\". (@morev/bem/order)",
+			"281:1-282:32 Expected \".toolbar__refresh:hover,\n.toolbar__refresh:focus-visible\" to come before \".toolbar__save:hover,\n.toolbar__save:active\". (@morev/bem/order)",
+			"296:1-297:32 Expected \".toolbar__preview:hover,\n.toolbar__preview:focus-visible\" to come before \".toolbar__save:hover,\n.toolbar__save:active\". (@morev/bem/order)",
+			"311:1-312:33 Expected \".toolbar__settings:hover,\n.toolbar__settings:focus-visible\" to come before \".toolbar__save:hover,\n.toolbar__save:active\". (@morev/bem/order)",
+			"326:1-327:29 Expected \".toolbar__help:hover,\n.toolbar__help:focus-visible\" to come before \".toolbar__save:hover,\n.toolbar__save:active\". (@morev/bem/order)",
+			"341:1-342:30 Expected \".toolbar__close:hover,\n.toolbar__close:focus-visible\" to come before \".toolbar__save:hover,\n.toolbar__save:active\". (@morev/bem/order)",
+			"356:1-357:30 Expected \".toolbar__reset:hover,\n.toolbar__reset:focus-visible\" to come before \".toolbar__save:hover,\n.toolbar__save:active\". (@morev/bem/order)",
+			"6:1-7:21 Expected \".toolbar__save:focus,\n.toolbar__save:hover\" to come before \".toolbar__save:hover,\n.toolbar__save:active\". (@morev/bem/order)",
+			"21:1-22:21 Expected \".toolbar__undo:focus,\n.toolbar__undo:hover\" to come before \".toolbar__save:hover,\n.toolbar__save:active\". (@morev/bem/order)",
+			"36:1-37:21 Expected \".toolbar__redo:focus,\n.toolbar__redo:hover\" to come before \".toolbar__save:hover,\n.toolbar__save:active\". (@morev/bem/order)",
+			"51:1-52:21 Expected \".toolbar__copy:focus,\n.toolbar__copy:hover\" to come before \".toolbar__save:hover,\n.toolbar__save:active\". (@morev/bem/order)",
+			"66:1-67:22 Expected \".toolbar__paste:focus,\n.toolbar__paste:hover\" to come before \".toolbar__save:hover,\n.toolbar__save:active\". (@morev/bem/order)",
+			"81:1-82:20 Expected \".toolbar__cut:focus,\n.toolbar__cut:hover\" to come before \".toolbar__save:hover,\n.toolbar__save:active\". (@morev/bem/order)",
+			"96:1-97:23 Expected \".toolbar__delete:focus,\n.toolbar__delete:hover\" to come before \".toolbar__save:hover,\n.toolbar__save:active\". (@morev/bem/order)",
+			"111:1-112:26 Expected \".toolbar__duplicate:focus,\n.toolbar__duplicate:hover\" to come before \".toolbar__save:hover,\n.toolbar__save:active\". (@morev/bem/order)",
+			"126:1-127:23 Expected \".toolbar__rename:focus,\n.toolbar__rename:hover\" to come before \".toolbar__save:hover,\n.toolbar__save:active\". (@morev/bem/order)",
+			"141:1-142:22 Expected \".toolbar__share:focus,\n.toolbar__share:hover\" to come before \".toolbar__save:hover,\n.toolbar__save:active\". (@morev/bem/order)",
+			"156:1-157:24 Expected \".toolbar__publish:focus,\n.toolbar__publish:hover\" to come before \".toolbar__save:hover,\n.toolbar__save:active\". (@morev/bem/order)",
+			"171:1-172:23 Expected \".toolbar__export:focus,\n.toolbar__export:hover\" to come before \".toolbar__save:hover,\n.toolbar__save:active\". (@morev/bem/order)",
+			"186:1-187:25 Expected \".toolbar__download:focus,\n.toolbar__download:hover\" to come before \".toolbar__save:hover,\n.toolbar__save:active\". (@morev/bem/order)",
+			"201:1-202:23 Expected \".toolbar__upload:focus,\n.toolbar__upload:hover\" to come before \".toolbar__save:hover,\n.toolbar__save:active\". (@morev/bem/order)",
+			"216:1-217:22 Expected \".toolbar__print:focus,\n.toolbar__print:hover\" to come before \".toolbar__save:hover,\n.toolbar__save:active\". (@morev/bem/order)",
+			"231:1-232:23 Expected \".toolbar__search:focus,\n.toolbar__search:hover\" to come before \".toolbar__save:hover,\n.toolbar__save:active\". (@morev/bem/order)",
+			"246:1-247:23 Expected \".toolbar__filter:focus,\n.toolbar__filter:hover\" to come before \".toolbar__save:hover,\n.toolbar__save:active\". (@morev/bem/order)",
+			"261:1-262:21 Expected \".toolbar__sort:focus,\n.toolbar__sort:hover\" to come before \".toolbar__save:hover,\n.toolbar__save:active\". (@morev/bem/order)",
+			"276:1-277:24 Expected \".toolbar__refresh:focus,\n.toolbar__refresh:hover\" to come before \".toolbar__save:hover,\n.toolbar__save:active\". (@morev/bem/order)",
+			"291:1-292:24 Expected \".toolbar__preview:focus,\n.toolbar__preview:hover\" to come before \".toolbar__save:hover,\n.toolbar__save:active\". (@morev/bem/order)",
+			"306:1-307:25 Expected \".toolbar__settings:focus,\n.toolbar__settings:hover\" to come before \".toolbar__save:hover,\n.toolbar__save:active\". (@morev/bem/order)",
+			"321:1-322:21 Expected \".toolbar__help:focus,\n.toolbar__help:hover\" to come before \".toolbar__save:hover,\n.toolbar__save:active\". (@morev/bem/order)",
+			"336:1-337:22 Expected \".toolbar__close:focus,\n.toolbar__close:hover\" to come before \".toolbar__save:hover,\n.toolbar__save:active\". (@morev/bem/order)",
+			"351:1-352:22 Expected \".toolbar__reset:focus,\n.toolbar__reset:hover\" to come before \".toolbar__save:hover,\n.toolbar__save:active\". (@morev/bem/order)"
+		],
+		"fixed": "stress.fixed.css"
+	},
+	"representative-scss": {
+		"input": "representative.scss",
+		"warnings": [
+			"13:3-13:19 Expected rules \"&:focus, &:hover\", \"&:hover, &:focus-visible, &:hover\" to come before \"&:hover, &:focus, &:focus-visible\". (@morev/bem/order)"
+		],
+		"fixed": "representative.fixed.scss"
+	},
+	"stress-scss": {
+		"input": "stress.scss",
+		"warnings": [
+			"13:3-13:19 Expected rules \"&:focus, &:hover\", \"&:hover, &:focus-visible, &:hover\" to come before \"&:hover, &:focus, &:focus-visible\". (@morev/bem/order)",
+			"104:3-104:19 Expected rules \"&:focus, &:hover\", \"&:hover, &:focus-visible, &:hover\" to come before \"&:hover, &:focus, &:focus-visible\". (@morev/bem/order)",
+			"194:3-194:19 Expected rules \"&:focus, &:hover\", \"&:hover, &:focus-visible, &:hover\" to come before \"&:hover, &:focus, &:focus-visible\". (@morev/bem/order)",
+			"284:3-284:19 Expected rules \"&:focus, &:hover\", \"&:hover, &:focus-visible, &:hover\" to come before \"&:hover, &:focus, &:focus-visible\". (@morev/bem/order)",
+			"374:3-374:19 Expected rules \"&:focus, &:hover\", \"&:hover, &:focus-visible, &:hover\" to come before \"&:hover, &:focus, &:focus-visible\". (@morev/bem/order)",
+			"428:3-428:19 Expected rules \"&:focus, &:hover\", \"&:hover, &:focus-visible, &:hover\" to come before \"&:hover, &:focus, &:focus-visible\". (@morev/bem/order)"
+		],
+		"fixed": "stress.fixed.scss"
+	}
+}

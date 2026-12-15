@@ -71,6 +71,11 @@
   .card__title { color: navy; font-weight: 700; }
   ```
 
+- **order** now accepts nested arrays in `selectorSet.includes` and `selectorSet.equals`.
+  Use `includes: [':hover', [':focus-visible', ':focus']]` to match `:hover` with either focus state.
+  Add `maxSize: 2` to exclude lists with extra branches.
+  ([#179](https://github.com/MorevM/bem-stylelint-plugin/pull/179))
+
 ### Bug fixes
 
 - **selector-pattern** now checks BEM names built with Sass interpolation.

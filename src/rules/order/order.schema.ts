@@ -1,6 +1,8 @@
 import { arrayUnique, isArray, isFunction, isString, isUndefined, tsObject } from '@morev/utils';
 import * as v from 'valibot';
 import { vReadonly, vSeparatorsSchema, vStringOrRegExpSchema } from '#modules/rule-utils';
+import { hasDistinctMatches } from '#modules/shared';
+import { normalizeSelectorBranches } from './utils/matches-selector-set/matches-selector-set';
 import { normalizeLocalSelector } from './utils/normalize-local-selector/normalize-local-selector';
 import type {
 	AtRuleCategoryMatcher,
@@ -154,13 +156,17 @@ const vAtRuleMatcher: v.GenericSchema<AtRuleMatcher> = v.strictObject({
 	...groupSpacingEntries,
 });
 
+const vLocalSelector = v.pipe(v.string(), v.check((value) => !isUndefined(normalizeLocalSelector(value)),
+	'Use a single local selector branch without &'));
+const vBranchAlternatives = v.pipe(vReadonly(v.array(vLocalSelector)), v.minLength(1));
 const vLocalSelectors = v.pipe(
-	vReadonly(v.array(v.pipe(v.string(), v.check((value) => !isUndefined(normalizeLocalSelector(value)),
-		'Use a single local selector branch without &')))),
+	vReadonly(v.array(v.union([vLocalSelector, vBranchAlternatives]))),
 	v.minLength(1),
 	v.check((selectors) => {
-		return arrayUnique(selectors.map((value) => normalizeLocalSelector(value))).length === selectors.length;
-	}, 'Each selector branch must be distinct'),
+		const branches = normalizeSelectorBranches(selectors);
+		return branches.every((choices) => arrayUnique(choices).length === choices.length)
+			&& hasDistinctMatches(branches);
+	}, 'Each entry must match a distinct branch and list each alternative only once'),
 );
 const vBranchCount = v.pipe(v.number(), v.integer(), v.minValue(1));
 const vOptionalBranches = v.optional(vLocalSelectors);
