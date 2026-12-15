@@ -1192,23 +1192,37 @@ The rule must satisfy every constraint in the matcher.
 :::
 
 `selectorSet` matches a selector list by which branches it contains, how many distinct branches it has, or both.
+Use a nested array to offer alternatives for one branch.
 
 - `equals` matches exactly the listed local branches in any order. Use it on its own.
 
   <!-- eslint-skip -->
 
   ```js
-  selectorSet: { equals: [':hover', ':focus'] }, // &:focus, &:hover
+  // `&:focus, &:hover`
+  selectorSet: { equals: [':hover', ':focus'] },
+
+  // `&:hover, &:focus-visible` or `&:hover, &:focus`
+  selectorSet: { equals: [':hover', [':focus-visible', ':focus']] },
   ```
 
-- `includes` requires every listed local branch and allows others. \
+- `includes` requires a match for every entry and allows extra branches. \
   Use `size` or range bounds to limit the total.
 
   <!-- eslint-skip -->
 
   ```js
-  selectorSet: { includes: [':hover'] }, // &:hover, &:active
+  // `&:hover, &:active`
+  selectorSet: { includes: [':hover'] },
+
+  // `&:hover, &:focus, &:active`
+  // `&:hover, &:focus-visible, &:active`
+  selectorSet: { includes: [':hover', [':focus-visible', ':focus']] },
   ```
+
+  Either focus state satisfies the second entry. If both appear alongside `:hover`,
+  the selector has **three** distinct branches. \
+  Add `maxSize: 2` to match only `:hover` with a single focus state.
 
 - `size` matches an exact number of **distinct** branches.
 
@@ -1228,8 +1242,6 @@ The rule must satisfy every constraint in the matcher.
   selectorSet: { minSize: 3, maxSize: 4 }, // h1, h2, h3
   selectorSet: { minSize: 3, maxSize: 4 }, // h1, h2, h3, h4
   ```
-
-Write local branches without `&`.
 
 ::: info Info
 This moves the **whole rule**. To change the order on either side of the comma,
