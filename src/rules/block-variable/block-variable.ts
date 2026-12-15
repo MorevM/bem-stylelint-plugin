@@ -8,7 +8,7 @@ import {
 } from '#modules/postcss';
 import { createRule, extractSeparators, isSassSyntax, mergeMessages } from '#modules/rule-utils';
 import { parseSelectors } from '#modules/selectors';
-import { schema } from './block-variable.schema';
+import { schema } from './block-variable.schema.ts';
 import type { AtRule, Rule } from 'postcss';
 import type parser from 'postcss-selector-parser';
 import type { Node as ValueNode } from 'postcss-value-parser';

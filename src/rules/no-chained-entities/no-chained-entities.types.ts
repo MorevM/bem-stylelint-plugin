@@ -1,7 +1,7 @@
 import type { AtRule, Rule } from 'postcss';
 import type * as v from 'valibot';
 import type { BemEntityPart, EntityType } from '#modules/bem';
-import type { schema } from './no-chained-entities.schema';
+import type { schema } from './no-chained-entities.schema.ts';
 
 /**
  * Represents a single BEM entity within a repeating group that violates the rule.

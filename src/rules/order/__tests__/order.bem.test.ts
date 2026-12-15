@@ -1,4 +1,4 @@
-import rule from '../order';
+import rule from '../order.ts';
 
 const { ruleName, messages } = rule;
 const testRule = createTestRule({ ruleName, customSyntax: 'postcss-scss' });

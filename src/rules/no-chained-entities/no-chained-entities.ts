@@ -2,11 +2,11 @@ import { fileExtension, isEmpty, tsObject } from '@morev/utils';
 import { resolveBemChain } from '#modules/bem';
 import { getRuleContentMeta, isAtRule, isRule } from '#modules/postcss';
 import { createRule, extractSeparators, isSassSyntax, mergeMessages } from '#modules/rule-utils';
-import { schema } from './no-chained-entities.schema';
-import { getChainedEntityFix } from './utils/get-chained-entity-fix/get-chained-entity-fix';
+import { schema } from './no-chained-entities.schema.ts';
+import { getChainedEntityFix } from './utils/get-chained-entity-fix/get-chained-entity-fix.ts';
 import type { Root } from 'postcss';
 import type { Separators } from '#modules/shared';
-import type { RepeatingGroup, RepeatingGroupItem, Violation } from './no-chained-entities.types';
+import type { RepeatingGroup, RepeatingGroupItem, Violation } from './no-chained-entities.types.ts';
 
 /**
  * Generates a standardized violation message for a chained BEM entity.

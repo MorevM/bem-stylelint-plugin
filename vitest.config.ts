@@ -1,9 +1,7 @@
 import { configDefaults, defineConfig } from 'vitest/config';
 import { fileURLToPath } from 'node:url';
-import tsconfigPaths from 'vite-tsconfig-paths';
 
 export default defineConfig({
-	plugins: [tsconfigPaths()],
 	test: {
 		alias: {
 			'@morev/bem-stylelint-plugin': fileURLToPath(new URL('./src/index.ts', import.meta.url)),

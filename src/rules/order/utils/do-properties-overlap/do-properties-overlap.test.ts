@@ -1,4 +1,4 @@
-import { doPropertiesOverlap } from './do-properties-overlap';
+import { doPropertiesOverlap } from './do-properties-overlap.ts';
 
 describe(doPropertiesOverlap, () => {
 	it('Recognizes shorthand resets including properties outside their serialized values', () => {

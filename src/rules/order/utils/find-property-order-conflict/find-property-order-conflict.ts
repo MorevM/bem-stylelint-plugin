@@ -1,5 +1,5 @@
 import { isUndefined } from '@morev/utils';
-import { getPropertyEffects } from '../do-properties-overlap/do-properties-overlap';
+import { getPropertyEffects } from '../do-properties-overlap/do-properties-overlap.ts';
 
 /**
  * Finds the first cascade dependency reversed by an explicit ordering policy.

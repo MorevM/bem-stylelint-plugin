@@ -1,4 +1,4 @@
-import { isStylelintDirective } from '../is-stylelint-directive/is-stylelint-directive';
+import { isStylelintDirective } from '../is-stylelint-directive/is-stylelint-directive.ts';
 import type { ChildNode, Container, Document } from 'postcss';
 
 /**

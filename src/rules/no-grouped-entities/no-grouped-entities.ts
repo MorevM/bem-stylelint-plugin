@@ -4,14 +4,14 @@ import { resolveBemSelectorTarget } from '#modules/bem';
 import { getRuleContentMeta, isAtRule, isNodeWithin, isRule, isSelectorOwnerNode } from '#modules/postcss';
 import { createDisabledRangeChecker, createRule, extractSeparators, isSassSyntax, mergeMessages } from '#modules/rule-utils';
 import { getResolvedNodesSourceRange, parseSelectors, resolveSelectorNodes, selectorNodesToString } from '#modules/selectors';
-import { schema } from './no-grouped-entities.schema';
-import { getGroupedEntityFix } from './utils/get-grouped-entity-fix/get-grouped-entity-fix';
-import { isAllowedGroup } from './utils/is-allowed-group/is-allowed-group';
-import { normalizeAllowedBranch } from './utils/normalize-allowed-branch/normalize-allowed-branch';
+import { schema } from './no-grouped-entities.schema.ts';
+import { getGroupedEntityFix } from './utils/get-grouped-entity-fix/get-grouped-entity-fix.ts';
+import { isAllowedGroup } from './utils/is-allowed-group/is-allowed-group.ts';
+import { normalizeAllowedBranch } from './utils/normalize-allowed-branch/normalize-allowed-branch.ts';
 import type { AtRule, Node, Rule } from 'postcss';
 import type { MappedSelector } from '#modules/selectors/resolve-selector-nodes/resolve-selector-nodes.types';
 import type { Separators } from '#modules/shared';
-import type { AllowedGroups } from './no-grouped-entities.schema';
+import type { AllowedGroups } from './no-grouped-entities.schema.ts';
 
 const parser = selectorParser();
 

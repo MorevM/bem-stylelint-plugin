@@ -1,5 +1,5 @@
 import postcss from 'postcss';
-import { isDeclaration } from './is-declaration';
+import { isDeclaration } from './is-declaration.ts';
 import type { Rule } from 'postcss';
 
 describe(isDeclaration, () => {

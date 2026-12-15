@@ -5,8 +5,8 @@ import { createRule, extractSeparators, mergeMessages } from '#modules/rule-util
 import { isSassDefinition } from '#modules/sass';
 import { parseSelectors, resolveNestedSelector } from '#modules/selectors';
 import { toRegExp } from '#modules/shared';
-import { schema } from './no-block-properties.schema';
-import { createPropertiesRegistry, getPropertyKey } from './utils';
+import { schema } from './no-block-properties.schema.ts';
+import { createPropertiesRegistry, getPropertyKey } from './utils/index.ts';
 
 export default createRule({
 	name: 'no-block-properties',

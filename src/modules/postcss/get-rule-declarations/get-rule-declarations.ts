@@ -1,8 +1,8 @@
 import { isAtRule } from '#modules/postcss/is-at-rule/is-at-rule';
 import { isDeclaration } from '#modules/postcss/is-declaration/is-declaration';
-import { collectDeclarationsWithPath, isPureAtRule } from './utils';
+import { collectDeclarationsWithPath, isPureAtRule } from './utils/index.ts';
 import type { AtRule, Declaration, Root, Rule } from 'postcss';
-import type { DeclarationWithAtRulePath, Options } from './get-rule-declarations.types';
+import type { DeclarationWithAtRulePath, Options } from './get-rule-declarations.types.ts';
 
 type ToReturn<T extends Options> =
 	T['mode'] extends 'directWithPureAtRules'

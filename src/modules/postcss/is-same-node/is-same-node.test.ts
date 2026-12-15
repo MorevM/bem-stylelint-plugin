@@ -1,5 +1,5 @@
 import postcss from 'postcss';
-import { isSameNode } from './is-same-node';
+import { isSameNode } from './is-same-node.ts';
 
 const parse = (css: string, from = 'a.css') => postcss.parse(css, { from });
 

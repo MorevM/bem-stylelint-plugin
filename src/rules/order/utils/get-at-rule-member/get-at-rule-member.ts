@@ -1,6 +1,6 @@
 import selectorParser from 'postcss-selector-parser';
 import type { ChildNode } from 'postcss';
-import type { OrderItem } from '../../order.internal-types';
+import type { OrderItem } from '../../order.internal-types.ts';
 
 // A hexadecimal escape can consume whitespace inside an identifier.
 const identifier = /^(?:[\w\P{ASCII}-]|\\(?:[\da-f]{1,6}\s?|[^\d\n\f\ra-f]))+/iu;

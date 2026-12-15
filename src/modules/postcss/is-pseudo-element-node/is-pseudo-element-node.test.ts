@@ -1,4 +1,4 @@
-import { isPseudoElementNode } from './is-pseudo-element-node';
+import { isPseudoElementNode } from './is-pseudo-element-node.ts';
 import type { Node } from 'postcss-selector-parser';
 
 const createPseudoNode = (value: string): Node =>

@@ -1,6 +1,6 @@
 import postcssScss from 'postcss-scss';
 import * as sass from '#modules/sass';
-import { getRootSassVariables, resolveSassDeclarations, withRootSassScope } from './resolve-sass-declarations';
+import { getRootSassVariables, resolveSassDeclarations, withRootSassScope } from './resolve-sass-declarations.ts';
 import type { Declaration, Rule } from 'postcss';
 
 describe(resolveSassDeclarations, () => {

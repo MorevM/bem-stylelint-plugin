@@ -1,4 +1,4 @@
-import rule from '../no-block-properties';
+import rule from '../no-block-properties.ts';
 
 const { ruleName } = rule;
 const testRuleConfig = createTestRuleConfig({ ruleName });

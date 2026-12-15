@@ -1,7 +1,7 @@
 import { assert, quote } from '@morev/utils';
-import { getOrderHeader } from '../get-order-header/get-order-header';
-import type { OrderItem } from '../../order.internal-types';
-import type { createOrderMoves } from '../create-order-moves/create-order-moves';
+import { getOrderHeader } from '../get-order-header/get-order-header.ts';
+import type { OrderItem } from '../../order.internal-types.ts';
+import type { createOrderMoves } from '../create-order-moves/create-order-moves.ts';
 
 const MAX_LABEL_LENGTH = 80;
 const MAX_GROUP_LABELS = 2;

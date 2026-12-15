@@ -1,5 +1,5 @@
 import { getRuleBySelector } from '#modules/test-utils';
-import { collectDeclarationsWithPath } from './collect-declarations-with-path';
+import { collectDeclarationsWithPath } from './collect-declarations-with-path.ts';
 import type { AtRule } from 'postcss';
 
 describe(collectDeclarationsWithPath, () => {

@@ -1,5 +1,5 @@
 import { DEFAULT_SEPARATORS, resolveBemEntities } from '#modules/bem';
-import { getMostSpecificEntityPart } from './get-most-specific-entity-part';
+import { getMostSpecificEntityPart } from './get-most-specific-entity-part.ts';
 
 const separators = DEFAULT_SEPARATORS;
 

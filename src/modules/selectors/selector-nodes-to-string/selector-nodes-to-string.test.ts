@@ -1,5 +1,5 @@
 import parser from 'postcss-selector-parser';
-import { selectorNodesToString } from './selector-nodes-to-string';
+import { selectorNodesToString } from './selector-nodes-to-string.ts';
 
 const parse = (input: string) =>
 	parser().astSync(input).nodes[0].nodes;

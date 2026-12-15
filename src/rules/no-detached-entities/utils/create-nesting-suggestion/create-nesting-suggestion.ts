@@ -1,6 +1,6 @@
 import { isEmpty } from '@morev/utils';
-import type { NestingSuggestion } from '../../no-detached-entities.schema';
-import type { Owner } from '../../no-detached-entities.types';
+import type { NestingSuggestion } from '../../no-detached-entities.schema.ts';
+import type { Owner } from '../../no-detached-entities.types.ts';
 
 /**
  * Expresses a nesting step relative to its BEM ancestor when the selector allows it.

@@ -1,5 +1,5 @@
 import { isEmpty } from '@morev/utils';
-import type { ResolvedNode } from '../resolve-selector-nodes.types';
+import type { ResolvedNode } from '../resolve-selector-nodes.types.ts';
 
 /**
  * Resolves the report range of a contiguous resolved selector fragment

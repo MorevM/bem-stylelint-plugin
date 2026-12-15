@@ -1,5 +1,5 @@
 import postcss from 'postcss';
-import { getRoot } from './get-root';
+import { getRoot } from './get-root.ts';
 
 describe(getRoot, () => {
 	it('Returns `Root` for any attached node', () => {

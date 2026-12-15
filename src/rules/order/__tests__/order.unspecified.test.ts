@@ -1,6 +1,6 @@
-import rule from '../order';
-import { DEFAULT_ORDER, DEFAULT_ROOT_ORDER } from '../order.constants';
-import type { SecondaryOption } from '../order.types';
+import { DEFAULT_ORDER, DEFAULT_ROOT_ORDER } from '../order.constants.ts';
+import rule from '../order.ts';
+import type { SecondaryOption } from '../order.types.ts';
 
 const { ruleName, messages } = rule;
 const testRule = createTestRule({ ruleName, customSyntax: 'postcss-scss' });

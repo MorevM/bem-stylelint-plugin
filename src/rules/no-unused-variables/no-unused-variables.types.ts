@@ -1,6 +1,6 @@
 import type { Declaration } from 'postcss';
 import type * as v from 'valibot';
-import type { schema } from './no-unused-variables.schema';
+import type { schema } from './no-unused-variables.schema.ts';
 
 /**
  * Represents a local scope for SASS variable tracking.

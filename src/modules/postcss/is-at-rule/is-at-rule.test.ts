@@ -1,5 +1,5 @@
 import postcss from 'postcss';
-import { isAtRule } from './is-at-rule';
+import { isAtRule } from './is-at-rule.ts';
 
 const createAtRule = (name: string) => postcss.atRule({ name });
 

@@ -1,4 +1,4 @@
-import rule from '../no-side-effects';
+import rule from '../no-side-effects.ts';
 
 const { ruleName, messages } = rule;
 const testRule = createTestRule({ ruleName, customSyntax: 'postcss-scss' });

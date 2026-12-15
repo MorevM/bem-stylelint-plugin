@@ -1,6 +1,6 @@
-import { getNormalizedNodeString } from './get-normalized-node-string';
+import { getNormalizedNodeString } from './get-normalized-node-string.ts';
 import type parser from 'postcss-selector-parser';
-import type { ResolvedNode, SourceNodeMeta } from '../resolve-selector-nodes.types';
+import type { ResolvedNode, SourceNodeMeta } from '../resolve-selector-nodes.types.ts';
 
 /**
  * Recursively links each node in a resolved selector tree to its corresponding

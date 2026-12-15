@@ -1,5 +1,5 @@
-import rule from '../no-detached-entities';
-import type { Owner, SecondaryOption } from '../no-detached-entities.types';
+import rule from '../no-detached-entities.ts';
+import type { Owner, SecondaryOption } from '../no-detached-entities.types.ts';
 
 const { ruleName, messages } = rule;
 const testRule = createTestRule({ ruleName, customSyntax: 'postcss-scss' });

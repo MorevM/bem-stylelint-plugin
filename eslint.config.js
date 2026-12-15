@@ -2,9 +2,21 @@ import { combine, defineConfiguration, defineIgnores } from '@morev/eslint-confi
 
 export default combine([
 	defineIgnores(),
-	defineConfiguration('javascript'),
+	defineConfiguration('javascript', {
+		overrides: {
+			'import-x/extensions': ['warn', 'always', {
+				ignorePackages: true,
+				checkTypeImports: true,
+				pathGroupOverrides: [{ pattern: '#*/**', action: 'ignore' }],
+			}],
+		},
+	}),
 	defineConfiguration('browser', { files: ['docs/.vitepress/components/**/*.vue'] }),
-	defineConfiguration('node'),
+	defineConfiguration('node', {
+		overrides: {
+			'n/file-extension-in-import': ['warn', 'always'],
+		},
+	}),
 	defineConfiguration('json'),
 	defineConfiguration('markdown'),
 	defineConfiguration('yaml'),

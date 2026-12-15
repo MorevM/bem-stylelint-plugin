@@ -1,7 +1,7 @@
 import postcss from 'postcss';
 import postcssScss from 'postcss-scss';
 import stylelint from 'stylelint';
-import { isSassSyntax } from './is-sass-syntax';
+import { isSassSyntax } from './is-sass-syntax.ts';
 import type { Root, Syntax } from 'postcss';
 import type { LinterOptions, PostcssResult } from 'stylelint';
 

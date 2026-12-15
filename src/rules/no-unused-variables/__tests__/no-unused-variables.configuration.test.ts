@@ -1,4 +1,4 @@
-import rule from '../no-unused-variables';
+import rule from '../no-unused-variables.ts';
 
 const { ruleName } = rule;
 const testRuleConfig = createTestRuleConfig({ ruleName });

@@ -1,5 +1,5 @@
 import type { ChildNode } from 'postcss';
-import type { OrderCategory, OrderGroupSpacing, OrderSorter, OrderSortItem } from './order.types';
+import type { OrderCategory, OrderGroupSpacing, OrderSorter, OrderSortItem } from './order.types.ts';
 
 /**
  * Executable sorting policy with optional exclusions from its diagnostic comparison.

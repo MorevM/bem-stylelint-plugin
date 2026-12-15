@@ -1,4 +1,4 @@
-import { normalizeSassMemberName } from './normalize-sass-member-name';
+import { normalizeSassMemberName } from './normalize-sass-member-name.ts';
 
 describe(normalizeSassMemberName, () => {
 	it('Replaces underscores with hyphens', () => {

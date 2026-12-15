@@ -1,5 +1,5 @@
 import { stripIndent } from '@morev/utils';
-import { mergeMessages } from './merge-messages';
+import { mergeMessages } from './merge-messages.ts';
 
 describe(mergeMessages, () => {
 	it('Preserves all plugin messages if `userMessages` is undefined', () => {

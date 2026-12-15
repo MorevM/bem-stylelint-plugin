@@ -1,5 +1,5 @@
 import { getRoot, isAtRule, isRoot, isRule, resolveSassDeclarations } from '#modules/postcss';
-import { resolveNestedSelector } from '../resolve-nested-selector/resolve-nested-selector';
+import { resolveNestedSelector } from '../resolve-nested-selector/resolve-nested-selector.ts';
 import type { AtRule, Document, Node, Root, Rule } from 'postcss';
 import type { SassVariableBindings } from '#modules/sass';
 

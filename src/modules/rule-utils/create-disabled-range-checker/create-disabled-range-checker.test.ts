@@ -1,6 +1,6 @@
 import { stripIndent } from '@morev/utils';
 import stylelint from 'stylelint';
-import { createDisabledRangeChecker } from './create-disabled-range-checker';
+import { createDisabledRangeChecker } from './create-disabled-range-checker.ts';
 import type { Rule } from 'stylelint';
 
 describe(createDisabledRangeChecker, () => {

@@ -1,5 +1,5 @@
 import { getRuleBySelector } from '#modules/test-utils';
-import { hasAncestorRule } from './has-ancestor-rule';
+import { hasAncestorRule } from './has-ancestor-rule.ts';
 import type { Rule } from 'postcss';
 
 describe(hasAncestorRule, () => {

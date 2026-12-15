@@ -1,5 +1,5 @@
 import postcss from 'postcss';
-import { isPreambleBoundary } from './is-preamble-boundary';
+import { isPreambleBoundary } from './is-preamble-boundary.ts';
 import type { Rule } from 'postcss';
 
 describe(isPreambleBoundary, () => {

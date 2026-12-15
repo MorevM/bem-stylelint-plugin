@@ -1,4 +1,4 @@
-import rule from '../no-misplaced-relational-styles';
+import rule from '../no-misplaced-relational-styles.ts';
 
 const { ruleName, messages } = rule;
 const testRule = createTestRule({ ruleName, customSyntax: 'postcss-scss' });

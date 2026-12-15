@@ -1,4 +1,4 @@
-import rule from '../no-chained-entities';
+import rule from '../no-chained-entities.ts';
 
 const { ruleName, messages } = rule;
 const testRule = createTestRule({ ruleName, customSyntax: 'postcss-scss' });

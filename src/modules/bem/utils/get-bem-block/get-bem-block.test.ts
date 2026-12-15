@@ -1,6 +1,6 @@
 import { parse, Rule } from 'postcss';
 import { DEFAULT_SEPARATORS } from '#modules/bem/constants';
-import { getBemBlock } from './get-bem-block';
+import { getBemBlock } from './get-bem-block.ts';
 
 describe(getBemBlock, () => {
 	describe('Negative scenarios', () => {

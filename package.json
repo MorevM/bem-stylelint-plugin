@@ -33,6 +33,19 @@
 	"files": [
 		"dist"
 	],
+	"imports": {
+		"#modules/bem": "./src/modules/bem/index.ts",
+		"#modules/meta": "./src/modules/meta/index.ts",
+		"#modules/postcss": "./src/modules/postcss/index.ts",
+		"#modules/rule-utils": "./src/modules/rule-utils/index.ts",
+		"#modules/sass": "./src/modules/sass/index.ts",
+		"#modules/selectors": "./src/modules/selectors/index.ts",
+		"#modules/shared": "./src/modules/shared/index.ts",
+		"#modules/test-utils": "./src/modules/test-utils/index.ts",
+		"#modules/*": "./src/modules/*.ts",
+		"#rules": "./src/rules/index.ts",
+		"#rules/*": "./src/rules/*.ts"
+	},
 	"exports": {
 		".": {
 			"import": {
@@ -78,7 +91,7 @@
 		"docs:preview": "vitepress preview docs --base /bem-stylelint-plugin/",
 		"build": "pnpm generate-meta && rm -rf dist && tsdown",
 		"release": "release-it",
-		"generate-meta": "tsx src/modules/meta/generate.ts"
+		"generate-meta": "node src/modules/meta/generate.ts"
 	},
 	"peerDependencies": {
 		"stylelint": ">=16.7.0"
@@ -112,10 +125,8 @@
 		"sass-embedded": "^1.108.2",
 		"stylelint": "^18.1.0",
 		"tsdown": "^0.23.7",
-		"tsx": "^4.23.15",
 		"typescript": "^6.0.3",
 		"unplugin-vue-components": "^32.1.0",
-		"vite-tsconfig-paths": "^6.1.1",
 		"vitepress": "^1.6.4",
 		"vitest": "5.1.2",
 		"vue": "3.5.46"

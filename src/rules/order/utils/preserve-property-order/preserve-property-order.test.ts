@@ -1,6 +1,6 @@
 import postcss from 'postcss';
 import scss from 'postcss-scss';
-import { preservePropertyOrder } from './preserve-property-order';
+import { preservePropertyOrder } from './preserve-property-order.ts';
 import type { Rule } from 'postcss';
 
 describe(preservePropertyOrder, () => {

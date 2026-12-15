@@ -1,5 +1,5 @@
 import postcss from 'postcss';
-import { hasStylelintDirective } from './has-stylelint-directive';
+import { hasStylelintDirective } from './has-stylelint-directive.ts';
 import type { AtRule, Rule } from 'postcss';
 
 describe(hasStylelintDirective, () => {

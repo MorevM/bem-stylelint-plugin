@@ -1,6 +1,6 @@
-import { createDefineRules } from '../../../create-define-rules';
-import rule from '../order';
-import type { GroupSequence, OrderSortItem, SecondaryOption } from '../order.types';
+import { createDefineRules } from '../../../create-define-rules/index.ts';
+import rule from '../order.ts';
+import type { GroupSequence, OrderSortItem, SecondaryOption } from '../order.types.ts';
 
 const { ruleName } = rule;
 const testRuleConfig = createTestRuleConfig({ ruleName });

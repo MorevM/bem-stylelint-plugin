@@ -1,5 +1,5 @@
 import type * as v from 'valibot';
-import type { schema } from './no-selectors-in-at-rules.schema';
+import type { schema } from './no-selectors-in-at-rules.schema.ts';
 /**
  * Primary option of the rule.
  */

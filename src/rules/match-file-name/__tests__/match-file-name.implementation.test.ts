@@ -1,4 +1,4 @@
-import rule from '../match-file-name';
+import rule from '../match-file-name.ts';
 
 const { ruleName, messages } = rule;
 const testRule = createTestRule({ ruleName, customSyntax: 'postcss-scss' });

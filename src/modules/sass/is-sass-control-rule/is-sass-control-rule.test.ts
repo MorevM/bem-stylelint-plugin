@@ -1,5 +1,5 @@
 import scss from 'postcss-scss';
-import { isSassControlRule } from './is-sass-control-rule';
+import { isSassControlRule } from './is-sass-control-rule.ts';
 
 describe(isSassControlRule, () => {
 	it('Recognizes loops and conditional branches including else-if parameters', () => {

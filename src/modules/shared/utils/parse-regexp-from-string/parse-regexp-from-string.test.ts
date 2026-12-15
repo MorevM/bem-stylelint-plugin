@@ -1,4 +1,4 @@
-import { parseRegExpFromString } from './parse-regexp-from-string';
+import { parseRegExpFromString } from './parse-regexp-from-string.ts';
 
 describe(parseRegExpFromString, () => {
 	describe('Valid cases', () => {

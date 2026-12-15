@@ -1,5 +1,5 @@
 import { parseSelectors, selectorNodesToString } from '#modules/selectors';
-import { splitSelectorCompounds } from './split-selector-compounds';
+import { splitSelectorCompounds } from './split-selector-compounds.ts';
 
 const split = (selector: string) => {
 	const [nodes] = parseSelectors(selector);

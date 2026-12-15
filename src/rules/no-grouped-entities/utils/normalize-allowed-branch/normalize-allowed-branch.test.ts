@@ -1,4 +1,4 @@
-import { normalizeAllowedBranch } from './normalize-allowed-branch';
+import { normalizeAllowedBranch } from './normalize-allowed-branch.ts';
 
 describe(normalizeAllowedBranch, () => {
 	it('Serializes simple local selectors', () => {

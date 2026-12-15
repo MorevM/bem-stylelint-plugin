@@ -1,7 +1,7 @@
 import { DEFAULT_SEPARATORS } from '#modules/bem';
 import { getRuleBySelector } from '#modules/test-utils';
-import { resolveBemChain } from './resolve-bem-chain';
-import type { BemChain } from './resolve-bem-chain.types';
+import { resolveBemChain } from './resolve-bem-chain.ts';
+import type { BemChain } from './resolve-bem-chain.types.ts';
 
 const separators = DEFAULT_SEPARATORS;
 

@@ -1,7 +1,7 @@
 import { assert, isEmpty, isNullish, tsObject } from '@morev/utils';
 import { getRoot, getRootSassVariables, isAtRule, isRoot, isRule, resolveSassDeclarations } from '#modules/postcss';
 import { normalizeSassMemberName } from '#modules/sass';
-import { split } from './utils';
+import { split } from './utils/index.ts';
 import type { AtRule, ChildNode, Node, Rule } from 'postcss';
 import type { SassVariableBindings } from '#modules/sass';
 import type {
@@ -11,7 +11,7 @@ import type {
 	ResolvedPathItem,
 	ResolvedSelector,
 	ResolvedSelectorReplacement,
-} from './resolve-nested-selector.types';
+} from './resolve-nested-selector.types.ts';
 
 // The global form finds every selector occurrence, while the anchored form distinguishes
 // a standalone parent reference in a variable value from a larger expression.

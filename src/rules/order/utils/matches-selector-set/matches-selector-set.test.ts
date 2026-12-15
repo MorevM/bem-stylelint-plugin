@@ -1,4 +1,4 @@
-import { coversSelectorSet, matchesSelectorSet, prepareSelectorSet } from './matches-selector-set';
+import { coversSelectorSet, matchesSelectorSet, prepareSelectorSet } from './matches-selector-set.ts';
 
 describe(matchesSelectorSet, () => {
 	it('Matches one normalized alternative in an exact set', () => {

@@ -1,6 +1,6 @@
 import { parseSelectors, resolveSelectorSourceIndex } from '#modules/selectors';
-import { extractSelectorSegment } from '../extract-selector-segment/extract-selector-segment';
-import { getBemCandidateSegments } from '../get-bem-candidate-segments/get-bem-candidate-segments';
+import { extractSelectorSegment } from '../extract-selector-segment/extract-selector-segment.ts';
+import { getBemCandidateSegments } from '../get-bem-candidate-segments/get-bem-candidate-segments.ts';
 import type { ResolvedSelector } from '#modules/selectors';
 
 /**

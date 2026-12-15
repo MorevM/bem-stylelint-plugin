@@ -3,7 +3,7 @@ import { isRule } from '#modules/postcss';
 import { createRule, mergeMessages } from '#modules/rule-utils';
 import { isSassControlRule, isSassDefinition } from '#modules/sass';
 import { createPatternMatcher, normalizeParameterWhitespace, toRegExp } from '#modules/shared';
-import { schema } from './no-selectors-in-at-rules.schema';
+import { schema } from './no-selectors-in-at-rules.schema.ts';
 
 export default createRule({
 	name: 'no-selectors-in-at-rules',

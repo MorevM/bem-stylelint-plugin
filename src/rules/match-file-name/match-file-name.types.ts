@@ -1,5 +1,5 @@
 import type * as v from 'valibot';
-import type { schema } from './match-file-name.schema';
+import type { schema } from './match-file-name.schema.ts';
 
 /**
  * Primary option of the rule.

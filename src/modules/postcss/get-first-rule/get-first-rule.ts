@@ -1,4 +1,4 @@
-import { isKeyframesRule } from '../is-keyframes-rule/is-keyframes-rule';
+import { isKeyframesRule } from '../is-keyframes-rule/is-keyframes-rule.ts';
 import type { Root, Rule } from 'postcss';
 
 /**

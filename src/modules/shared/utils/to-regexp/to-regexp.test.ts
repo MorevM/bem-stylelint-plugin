@@ -1,4 +1,4 @@
-import { toRegExp } from './to-regexp';
+import { toRegExp } from './to-regexp.ts';
 
 describe(toRegExp, () => {
 	describe('When value is already a RegExp', () => {

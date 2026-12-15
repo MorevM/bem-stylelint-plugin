@@ -1,5 +1,5 @@
 import postcss from 'postcss';
-import { isRoot } from './is-root';
+import { isRoot } from './is-root.ts';
 
 describe(isRoot, () => {
 	it('Recognizes standalone roots and roots inside a document', () => {

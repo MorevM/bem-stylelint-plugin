@@ -4,9 +4,9 @@ import { getSassVariableRenameFix } from '#modules/postcss';
 import { createRule, extractSeparators, isSassSyntax, mergeMessages } from '#modules/rule-utils';
 import { parseSelectors, resolveVariableDeclarations } from '#modules/selectors';
 import { toRegExp } from '#modules/shared';
-import { schema } from './selector-variable-pattern.schema';
+import { schema } from './selector-variable-pattern.schema.ts';
 import type { ResolvedSassDeclaration } from '#modules/postcss';
-import type { SelectorVariablePatternContext, SelectorVariablePatternOwner } from './selector-variable-pattern.types';
+import type { SelectorVariablePatternContext, SelectorVariablePatternOwner } from './selector-variable-pattern.types.ts';
 
 export default createRule({
 	name: 'selector-variable-pattern',

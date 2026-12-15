@@ -1,6 +1,6 @@
 import { tsObject } from '@morev/utils';
 import { toAsciiLowerCase } from '#modules/shared';
-import type { SecondaryOption } from '../../no-block-properties.types';
+import type { SecondaryOption } from '../../no-block-properties.types.ts';
 
 type PresetsMap = Record<string, Set<string>>;
 type RequiredPerEntity = NonNullable<SecondaryOption['perEntity']>;

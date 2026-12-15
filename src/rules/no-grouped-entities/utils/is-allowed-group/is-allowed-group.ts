@@ -1,6 +1,6 @@
 import { isString } from '@morev/utils';
 import { hasDistinctMatches } from '#modules/shared';
-import type { AllowedGroups } from '../../no-grouped-entities.schema';
+import type { AllowedGroups } from '../../no-grouped-entities.schema.ts';
 
 /**
  * Checks the distinct local branches of a selector list against its configured exceptions.

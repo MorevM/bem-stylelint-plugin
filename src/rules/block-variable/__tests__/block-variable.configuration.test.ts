@@ -1,4 +1,4 @@
-import rule from '../block-variable';
+import rule from '../block-variable.ts';
 
 const { ruleName } = rule;
 const testRuleConfig = createTestRuleConfig({ ruleName });

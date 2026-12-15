@@ -1,5 +1,5 @@
 import scss from 'postcss-scss';
-import { createContentInsertionChecker } from './create-content-insertion-checker';
+import { createContentInsertionChecker } from './create-content-insertion-checker.ts';
 import type { AtRule } from 'postcss';
 
 describe(createContentInsertionChecker, () => {

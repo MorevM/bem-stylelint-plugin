@@ -1,4 +1,4 @@
-import { split } from './split';
+import { split } from './split.ts';
 
 describe(split, () => {
 	it('Splits by separator with no nesting', () => {

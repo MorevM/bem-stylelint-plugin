@@ -1,6 +1,6 @@
 import { omit } from '@morev/utils';
 import { getRuleBySelector } from '#modules/test-utils';
-import { resolveNestedSelector, resolveSelectorSourceIndex } from './resolve-nested-selector';
+import { resolveNestedSelector, resolveSelectorSourceIndex } from './resolve-nested-selector.ts';
 
 const resolveSelectorInContext = (
 	code: string,

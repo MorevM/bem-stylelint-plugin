@@ -1,4 +1,4 @@
-import { isSimpleSassVariableName } from './is-simple-sass-variable-name';
+import { isSimpleSassVariableName } from './is-simple-sass-variable-name.ts';
 
 describe(isSimpleSassVariableName, () => {
 	it.each([

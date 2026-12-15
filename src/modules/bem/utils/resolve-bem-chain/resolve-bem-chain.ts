@@ -5,7 +5,7 @@ import { getRuleContentMeta, isAtRule, isRule } from '#modules/postcss';
 import type { AtRule, Rule } from 'postcss';
 import type { BemEntity } from '#modules/bem';
 import type { Separators } from '#modules/shared';
-import type { BemChain } from './resolve-bem-chain.types';
+import type { BemChain } from './resolve-bem-chain.types.ts';
 
 /**
  * Traverses up the parent chain to find the nearest parent rule or at-rule

@@ -1,7 +1,7 @@
 import postcss from 'postcss';
 import postcssScss from 'postcss-scss';
 import { getRuleBySelector } from '#modules/test-utils';
-import { getRuleContentMeta } from './get-rule-content-meta';
+import { getRuleContentMeta } from './get-rule-content-meta.ts';
 import type { AtRule } from 'postcss';
 
 describe(getRuleContentMeta, () => {

@@ -1,8 +1,8 @@
-import rule from '../selector-variable-pattern';
+import rule from '../selector-variable-pattern.ts';
 import type {
 	SelectorVariablePatternContext,
 	SelectorVariablePatternResolver,
-} from '../selector-variable-pattern.types';
+} from '../selector-variable-pattern.types.ts';
 
 const { ruleName, messages } = rule;
 const testRule = createTestRule({ ruleName, customSyntax: 'postcss-scss' });

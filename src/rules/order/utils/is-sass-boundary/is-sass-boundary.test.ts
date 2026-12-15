@@ -1,5 +1,5 @@
 import scss from 'postcss-scss';
-import { isSassBoundary } from './is-sass-boundary';
+import { isSassBoundary } from './is-sass-boundary.ts';
 import type { Rule } from 'postcss';
 
 describe(isSassBoundary, () => {

@@ -1,2 +1,2 @@
-export * from './create-violations-registry';
-export * from './trim-boundary-nodes';
+export * from './create-violations-registry.ts';
+export * from './trim-boundary-nodes.ts';

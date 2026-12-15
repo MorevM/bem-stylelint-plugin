@@ -1,5 +1,5 @@
 import { parseSelectors } from '#modules/selectors';
-import { serializeLocalConditions } from './serialize-local-conditions';
+import { serializeLocalConditions } from './serialize-local-conditions.ts';
 
 describe(serializeLocalConditions, () => {
 	it('Sorts conditions while preserving duplicates and functional pseudo arguments', () => {

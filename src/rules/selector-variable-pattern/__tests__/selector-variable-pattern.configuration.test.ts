@@ -1,4 +1,4 @@
-import rule from '../selector-variable-pattern';
+import rule from '../selector-variable-pattern.ts';
 
 const { ruleName } = rule;
 const testRuleConfig = createTestRuleConfig({ ruleName });

@@ -1,4 +1,4 @@
-import { normalizeParameters } from './normalize-parameters';
+import { normalizeParameters } from './normalize-parameters.ts';
 
 describe(normalizeParameters, () => {
 	it('Normalizes query and invocation spacing while preserving quoted text', () => {

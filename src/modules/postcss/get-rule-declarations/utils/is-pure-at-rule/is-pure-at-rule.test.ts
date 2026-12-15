@@ -1,5 +1,5 @@
 import { getRuleBySelector } from '#modules/test-utils';
-import { isPureAtRule } from './is-pure-at-rule';
+import { isPureAtRule } from './is-pure-at-rule.ts';
 import type { AtRule } from 'postcss';
 
 describe(isPureAtRule, () => {
