@@ -1,6 +1,6 @@
-import { BEM_ENTITIES } from '../../constants';
+import { BEM_ENTITIES } from '../../constants.ts';
 import type { Separators } from '#modules/shared';
-import type { EntityType } from '../../types';
+import type { EntityType } from '../../types.ts';
 
 /**
  * Splits a resolved class name into BEM names with half-open ranges relative to the name (without its dot).

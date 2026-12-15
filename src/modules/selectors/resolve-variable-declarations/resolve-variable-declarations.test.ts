@@ -1,6 +1,6 @@
 import postcssScss from 'postcss-scss';
 import { getRuleBySelector } from '#modules/test-utils';
-import { resolveVariableDeclarations } from './resolve-variable-declarations';
+import { resolveVariableDeclarations } from './resolve-variable-declarations.ts';
 import type { Rule } from 'postcss';
 
 describe(resolveVariableDeclarations, () => {

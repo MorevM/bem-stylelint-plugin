@@ -1,4 +1,4 @@
-import { normalizeLocalSelector } from './normalize-local-selector';
+import { normalizeLocalSelector } from './normalize-local-selector.ts';
 
 describe(normalizeLocalSelector, () => {
 	it('Normalizes compound qualifiers without rejecting branches inside functional pseudos', () => {

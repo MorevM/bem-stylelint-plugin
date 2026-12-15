@@ -1,6 +1,6 @@
 import { tsObject } from '@morev/utils';
-import { normalizeProperty } from '../normalize-property/normalize-property';
-import { LOGICAL_PROPERTIES, SHORTHAND_PROPERTIES } from './property-data';
+import { normalizeProperty } from '../normalize-property/normalize-property.ts';
+import { LOGICAL_PROPERTIES, SHORTHAND_PROPERTIES } from './property-data.ts';
 
 const shorthands = new Map(tsObject.entries(SHORTHAND_PROPERTIES));
 const RESETTABLE_PROPERTIES = Symbol('properties affected by all');

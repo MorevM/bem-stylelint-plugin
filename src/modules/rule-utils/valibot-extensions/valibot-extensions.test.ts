@@ -1,6 +1,6 @@
 import * as v from 'valibot';
 import { DEFAULT_SEPARATORS } from '#modules/bem';
-import { vFunction, vMessage, vReadonly, vSeparatorsSchema } from './valibot-extensions';
+import { vFunction, vMessage, vReadonly, vSeparatorsSchema } from './valibot-extensions.ts';
 import type { Separators } from '#modules/shared';
 
 describe('Valibot extensions', () => {

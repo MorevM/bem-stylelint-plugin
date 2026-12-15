@@ -3,11 +3,11 @@ import parser from 'postcss-selector-parser';
 import { resolveMostSpecificBemEntities } from '#modules/bem';
 import { isPseudoElementNode } from '#modules/postcss';
 import { resolveSelectorNodes, selectorNodesToString, splitSelectorCompounds } from '#modules/selectors';
-import { normalizeLocalSelector } from '../normalize-local-selector/normalize-local-selector';
+import { normalizeLocalSelector } from '../normalize-local-selector/normalize-local-selector.ts';
 import type { AtRule, Rule } from 'postcss';
 import type { Separators } from '#modules/shared';
-import type { Family, SelectorOrder } from '../../order.internal-types';
-import type { OrderCategory } from '../../order.types';
+import type { Family, SelectorOrder } from '../../order.internal-types.ts';
+import type { OrderCategory } from '../../order.types.ts';
 
 /**
  * Serializes selector nodes with consistent formatting for semantic keys and matching.

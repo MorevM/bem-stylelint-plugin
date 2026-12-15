@@ -1,2 +1,2 @@
-export * from './case-patterns/case-patterns';
-export * from './repository/repository';
+export * from './case-patterns/case-patterns.ts';
+export * from './repository/repository.ts';

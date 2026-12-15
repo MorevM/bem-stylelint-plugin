@@ -1,5 +1,5 @@
 import type * as v from 'valibot';
-import type { schema } from './no-detached-entities.schema';
+import type { schema } from './no-detached-entities.schema.ts';
 
 /**
  * Structural policies after omitted categories have received their defaults.

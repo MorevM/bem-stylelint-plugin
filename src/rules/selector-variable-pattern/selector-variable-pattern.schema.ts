@@ -1,7 +1,7 @@
 import { escapeRegExp } from '@morev/utils';
 import * as v from 'valibot';
 import { vFunction, vMessage, vReadonly, vSeparatorsSchema, vStringOrRegExpSchema } from '#modules/rule-utils';
-import type { SelectorVariablePatternResolver } from './selector-variable-pattern.types';
+import type { SelectorVariablePatternResolver } from './selector-variable-pattern.types.ts';
 
 const vNullableString = v.nullable(v.string());
 

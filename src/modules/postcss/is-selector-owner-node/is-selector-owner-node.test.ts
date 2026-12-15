@@ -1,5 +1,5 @@
 import { AtRule, Declaration, Rule } from 'postcss';
-import { isSelectorOwnerNode } from './is-selector-owner-node';
+import { isSelectorOwnerNode } from './is-selector-owner-node.ts';
 
 describe(isSelectorOwnerNode, () => {
 	it('Accepts ordinary CSS rules', () => {

@@ -1,5 +1,5 @@
 import type * as v from 'valibot';
-import type { schema, vProcessedPattern } from './selector-pattern.schema';
+import type { schema, vProcessedPattern } from './selector-pattern.schema.ts';
 
 /**
  * A configured pattern normalized for BEM name matching.

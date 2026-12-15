@@ -1,4 +1,4 @@
-import rule from '../no-chained-entities';
+import rule from '../no-chained-entities.ts';
 
 const { ruleName } = rule;
 const testRuleConfig = createTestRuleConfig({ ruleName });

@@ -1,7 +1,7 @@
 import { DEFAULT_SEPARATORS } from '#modules/bem';
 import { getResolvedNodesSourceRange, parseSelectors, resolveSelectorNodes } from '#modules/selectors';
 import { getRuleBySelector } from '#modules/test-utils';
-import { resolveBemSelectorTarget } from './resolve-bem-selector-target';
+import { resolveBemSelectorTarget } from './resolve-bem-selector-target.ts';
 
 describe(resolveBemSelectorTarget, () => {
 	it('Preserves the original resolved node and its authored selector-list range', () => {

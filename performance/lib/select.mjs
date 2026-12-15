@@ -1,6 +1,6 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { basename, join } from 'node:path';
-import { arrayUnique, deepEqual } from '@morev/utils';
+import { arrayUnique, deepEqual, fileExtension } from '@morev/utils';
 import { build, transformSync } from 'esbuild';
 import ts from 'typescript';
 
@@ -33,7 +33,8 @@ function ruleEntries(root) {
 			if (specifier.propertyName?.text !== 'default' || !statement.moduleSpecifier) {
 				throw new Error(`unrecognized rule export in ${registry}`);
 			}
-			const path = join('src/rules', `${statement.moduleSpecifier.text}.ts`);
+			const file = statement.moduleSpecifier.text;
+			const path = join('src/rules', fileExtension(file) === 'ts' ? file : `${file}.ts`);
 			entries.set(basename(path, '.ts'), { path, name: specifier.name.text });
 		}
 	}

@@ -1,6 +1,6 @@
 import postcss from 'postcss';
 import { getRuleBySelector } from '#modules/test-utils';
-import { getChildContaining } from './get-child-containing';
+import { getChildContaining } from './get-child-containing.ts';
 import type { Rule } from 'postcss';
 
 describe(getChildContaining, () => {

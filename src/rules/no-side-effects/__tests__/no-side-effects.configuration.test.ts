@@ -1,4 +1,4 @@
-import rule from '../no-side-effects';
+import rule from '../no-side-effects.ts';
 
 const { ruleName } = rule;
 const testRuleConfig = createTestRuleConfig({ ruleName });

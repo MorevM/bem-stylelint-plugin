@@ -1,5 +1,5 @@
 import { parseSelectors } from '#modules/selectors';
-import { extractSelectorSegment } from './extract-selector-segment';
+import { extractSelectorSegment } from './extract-selector-segment.ts';
 
 describe(extractSelectorSegment, () => {
 	it('Extracts segment from start to first combinator (middle index)', () => {

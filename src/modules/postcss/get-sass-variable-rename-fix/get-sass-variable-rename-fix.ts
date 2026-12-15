@@ -1,10 +1,10 @@
 import { isEmpty } from '@morev/utils';
 import { getSassVariableReferences, isSimpleSassVariableName, normalizeSassMemberName } from '#modules/sass';
-import { isAtRule } from '../is-at-rule/is-at-rule';
-import { isComment } from '../is-comment/is-comment';
-import { isDeclaration } from '../is-declaration/is-declaration';
-import { isNodeWithin } from '../is-node-within/is-node-within';
-import { isRule } from '../is-rule/is-rule';
+import { isAtRule } from '../is-at-rule/is-at-rule.ts';
+import { isComment } from '../is-comment/is-comment.ts';
+import { isDeclaration } from '../is-declaration/is-declaration.ts';
+import { isNodeWithin } from '../is-node-within/is-node-within.ts';
+import { isRule } from '../is-rule/is-rule.ts';
 import type { Declaration, Node, Root } from 'postcss';
 import type { SassVariableReference } from '#modules/sass';
 

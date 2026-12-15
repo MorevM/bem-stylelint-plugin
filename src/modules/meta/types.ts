@@ -1,6 +1,6 @@
 import type { Severity } from 'stylelint';
 import type { Separators } from '#modules/shared';
-import type { RULE_CATEGORIES } from './rule-categories';
+import type { RULE_CATEGORIES } from './rule-categories.ts';
 
 /**
  * Types supported by every rule to ensure compatibility with Stylelint.

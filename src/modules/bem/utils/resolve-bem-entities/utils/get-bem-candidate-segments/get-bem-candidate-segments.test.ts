@@ -1,5 +1,5 @@
 import { parseSelector, stringifySelectorNodes } from '#modules/test-utils';
-import { getBemCandidateSegments } from './get-bem-candidate-segments';
+import { getBemCandidateSegments } from './get-bem-candidate-segments.ts';
 
 describe(getBemCandidateSegments, () => {
 	it('Returns empty array for empty input', () => {

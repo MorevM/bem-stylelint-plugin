@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { basename, dirname, join, resolve } from 'node:path';
 import stylelint from 'stylelint';
 import ts from 'typescript';
-import plugins from '../../src/index';
+import plugins from '../../src/index.ts';
 import { diagnostics } from './diagnostics.mjs';
 import { loadWorkloads } from './workloads.mjs';
 

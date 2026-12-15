@@ -1,9 +1,9 @@
 import { isEmpty, isFiniteNumber, isFunction, isUndefined } from '@morev/utils';
 import valueParser from 'postcss-value-parser';
-import { normalizeProperty } from '../normalize-property/normalize-property';
-import { preservePropertyOrder } from '../preserve-property-order/preserve-property-order';
-import type { PreparedOrderSorter } from '../../order.internal-types';
-import type { OrderSort, OrderSortItem } from '../../order.types';
+import { normalizeProperty } from '../normalize-property/normalize-property.ts';
+import { preservePropertyOrder } from '../preserve-property-order/preserve-property-order.ts';
+import type { PreparedOrderSorter } from '../../order.internal-types.ts';
+import type { OrderSort, OrderSortItem } from '../../order.types.ts';
 
 /**
  * Extracts a single literal numeric dimension without evaluating queries or expressions.

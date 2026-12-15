@@ -1,8 +1,8 @@
 import { resolveSelectorSourceIndex } from '#modules/selectors/resolve-nested-selector/resolve-nested-selector';
-import { getNormalizedNodeString } from './get-normalized-node-string';
+import { getNormalizedNodeString } from './get-normalized-node-string.ts';
 import type parser from 'postcss-selector-parser';
 import type { ResolvedSelector } from '#modules/selectors';
-import type { SourceNodeMeta } from '../resolve-selector-nodes.types';
+import type { SourceNodeMeta } from '../resolve-selector-nodes.types.ts';
 
 /**
  * Extracts metadata for each atomic node in the source selector tree,

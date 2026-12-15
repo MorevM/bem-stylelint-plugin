@@ -4,8 +4,8 @@ import { isSelectorOwnerNode } from '#modules/postcss';
 import { createRule, extractSeparators, mergeMessages } from '#modules/rule-utils';
 import { resolveSelectorNodes } from '#modules/selectors';
 import { createPatternMatcher, normalizeSelectorWhitespace } from '#modules/shared';
-import { schema } from './no-side-effects.schema';
-import { createViolationsRegistry, trimBoundaryNodes } from './utils';
+import { schema } from './no-side-effects.schema.ts';
+import { createViolationsRegistry, trimBoundaryNodes } from './utils/index.ts';
 
 export default createRule({
 	name: 'no-side-effects',

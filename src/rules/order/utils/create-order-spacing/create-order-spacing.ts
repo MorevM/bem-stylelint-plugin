@@ -1,9 +1,9 @@
 import { isString, isUndefined } from '@morev/utils';
 import { getIndentStep, isComment } from '#modules/postcss';
-import { getOrderHeader } from '../get-order-header/get-order-header';
+import { getOrderHeader } from '../get-order-header/get-order-header.ts';
 import type { ChildNode, Container } from 'postcss';
-import type { OrderItem, OrderScopes, PreparedOrderSpacing } from '../../order.internal-types';
-import type { BlankLineCondition, BlankLineItemScope, BlankLinePolicy } from '../../order.types';
+import type { OrderItem, OrderScopes, PreparedOrderSpacing } from '../../order.internal-types.ts';
+import type { BlankLineCondition, BlankLineItemScope, BlankLinePolicy } from '../../order.types.ts';
 
 /**
  * A consecutive run of members at one semantic level.

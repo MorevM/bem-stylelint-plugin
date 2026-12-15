@@ -1,6 +1,6 @@
 import { arrayInsertMutable, arrayRemoveMutable } from '@morev/utils';
 import scss from 'postcss-scss';
-import { createOrderMoves } from './create-order-moves';
+import { createOrderMoves } from './create-order-moves.ts';
 import type { Rule } from 'postcss';
 
 describe(createOrderMoves, () => {

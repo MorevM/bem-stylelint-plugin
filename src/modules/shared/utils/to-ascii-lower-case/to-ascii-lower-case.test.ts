@@ -1,4 +1,4 @@
-import { toAsciiLowerCase } from './to-ascii-lower-case';
+import { toAsciiLowerCase } from './to-ascii-lower-case.ts';
 
 describe(toAsciiLowerCase, () => {
 	it('Lowercases ASCII letters in a mixed-case identifier', () => {

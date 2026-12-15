@@ -1,7 +1,7 @@
 import postcss from 'postcss';
 import { getRuleBySelector } from '#modules/test-utils';
-import { getRoot } from '../get-root/get-root';
-import { getRuleDeclarations } from './get-rule-declarations';
+import { getRoot } from '../get-root/get-root.ts';
+import { getRuleDeclarations } from './get-rule-declarations.ts';
 import type { Root, Rule } from 'postcss';
 
 describe(getRuleDeclarations, () => {

@@ -2,8 +2,8 @@ import { isEmpty } from '@morev/utils';
 import { getRuleContentMeta } from '#modules/postcss/get-rule-content-meta/get-rule-content-meta';
 import { parseSelectors } from '#modules/selectors/parse-selectors/parse-selectors';
 import { resolveNestedSelector } from '#modules/selectors/resolve-nested-selector/resolve-nested-selector';
-import { extractSourceNodeMeta, linkSourceMeta } from './utils';
-import type { MappedSelector, Options } from './resolve-selector-nodes.types';
+import { extractSourceNodeMeta, linkSourceMeta } from './utils/index.ts';
+import type { MappedSelector, Options } from './resolve-selector-nodes.types.ts';
 
 /**
  * Additional selector trees a rule can inspect alongside the mapped nodes.

@@ -1,7 +1,7 @@
 import { stripIndent } from '@morev/utils';
 import postcssScss from 'postcss-scss';
 import { DEFAULT_SEPARATORS } from '#modules/bem';
-import { getGroupedEntityFix } from './get-grouped-entity-fix';
+import { getGroupedEntityFix } from './get-grouped-entity-fix.ts';
 import type { Rule } from 'postcss';
 
 const options = { separators: DEFAULT_SEPARATORS, isScss: true, isDisabled: () => false };

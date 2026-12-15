@@ -1,5 +1,5 @@
-import rule from '../order';
-import type { SecondaryOption } from '../order.types';
+import rule from '../order.ts';
+import type { SecondaryOption } from '../order.types.ts';
 
 const { ruleName, messages } = rule;
 const testRule = createTestRule({ ruleName, customSyntax: 'postcss-scss' });

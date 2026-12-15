@@ -2,10 +2,10 @@ import { arrayUnique, assert, isUndefined } from '@morev/utils';
 import { Rule } from 'postcss';
 import { getRuleContentMeta, isPseudoElementNode } from '#modules/postcss';
 import { resolveNestedSelector } from '#modules/selectors';
-import { getResolvedBemSegments, parseBemEntities } from './utils';
+import { getResolvedBemSegments, parseBemEntities } from './utils/index.ts';
 import type parser from 'postcss-selector-parser';
 import type { BemEntity } from '#modules/bem/types';
-import type { Options } from './resolve-bem-entities.types';
+import type { Options } from './resolve-bem-entities.types.ts';
 
 /**
  * Checks whether the given partial BEM entity contains all required fields

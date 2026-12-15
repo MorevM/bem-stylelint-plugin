@@ -1,4 +1,4 @@
-import { resolveSassValue, resolveSassValueWithMeta } from './resolve-sass-value';
+import { resolveSassValue, resolveSassValueWithMeta } from './resolve-sass-value.ts';
 
 const vars = {
 	'&': '.block__label',

@@ -1,6 +1,6 @@
 import postcss from 'postcss';
 import { getRuleBySelector } from '#modules/test-utils';
-import { isNodeWithin } from './is-node-within';
+import { isNodeWithin } from './is-node-within.ts';
 import type { AtRule, Rule } from 'postcss';
 
 describe(isNodeWithin, () => {

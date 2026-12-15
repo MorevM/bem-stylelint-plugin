@@ -1,5 +1,5 @@
 import type * as v from 'valibot';
-import type { schema } from './no-grouped-entities.schema';
+import type { schema } from './no-grouped-entities.schema.ts';
 
 /**
  * Primary option of the rule.

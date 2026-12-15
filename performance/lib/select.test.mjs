@@ -56,6 +56,20 @@ describe('Performance workload selection', () => {
 			.toStrictEqual(['menu/lint', 'project/warm', 'menu/fix', 'project/cli']);
 	});
 
+	it('Compares package imports and explicit extensions with older tsconfig aliases', async () => {
+		write(headRoot, 'tsconfig.json', '{}');
+		write(headRoot, 'package.json', JSON.stringify({ imports: { '#shared': './src/modules/shared/index.ts' } }));
+		write(headRoot, 'src/rules/index.ts', [
+			"export { default as card } from './card/card.ts';",
+			"export { default as menu } from './menu/menu.ts';",
+		].join('\n'));
+
+		const changes = await compareRuleSources(baseRoot, headRoot);
+
+		expect(changes.get('card').source).toBe('unchanged');
+		expect(changes.get('menu').source).toBe('unchanged');
+	});
+
 	it('Selects the consumer of a moved named re-export and its project', async () => {
 		renameSync(join(headRoot, helpers, 'card.ts'), join(headRoot, helpers, 'renamed.ts'));
 		write(headRoot, `${helpers}/index.ts`, "export * from './renamed';\nexport * from './menu';");

@@ -1,1 +1,1 @@
-export * from './split/split';
+export * from './split/split.ts';

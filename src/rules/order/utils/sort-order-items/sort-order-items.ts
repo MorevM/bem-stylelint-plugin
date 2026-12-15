@@ -1,7 +1,7 @@
-import { applyOrderSort } from '../apply-order-sort/apply-order-sort';
-import type { Family, OrderItem, OrderScopes } from '../../order.internal-types';
-import type { OrderSortContext } from '../../order.types';
-import type { createOrderConfig } from '../create-order-config/create-order-config';
+import { applyOrderSort } from '../apply-order-sort/apply-order-sort.ts';
+import type { Family, OrderItem, OrderScopes } from '../../order.internal-types.ts';
+import type { OrderSortContext } from '../../order.types.ts';
+import type { createOrderConfig } from '../create-order-config/create-order-config.ts';
 
 /**
  * Atomic siblings at one level of the semantic family tree.

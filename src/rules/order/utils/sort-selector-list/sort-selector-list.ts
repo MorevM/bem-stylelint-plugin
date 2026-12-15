@@ -1,12 +1,12 @@
 import { deepEqual, isArray, isString } from '@morev/utils';
 import parser from 'postcss-selector-parser';
-import { findOrderRank, isCategoryMatch } from '../create-order-config/create-order-config';
-import { resolveOrderSelector } from '../resolve-order-selector/resolve-order-selector';
+import { findOrderRank, isCategoryMatch } from '../create-order-config/create-order-config.ts';
+import { resolveOrderSelector } from '../resolve-order-selector/resolve-order-selector.ts';
 import type { Rule } from 'postcss';
 import type { Separators } from '#modules/shared';
-import type { OrderItem } from '../../order.internal-types';
-import type { CategorySequence, OrderCategory, SelectorListOrder } from '../../order.types';
-import type { createOrderConfig } from '../create-order-config/create-order-config';
+import type { OrderItem } from '../../order.internal-types.ts';
+import type { CategorySequence, OrderCategory, SelectorListOrder } from '../../order.types.ts';
+import type { createOrderConfig } from '../create-order-config/create-order-config.ts';
 
 /**
  * Orders complete authored branches without rewriting compound or functional selectors.

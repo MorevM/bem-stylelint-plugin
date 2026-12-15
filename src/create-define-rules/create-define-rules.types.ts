@@ -1,6 +1,6 @@
 import type { KeysOfUnion, ReadonlyDeep, Simplify } from 'type-fest';
 import type { PluginGlobals, RulesSchema } from '#modules/meta';
-import type { RuleWithSeparators } from './create-define-rules';
+import type { RuleWithSeparators } from './create-define-rules.ts';
 
 /**
  * Empty object shape used as a default when globals or rules are omitted.

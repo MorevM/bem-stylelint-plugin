@@ -1,4 +1,4 @@
-import rule from '../no-unused-variables';
+import rule from '../no-unused-variables.ts';
 
 const { ruleName, messages } = rule;
 const testRule = createTestRule({ ruleName, customSyntax: 'postcss-scss' });

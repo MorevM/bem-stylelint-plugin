@@ -4,17 +4,17 @@ import { getRuleContentMeta } from '#modules/postcss';
 import { createRule, extractSeparators, isSassSyntax, mergeMessages } from '#modules/rule-utils';
 import { getPartSourceRange, getRawClassRange, parseSelectors, resolveNestedSelector } from '#modules/selectors';
 import { toRegExp } from '#modules/shared';
-import { schema } from './selector-pattern.schema';
+import { schema } from './selector-pattern.schema.ts';
 import {
 	createMessage,
 	createViolationsRegistry,
 	getLiteralRange,
 	getSelectorDeclarations,
 	normalizePattern,
-} from './utils';
+} from './utils/index.ts';
 import type { AtRule, Declaration, Root, Rule } from 'postcss';
 import type { ClassName } from 'postcss-selector-parser';
-import type { ProcessedPattern } from './selector-pattern.types';
+import type { ProcessedPattern } from './selector-pattern.types.ts';
 
 export default createRule({
 	name: 'selector-pattern',

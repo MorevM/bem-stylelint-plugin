@@ -1,5 +1,5 @@
 import scss from 'postcss-scss';
-import { findPropertyOrderConflict } from './find-property-order-conflict';
+import { findPropertyOrderConflict } from './find-property-order-conflict.ts';
 import type { Rule } from 'postcss';
 
 describe(findPropertyOrderConflict, () => {

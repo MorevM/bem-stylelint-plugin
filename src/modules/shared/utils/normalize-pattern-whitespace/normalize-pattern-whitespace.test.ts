@@ -1,4 +1,4 @@
-import { normalizeParameterWhitespace, normalizeSelectorWhitespace } from './normalize-pattern-whitespace';
+import { normalizeParameterWhitespace, normalizeSelectorWhitespace } from './normalize-pattern-whitespace.ts';
 
 describe(normalizeSelectorWhitespace, () => {
 	it('Keeps the space terminating a CSS escape separate from a descendant combinator', () => {

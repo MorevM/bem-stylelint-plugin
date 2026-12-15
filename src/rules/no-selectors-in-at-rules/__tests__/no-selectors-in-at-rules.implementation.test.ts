@@ -1,4 +1,4 @@
-import rule from '../no-selectors-in-at-rules';
+import rule from '../no-selectors-in-at-rules.ts';
 
 const { ruleName, messages } = rule;
 const testRule = createTestRule({ ruleName });

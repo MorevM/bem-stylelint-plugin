@@ -2,7 +2,7 @@ import postcss from 'postcss';
 import postcssScss from 'postcss-scss';
 import { DEFAULT_SEPARATORS } from '#modules/bem';
 import { getRuleBySelector } from '#modules/test-utils';
-import { resolveBemEntities } from './resolve-bem-entities';
+import { resolveBemEntities } from './resolve-bem-entities.ts';
 import type { Rule } from 'postcss';
 import type { Separators } from '#modules/shared';
 

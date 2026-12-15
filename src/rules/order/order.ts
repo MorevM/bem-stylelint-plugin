@@ -5,16 +5,16 @@ import {
 	createDisabledRangeChecker, createRule, extractSeparators, hasStylelintDirective, isStylelintDirective,
 } from '#modules/rule-utils';
 import { resolveSelectorNodes, selectorNodesToString, splitSelectorCompounds } from '#modules/selectors';
-import { schema } from './order.schema';
+import { schema } from './order.schema.ts';
 import {
 	createContentInsertionChecker, createOrderConfig, createOrderDiagnostics, createOrderMoves, createOrderSpacing,
 	findPropertyOrderConflict, getAtRuleMember, getOrderHeader, hasSassPlaceholder, isPreambleBoundary, isSassBoundary,
 	normalizeParameters, OrderSortError, resolveOrderSelector, sortOrderItems, sortSelectorList,
-} from './utils';
+} from './utils/index.ts';
 import type { AtRule, ChildNode, Container, Document, Root, Rule } from 'postcss';
-import type { OrderItem, OrderScopes, SelectorOrder } from './order.internal-types';
-import type { SecondaryOption } from './order.types';
-import type { OrderSpacingEdit } from './utils/create-order-spacing/create-order-spacing';
+import type { OrderItem, OrderScopes, SelectorOrder } from './order.internal-types.ts';
+import type { SecondaryOption } from './order.types.ts';
+import type { OrderSpacingEdit } from './utils/create-order-spacing/create-order-spacing.ts';
 
 class OrderSpacingError extends Error {}
 

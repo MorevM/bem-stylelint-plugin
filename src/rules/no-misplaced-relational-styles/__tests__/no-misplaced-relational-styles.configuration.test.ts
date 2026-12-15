@@ -1,4 +1,4 @@
-import rule from '../no-misplaced-relational-styles';
+import rule from '../no-misplaced-relational-styles.ts';
 
 const { ruleName } = rule;
 const testRuleConfig = createTestRuleConfig({ ruleName });

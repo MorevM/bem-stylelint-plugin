@@ -1,7 +1,7 @@
 import scss from 'postcss-scss';
 import { DEFAULT_SEPARATORS } from '#modules/bem';
-import { resolveOrderSelector } from '../resolve-order-selector/resolve-order-selector';
-import { createOrderConfig } from './create-order-config';
+import { resolveOrderSelector } from '../resolve-order-selector/resolve-order-selector.ts';
+import { createOrderConfig } from './create-order-config.ts';
 import type { AtRule, Rule } from 'postcss';
 
 describe(createOrderConfig, () => {

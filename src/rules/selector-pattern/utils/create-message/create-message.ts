@@ -1,5 +1,5 @@
 import { quote, stripIndent } from '@morev/utils';
-import type { ProcessedPattern } from '../../selector-pattern.types';
+import type { ProcessedPattern } from '../../selector-pattern.types.ts';
 
 export const createMessage = (
 	bemEntity: string,

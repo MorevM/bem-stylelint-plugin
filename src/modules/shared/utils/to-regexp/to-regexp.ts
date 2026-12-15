@@ -1,5 +1,5 @@
 import { escapeRegExp, isRegExp } from '@morev/utils';
-import { parseRegExpFromString } from '../parse-regexp-from-string/parse-regexp-from-string';
+import { parseRegExpFromString } from '../parse-regexp-from-string/parse-regexp-from-string.ts';
 
 /**
  * Options for compiling plain string patterns.

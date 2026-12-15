@@ -1,5 +1,5 @@
 import type * as v from 'valibot';
-import type { schema } from './block-variable.schema';
+import type { schema } from './block-variable.schema.ts';
 
 /**
  * Primary option of the rule.

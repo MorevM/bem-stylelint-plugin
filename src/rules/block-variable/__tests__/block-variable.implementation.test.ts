@@ -1,4 +1,4 @@
-import rule from '../block-variable';
+import rule from '../block-variable.ts';
 
 const { ruleName, messages } = rule;
 const testRule = createTestRule({ ruleName, customSyntax: 'postcss-scss' });

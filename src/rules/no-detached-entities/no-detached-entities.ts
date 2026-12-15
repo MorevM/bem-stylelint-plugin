@@ -4,14 +4,14 @@ import { isSelectorOwnerNode } from '#modules/postcss';
 import { createRule, extractSeparators, isSassSyntax, mergeMessages } from '#modules/rule-utils';
 import { getResolvedNodesSourceRange, resolveSelectorNodes, selectorNodesToString } from '#modules/selectors';
 import { createPatternMatcher, normalizeSelectorWhitespace } from '#modules/shared';
-import { schema } from './no-detached-entities.schema';
-import { createDeclarationContexts } from './utils/create-declaration-contexts';
-import { createNestingContext } from './utils/create-nesting-context';
-import { createNestingSuggestion } from './utils/create-nesting-suggestion/create-nesting-suggestion';
+import { schema } from './no-detached-entities.schema.ts';
+import { createDeclarationContexts } from './utils/create-declaration-contexts.ts';
+import { createNestingContext } from './utils/create-nesting-context.ts';
+import { createNestingSuggestion } from './utils/create-nesting-suggestion/create-nesting-suggestion.ts';
 import type { BemEntity } from '#modules/bem';
-import type { NestingSuggestion } from './no-detached-entities.schema';
-import type { Owner } from './no-detached-entities.types';
-import type { DeclarationContext } from './utils/create-declaration-contexts';
+import type { NestingSuggestion } from './no-detached-entities.schema.ts';
+import type { Owner } from './no-detached-entities.types.ts';
+import type { DeclarationContext } from './utils/create-declaration-contexts.ts';
 
 /**
  * Returns the block or element extended by a modifier.

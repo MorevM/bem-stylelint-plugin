@@ -1,4 +1,4 @@
-import { getSassVariableReferences } from './get-sass-variable-references';
+import { getSassVariableReferences } from './get-sass-variable-references.ts';
 
 describe(getSassVariableReferences, () => {
 	it('Finds plain and interpolated references in expression mode', () => {

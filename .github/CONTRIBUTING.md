@@ -46,6 +46,10 @@ End-users can install and run the plugin with **Node.js 20 or higher**.
 pnpm install
 ```
 
+Node.js runs the metadata generator and loads each rule directly from TypeScript.
+Include the file extension in relative imports, for example `./utils.ts`.
+Define internal aliases such as `#modules/meta` in the `imports` field of `package.json`.
+
 ---
 
 ### Common scripts

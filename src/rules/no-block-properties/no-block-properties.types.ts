@@ -1,5 +1,5 @@
 import type * as v from 'valibot';
-import type { schema } from './no-block-properties.schema';
+import type { schema } from './no-block-properties.schema.ts';
 
 /**
  * Primary option of the rule.

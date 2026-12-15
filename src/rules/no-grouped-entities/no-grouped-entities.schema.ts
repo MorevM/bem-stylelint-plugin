@@ -1,7 +1,7 @@
 import { isUndefined } from '@morev/utils';
 import * as v from 'valibot';
 import { vMessage, vReadonly, vSeparatorsSchema } from '#modules/rule-utils';
-import { normalizeAllowedBranch } from './utils/normalize-allowed-branch/normalize-allowed-branch';
+import { normalizeAllowedBranch } from './utils/normalize-allowed-branch/normalize-allowed-branch.ts';
 
 const vRelativeBranch = v.pipe(
 	v.string(),

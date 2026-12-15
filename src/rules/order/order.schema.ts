@@ -2,8 +2,8 @@ import { arrayUnique, isArray, isFunction, isString, isUndefined, tsObject } fro
 import * as v from 'valibot';
 import { vReadonly, vSeparatorsSchema, vStringOrRegExpSchema } from '#modules/rule-utils';
 import { hasDistinctMatches } from '#modules/shared';
-import { normalizeSelectorBranches } from './utils/matches-selector-set/matches-selector-set';
-import { normalizeLocalSelector } from './utils/normalize-local-selector/normalize-local-selector';
+import { normalizeSelectorBranches } from './utils/matches-selector-set/matches-selector-set.ts';
+import { normalizeLocalSelector } from './utils/normalize-local-selector/normalize-local-selector.ts';
 import type {
 	AtRuleCategoryMatcher,
 	AtRuleMatcher,
@@ -33,7 +33,7 @@ import type {
 	SelectorSetMatcher,
 	UnspecifiedOrder,
 	UnspecifiedOrderOptions,
-} from './order.types';
+} from './order.types.ts';
 
 const vOrderCategory = v.picklist([
 	'sass:variables',

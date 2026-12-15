@@ -1,4 +1,4 @@
-import { hasDistinctMatches } from './has-distinct-matches';
+import { hasDistinctMatches } from './has-distinct-matches.ts';
 
 describe(hasDistinctMatches, () => {
 	it('Reassigns earlier choices to satisfy a more restrictive requirement', () => {

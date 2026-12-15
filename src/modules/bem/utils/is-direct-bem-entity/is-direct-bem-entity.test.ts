@@ -1,5 +1,5 @@
 import { DEFAULT_SEPARATORS, resolveBemEntities } from '#modules/bem';
-import { isDirectBemEntity } from './is-direct-bem-entity';
+import { isDirectBemEntity } from './is-direct-bem-entity.ts';
 
 describe(isDirectBemEntity, () => {
 	it('Recognizes entities in the direct compound context', () => {

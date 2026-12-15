@@ -1,6 +1,6 @@
 import { stripIndent } from '@morev/utils';
 import postcssScss from 'postcss-scss';
-import { getChainedEntityFix } from './get-chained-entity-fix';
+import { getChainedEntityFix } from './get-chained-entity-fix.ts';
 import type { Rule } from 'postcss';
 
 describe(getChainedEntityFix, () => {

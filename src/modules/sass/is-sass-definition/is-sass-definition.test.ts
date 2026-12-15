@@ -1,5 +1,5 @@
 import scss from 'postcss-scss';
-import { isSassDefinition } from './is-sass-definition';
+import { isSassDefinition } from './is-sass-definition.ts';
 
 describe(isSassDefinition, () => {
 	it('Recognizes function and mixin definitions', () => {

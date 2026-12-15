@@ -8,7 +8,7 @@ import type {
 	EmptyInput,
 	ExactRulesInput,
 	PluginConfig,
-} from './create-define-rules.types';
+} from './create-define-rules.types.ts';
 
 const rulesWithSeparators = [
 	'@morev/bem/block-variable',

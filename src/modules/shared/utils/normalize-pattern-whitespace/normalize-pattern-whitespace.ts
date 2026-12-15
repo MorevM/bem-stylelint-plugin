@@ -1,6 +1,6 @@
 import selectorParser from 'postcss-selector-parser';
 import valueParser from 'postcss-value-parser';
-import { toAsciiLowerCase } from '../to-ascii-lower-case/to-ascii-lower-case';
+import { toAsciiLowerCase } from '../to-ascii-lower-case/to-ascii-lower-case.ts';
 
 const parser = selectorParser();
 

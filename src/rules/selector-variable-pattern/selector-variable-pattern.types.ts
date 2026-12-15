@@ -1,5 +1,5 @@
 import type * as v from 'valibot';
-import type { schema, vSelectorVariablePatternContext, vSelectorVariablePatternResolver } from './selector-variable-pattern.schema';
+import type { schema, vSelectorVariablePatternContext, vSelectorVariablePatternResolver } from './selector-variable-pattern.schema.ts';
 
 /**
  * Primary option of the rule.

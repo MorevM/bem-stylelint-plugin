@@ -1,11 +1,11 @@
 import { isArray, isError, isPromise } from '@morev/utils';
 import * as v from 'valibot';
-import { vOrderSortPreset } from '../../order.schema';
-import { createOrderSorter } from '../create-order-sorter/create-order-sorter';
-import { getOrderSelectorText } from '../get-order-header/get-order-header';
-import { normalizeParameters } from '../normalize-parameters/normalize-parameters';
-import type { Family, OrderItem, PreparedOrderSorter } from '../../order.internal-types';
-import type { OrderCategory, OrderSortContext, OrderSortItem, OrderSortPreset } from '../../order.types';
+import { vOrderSortPreset } from '../../order.schema.ts';
+import { createOrderSorter } from '../create-order-sorter/create-order-sorter.ts';
+import { getOrderSelectorText } from '../get-order-header/get-order-header.ts';
+import { normalizeParameters } from '../normalize-parameters/normalize-parameters.ts';
+import type { Family, OrderItem, PreparedOrderSorter } from '../../order.internal-types.ts';
+import type { OrderCategory, OrderSortContext, OrderSortItem, OrderSortPreset } from '../../order.types.ts';
 
 /**
  * A custom sorting failure that invalidates the stylesheet plan before any fixes are applied.

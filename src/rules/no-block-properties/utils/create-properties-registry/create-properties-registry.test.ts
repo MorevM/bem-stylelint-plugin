@@ -1,4 +1,4 @@
-import { createPropertiesRegistry } from './create-properties-registry';
+import { createPropertiesRegistry } from './create-properties-registry.ts';
 
 describe(createPropertiesRegistry, () => {
 	it('Merges built-in presets and property-to-preset map correctly', () => {

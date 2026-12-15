@@ -1,9 +1,9 @@
 import { fileURLToPath } from 'node:url';
 import Components from 'unplugin-vue-components/vite';
 import { defineConfig } from 'vitepress';
-import { rulesMeta } from '../../src/modules/meta/index';
-import { annotatedScss } from './annotated-scss';
-import { lineHints } from './line-hints';
+import { rulesMeta } from '#modules/meta';
+import { annotatedScss } from './annotated-scss.ts';
+import { lineHints } from './line-hints.ts';
 
 export default defineConfig({
 	srcDir: fileURLToPath(new URL('../..', import.meta.url)),
@@ -33,11 +33,6 @@ export default defineConfig({
 				extensions: ['vue', 'md'],
 			}) as any,
 		],
-		resolve: {
-			alias: {
-				'#modules/meta': fileURLToPath(new URL('../../src/modules/meta/index.ts', import.meta.url)),
-			},
-		},
 		css: {
 			preprocessorOptions: {
 				scss: { api: 'modern-compiler' },

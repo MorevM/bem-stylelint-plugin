@@ -1,4 +1,4 @@
-import rule from '../no-detached-entities';
+import rule from '../no-detached-entities.ts';
 
 const { ruleName } = rule;
 const testRuleConfig = createTestRuleConfig({ ruleName });

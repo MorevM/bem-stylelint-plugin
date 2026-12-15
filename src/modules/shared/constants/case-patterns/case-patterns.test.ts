@@ -7,7 +7,7 @@ import {
 	PASCAL_CASE_REGEXP,
 	SNAKE_CASE_NUMERIC_REGEXP,
 	SNAKE_CASE_REGEXP,
-} from './case-patterns';
+} from './case-patterns.ts';
 
 describe('constants > cases', () => {
 	describe('KEBAB_CASE_REGEXP', () => {

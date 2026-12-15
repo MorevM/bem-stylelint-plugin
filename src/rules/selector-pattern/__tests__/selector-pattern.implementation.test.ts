@@ -1,7 +1,7 @@
 import { KEBAB_CASE_NUMERIC_REGEXP, KEBAB_CASE_REGEXP } from '#modules/shared';
-import rule from '../selector-pattern';
-import { normalizePattern } from '../utils';
-import type { ProcessedPattern } from '../selector-pattern.types';
+import rule from '../selector-pattern.ts';
+import { normalizePattern } from '../utils/index.ts';
+import type { ProcessedPattern } from '../selector-pattern.types.ts';
 
 const { ruleName, messages } = rule;
 const testRule = createTestRule({ ruleName, customSyntax: 'postcss-scss' });

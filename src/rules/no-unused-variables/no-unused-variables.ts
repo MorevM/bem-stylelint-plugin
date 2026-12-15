@@ -2,9 +2,9 @@ import { isComment, isDeclaration, isRule } from '#modules/postcss';
 import { createRule, isSassSyntax, mergeMessages } from '#modules/rule-utils';
 import { getSassVariableReferences, isSassDefinition, isSimpleSassVariableName, normalizeSassMemberName } from '#modules/sass';
 import { toRegExp } from '#modules/shared';
-import { schema } from './no-unused-variables.schema';
+import { schema } from './no-unused-variables.schema.ts';
 import type { Declaration, Node } from 'postcss';
-import type { Scope } from './no-unused-variables.types';
+import type { Scope } from './no-unused-variables.types.ts';
 
 export default createRule({
 	name: 'no-unused-variables',

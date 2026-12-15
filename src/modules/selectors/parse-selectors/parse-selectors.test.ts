@@ -1,5 +1,5 @@
 import { isArray, stripIndent } from '@morev/utils';
-import { parseSelectors } from './parse-selectors';
+import { parseSelectors } from './parse-selectors.ts';
 
 describe(parseSelectors, () => {
 	it('Returns array of selector nodes for all selectors by default', () => {

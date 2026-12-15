@@ -1,5 +1,5 @@
 import type * as v from 'valibot';
-import type { schema } from './no-misplaced-relational-styles.schema';
+import type { schema } from './no-misplaced-relational-styles.schema.ts';
 
 /**
  * Primary option of the rule.

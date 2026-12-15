@@ -1,4 +1,4 @@
-import type { CategorySequence, OrderSequence } from './order.types';
+import type { CategorySequence, OrderSequence } from './order.types.ts';
 
 const PSEUDO_CLASS_ORDER = Object.freeze([
 	':link', ':visited', ':hover', Object.freeze([':focus', ':focus-visible']), ':active', '*',

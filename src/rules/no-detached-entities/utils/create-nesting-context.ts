@@ -1,8 +1,8 @@
 import { arrayUnique, isEmpty, isString, isUndefined, toArray } from '@morev/utils';
 import type { Node } from 'postcss';
 import type { BemEntity } from '#modules/bem';
-import type { EntityKind, Nesting, NestingOwner, Owner } from '../no-detached-entities.types';
-import type { DeclarationContext } from './create-declaration-contexts';
+import type { EntityKind, Nesting, NestingOwner, Owner } from '../no-detached-entities.types.ts';
+import type { DeclarationContext } from './create-declaration-contexts.ts';
 
 /**
  * Canonical entity or implicit ancestor in one context's structural hierarchy.

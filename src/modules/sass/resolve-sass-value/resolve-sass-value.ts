@@ -1,8 +1,8 @@
 import { isNullish } from '@morev/utils';
 import parseValue from 'postcss-value-parser';
-import { normalizeSassMemberName } from '../normalize-sass-member-name/normalize-sass-member-name';
+import { normalizeSassMemberName } from '../normalize-sass-member-name/normalize-sass-member-name.ts';
 import type { Node as ValueNode } from 'postcss-value-parser';
-import type { ResolvedSassValue, SassVariableBindings } from '../types';
+import type { ResolvedSassValue, SassVariableBindings } from '../types.ts';
 
 const SIMPLE_INTERPOLATION_REGEXP = /#{\s*(?:&|\$[\w-]+)\s*}/g;
 

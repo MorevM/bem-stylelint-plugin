@@ -1,6 +1,6 @@
 import { stripIndent } from '@morev/utils';
 import { compileStringAsync } from 'sass-embedded';
-import rule from '../block-variable';
+import rule from '../block-variable.ts';
 
 const { ruleName, messages } = rule;
 const testRule = createTestRule({ ruleName, customSyntax: 'postcss-sass' });

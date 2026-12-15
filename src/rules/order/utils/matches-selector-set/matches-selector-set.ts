@@ -1,7 +1,7 @@
 import { isString } from '@morev/utils';
 import { hasDistinctMatches } from '#modules/shared';
-import { normalizeLocalSelector } from '../normalize-local-selector/normalize-local-selector';
-import type { SelectorBranches, SelectorSetMatcher } from '../../order.types';
+import { normalizeLocalSelector } from '../normalize-local-selector/normalize-local-selector.ts';
+import type { SelectorBranches, SelectorSetMatcher } from '../../order.types.ts';
 
 /**
  * Collects the normalized choices for each required branch.

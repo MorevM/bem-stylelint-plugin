@@ -1,7 +1,7 @@
 import { isArray } from '@morev/utils';
 import { getRuleBySelector, stringifySelectorNodes } from '#modules/test-utils';
-import { resolveSelectorNodes } from './resolve-selector-nodes';
-import type { ResolvedNode } from './resolve-selector-nodes.types';
+import { resolveSelectorNodes } from './resolve-selector-nodes.ts';
+import type { ResolvedNode } from './resolve-selector-nodes.types.ts';
 
 const getSourceMatches = (nodes: ResolvedNode[]) => {
 	return nodes.map((node) => node.meta.sourceMatches);

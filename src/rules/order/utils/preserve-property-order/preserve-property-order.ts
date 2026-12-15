@@ -1,5 +1,5 @@
-import { getPropertyEffects, RESETTABLE_PROPERTIES } from '../do-properties-overlap/do-properties-overlap';
-import { findPropertyOrderConflict } from '../find-property-order-conflict/find-property-order-conflict';
+import { getPropertyEffects, RESETTABLE_PROPERTIES } from '../do-properties-overlap/do-properties-overlap.ts';
+import { findPropertyOrderConflict } from '../find-property-order-conflict/find-property-order-conflict.ts';
 
 /**
  * Applies preferred sorting while retaining source precedence between dependent declarations.

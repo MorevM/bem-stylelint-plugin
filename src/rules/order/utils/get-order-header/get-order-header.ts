@@ -1,6 +1,6 @@
 import { isEmpty } from '@morev/utils';
 import type { ChildNode } from 'postcss';
-import type { OrderItem } from '../../order.internal-types';
+import type { OrderItem } from '../../order.internal-types.ts';
 
 /**
  * Returns the authored selector for rule matchers and sorters, including inline Sass qualifiers.

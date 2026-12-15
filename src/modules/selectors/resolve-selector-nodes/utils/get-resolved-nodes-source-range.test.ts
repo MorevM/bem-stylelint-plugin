@@ -1,6 +1,6 @@
 import { getRuleBySelector } from '#modules/test-utils';
-import { resolveSelectorNodes } from '../resolve-selector-nodes';
-import { getResolvedNodesSourceRange } from './get-resolved-nodes-source-range';
+import { resolveSelectorNodes } from '../resolve-selector-nodes.ts';
+import { getResolvedNodesSourceRange } from './get-resolved-nodes-source-range.ts';
 
 describe(getResolvedNodesSourceRange, () => {
 	it('Returns `null` for an empty fragment', () => {

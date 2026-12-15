@@ -1,4 +1,4 @@
-import { isRule } from './is-rule';
+import { isRule } from './is-rule.ts';
 import type { AtRule, Declaration, Rule } from 'postcss';
 
 const createAtRule = (): AtRule =>

@@ -3,7 +3,7 @@ import { getBemBlock, resolveMostSpecificBemEntities } from '#modules/bem';
 import { isSelectorOwnerNode } from '#modules/postcss';
 import { createRule, extractSeparators, mergeMessages } from '#modules/rule-utils';
 import { getResolvedNodesSourceRange, resolveSelectorNodes, selectorNodesToString, splitSelectorCompounds } from '#modules/selectors';
-import { schema } from './no-misplaced-relational-styles.schema';
+import { schema } from './no-misplaced-relational-styles.schema.ts';
 import type parser from 'postcss-selector-parser';
 import type { ResolvedNode } from '#modules/selectors';
 import type { Separators } from '#modules/shared';

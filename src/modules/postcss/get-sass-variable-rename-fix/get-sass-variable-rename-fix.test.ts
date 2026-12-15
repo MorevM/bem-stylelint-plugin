@@ -1,5 +1,5 @@
 import postcssScss from 'postcss-scss';
-import { getSassVariableRenameFix } from './get-sass-variable-rename-fix';
+import { getSassVariableRenameFix } from './get-sass-variable-rename-fix.ts';
 import type { Declaration, Rule } from 'postcss';
 
 describe(getSassVariableRenameFix, () => {

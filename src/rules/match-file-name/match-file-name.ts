@@ -2,7 +2,7 @@ import path from 'node:path';
 import { kebabCase } from '@morev/utils';
 import { getBemBlock } from '#modules/bem';
 import { createRule, extractSeparators, mergeMessages } from '#modules/rule-utils';
-import { schema } from './match-file-name.schema';
+import { schema } from './match-file-name.schema.ts';
 
 export default createRule({
 	name: 'match-file-name',

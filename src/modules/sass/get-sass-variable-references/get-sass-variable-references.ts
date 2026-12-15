@@ -1,4 +1,4 @@
-import type { SassVariableReference, SassVariableReferenceMode } from './get-sass-variable-references.types';
+import type { SassVariableReference, SassVariableReferenceMode } from './get-sass-variable-references.types.ts';
 
 type Context = {
 	/**

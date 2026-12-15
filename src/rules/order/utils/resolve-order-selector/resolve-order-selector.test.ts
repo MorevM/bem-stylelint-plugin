@@ -1,6 +1,6 @@
 import scss from 'postcss-scss';
 import { DEFAULT_SEPARATORS } from '#modules/bem';
-import { resolveOrderSelector } from './resolve-order-selector';
+import { resolveOrderSelector } from './resolve-order-selector.ts';
 import type { Rule } from 'postcss';
 
 describe(resolveOrderSelector, () => {

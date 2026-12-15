@@ -1,4 +1,4 @@
-import rule from '../no-grouped-entities';
+import rule from '../no-grouped-entities.ts';
 
 const { ruleName, messages } = rule;
 const testRule = createTestRule({ ruleName, customSyntax: 'postcss-scss' });

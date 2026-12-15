@@ -1,4 +1,4 @@
-import rule from '../match-file-name';
+import rule from '../match-file-name.ts';
 
 const { ruleName } = rule;
 const testRuleConfig = createTestRuleConfig({ ruleName });

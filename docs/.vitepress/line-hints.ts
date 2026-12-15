@@ -1,5 +1,5 @@
 import type { MarkdownRenderer } from 'vitepress';
-import type { CodeRegion } from './annotated-scss';
+import type { CodeRegion } from './annotated-scss.ts';
 
 /**
  * In a `line-hints` fence, `// [!hint]` starts a Markdown note for the next code line.

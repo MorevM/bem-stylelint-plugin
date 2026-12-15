@@ -1,6 +1,6 @@
 import { DEFAULT_SEPARATORS } from '#modules/bem';
 import { parseSelectors } from '#modules/selectors';
-import { resolveMostSpecificBemEntities } from './resolve-most-specific-bem-entities';
+import { resolveMostSpecificBemEntities } from './resolve-most-specific-bem-entities.ts';
 
 const resolve = (selector: string, blockName?: string) => {
 	const [nodes] = parseSelectors(selector);

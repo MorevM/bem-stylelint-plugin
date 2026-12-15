@@ -6,14 +6,14 @@ import {
 	getTypeScriptQuickInfo,
 	typeScriptCompletionMarker,
 } from '#modules/test-utils';
-import { createDefineRules, defineRules as definePluginRules } from './create-define-rules';
+import { createDefineRules, defineRules as definePluginRules } from './create-define-rules.ts';
 import type { ProcessedPattern } from '#rules/selector-pattern/selector-pattern.types';
 import type { SelectorVariablePatternContext } from '#rules/selector-variable-pattern/selector-variable-pattern.types';
 
 const autocompleteTestTimeoutMs = 10_000;
 
 const createSideEffectsSource = (options: string, globals = '') => `
-	import { createDefineRules } from './src/create-define-rules';
+	import { createDefineRules } from './src/create-define-rules/index.ts';
 
 	const defineRules = createDefineRules(${globals});
 	defineRules({ '@morev/bem/no-side-effects': [true, { ${options} }] });
@@ -470,7 +470,7 @@ describe(createDefineRules, () => {
 
 		it('Shows schema documentation when hovering over a configured option', () => {
 			const info = getTypeScriptQuickInfo(`
-				import { createDefineRules } from './src/create-define-rules';
+				import { createDefineRules } from './src/create-define-rules/index.ts';
 
 				const defineRules = createDefineRules();
 				defineRules({
@@ -583,7 +583,7 @@ describe(createDefineRules, () => {
 
 		it('Suggests global options', () => {
 			const completions = getTypeScriptCompletionNames(`
-				import { createDefineRules } from './src/create-define-rules';
+				import { createDefineRules } from './src/create-define-rules/index.ts';
 
 				createDefineRules({ ${typeScriptCompletionMarker} });
 			`);
@@ -593,7 +593,7 @@ describe(createDefineRules, () => {
 
 		it('Suggests separator options', () => {
 			const completions = getTypeScriptCompletionNames(`
-				import { createDefineRules } from './src/create-define-rules';
+				import { createDefineRules } from './src/create-define-rules/index.ts';
 
 				createDefineRules({
 					separators: { ${typeScriptCompletionMarker} },
@@ -609,7 +609,7 @@ describe(createDefineRules, () => {
 
 		it('Suggests rule names', () => {
 			const completions = getTypeScriptCompletionNames(`
-				import { createDefineRules } from './src/create-define-rules';
+				import { createDefineRules } from './src/create-define-rules/index.ts';
 
 				const defineRules = createDefineRules({});
 				defineRules({ ${typeScriptCompletionMarker} });
@@ -627,7 +627,7 @@ describe(createDefineRules, () => {
 
 		it('Suggests rule secondary options', () => {
 			const completions = getTypeScriptCompletionNames(`
-				import { createDefineRules } from './src/create-define-rules';
+				import { createDefineRules } from './src/create-define-rules/index.ts';
 
 				const defineRules = createDefineRules({});
 				defineRules({

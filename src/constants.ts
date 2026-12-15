@@ -7,4 +7,4 @@ export {
 	PASCAL_CASE_REGEXP,
 	SNAKE_CASE_NUMERIC_REGEXP,
 	SNAKE_CASE_REGEXP,
-} from './modules/shared';
+} from './modules/shared/index.ts';

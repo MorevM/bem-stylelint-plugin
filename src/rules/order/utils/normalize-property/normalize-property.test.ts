@@ -1,4 +1,4 @@
-import { normalizeProperty } from './normalize-property';
+import { normalizeProperty } from './normalize-property.ts';
 
 describe(normalizeProperty, () => {
 	it('Normalizes CSS prefixes, case and historical aliases', () => {

@@ -1,4 +1,4 @@
-import type { OrderItem } from '../../order.internal-types';
+import type { OrderItem } from '../../order.internal-types.ts';
 
 /**
  * Consecutive authored items that are also consecutive in the target order.

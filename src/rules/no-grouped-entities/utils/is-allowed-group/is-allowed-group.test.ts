@@ -1,4 +1,4 @@
-import { isAllowedGroup } from './is-allowed-group';
+import { isAllowedGroup } from './is-allowed-group.ts';
 
 describe(isAllowedGroup, () => {
 	const hover = JSON.stringify(['', [':hover']]);

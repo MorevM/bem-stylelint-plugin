@@ -1,4 +1,4 @@
-import { createNestingSuggestion } from './create-nesting-suggestion';
+import { createNestingSuggestion } from './create-nesting-suggestion.ts';
 
 describe(createNestingSuggestion, () => {
 	it('Keeps the target relative to the block when two parents are allowed', () => {

@@ -4,7 +4,7 @@ import { hasStylelintDirective } from '#modules/rule-utils';
 import { normalizeSassMemberName } from '#modules/sass';
 import type { ChildNode, Rule } from 'postcss';
 import type { DisabledRange } from 'stylelint';
-import type { Violation } from '../../no-chained-entities.types';
+import type { Violation } from '../../no-chained-entities.types.ts';
 
 /**
  * With `$b: #{&}` under `.card, .panel`, appending text to `#{$b}__title` changes only

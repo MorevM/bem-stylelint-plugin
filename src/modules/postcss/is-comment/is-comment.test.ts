@@ -1,5 +1,5 @@
 import postcss from 'postcss';
-import { isComment } from './is-comment';
+import { isComment } from './is-comment.ts';
 import type { Rule } from 'postcss';
 
 describe(isComment, () => {

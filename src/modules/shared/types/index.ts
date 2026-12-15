@@ -1,1 +1,1 @@
-export type * from './separators';
+export type * from './separators.ts';

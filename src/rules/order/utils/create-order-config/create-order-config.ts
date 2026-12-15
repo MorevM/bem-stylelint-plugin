@@ -1,17 +1,17 @@
 import { isArray, isEmpty, isRegExp, isString, isUndefined, tsObject } from '@morev/utils';
 import selectorParser from 'postcss-selector-parser';
-import { DEFAULT_CATEGORY_ORDERS, DEFAULT_ORDER, DEFAULT_ROOT_ORDER, REMAINDER } from '../../order.constants';
-import { createOrderSorter } from '../create-order-sorter/create-order-sorter';
-import { getOrderHeader, getOrderSelectorText } from '../get-order-header/get-order-header';
-import { coversSelectorSet, matchesSelectorSet, prepareSelectorSet } from '../matches-selector-set/matches-selector-set';
-import { normalizeParameters } from '../normalize-parameters/normalize-parameters';
-import { normalizeProperty } from '../normalize-property/normalize-property';
-import type { Family, OrderItem, OrderLabel, OrderRank, PreparedOrderSorter, PreparedOrderSpacing, SelectorOrder } from '../../order.internal-types';
+import { DEFAULT_CATEGORY_ORDERS, DEFAULT_ORDER, DEFAULT_ROOT_ORDER, REMAINDER } from '../../order.constants.ts';
+import { createOrderSorter } from '../create-order-sorter/create-order-sorter.ts';
+import { getOrderHeader, getOrderSelectorText } from '../get-order-header/get-order-header.ts';
+import { coversSelectorSet, matchesSelectorSet, prepareSelectorSet } from '../matches-selector-set/matches-selector-set.ts';
+import { normalizeParameters } from '../normalize-parameters/normalize-parameters.ts';
+import { normalizeProperty } from '../normalize-property/normalize-property.ts';
+import type { Family, OrderItem, OrderLabel, OrderRank, PreparedOrderSorter, PreparedOrderSpacing, SelectorOrder } from '../../order.internal-types.ts';
 import type {
 	AtRuleMatcher, CategoryMatcher, CategoryOrder, CategoryOrderOptions, CategorySequence,
 	OrderCategory, OrderGroupSpacing, OrderMatcher, OrderSequence, PropertiesGroup, RuleMatcher,
 	SecondaryOption, UnspecifiedOrder, UnspecifiedOrderOptions,
-} from '../../order.types';
+} from '../../order.types.ts';
 
 /**
  * Outer rule matchers reuse their normalized selector sets across siblings.
