@@ -3,14 +3,19 @@
 		"input": "representative.scss",
 		"warnings": [
 			"13:3-13:9 Expected \"&__title-text\" to be nested inside \".card\" (line 1). (@morev/bem/no-detached-entities)",
-			"20:11-20:29 Expected \":not(.is-disabled)\" to be nested inside \"&--active\" (line 16). (@morev/bem/no-detached-entities)",
-			"26:2-26:16 Expected \"&__BadName\" to be nested inside \".card\" (line 1). (@morev/bem/no-detached-entities)",
-			"30:1-30:14 Expected \"&__footer\" to be nested inside \".card\" (line 1). (@morev/bem/no-detached-entities)",
-			"32:1-32:24 Expected \"&--size_wide\" to be nested inside \".card__title\" (line 12). (@morev/bem/no-detached-entities)",
-			"34:1-34:18 Expected nesting: \".card\" (line 1) → \"&--tone\" → \"&_muted\". (@morev/bem/no-detached-entities)",
-			"35:1-35:19 Expected nesting: \".card\" (line 1) → \"&--tone\" → \"&_bright\". (@morev/bem/no-detached-entities)",
-			"36:1-36:25 Expected nesting: \".card\" (line 1) → \"&__body-0--size\" → \"&_wide\". (@morev/bem/no-detached-entities)",
-			"37:1-37:27 Expected nesting: \".card\" (line 1) → \"&__body-0--size\" → \"&_narrow\". (@morev/bem/no-detached-entities)"
+			"24:2-24:16 Expected \"&__BadName\" to be nested inside \".card\" (line 1). (@morev/bem/no-detached-entities)",
+			"28:1-28:14 Expected \"&__footer\" to be nested inside \".card\" (line 1). (@morev/bem/no-detached-entities)",
+			"30:1-30:24 Expected \"&--size_wide\" to be nested inside \".card__title\" (line 12). (@morev/bem/no-detached-entities)",
+			"32:1-32:18 Expected nesting: \".card\" (line 1) → \"&--tone\" → \"&_muted\". (@morev/bem/no-detached-entities)",
+			"33:1-33:19 Expected nesting: \".card\" (line 1) → \"&--tone\" → \"&_bright\". (@morev/bem/no-detached-entities)",
+			"34:1-34:25 Expected nesting: \".card\" (line 1) → \"&__body-0--size\" → \"&_wide\". (@morev/bem/no-detached-entities)",
+			"35:1-35:27 Expected nesting: \".card\" (line 1) → \"&__body-0--size\" → \"&_narrow\". (@morev/bem/no-detached-entities)"
+		]
+	},
+	"representative-conditions": {
+		"input": "representative-conditions.scss",
+		"warnings": [
+			"6:11-6:29 Expected \":not(.is-disabled)\" to be nested inside \"&--active\" (line 2). (@morev/bem/no-detached-entities)"
 		]
 	},
 	"native-css": {
