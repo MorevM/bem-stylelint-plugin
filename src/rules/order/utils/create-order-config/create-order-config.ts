@@ -3,7 +3,7 @@ import selectorParser from 'postcss-selector-parser';
 import { DEFAULT_CATEGORY_ORDERS, DEFAULT_ORDER, DEFAULT_ROOT_ORDER, REMAINDER } from '../../order.constants';
 import { createOrderSorter } from '../create-order-sorter/create-order-sorter';
 import { getOrderHeader, getOrderSelectorText } from '../get-order-header/get-order-header';
-import { hasRequiredBranches, matchesSelectorSet, prepareSelectorSet } from '../matches-selector-set/matches-selector-set';
+import { coversSelectorSet, matchesSelectorSet, prepareSelectorSet } from '../matches-selector-set/matches-selector-set';
 import { normalizeParameters } from '../normalize-parameters/normalize-parameters';
 import { normalizeProperty } from '../normalize-property/normalize-property';
 import type { Family, OrderItem, OrderLabel, OrderRank, PreparedOrderSorter, PreparedOrderSpacing, SelectorOrder } from '../../order.internal-types';
@@ -142,7 +142,7 @@ const matchesItemSelectorSet = (matcher: Parameters<typeof matchesSelectorSet>[0
 			item.selectorCount = 0;
 		}
 	}
-	return hasRequiredBranches(required, [], item.selectorCount);
+	return matchesSelectorSet(required, [], item.selectorCount);
 };
 
 /**
@@ -198,9 +198,8 @@ const coversPattern = (broad?: string | RegExp, narrow?: string | RegExp) => {
  */
 const coversMatcher = (broad: PreparedNodeMatcher, narrow: PreparedNodeMatcher) => {
 	if (broad.type === 'rule' && narrow.type === 'rule') {
-		if (broad.selectorSet) {
-			const set = narrow.selectorSet;
-			if (!set || !hasRequiredBranches(broad.selectorSet, set.branches, set.minSize, set.maxSize)) return false;
+		if (broad.selectorSet && (!narrow.selectorSet || !coversSelectorSet(broad.selectorSet, narrow.selectorSet))) {
+			return false;
 		}
 		return coversPattern(broad.selector, narrow.selector)
 			&& coversPattern(broad.relativeSelector, narrow.relativeSelector);

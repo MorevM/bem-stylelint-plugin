@@ -179,8 +179,41 @@ testRuleConfig({
 		config: [true, { categories: { 'pseudo-classes': [{ selectorSet: {
 			equals: ['.foo:hover', '.foo.foo:hover', ':hover::before', '::before:hover'],
 		} }] } }],
+	}, {
+		description: 'Counts each alternative group once when validating the exact size',
+		config: [true, { order: [{ type: 'rule', selectorSet: {
+			includes: [[':hover', ':focus'], ':focus'], size: 2,
+		} }] }],
 	}],
 	reject: [
+		{
+			description: 'Rejects empty alternative groups',
+			config: [true, { order: [{ type: 'rule', selectorSet: { equals: [':hover', []] } }] }],
+		},
+		{
+			description: 'Rejects another level of nested alternatives',
+			config: [true, { order: [{ type: 'rule', selectorSet: { includes: [[[':hover']]] } }] }],
+		},
+		{
+			description: 'Requires each alternative to be a local branch without a nesting selector',
+			config: [true, { order: [{ type: 'rule', selectorSet: { equals: [[':focus', '&:hover']] } }] }],
+		},
+		{
+			description: 'Rejects equivalent alternatives after normalization',
+			config: [true, { order: [{ type: 'rule', selectorSet: { includes: [[':hover.foo', '.foo:hover']] } }] }],
+		},
+		{
+			description: 'Rejects alternatives that cannot supply a distinct branch for each entry',
+			config: [true, { order: [{ type: 'rule', selectorSet: {
+				equals: [':hover', [':hover', ':focus'], ':focus'],
+			} }] }],
+		},
+		{
+			description: 'Requires the upper bound to accommodate a branch from each group',
+			config: [true, { order: [{ type: 'rule', selectorSet: {
+				includes: [':hover', [':focus-visible', ':focus']], maxSize: 1,
+			} }] }],
+		},
 		{
 			description: 'Requires at least one selector-set constraint',
 			config: [true, { order: [{ type: 'rule', selectorSet: {} }] }],

@@ -14,6 +14,65 @@ const states = [
 	'*',
 ] as const satisfies CategorySequence;
 
+const hoverAndFocus = [':hover', [':focus-visible', ':focus']] as const;
+
+testRule({
+	description: 'Alternative branches in a category',
+	config: [true, { categories: {
+		'pseudo-classes': [{ selectorSet: { includes: hoverAndFocus, maxSize: 2 } }, '*'],
+	} }],
+	reject: [{
+		description: 'Accepts either focus state and counts repeated branches only once',
+		code: `
+			.button {
+				&:hover, &:focus, &:focus-visible {}
+				&:hover, &:active {}
+				&:focus, &:hover {}
+				&:hover, &:focus-visible, &:hover {} // 📌 Repeating &:hover still leaves two distinct branches.
+			}
+		`,
+		fixed: `
+			.button {
+				&:focus, &:hover {}
+				&:hover, &:focus-visible, &:hover {} // 📌 Repeating &:hover still leaves two distinct branches.
+				&:hover, &:focus, &:focus-visible {}
+				&:hover, &:active {}
+			}
+		`,
+		warnings: [{
+			line: 4, column: 2, endLine: 4, endColumn: 18,
+			message: messages.expectedGroupBefore(
+				'rules "&:focus, &:hover", "&:hover, &:focus-visible, &:hover"', '&:hover, &:focus, &:focus-visible',
+			),
+		}],
+	}],
+});
+
+testRule({
+	description: 'Alternative branches on rule matchers',
+	config: [true, {
+		order: [
+			{ type: 'rule', selectorSet: { equals: hoverAndFocus } },
+			{ type: 'rule', selectorSet: { equals: [':hover', ':focus'] } },
+		],
+	}],
+	reject: [{
+		description: 'Prefers a specific focus state over an earlier matcher accepting either state',
+		code: `
+			.button:hover, .button:focus {}
+			.button:focus-visible, .button:hover {}
+		`,
+		fixed: `
+			.button:focus-visible, .button:hover {}
+			.button:hover, .button:focus {}
+		`,
+		warnings: [{
+			line: 2, column: 1, endLine: 2, endColumn: 37,
+			message: messages.expectedBefore('.button:focus-visible, .button:hover', '.button:hover, .button:focus'),
+		}],
+	}],
+});
+
 testRule({
 	description: 'Selector-set sizes in ordinary CSS',
 	config: [true, {

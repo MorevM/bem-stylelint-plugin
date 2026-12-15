@@ -1,6 +1,32 @@
-import { matchesSelectorSet } from './matches-selector-set';
+import { coversSelectorSet, matchesSelectorSet, prepareSelectorSet } from './matches-selector-set';
 
 describe(matchesSelectorSet, () => {
+	it('Matches one normalized alternative in an exact set', () => {
+		const matcher = { equals: [':hover', [':focus.foo', ':focus-visible.foo']] };
+
+		expect(matchesSelectorSet(matcher, ['.foo:focus-visible', ':hover'])).toBe(true);
+		expect(matchesSelectorSet(matcher, [':hover', '.foo:focus'])).toBe(true);
+		expect(matchesSelectorSet(matcher, [':hover', '.foo:focus', '.foo:focus-visible'])).toBe(false);
+	});
+
+	it('Counts both alternatives when both appear in an inclusive set', () => {
+		const includes = [':hover', [':focus-visible', ':focus']];
+		const selectors = [':hover', ':focus', ':focus-visible'];
+
+		expect(matchesSelectorSet({ includes }, selectors)).toBe(true);
+		expect(matchesSelectorSet({ includes, size: 2 }, selectors)).toBe(false);
+		expect(matchesSelectorSet({ includes, minSize: 3, maxSize: 3 }, selectors)).toBe(true);
+		expect(matchesSelectorSet({ includes, minSize: 3 }, [':hover', ':focus'])).toBe(false);
+		expect(matchesSelectorSet({ includes }, [':focus', ':focus-visible'])).toBe(false);
+	});
+
+	it('Requires distinct branches even when alternatives overlap', () => {
+		const includes = [[':focus', ':focus-visible'], [':focus', ':hover']];
+
+		expect(matchesSelectorSet({ includes }, [':focus', ':focus-visible'])).toBe(true);
+		expect(matchesSelectorSet({ includes }, [':focus', ':active'])).toBe(false);
+	});
+
 	it('Matches exact sets regardless of order or formatting in the configured branches', () => {
 		const selectors = [':focus-visible', ':hover'];
 
@@ -42,5 +68,16 @@ describe(matchesSelectorSet, () => {
 		expect(matchesSelectorSet({ includes: [':hover'], maxSize: 2 }, pair)).toBe(true);
 		expect(matchesSelectorSet({ includes: [':hover'], maxSize: 2 }, [...pair, ':active'])).toBe(false);
 		expect(matchesSelectorSet({ includes: [':active'], maxSize: 2 }, pair)).toBe(false);
+	});
+});
+
+describe(coversSelectorSet, () => {
+	it('Requires every narrower alternative to satisfy the broader matcher', () => {
+		const broad = prepareSelectorSet({ includes: [[':focus', ':focus-visible', ':hover']] });
+		const narrow = prepareSelectorSet({ includes: [[':focus-visible', ':focus']] });
+		const partial = prepareSelectorSet({ includes: [[':focus-visible', ':active']] });
+
+		expect(coversSelectorSet(broad, narrow)).toBe(true);
+		expect(coversSelectorSet(broad, partial)).toBe(false);
 	});
 });

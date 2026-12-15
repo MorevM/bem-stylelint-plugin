@@ -408,6 +408,11 @@ export type AtRuleMatcher = OrderGroupSpacing & {
 };
 
 /**
+ * Each entry requires a distinct local branch. A nested array offers alternatives for one branch.
+ */
+export type SelectorBranches = ReadonlyArray<string | readonly string[]>;
+
+/**
  * Category shorthand for matching selector-set membership or branch count.
  */
 export type SelectorSetMatcher = DiagnosticLabel & {
@@ -417,9 +422,9 @@ export type SelectorSetMatcher = DiagnosticLabel & {
 	 */
 	selectorSet: ExclusifyUnion<RequireAtLeastOne<{
 		/**
-		 * Local branches that must be present.
+		 * Required branches in any order. A nested array offers alternatives for one branch.
 		 */
-		includes?: readonly string[];
+		includes?: SelectorBranches;
 
 		/**
 		 * Inclusive lower bound on the number of distinct branches.
@@ -432,9 +437,9 @@ export type SelectorSetMatcher = DiagnosticLabel & {
 		maxSize?: number;
 	}> | {
 		/**
-		 * Exact set of local branches in any order.
+		 * Exact set of branches in any order. A nested array offers alternatives for one branch.
 		 */
-		equals: readonly string[];
+		equals: SelectorBranches;
 	} | {
 		/**
 		 * Exact number of distinct branches.
@@ -442,9 +447,9 @@ export type SelectorSetMatcher = DiagnosticLabel & {
 		size: number;
 
 		/**
-		 * Local branches that must be present.
+		 * Required branches in any order. A nested array offers alternatives for one branch.
 		 */
-		includes?: readonly string[];
+		includes?: SelectorBranches;
 	}>;
 };
 
