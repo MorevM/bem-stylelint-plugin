@@ -76,6 +76,7 @@
 		"test": "vitest",
 		"affected": "node scripts/affected/run.ts",
 		"test:affected": "node scripts/affected/run.ts --test",
+		"fixtures:check": "node performance/check.ts",
 		"perf": "node performance/run.ts",
 		"perf:calibrate": "node performance/calibrate.ts",
 		"test:package": "sh scripts/package-consumer/test-package.sh",
