@@ -61,6 +61,26 @@ Define internal aliases such as `#modules/meta` in the `imports` field of `packa
 - **`pnpm test`** \
   Runs the full test suite with [vitest](https://vitest.dev/).
 
+- **`pnpm affected`** and **`pnpm test:affected`** \
+  Inspect the rules, test files and performance scenarios affected by changes since the merge base with
+  `origin/master`, including uncommitted changes. Use `--base <ref>` to change the comparison or
+  `--file <path>` to inspect a file independently of Git. Use `pnpm affected --json` for scripts.
+  `pnpm test:affected` runs the selected tests, including `pnpm test:package` and type checks when listed.
+  Preview the plan with `pnpm test:affected --list`.
+
+  The plan explains full runs separately for rules, tests and performance scenarios.
+  Changes to `package.json` are compared by field. Adding a helper script leaves the selection unchanged.
+  Changes to the lockfile or workspace settings still trigger a full run.
+
+- **`pnpm check:rules`** \
+  Checks rule registration, generated metadata, documentation files, shared separators and fixture coverage.
+  Run `pnpm generate-meta` if generated files are stale.
+
+- **`pnpm fixtures:check`** \
+  Verifies diagnostics, autofixes and repeated fixes without timing them.
+  Use `--rule <name>` for one rule and its project scenarios or `--affected` for changed workloads.
+  Use `--base <ref>` to choose the comparison base.
+
 - **`pnpm test:package`** \
   Builds and packs the plugin, then installs it in a temporary project with the locally installed Stylelint version.
   Checks diagnostics, autofix, ESM and CommonJS exports, and TypeScript inference.
