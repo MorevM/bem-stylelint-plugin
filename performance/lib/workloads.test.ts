@@ -1,11 +1,14 @@
 import { describe, expect, it } from 'vitest';
 import assert from 'node:assert/strict';
-import { appendFileSync, cpSync, mkdtempSync, rmSync } from 'node:fs';
+import { appendFileSync, cpSync, existsSync, mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { configs, schemas } from './__tests__/fixtures.ts';
+import { tsObject } from '@morev/utils';
+import { rulesMeta } from '#modules/meta';
+import { createDefineRules } from '../../src/index.ts';
+import { configs, plugins, schemas } from './__tests__/fixtures.ts';
 import { selectChanged } from './select.ts';
-import { compatibleRows, hasSameInputs, loadWorkloads, readJson } from './workloads.ts';
+import { compatibleRows, hasSameInputs, loadWorkloads, readJson, verifyCoverage } from './workloads.ts';
 
 const root = process.cwd();
 const workloads = await loadWorkloads(root);
@@ -16,6 +19,38 @@ async function selectFixture(path: string) {
 }
 
 describe('Configured benchmark workloads', () => {
+	it('Keeps exported rules, schemas and measured scenarios in sync with the rule directories', () => {
+		const rules = plugins.map(({ ruleName }) => ruleName);
+		const fixable = plugins.filter(({ rule }) => rule.meta?.fixable).map(({ ruleName }) => ruleName);
+		const names = rulesMeta.map(({ name }) => name);
+		const schemasByName = names.map((name) => `src/rules/${name}/${name}.schema.ts`);
+		const types = names.map((name) => `src/rules/${name}/${name}.types.ts`);
+		const inputs = workloads.flatMap(({ files }) => files);
+		const missing = [...types, ...inputs].filter((file) => !existsSync(join(root, file)));
+
+		expect(rules).toHaveLength(names.length);
+		expect(new Set(rules)).toStrictEqual(new Set(names.map((name) => `@morev/bem/${name}`)));
+		expect(new Set(Object.keys(schemas))).toStrictEqual(new Set(schemasByName));
+		expect(missing).toStrictEqual([]);
+
+		verifyCoverage(workloads, { rules, fixable });
+	});
+
+	it('Applies shared separators exactly to the rules that declare them', () => {
+		const separators = { element: '__' };
+		const defineRules = createDefineRules({ separators });
+		const inputs = tsObject.fromEntries(rulesMeta.map(({ id }) => [id, true] as const));
+		const settings = defineRules<Record<typeof rulesMeta[number]['id'], true>>(inputs);
+		for (const { id, name } of rulesMeta) {
+			const schema = schemas[`src/rules/${name}/${name}.schema.ts`];
+			const options = settings[id][1];
+
+			const expected = 'separators' in schema.secondary.wrapped.entries ? separators : undefined;
+
+			expect({ [id]: 'separators' in options ? options.separators : undefined }).toStrictEqual({ [id]: expected });
+		}
+	});
+
 	it('Includes every rule option in a measured configuration', () => {
 		for (const [file, { secondary }] of Object.entries(schemas)) {
 			const rule = file.split('/').at(-2);
