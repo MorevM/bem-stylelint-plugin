@@ -1,14 +1,18 @@
 import assert from 'node:assert/strict';
-import { existsSync, mkdtempSync, rmSync } from 'node:fs';
+import { mkdtempSync, rmSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { arch, cpus, platform, release, tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
-import { measure, prepareRevision } from './lib/measure.mjs';
-import { saveReport } from './lib/report.mjs';
-import { buildRevisions, changedPaths, extractBase, fingerprint, git } from './lib/repository.mjs';
-import { compareRuleSources, selectChanged, selectPullRequest } from './lib/select.mjs';
-import { hasSameInputs, loadWorkloads, readJson } from './lib/workloads.mjs';
+import { isError } from '@morev/utils';
+import { comparison } from '../scripts/affected/comparison.ts';
+import { compareRuleSources } from '../scripts/affected/runtime.ts';
+import { measure, prepareRevision } from './lib/measure.ts';
+import { saveReport } from './lib/report.ts';
+import { buildRevisions, changedPaths, fingerprint, git } from './lib/repository.ts';
+import { selectChanged, selectPullRequest } from './lib/select.ts';
+import { compatibleRows, hasSameInputs, readJson, verifyCoverage } from './lib/workloads.ts';
+import type { Protocol, Report } from './lib/report-types.ts';
 
 const { values } = parseArgs({
 	options: {
@@ -22,19 +26,21 @@ assert.ok([values.rule, values.project, values.all, values.changed, values.pr].f
 	'Choose one of --rule, --project, --all, --changed or --pr');
 const root = process.cwd();
 const fixtures = join(root, 'performance');
-const protocol = readJson(join(fixtures, 'protocol.json'));
+const protocol = readJson<Protocol>(join(fixtures, 'protocol.json'));
 const candidate = git('rev-parse', 'HEAD').trim();
 const dirty = changedPaths(candidate);
-const report = {
+const stylelintVersion: string = createRequire(import.meta.url)('stylelint/package.json').version;
+const report: Report = {
 	base: values.base, candidate, dirty, workingTreeHash: fingerprint(dirty), protocol,
 	environment: {
 		packageManager: process.env.npm_config_user_agent,
-		node: process.version, stylelint: createRequire(import.meta.url)('stylelint/package.json').version,
+		node: process.version, stylelint: stylelintVersion,
 		os: platform(), release: release(), arch: arch(), cpu: cpus()[0]?.model, logicalCpus: cpus().length,
 	},
 	selection: {}, results: [],
 };
-async function recordRuleSources(baseRoot, headRoot) {
+
+async function recordRuleSources(baseRoot: string, headRoot: string) {
 	try {
 		const sources = await compareRuleSources(baseRoot, headRoot);
 		report.ruleSources = Object.fromEntries([...sources].map(([name, { source }]) => [name, source]));
@@ -42,20 +48,15 @@ async function recordRuleSources(baseRoot, headRoot) {
 			if (error) console.warn(`Could not compare source for ${name}: ${error}`);
 		}
 	} catch (error) {
-		report.ruleSourceError = error.message;
-		console.warn(`Could not compare rule sources: ${error.message}`);
+		report.ruleSourceError = isError(error) ? error.message : String(error);
+		console.warn(`Could not compare rule sources: ${report.ruleSourceError}`);
 	}
 }
 const temporary = mkdtempSync(join(tmpdir(), 'bem-perf-'));
 try {
-	const base = git('merge-base', '--', values.base, candidate).trim();
-	report.base = base;
-	const baseRoot = extractBase(temporary, base);
-	const baseSuite = existsSync(join(baseRoot, 'performance/fixtures')) ? 'performance' : 'benchmarks';
-	const baseFixtures = join(baseRoot, baseSuite);
-	const before = existsSync(join(baseFixtures, 'fixtures')) ? await loadWorkloads(baseRoot, baseSuite) : [];
-	const changes = changedPaths(base);
-	const workloads = await loadWorkloads(root);
+	const context = await comparison(temporary, values.base);
+	const { baseRoot, baseFixtures, before, workloads } = context;
+	report.base = context.base;
 	const requested = values.rule?.replace(/^@morev\/bem\//u, '');
 	if (values.rule) {
 		assert.ok(workloads.some(({ rule }) => rule === requested && rule !== 'project'),
@@ -66,10 +67,11 @@ try {
 		await recordRuleSources(baseRoot, root);
 		selection = selectPullRequest(workloads, report.ruleSources);
 	} else if (values.all || values.project || requested) {
-		const rows = workloads.filter(({ rule }) => values.all || rule === (values.project ? 'project' : requested));
+		const target = values.project ? 'project' : requested;
+		const rows = values.all ? workloads : workloads.filter(({ rule }) => rule === target);
 		selection = new Map(rows.map(({ id }) => [id, ['explicit selection']]));
 	} else {
-		selection = await selectChanged({ baseRoot, headRoot: root, before, workloads, paths: changes });
+		selection = await selectChanged(context);
 	}
 	report.selection = Object.fromEntries(selection);
 	if (values.list) {
@@ -79,30 +81,17 @@ try {
 		process.stdout.write(`Measuring ${selection.size} workloads…\n`);
 	}
 	if (selection.size && !values.list) {
-		assert.equal(report.environment.stylelint, protocol.stylelint, 'Install the locked Stylelint version');
+		assert.equal(stylelintVersion, protocol.stylelint, 'Install the locked Stylelint version');
 		const headRoot = buildRevisions(baseRoot, temporary, process.env.PERF_BASE_PACKAGE);
 		const revisions = {
 			base: await prepareRevision(baseRoot, temporary, fixtures, 'base'),
 			candidate: await prepareRevision(headRoot, temporary, fixtures, 'candidate'),
 		};
-		const covered = new Set(workloads.filter(({ mode }) => mode === 'lint').map(({ rule }) => `@morev/bem/${rule}`));
-		assert.deepEqual(covered, new Set(revisions.candidate.rules), 'Every exported rule needs benchmark inputs');
-		const fixIds = new Set(workloads.filter(({ mode }) => mode === 'fix').map(({ id }) => id));
-		for (const { id, rule, mode } of workloads) {
-			if (mode !== 'lint' || !revisions.candidate.fixable.includes(`@morev/bem/${rule}`)) continue;
-			assert.ok(fixIds.has(id.replace(/\/lint$/u, '/fix')), `Missing autofix fixture for ${id}`);
-		}
+		verifyCoverage(workloads, revisions.candidate);
 		if (!values.pr) await recordRuleSources(baseRoot, headRoot);
-		const previousRows = new Map(before.map((row) => [row.id, row]));
-		for (const row of workloads) {
-			if (!selection.has(row.id)) continue;
-			const required = row.rules ?? [`@morev/bem/${row.rule}`];
-			const missing = required.filter((rule) => !revisions.base.rules.includes(rule));
-			let reason;
-			if (missing.length) reason = `base does not provide ${missing.join(', ')}`;
-			else if (before.length && !previousRows.has(row.id)) reason = 'new workload in candidate';
-			const previous = previousRows.get(row.id);
-			const baseline = hasSameInputs(row, previous, baseFixtures, fixtures)
+		const rows = workloads.filter(({ id }) => selection.has(id));
+		for (const { row, previous, reason } of compatibleRows(rows, before, revisions.base.rules)) {
+			const baseline = previous && hasSameInputs(row, previous, baseFixtures, fixtures)
 				? { row: previous, fixtures: baseFixtures }
 				: { row, fixtures };
 			const expectations = { base: baseline, candidate: { row, fixtures } };
@@ -111,7 +100,7 @@ try {
 		}
 	}
 } catch (error) {
-	report.error = error.stack;
+	report.error = isError(error) ? error.stack ?? error.message : String(error);
 	process.exitCode = 1;
 } finally {
 	rmSync(temporary, { recursive: true, force: true });

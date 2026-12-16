@@ -1,26 +1,27 @@
 import { describe, expect, it } from 'vitest';
+import assert from 'node:assert/strict';
 import { appendFileSync, cpSync, mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { selectChanged } from './select.mjs';
-import { hasSameInputs, loadWorkloads, readJson } from './workloads.mjs';
+import { configs, schemas } from './__tests__/fixtures.ts';
+import { selectChanged } from './select.ts';
+import { compatibleRows, hasSameInputs, loadWorkloads, readJson } from './workloads.ts';
 
 const root = process.cwd();
 const workloads = await loadWorkloads(root);
 
-async function selectFixture(path) {
+async function selectFixture(path: string) {
 	const selected = await selectChanged({ baseRoot: root, headRoot: root, paths: [path], workloads, before: workloads });
 	return [...selected.keys()].sort((a, b) => a.localeCompare(b, 'en'));
 }
 
 describe('Configured benchmark workloads', () => {
 	it('Includes every rule option in a measured configuration', () => {
-		const schemas = import.meta.glob('/src/rules/*/*.schema.ts', { eager: true, import: 'schema' });
-		const configs = import.meta.glob('/performance/fixtures/**/stylelint.config.mjs', { eager: true, import: 'default' });
 		for (const [file, { secondary }] of Object.entries(schemas)) {
 			const rule = file.split('/').at(-2);
+			assert.ok(rule);
 			const options = new Set(workloads.filter((row) => row.rule === rule && row.mode === 'lint').flatMap((row) =>
-				Object.keys(configs[`/performance/${row.config}`].rules[`@morev/bem/${rule}`][1])));
+				Object.keys(configs[`performance/${row.config}`].rules[`@morev/bem/${rule}`][1])));
 
 			expect({ [rule]: options }).toStrictEqual({ [rule]: new Set(Object.keys(secondary.wrapped.entries)) });
 		}
@@ -44,15 +45,29 @@ describe('Configured benchmark workloads', () => {
 
 	it('Exercises the reporting path of every enabled project rule', () => {
 		const project = workloads.find(({ id }) => id === 'project/warm');
-		const warnings = Object.values(readJson(join(root, 'performance/project/expected.json'))).flat();
+		assert.ok(project?.rules);
+		const expected = readJson<Record<string, string[]>>(join(root, 'performance/project/expected.json'));
+		const warnings = Object.values(expected).flat();
 		const missing = project.rules.filter((rule) => !warnings.some((warning) => warning.endsWith(`(${rule})`)));
 
 		expect(missing).toStrictEqual([]);
 	});
 
+	it('Compares existing scenarios only when their rules are available on the base revision', () => {
+		const original = { id: 'card/lint', rule: 'card' };
+		const added = { id: 'card/hover/lint', rule: 'card' };
+		const project = { id: 'project/warm', rule: 'project', rules: ['@morev/bem/card', '@morev/bem/menu'] };
+		const rows = compatibleRows([original, added, project], [original, project], ['@morev/bem/card']);
+
+		expect(rows.map(({ reason }) => reason)).toStrictEqual([
+			undefined, 'new workload in candidate', 'base does not provide @morev/bem/menu',
+		]);
+	});
+
 	it('Uses revision-specific expectations for identical inputs across directory renames', () => {
 		const row = workloads.find(({ id }) => id === 'order/flat/stress/fix');
 		const project = workloads.find(({ id }) => id === 'project/warm');
+		assert.ok(row?.mode === 'fix' && project?.mode === 'warm');
 		const candidate = join(root, 'performance');
 		const temporary = mkdtempSync(join(tmpdir(), 'perf-inputs-'));
 		const base = join(temporary, 'benchmarks');

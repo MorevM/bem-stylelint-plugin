@@ -1,34 +1,58 @@
 import { stripVTControlCharacters } from 'node:util';
+import type { ReportView } from './report-types.ts';
 
-const fixed = (value) => (Number.isFinite(value) ? value.toFixed(2) : '—');
-const signed = (value) => `${value > 0 ? '+' : ''}${fixed(value)}`;
-const markdownRow = (cells) => `| ${cells.join(' | ')} |`;
+/**
+ * One presentation section with labels followed by the timing columns.
+ */
+type ReportTable = {
+	/**
+	 * Group shown above the timing table.
+	 */
+	title: 'Project' | 'Rules';
 
-function pairCount(hits, pairs) {
+	/**
+	 * Label columns before the common timing columns.
+	 */
+	headers: string[];
+
+	/**
+	 * Labels and formatted timing cells in display order.
+	 */
+	rows: string[][];
+};
+
+const fixed = (value: number | null | undefined) => {
+	return typeof value === 'number' && Number.isFinite(value) ? value.toFixed(2) : '—';
+};
+const signed = (value: number) => `${value > 0 ? '+' : ''}${fixed(value)}`;
+const markdownRow = (cells: string[]) => `| ${cells.join(' | ')} |`;
+
+function pairCount(hits: number | undefined, pairs: number | undefined) {
+	if (hits === undefined || pairs === undefined) return;
 	if (Number.isSafeInteger(hits) && Number.isSafeInteger(pairs) && hits >= 0 && hits <= pairs) {
 		return `${hits}/${pairs}`;
 	}
 }
 
 // PR artifacts may contain mentions or Markdown. Render unusual labels as literal code.
-function markdownLabel(label) {
+function markdownLabel(label: string) {
 	if (/^[\w \-/]*$/u.test(label)) return label;
-	const literal = label.replaceAll(/[^\w \-/]/gu, (char) => `&#${char.codePointAt(0)};`);
+	const literal = label.replaceAll(/[^\w \-/]/gu, (char) => `&#${char.codePointAt(0) ?? 0};`);
 	return `<code>${literal}</code>`;
 }
 
-export function codeLabel(report, rule) {
+export function codeLabel(report: Pick<ReportView, 'ruleSources'>, rule: string) {
 	const source = report.ruleSources?.[rule];
-	return ['changed', 'unchanged'].includes(source) ? `code ${source}` : 'code unknown';
+	return source === 'changed' || source === 'unchanged' ? `code ${source}` : 'code unknown';
 }
 
-export function reportTables({ results }) {
-	const project = { title: 'Project', headers: ['Run'], rows: [] };
-	const rules = { title: 'Rules', headers: ['Rule', 'Scenario', 'Mode'], rows: [] };
-	let previousRule;
+export function reportTables({ results }: Pick<ReportView, 'results'>): ReportTable[] {
+	const project: ReportTable = { title: 'Project', headers: ['Run'], rows: [] };
+	const rules: ReportTable = { title: 'Rules', headers: ['Rule', 'Scenario', 'Mode'], rows: [] };
+	let previousRule: string | undefined;
 	for (const { id, status, statistics, confirmation, verdict } of results) {
-		const [rule, ...parts] = stripVTControlCharacters(id).replaceAll(/\s+/gu, ' ').split('/');
-		const mode = parts.pop();
+		const [rule = '', ...parts] = stripVTControlCharacters(id).replaceAll(/\s+/gu, ' ').split('/');
+		const mode = parts.pop() ?? '';
 		const isProject = rule === 'project';
 		const table = isProject ? project : rules;
 		const label = isProject ? [mode] : [previousRule === rule ? '' : rule, parts.join(' / '), mode];
@@ -38,14 +62,15 @@ export function reportTables({ results }) {
 		let change;
 		if (status === 'failed') change = 'Failed';
 		else if (status === 'not comparable') change = 'No baseline';
-		else if (status === 'compared' && Number.isFinite(base) && Number.isFinite(candidate)) {
+		else if (status === 'compared' && statistics && typeof base === 'number' && Number.isFinite(base)
+			&& typeof candidate === 'number' && Number.isFinite(candidate)) {
 			const delta = statistics.delta ?? candidate - base;
-			const percent = 'percent' in statistics ? statistics.percent : (base > 0 ? delta / base * 100 : null);
+			const percent = statistics.percent === undefined ? (base > 0 ? delta / base * 100 : null) : statistics.percent;
 			change = `${signed(delta)} ms`;
-			if (Number.isFinite(percent)) change += ` (${signed(percent)}%)`;
+			if (typeof percent === 'number' && Number.isFinite(percent)) change += ` (${signed(percent)}%)`;
 			const total = pairCount(confirmation?.hits, confirmation?.samples?.base?.length);
 			if (total) change += ` · ${total} pairs`;
-			if (['slower', 'faster'].includes(verdict)) {
+			if (verdict === 'slower' || verdict === 'faster') {
 				change += ` · ${verdict}`;
 			} else if (confirmation?.byOrder) {
 				const { base: baseGroup, candidate: candidateGroup } = confirmation.byOrder;
@@ -53,8 +78,8 @@ export function reportTables({ results }) {
 				const candidateFirst = pairCount(candidateGroup?.hits, candidateGroup?.pairs);
 				if (baseFirst && candidateFirst) change += ` (base first ${baseFirst}, candidate first ${candidateFirst})`;
 			}
-			if (Number.isSafeInteger(statistics.unanimousPairs) && statistics.unanimousPairs > 0) {
-				const pairs = statistics.unanimousPairs;
+			const pairs = statistics.unanimousPairs;
+			if (pairs && Number.isSafeInteger(pairs) && pairs > 0) {
 				change += ` · ${pairs}/${pairs} pairs took ${delta > 0 ? 'longer' : 'less time'}`;
 			}
 		} else throw new Error('Invalid performance comparison');
@@ -65,7 +90,7 @@ export function reportTables({ results }) {
 
 export const timingHeaders = ['Base (ms)', 'Candidate (ms)', 'Paired change'];
 
-export function markdownReport(report) {
+export function markdownReport(report: ReportView) {
 	const sections = reportTables(report).map(({ title, headers, rows }) => {
 		const body = [];
 		for (const [index, row] of rows.entries()) {
@@ -76,7 +101,8 @@ export function markdownReport(report) {
 				labels[0] += badge === 'code changed' ? ` · **${badge}**` : ` · ${badge}`;
 			}
 			const times = row.slice(headers.length);
-			if (/ · (?:faster|slower)$/u.test(times.at(-1))) times[times.length - 1] = `**${times.at(-1)}**`;
+			const finalTiming = times.at(-1);
+			if (finalTiming && / · (?:faster|slower)$/u.test(finalTiming)) times[times.length - 1] = `**${finalTiming}**`;
 			body.push(markdownRow([...labels, ...times]));
 		}
 		return [

@@ -4,8 +4,10 @@ import { mkdirSync, mkdtempSync, rmSync, symlinkSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
-import { copyWorkingTree, git } from './lib/repository.mjs';
-import { readJson } from './lib/workloads.mjs';
+import { isError } from '@morev/utils';
+import { copyWorkingTree, git } from './lib/repository.ts';
+import { readJson } from './lib/workloads.ts';
+import type { Report } from './lib/report-types.ts';
 
 const { values } = parseArgs({ options: { trials: { type: 'string', default: '1' } } });
 const identicalTrials = Number(values.trials);
@@ -15,9 +17,9 @@ const reports = resolve('.tmp/performance/calibration');
 mkdirSync(reports, { recursive: true });
 const output = mkdtempSync(join(reports, 'run-'));
 const checkout = mkdtempSync(join(tmpdir(), 'bem-calibration-'));
-const env = { ...process.env, PERF_BASE_PACKAGE: '', GITHUB_STEP_SUMMARY: '' };
+const env: NodeJS.ProcessEnv = { ...process.env, PERF_BASE_PACKAGE: '', GITHUB_STEP_SUMMARY: '' };
 for (const name of git('rev-parse', '--local-env-vars').trim().split('\n')) delete env[name];
-const options = { cwd: checkout, env, stdio: 'inherit' };
+const options = { cwd: checkout, env, stdio: 'inherit' } as const;
 
 try {
 	copyWorkingTree(checkout);
@@ -35,8 +37,9 @@ try {
 		const file = join(output, `${trial}.json`);
 		process.stdout.write(`Calibration trial ${trial}: ${file}\n`);
 		try {
-			execFileSync(process.execPath, ['performance/run.mjs', '--all', '--base', 'HEAD', '--output', file], options);
-			const { results, ruleSources, selection } = readJson(file);
+			execFileSync(process.execPath, ['performance/run.ts', '--all', '--base', 'HEAD', '--output', file], options);
+			const { results, ruleSources, selection } = readJson<Report>(file);
+			assert.ok(selection && ruleSources);
 			assert.ok(results.length > 0 && results.every((row) => row.status === 'compared'));
 			assert.deepEqual(results.map(({ id }) => id), Object.keys(selection));
 			const changes = results.filter((row) => row.verdict).map(({ id, verdict }) => [id, verdict]);
@@ -48,7 +51,7 @@ try {
 				assert.equal(ruleSources[rule], isPositive && rule === 'no-side-effects' ? 'changed' : 'unchanged');
 			}
 		} catch (error) {
-			console.error(`Calibration trial ${trial} failed: ${error.message}`);
+			console.error(`Calibration trial ${trial} failed: ${isError(error) ? error.message : String(error)}`);
 			process.exitCode = 1;
 		}
 	}

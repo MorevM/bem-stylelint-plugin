@@ -74,8 +74,8 @@
 	"scripts": {
 		"prepare": "pnpm build && lefthook install",
 		"test": "vitest",
-		"perf": "node performance/run.mjs",
-		"perf:calibrate": "node performance/calibrate.mjs",
+		"perf": "node performance/run.ts",
+		"perf:calibrate": "node performance/calibrate.ts",
 		"test:package": "sh scripts/package-consumer/test-package.sh",
 		"typecheck": "tsc --noEmit",
 		"spellcheck": "cspell --no-progress --show-suggestions --unique",
