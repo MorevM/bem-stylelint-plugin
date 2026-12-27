@@ -42,5 +42,5 @@ jobs:
         with:
           script: |
             const { pathToFileURL } = require('node:url');
-            const { publishComment } = await import(pathToFileURL('performance/lib/pr-comment.mjs').href);
+            const { publishComment } = await import(pathToFileURL('performance/lib/pr-comment.ts').href);
             await publishComment(github, context, core, process.env.REPORT_FILE);

@@ -10,7 +10,7 @@ export default defineConfig({
 		watch: false,
 		setupFiles: ['./vitest.setup.ts'],
 		globals: true,
-		reporters: ['verbose'],
+		reporters: ['dot'],
 		coverage: {
 			enabled: false,
 			provider: 'v8',

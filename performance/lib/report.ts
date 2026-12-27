@@ -2,10 +2,11 @@ import { appendFileSync, mkdirSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { styleText } from 'node:util';
 import { padEnd, padStart } from '@morev/utils';
-import { confirmChanges, pairedStatistics } from './comparison.mjs';
-import { codeLabel, markdownReport, reportTables, timingHeaders } from './report-tables.mjs';
+import { confirmChanges, pairedStatistics } from './comparison.ts';
+import { codeLabel, markdownReport, reportTables, timingHeaders } from './report-tables.ts';
+import type { Report } from './report-types.ts';
 
-export function saveReport(file, report, summaryFile) {
+export function saveReport(file: string, report: Report, summaryFile?: string) {
 	confirmChanges(report.results, report.protocol);
 	for (const row of report.results) {
 		row.statistics = pairedStatistics(row.confirmation?.samples ?? row.samples, row.status, report.protocol);
@@ -22,7 +23,7 @@ export function saveReport(file, report, summaryFile) {
 		const start = isGrouped ? 1 : 0;
 		const columns = [...headers.slice(start), ...timingHeaders];
 		const widths = columns.map((name, index) => Math.max(name.length, ...rows.map((row) => row[index + start].length)));
-		const align = (cells) => cells.map((cell, index) => {
+		const align = (cells: string[]) => cells.map((cell, index) => {
 			const pad = index + start < headers.length ? padEnd : padStart;
 			const aligned = pad(cell, widths[index], ' ');
 			if (index !== columns.length - 1) return aligned;
@@ -45,5 +46,7 @@ export function saveReport(file, report, summaryFile) {
 	if (!report.results.length) output.push('', 'No workloads measured.');
 	output.push('', `Report: ${file}`);
 	process.stdout.write(`${output.join('\n')}\n`);
-	if (summaryFile) appendFileSync(summaryFile, `## Performance comparison\n\n${revisions}\n\n${markdownReport(report)}\n`);
+	if (summaryFile) {
+		appendFileSync(summaryFile, `## Performance comparison\n\n${revisions}\n\n${markdownReport(report)}\n`);
+	}
 }

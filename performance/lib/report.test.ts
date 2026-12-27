@@ -4,16 +4,18 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { stripVTControlCharacters } from 'node:util';
 import { arrayOfLength } from '@morev/utils';
-import { confirmChanges, pairedStatistics, screenDirection } from './comparison.mjs';
-import { publishComment } from './pr-comment.mjs';
-import { markdownReport } from './report-tables.mjs';
-import { saveReport } from './report.mjs';
-import { readJson } from './workloads.mjs';
+import { confirmChanges, pairedStatistics, screenDirection } from './comparison.ts';
+import { publishComment } from './pr-comment.ts';
+import { markdownReport } from './report-tables.ts';
+import { saveReport } from './report.ts';
+import { readJson } from './workloads.ts';
+import type { WorkflowRun } from './pr-comment.ts';
+import type { MeasurementResult, Protocol, Report, RevisionLabel } from './report-types.ts';
 
-const protocol = readJson('performance/protocol.json');
+const protocol = readJson<Protocol>('performance/protocol.json');
 
 function commentRun() {
-	const run = {
+	const run: WorkflowRun = {
 		id: 42, run_number: 4, run_attempt: 2, conclusion: 'success', head_sha: 'abc123456',
 		head_branch: 'feature', head_repository: { id: 2, owner: { login: 'contributor' } },
 		created_at: '2026-03-10', pull_requests: [], html_url: 'https://github.com/owner/repo/actions/runs/42',
@@ -27,8 +29,8 @@ function commentRun() {
 }
 
 describe('Performance reporting', () => {
-	let directory;
-	let file;
+	let directory: string;
+	let file: string;
 
 	beforeEach(() => {
 		directory = mkdtempSync(join(tmpdir(), 'performance-report-'));
@@ -42,23 +44,23 @@ describe('Performance reporting', () => {
 
 	it('Prints aligned medians in the terminal and preserves the ranges and statuses in the report', () => {
 		const output = vi.spyOn(process.stdout, 'write').mockImplementation(() => true);
-		const results = [
+		const results: MeasurementResult[] = [
 			{ id: 'order/flat/stress/fix', status: 'compared', samples: { base: [3, 5, 1], candidate: [6, 2, 4] } },
 			{ id: 'selector-pattern/stress/lint', status: 'compared', samples: { base: [3], candidate: [7] } },
 			{ id: 'project/warm', status: 'not comparable', samples: { base: [], candidate: [10] } },
 			{ id: 'project/cli', status: 'failed', samples: { base: [], candidate: [] } },
 		];
-		const ruleSources = { 'order': 'unchanged', 'selector-pattern': 'changed' };
-		const report = { base: 'base', candidate: 'head', dirty: [], results, ruleSources, protocol };
+		const ruleSources: Report['ruleSources'] = { 'order': 'unchanged', 'selector-pattern': 'changed' };
+		const report: Report = { base: 'base', candidate: 'head', dirty: [], results, ruleSources, protocol };
 		saveReport(file, report, join(directory, 'summary.md'));
-		const consoleText = stripVTControlCharacters(output.mock.calls[0][0]);
+		const consoleText = stripVTControlCharacters(String(output.mock.calls[0]?.[0]));
 
 		expect(consoleText).toMatch(/Project.+Rules/su);
 		expect(consoleText).toContain('order · code unchanged');
 		expect(consoleText).toMatch(/flat \/ stress\s+fix\s+3\.00\s+4\.00\s+\+3\.00 ms \(\+100\.00%\)/u);
 		expect(consoleText).not.toContain('|');
 		expect(consoleText).toContain('\n\nselector-pattern · code changed');
-		expect(readJson(file).results[0].statistics.base).toStrictEqual({ median: 3, min: 1, max: 5 });
+		expect(readJson<Report>(file).results[0]?.statistics?.base).toStrictEqual({ median: 3, min: 1, max: 5 });
 
 		const summary = readFileSync(join(directory, 'summary.md'), 'utf8');
 
@@ -92,7 +94,9 @@ describe('Performance reporting', () => {
 
 	it('Links a run with a missing artifact and skips a duplicate publication of the same attempt', async () => {
 		const { run, github, context, core } = commentRun();
-		run.pull_requests = [{ number: 8, base: { repo: { id: 1 } } }];
+		run.pull_requests = [
+			{ number: 8, base: { repo: { id: 1 } } },
+		];
 		await publishComment(github, context, core);
 		const [{ body }] = github.rest.issues.createComment.mock.calls[0];
 
@@ -120,13 +124,13 @@ describe('Paired comparisons', () => {
 	it('Shows unanimous sub-millisecond changes as observations when their median exceeds 10%', () => {
 		const base = arrayOfLength(8, () => 2);
 		const deltas = [0.1, 0.4, 0.5, 0.6, 0.8, 1.1, 1.2, 1.3];
-		const row = (changes) => {
+		const row = (changes: number[]) => {
 			const samples = { base, candidate: base.map((value, i) => value + changes[i]) };
 
 			expect(screenDirection(samples, protocol)).toBe(0);
 
 			return {
-				id: 'rule/stress/lint', status: 'compared',
+				id: 'rule/stress/lint', status: 'compared' as const, samples,
 				statistics: pairedStatistics(samples, 'compared', protocol),
 			};
 		};
@@ -141,25 +145,27 @@ describe('Paired comparisons', () => {
 
 	it('Requires 75% of each launch order to confirm a change in 15 fresh pairs', () => {
 		const base = arrayOfLength(15, () => 10);
-		const first = base.map((_, i) => i % 2 ? 'candidate' : 'base');
-		const cases = [[1, 6, 6], [-1, 6, 6], [1, 8, 4], [-1, 5, 7], [1, 6, 5]];
-		const results = cases.map(([direction, baseHits, candidateHits]) => {
+		const first: RevisionLabel[] = base.map((_, i) => i % 2 ? 'candidate' : 'base');
+		const cases: Array<[1 | -1, number, number]> = [[1, 6, 6], [-1, 6, 6], [1, 8, 4], [-1, 5, 7], [1, 6, 5]];
+		const results: MeasurementResult[] = cases.map(([direction, baseHits, candidateHits]) => {
 			const candidate = base.map((value, i) => {
 				const hits = first[i] === 'base' ? baseHits : candidateHits;
 				return value + direction * (Math.floor(i / 2) < hits ? 2 : 1);
 			});
 			const samples = { base, candidate };
 			return {
-				id: 'order/stress/lint', status: 'compared', confirmation: { direction, samples, first },
+				id: 'order/stress/lint', status: 'compared', samples, confirmation: { direction, samples, first },
 				statistics: pairedStatistics(samples, 'compared', protocol),
 			};
 		});
-		const neutral = arrayOfLength(50, () => ({ status: 'compared' }));
+		const neutral: MeasurementResult[] = arrayOfLength(50, (index) => ({
+			id: `neutral/${index}`, status: 'compared', samples: { base: [], candidate: [] },
+		}));
 		confirmChanges([...results, ...neutral], protocol);
 
 		expect(results.map(({ verdict }) => verdict)).toStrictEqual(['slower', 'faster', undefined, undefined, undefined]);
-		expect(results.map(({ confirmation }) => confirmation.hits)).toStrictEqual([12, 12, 12, 12, 11]);
-		expect(results[0].confirmation.adjustedProbability).toBeGreaterThan(0.05);
+		expect(results.map(({ confirmation }) => confirmation?.hits)).toStrictEqual([12, 12, 12, 12, 11]);
+		expect(results[0]?.confirmation?.adjustedProbability).toBeGreaterThan(0.05);
 
 		const summary = markdownReport({ results });
 

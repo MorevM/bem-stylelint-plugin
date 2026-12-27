@@ -2,25 +2,27 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { cpSync, mkdirSync, mkdtempSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
-import { compareRuleSources, selectChanged, selectPullRequest } from './select.mjs';
+import { compareRuleSources } from '../../scripts/affected/runtime.ts';
+import { selectChanged, selectPullRequest } from './select.ts';
+import type { SelectableWorkload } from '../../scripts/affected/types.ts';
 
-function write(root, file, text) {
+function write(root: string, file: string, text: string) {
 	mkdirSync(dirname(join(root, file)), { recursive: true });
 	writeFileSync(join(root, file), text);
 }
 
 describe('Performance workload selection', () => {
-	let directory;
-	let baseRoot;
-	let headRoot;
+	let directory: string;
+	let baseRoot: string;
+	let headRoot: string;
 	const helpers = 'src/modules/shared';
-	const workloads = [
+	const workloads: SelectableWorkload[] = [
 		{ id: 'card/lint', rule: 'card', files: ['performance/fixtures/card/example.css'] },
 		{ id: 'menu/lint', rule: 'menu', files: ['performance/fixtures/menu/example.css'] },
 		{ id: 'project/warm', rule: 'project', rules: ['@morev/bem/card'], files: [] },
 	];
 
-	const select = async (...paths) => {
+	const select = async (...paths: string[]) => {
 		const reasons = await selectChanged({ baseRoot, headRoot, paths, workloads, before: workloads });
 		return [...reasons.keys()];
 	};
@@ -49,7 +51,7 @@ describe('Performance workload selection', () => {
 
 	it('Always measures the project in PRs and limits individual scenarios to changed runtime code', () => {
 		const rows = [...workloads, { id: 'menu/fix', rule: 'menu' }, { id: 'project/cli', rule: 'project' }];
-		const sources = { card: 'unchanged', menu: 'unchanged' };
+		const sources = { card: 'unchanged', menu: 'unchanged' } as const;
 
 		expect([...selectPullRequest(rows, sources).keys()]).toStrictEqual(['project/warm', 'project/cli']);
 		expect([...selectPullRequest(rows, { ...sources, menu: 'changed' }).keys()])
@@ -66,8 +68,8 @@ describe('Performance workload selection', () => {
 
 		const changes = await compareRuleSources(baseRoot, headRoot);
 
-		expect(changes.get('card').source).toBe('unchanged');
-		expect(changes.get('menu').source).toBe('unchanged');
+		expect(changes.get('card')?.source).toBe('unchanged');
+		expect(changes.get('menu')?.source).toBe('unchanged');
 	});
 
 	it('Selects the consumer of a moved named re-export and its project', async () => {
@@ -85,7 +87,7 @@ describe('Performance workload selection', () => {
 
 		const typeOnly = await compareRuleSources(baseRoot, headRoot);
 
-		expect(typeOnly.get('menu').source).toBe('unchanged');
+		expect(typeOnly.get('menu')?.source).toBe('unchanged');
 
 		write(headRoot, `${helpers}/menu.ts`, "export const menu = () => 'open-menu';");
 
@@ -93,8 +95,8 @@ describe('Performance workload selection', () => {
 
 		const changes = await compareRuleSources(baseRoot, headRoot);
 
-		expect(changes.get('menu').source).toBe('changed');
-		expect(changes.get('card').source).toBe('unchanged');
+		expect(changes.get('menu')?.source).toBe('changed');
+		expect(changes.get('card')?.source).toBe('unchanged');
 		await expect(select('performance/fixtures/card/example.css')).resolves.toStrictEqual(['card/lint']);
 	});
 
@@ -102,7 +104,7 @@ describe('Performance workload selection', () => {
 		write(headRoot, `${helpers}/menu.ts`, 'export const menu = (path) => import(path);');
 		const changes = await compareRuleSources(baseRoot, headRoot);
 
-		expect(changes.get('menu').source).toBe('unknown');
-		expect(changes.get('card').source).toBe('unchanged');
+		expect(changes.get('menu')?.source).toBe('unknown');
+		expect(changes.get('card')?.source).toBe('unchanged');
 	});
 });
