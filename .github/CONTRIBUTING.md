@@ -66,15 +66,8 @@ Define internal aliases such as `#modules/meta` in the `imports` field of `packa
   Run `pnpm modules --help` for available commands.
 
 - **`pnpm affected`** and **`pnpm test:affected`** \
-  Inspect the rules, test files and performance scenarios affected by changes since the merge base with
-  `origin/master`, including uncommitted changes. Use `--base <ref>` to change the comparison or
-  `--file <path>` to inspect a file independently of Git. Use `pnpm affected --json` for scripts.
-  `pnpm test:affected` runs the selected tests, including `pnpm test:package` and type checks when listed.
-  Preview the plan with `pnpm test:affected --list`.
-
-  The plan explains full runs separately for rules, tests and performance scenarios.
-  Changes to `package.json` are compared by field. Adding a helper script leaves the selection unchanged.
-  Changes to the lockfile or workspace settings still trigger a full run.
+  Preview affected rules, tests and performance scenarios with `pnpm affected`.
+  Run the selected checks with `pnpm test:affected`. See `pnpm affected --help` for options.
 
 - **`pnpm check:rules`** \
   Checks rule registration, generated metadata, documentation files, shared separators and fixture coverage.
