@@ -88,7 +88,7 @@ export function changeScope(context: { baseRoot?: string; headRoot: string; path
 			}
 		} else if (['pnpm-lock.yaml', 'pnpm-workspace.yaml'].includes(path) || path.startsWith('tsconfig.')) {
 			include(path);
-		} else if (/^(?:performance|scripts\/affected)\/.*\.ts$/u.test(path)) {
+		} else if (path === 'scripts/project.ts' || /^(?:performance|scripts\/(?:affected|modules))\/.*\.ts$/u.test(path)) {
 			include(path, ['typecheck']);
 		} else if (path.startsWith('vitest.')) {
 			include(path, ['tests']);

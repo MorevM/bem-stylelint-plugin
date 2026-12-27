@@ -7,8 +7,8 @@ import { dirname, join } from 'node:path';
 import { parseArgs } from 'node:util';
 import { tsObject } from '@morev/utils';
 import { loadWorkloads, readJson } from '../../performance/lib/workloads.ts';
+import { projectPath } from '../project.ts';
 import { comparison } from './comparison.ts';
-import { projectPath } from './dependencies.ts';
 import { plan } from './plan.ts';
 import type { AffectedPlan } from './plan.ts';
 

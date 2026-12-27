@@ -1,6 +1,7 @@
 import { arraysUnion } from '@morev/utils';
 import { analyzeChanges } from '../../performance/lib/select.ts';
-import { dependencies, testFile } from './dependencies.ts';
+import { testFile } from '../project.ts';
+import { dependencies } from './dependencies.ts';
 import type { SelectionContext } from './types.ts';
 
 const compare = (a: string, b: string) => a.localeCompare(b, 'en');

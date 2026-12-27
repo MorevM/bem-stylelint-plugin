@@ -74,6 +74,7 @@
 	"scripts": {
 		"prepare": "pnpm build && lefthook install",
 		"test": "vitest",
+		"modules": "node scripts/modules/run.ts",
 		"affected": "node scripts/affected/run.ts",
 		"test:affected": "node scripts/affected/run.ts --test",
 		"fixtures:check": "node performance/check.ts",

@@ -61,6 +61,10 @@ Define internal aliases such as `#modules/meta` in the `imports` field of `packa
 - **`pnpm test`** \
   Runs the full test suite with [vitest](https://vitest.dev/).
 
+- **`pnpm modules`** \
+  Browse shared utilities, inspect their signatures and find usages.
+  Run `pnpm modules --help` for available commands.
+
 - **`pnpm affected`** and **`pnpm test:affected`** \
   Inspect the rules, test files and performance scenarios affected by changes since the merge base with
   `origin/master`, including uncommitted changes. Use `--base <ref>` to change the comparison or
