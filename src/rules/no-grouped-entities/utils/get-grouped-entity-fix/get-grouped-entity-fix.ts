@@ -1,5 +1,5 @@
 import { isEmpty, isUndefined } from '@morev/utils';
-import { parseBemClassName } from '#modules/bem';
+import { findBemSibling, resolveSimpleClass } from '#modules/bem/utils/find-bem-sibling/find-bem-sibling';
 import { isAtRule, isDeclaration, isRoot, isRule } from '#modules/postcss';
 import { isStylelintDirective } from '#modules/rule-utils';
 import { parseSelectors, selectorNodesToString } from '#modules/selectors';
@@ -32,13 +32,6 @@ type FixOptions = {
 	standaloneSelectors?: Set<string>;
 };
 
-const simpleClass = /^\.(?:-?[a-z_]|--)[\w-]*$/iu;
-
-const resolveClass = (selector: string, parent: string) => {
-	if (!parent) return simpleClass.test(selector) ? selector : undefined;
-	return /^&[\w-]+$/u.test(selector) ? parent + selector.slice(1) : undefined;
-};
-
 /**
  * Resolve a single SCSS class followed by any number of literal parent suffixes.
  * A list at any level could expand one suffix into several unrelated selectors.
@@ -63,7 +56,7 @@ const getParentSelector = (group: Rule, isScss: boolean) => {
 
 	let selector = '';
 	for (const ancestor of ancestors.reverse()) {
-		const resolved = resolveClass(ancestor, selector);
+		const resolved = resolveSimpleClass(ancestor, selector);
 		if (!resolved) return;
 		selector = resolved;
 	}
@@ -72,44 +65,6 @@ const getParentSelector = (group: Rule, isScss: boolean) => {
 
 const hasOnlyDeclarations = (rule: Rule) => !rule.raws.selector && !rule.raws.between?.trim()
 	&& rule.nodes.every((child) => isDeclaration(child) && !('nodes' in child) && !child.prop.startsWith('$'));
-
-/**
- * A utility class can coexist with the target.
- * Only different elements of the same block are assumed to be mutually exclusive.
- *
- * @param   group      Rule containing the shared declarations.
- * @param   selector   Complete authored selector that must receive those declarations.
- * @param   parent     Class to substitute for the SCSS parent reference.
- * @param   options    BEM separators and disabled regions for this stylesheet.
- *
- * @returns            A reachable sibling and the insertion order, if one exists.
- */
-const findDestination = (group: Rule, selector: string, parent: string, options: FixOptions) => {
-	if (!group.parent) return;
-	const resolved = resolveClass(selector, parent);
-	const target = resolved ? parseBemClassName(resolved.slice(1), options.separators) : undefined;
-	const siblings = group.parent.nodes;
-	const start = siblings.indexOf(group);
-	const search = (step: -1 | 1) => {
-		for (let index = start + step; index >= 0 && index < siblings.length; index += step) {
-			const sibling = siblings[index];
-			if (!isRule(sibling) || !hasOnlyDeclarations(sibling) || options.isDisabled(sibling)) return;
-			// Siblings share the same parent, so identical branches also match in nested SCSS.
-			if (sibling.selector === selector) {
-				if (isStylelintDirective(sibling.prev())) return;
-				return { rule: sibling, shouldPrepend: step === 1 };
-			}
-
-			// Only simple classes can justify crossing an intervening rule.
-			const otherSelector = resolveClass(sibling.selector, parent);
-			if (!target?.element || !otherSelector) return;
-			const other = parseBemClassName(otherSelector.slice(1), options.separators);
-			if (!other?.element || other.block?.value !== target.block?.value
-				|| other.element.value === target.element.value) return;
-		}
-	};
-	return search(-1) ?? search(1);
-};
 
 /**
  * Plan the entire group before editing it. Removing just one branch could silence
@@ -139,7 +94,7 @@ export const getGroupedEntityFix = (node: Rule | AtRule, selectors: Map<string, 
 	if (branches.length < 2 || branches.join(',') !== selector) return;
 
 	const remaining: string[] = [];
-	const moves: Array<NonNullable<ReturnType<typeof findDestination>>> = [];
+	const moves: Array<NonNullable<ReturnType<typeof findBemSibling>>> = [];
 	const seen = new Set<string>();
 	for (const branch of branches) {
 		const source = branch.trim();
@@ -151,7 +106,10 @@ export const getGroupedEntityFix = (node: Rule | AtRule, selectors: Map<string, 
 			continue;
 		}
 
-		const move = findDestination(node, source, parent, options);
+		const move = findBemSibling(node, source, parent, {
+			separators: options.separators,
+			canVisit: (sibling) => hasOnlyDeclarations(sibling) && !options.isDisabled(sibling),
+		});
 		if (!move) return;
 		moves.push(move);
 	}
