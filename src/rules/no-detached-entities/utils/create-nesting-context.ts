@@ -1,5 +1,5 @@
 import { arrayUnique, isEmpty, isString, isUndefined, toArray } from '@morev/utils';
-import type { Node } from 'postcss';
+import type { ChildNode, Node } from 'postcss';
 import type { BemEntity } from '#modules/bem';
 import type { EntityKind, Nesting, NestingOwner, Owner } from '../no-detached-entities.types.ts';
 import type { DeclarationContext } from './create-declaration-contexts.ts';
@@ -32,6 +32,31 @@ type EntityNode = {
 	 * Whether a local selector explicitly declares this entity, including under inherited context.
 	 */
 	isStructural: boolean;
+};
+
+/**
+ * A static condition awaiting the other declarations that can affect its ownership.
+ */
+type FixCandidate = {
+	/**
+	 * Entity that will own the local condition.
+	 */
+	target: EntityNode;
+
+	/**
+	 * Canonical selector of the authored enclosing rule.
+	 */
+	enclosing: string;
+
+	/**
+	 * Possible paths from the first child of the enclosing rule to the condition owner.
+	 */
+	alternatives: EntityNode[][];
+
+	/**
+	 * Shortest path compatible with the projected declarations.
+	 */
+	path?: EntityNode[];
 };
 
 /**
@@ -113,14 +138,14 @@ export const createNestingContext = (
 	};
 
 	/**
-	 * Projects only the ancestors affected by declarations proposed in a diagnostic.
+	 * Projects the ancestors affected by a diagnostic or a batch of fixes.
 	 * This prevents a new modifier group from also requiring a redundant element wrapper.
 	 *
-	 * @param   declarations   Missing declarations included in the candidate repair path.
+	 * @param   declarations   Entities expected to have a structural declaration after the edit.
 	 *
-	 * @returns                Structural branch counts after creating those declarations.
+	 * @returns                Projected declarations and structural branch counts.
 	 */
-	const projectBranches = (declarations: EntityNode[]) => {
+	const projectBranches = (declarations: Iterable<EntityNode>) => {
 		const counts = new Map<EntityNode, number>();
 		const assumed = new Set<EntityNode>();
 		const getCount = (entity: EntityNode) => counts.get(entity) ?? getBranchCount(entity);
@@ -136,15 +161,14 @@ export const createNestingContext = (
 				parent = parent.parent;
 			}
 		}
-		return getCount;
+		return { assumed, getCount };
 	};
 
-	const resolveOwners = (entity: EntityNode, declarations: EntityNode[] = []): string[] => {
+	const resolveOwners = (entity: EntityNode, projected?: ReturnType<typeof projectBranches>): string[] => {
 		if (entity.kind === 'block') return [];
 		const policy = nesting[entity.kind];
 
 		const fallback: string[] = [];
-		let projected: ReturnType<typeof projectBranches> | undefined;
 		for (const entry of policy) {
 			if (isString(entry)) {
 				fallback.push(getParent(entity, entry).selector);
@@ -152,12 +176,11 @@ export const createNestingContext = (
 			}
 			const parent = getParent(entity, entry.parent);
 			const conditions = toArray(entry.when);
-			if (conditions.includes('exists') && (context.hasDeclaration(parent.selector) || declarations.includes(parent))) {
+			if (conditions.includes('exists') && (context.hasDeclaration(parent.selector) || projected?.assumed.has(parent))) {
 				return [parent.selector];
 			}
-			if (conditions.includes('shared')) {
-				projected ??= projectBranches(declarations);
-				if (projected(parent) > 1) return [parent.selector];
+			if (conditions.includes('shared') && (projected?.getCount(parent) ?? getBranchCount(parent)) > 1) {
+				return [parent.selector];
 			}
 		}
 		return arrayUnique(fallback);
@@ -172,11 +195,12 @@ export const createNestingContext = (
 	 * Enumerates possible ancestor paths; BEM depth bounds the search independently of file size.
 	 * Conditions are checked against each complete path after its new declarations are projected.
 	 *
-	 * @param   entity   Entity whose potential owners are being considered.
+	 * @param   entity      Entity whose potential owners are being considered.
+	 * @param   enclosing   Autofix needs all steps back to the authored scope, including existing parents.
 	 *
-	 * @returns          Paths ordered from outermost owner to immediate owner.
+	 * @returns             Paths ordered from outermost owner to immediate owner.
 	 */
-	const getPaths = (entity: EntityNode): EntityNode[][] => {
+	const getPaths = (entity: EntityNode, enclosing?: string): EntityNode[][] => {
 		const paths: EntityNode[][] = [[]];
 		if (entity.kind === 'block' || isIgnored(entity.selector)) return paths;
 		const policy = nesting[entity.kind];
@@ -187,8 +211,9 @@ export const createNestingContext = (
 			parents.add(getParent(entity, kind));
 		}
 		for (const parent of parents) {
-			if (context.hasDeclaration(parent.selector)) paths.push([parent]);
-			else paths.push(...getPaths(parent).map((path) => [...path, parent]));
+			if (enclosing && (parent.selector === enclosing || !parent.selector.startsWith(enclosing))) continue;
+			if (!enclosing && context.hasDeclaration(parent.selector)) paths.push([parent]);
+			else paths.push(...getPaths(parent, enclosing).map((path) => [...path, parent]));
 		}
 		return paths;
 	};
@@ -205,14 +230,15 @@ export const createNestingContext = (
 		for (const path of candidates) {
 			const declarations = path.filter((owner) => !context.hasDeclaration(owner.selector));
 			if (declarations.length >= missing) continue;
+			const projected = projectBranches(declarations);
 			const isValid = path.every((owner, index) => {
 				if (context.hasDeclaration(owner.selector) || isIgnored(owner.selector)) return true;
-				const expected = resolveOwners(owner, declarations);
+				const expected = resolveOwners(owner, projected);
 				const parent = path[index - 1];
 				return isEmpty(expected) || (!isUndefined(parent) && expected.includes(parent.selector));
 			});
 			if (!isValid) continue;
-			const expected = hasLocalExtension ? [selector] : resolveOwners(entity, declarations);
+			const expected = hasLocalExtension ? [selector] : resolveOwners(entity, projected);
 			const parent = path.at(-1);
 			if (!isEmpty(expected) && (isUndefined(parent) || !expected.includes(parent.selector))) continue;
 			best = path;
@@ -232,10 +258,88 @@ export const createNestingContext = (
 		}));
 	};
 
+	const candidates = new Map<ChildNode, FixCandidate[]>();
+	const registerFix = (node: ChildNode, selector: string, enclosing: string) => {
+		const target = entities.get(selector)!;
+		const alternatives = getPaths(target, enclosing)
+			.map((path) => [...path, target])
+			.sort((a, b) => a.length - b.length);
+		const candidate: FixCandidate = { target, enclosing, alternatives };
+		if (!candidates.has(node)) candidates.set(node, []);
+		candidates.get(node)!.push(candidate);
+		return candidate;
+	};
+
+	const isValidPath = (path: EntityNode[], enclosing: string, projected: ReturnType<typeof projectBranches>) => {
+		return path.every((owner, index) => {
+			if (isIgnored(owner.selector)) return true;
+			const expected = resolveOwners(owner, projected);
+			return isEmpty(expected) || expected.includes(path[index - 1]?.selector ?? enclosing);
+		});
+	};
+
+	const getConsecutiveGroup = (source: ChildNode, parents: EntityNode[], reserved: ReadonlySet<string>) => {
+		const group: FixCandidate[] = [];
+		let current: ChildNode | undefined = source;
+		while (current) {
+			const branches = candidates.get(current);
+			if (branches?.length !== 1) break;
+			const [candidate] = branches;
+			if (candidate.path?.length !== parents.length + 1 || reserved.has(candidate.target.selector)) break;
+			if (!parents.every((owner, index) => candidate.path?.[index] === owner)) break;
+			group.push(candidate);
+			current = current.next();
+		}
+		return group;
+	};
+
+	const resolveFixes = (reserved: ReadonlySet<string>) => {
+		if (isEmpty(candidates)) return;
+		// Two distinct values can require a modifier group even when neither diagnostic needs one.
+		const planned = new Set<EntityNode>();
+		const all = [...candidates.values()].flat();
+		for (const { target } of all) planned.add(target);
+		let previousSize: number;
+		do {
+			previousSize = planned.size;
+			const projected = projectBranches(planned);
+			for (const candidate of all) {
+				candidate.path = candidate.alternatives.find((path) => isValidPath(path, candidate.enclosing, projected));
+				for (const owner of candidate.path ?? []) planned.add(owner);
+			}
+			// A new group can activate "exists" or absorb values counted by "shared".
+		} while (planned.size !== previousSize);
+
+		// With "shared" alone and a different fallback, a partial group can be invalid.
+		// Count only consecutive conditions that can enter the same parent together.
+		const checked = new Set<FixCandidate>();
+		for (const [source, branches] of candidates) {
+			if (branches.length !== 1) continue;
+			const [candidate] = branches;
+			const { path, enclosing } = candidate;
+			if (!path || checked.has(candidate) || isValidPath(path, enclosing, projectBranches(path))) continue;
+			const parents = path.slice(0, -1);
+			const group = getConsecutiveGroup(source, parents, reserved);
+			if (isEmpty(group)) {
+				candidate.path = undefined;
+				continue;
+			}
+
+			const together = projectBranches([...parents, ...group.map(({ target }) => target)]);
+			const canGroup = group.every((entry) => isValidPath(entry.path!, enclosing, together));
+			for (const entry of group) {
+				checked.add(entry);
+				if (!canGroup) entry.path = undefined;
+			}
+		}
+	};
+
 	return {
 		register,
 		getOwners,
 		getOwnerChain,
 		getDeclarationLine: context.getDeclarationLine,
+		registerFix,
+		resolveFixes,
 	};
 };

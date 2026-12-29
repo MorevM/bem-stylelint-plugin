@@ -4,6 +4,19 @@ const { ruleName } = rule;
 const testRuleConfig = createTestRuleConfig({ ruleName });
 
 testRuleConfig({
+	description: 'Secondary option > autofix',
+	accept: [
+		{ config: [true, { autofix: {} }] },
+		{ config: [true, { autofix: { enabled: true } }] },
+	],
+	reject: [
+		{ config: [true, { autofix: true }] },
+		{ config: [true, { autofix: { enabled: 'true' } }] },
+		{ config: [true, { autofix: { merge: true } }] },
+	],
+});
+
+testRuleConfig({
 	description: 'Secondary option > nesting',
 	accept: [
 		{ config: [true, { nesting: {} }] },

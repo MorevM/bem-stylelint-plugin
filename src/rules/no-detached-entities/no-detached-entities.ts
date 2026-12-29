@@ -1,6 +1,6 @@
-import { isEmpty, isUndefined, quote } from '@morev/utils';
+import { fileExtension, isEmpty, isUndefined, quote, tsObject } from '@morev/utils';
 import { resolveBemSelectorTarget } from '#modules/bem';
-import { isSelectorOwnerNode } from '#modules/postcss';
+import { isAtRule, isRoot, isSelectorOwnerNode } from '#modules/postcss';
 import { createRule, extractSeparators, isSassSyntax, mergeMessages } from '#modules/rule-utils';
 import { getResolvedNodesSourceRange, resolveSelectorNodes, selectorNodesToString } from '#modules/selectors';
 import { createPatternMatcher, normalizeSelectorWhitespace } from '#modules/shared';
@@ -8,10 +8,23 @@ import { schema } from './no-detached-entities.schema.ts';
 import { createDeclarationContexts } from './utils/create-declaration-contexts.ts';
 import { createNestingContext } from './utils/create-nesting-context.ts';
 import { createNestingSuggestion } from './utils/create-nesting-suggestion/create-nesting-suggestion.ts';
+import { getDetachedEntityFix } from './utils/get-detached-entity-fix/get-detached-entity-fix.ts';
+import type { Node } from 'postcss';
 import type { BemEntity } from '#modules/bem';
 import type { NestingSuggestion } from './no-detached-entities.schema.ts';
 import type { Owner } from './no-detached-entities.types.ts';
 import type { DeclarationContext } from './utils/create-declaration-contexts.ts';
+import type { DetachedBranch } from './utils/get-detached-entity-fix/get-detached-entity-fix.ts';
+
+/**
+ * One diagnostic that must be resolved by the same edit as its sibling branches.
+ */
+type FixBranch = DetachedBranch & {
+	/**
+	 * Reports the original range and its ownership information.
+	 */
+	reportViolation: (fix?: () => void) => void;
+};
 
 /**
  * Returns the block or element extended by a modifier.
@@ -55,7 +68,7 @@ export default createRule({
 		isScssOnly: false,
 		description: 'Requires BEM entities and their local extensions to be declared within their lexical owners.',
 		deprecated: false,
-		fixable: false,
+		fixable: true,
 	},
 	messages: {
 		detached: (
@@ -74,7 +87,9 @@ export default createRule({
 		},
 	},
 	schema,
-}, (primary, secondary, { report, messages: ruleMessages, result, root }) => {
+}, function check(primary, secondary, ruleContext) {
+	const { report, messages: ruleMessages, result, root } = ruleContext;
+
 	/**
 	 * Direct calls to `rule.messages.detached` can omit the suggestion.
 	 * The rule always supplies it to custom callbacks.
@@ -86,6 +101,21 @@ export default createRule({
 	const isIgnored = createPatternMatcher(secondary.ignore, normalizeSelectorWhitespace);
 
 	const isSass = isSassSyntax(root, result);
+	const { config } = result.stylelint;
+	const extension = fileExtension(root.source?.input.file ?? result.opts.from ?? '')?.toLowerCase();
+	const canFix = secondary.autofix?.enabled && config?.fix
+		&& !config.rules?.['@morev/bem/no-detached-entities']?.[1]?.disableFix
+		&& (isSass ? extension !== 'sass' : extension === 'css' || (!extension && !config.customSyntax));
+	const disabledRanges = canFix ? tsObject.values(result.stylelint.disabledRanges).flat() : [];
+	// Stylelint 16 and 17 run once. Their disable ranges refer to the original source.
+	const needsRecheck = canFix && isUndefined(result.stylelint.code);
+	const scopes = canFix && (!needsRecheck || isEmpty(disabledRanges)) ? new Map<Node, Set<string>>() : undefined;
+	const fixes: Array<() => void> = [];
+	const prepends: Array<() => void> = [];
+	const remaining = new Set<() => void>();
+	let hasExtend = false;
+	let didFix = false;
+
 	// Defer ownership checks until all declarations and shared ancestors are known.
 	const pendingReports: Array<() => void> = [];
 
@@ -95,11 +125,18 @@ export default createRule({
 	// First collect declaration evidence and queue candidate violations.
 	// Checking ownership after traversal lets later declarations satisfy conditions and supply diagnostic locations.
 	root.walk((node) => {
+		if (scopes && isAtRule(node, ['extend'])) hasExtend = true;
 		if (!isSelectorOwnerNode(node)) return;
 
+		// In CSS each group rule can own its own copy of the complete class.
+		// In SCSS an outer declaration can activate "exists" inside an at-rule.
+		const scope = isSass ? root : node.parent ?? root;
+		if (scopes && !scopes.has(scope)) scopes.set(scope, new Set());
+		const reserved = scopes?.get(scope);
 		const reportedViolations = new Set<string>();
 		const lexicalOwners = new Set<string>();
 
+		const fixBranches: FixBranch[] = [];
 		const branches = resolveSelectorNodes({ node }, ['lexicalParent', 'source']);
 		branches.forEach(({ lexicalParent, replacements, resolved, source }) => {
 			// A bare `&` refers to the entity at its original declaration.
@@ -141,6 +178,13 @@ export default createRule({
 					|| !ancestorEntitySelectors.has(`.${compoundNode.value}`);
 			});
 			const hasLocalExtension = !isEmpty(localExtensions);
+
+			if (reserved && !hasLocalExtension) {
+				reserved.add(entity.bemSelector);
+				if (isSass) {
+					for (const ancestor of ancestorEntitySelectors) reserved.add(ancestor);
+				}
+			}
 
 			// Only explicit entity targets supply locations; context classes and states do not.
 			// Unmapped inherited targets are not new declarations of their ancestor.
@@ -198,14 +242,47 @@ export default createRule({
 
 				// A longer path means the entity itself also needs to move.
 				// Inherited qualifiers may have no source range of their own.
-				const extensionRange = hasLocalExtension && isEmpty(suggestion.steps)
+				const extensionRange = hasLocalExtension
 					? getResolvedNodesSourceRange(localExtensions)
 					: null;
-				report({
-					...(extensionRange ?? compoundRange),
+				const reportViolation = (fix?: () => void) => report({
+					...(isEmpty(suggestion.steps) ? extensionRange ?? compoundRange : compoundRange),
 					node,
+					fix,
 					message: messages.detached(selector, owners, path, suggestion),
 					messageArgs: ['detached', selector, owners, path, suggestion],
+				});
+				if (!reserved) return reportViolation();
+				remaining.add(reportViolation);
+				if (!extensionRange) return;
+				const parent = isSass ? enclosing : '';
+				if (isUndefined(parent)) return;
+				if (branches.length > 1 && !isEmpty(suggestion.steps)) return;
+				fixBranches.push({ ...extensionRange, selector: entity.bemSelector, reportViolation });
+
+				// A partial edit would also change ignored or contextual selectors sharing this body.
+				if (fixBranches.length !== branches.length || lexicalOwners.size > 1) return;
+				const plan = getDetachedEntityFix(node, fixBranches, parent, disabledRanges);
+				if (!plan) return;
+				const candidates = isSass
+					? fixBranches.map((branch) => nestingContext.registerFix(node, branch.selector, parent))
+					: [];
+				fixes.push(() => {
+					// Multiple levels would combine unrelated element and modifier names across branches.
+					if (branches.length > 1 && candidates.some(({ path: steps }) => steps?.length !== 1)) return;
+					const fixPath = isSass ? candidates[0].path?.map((step) => step.selector) : [fixBranches[0].selector];
+					if (!fixPath) return;
+					const tryFix = (direction: -1 | 1) => {
+						const wrap = plan({ path: fixPath, reserved, separators, direction, hasExtend });
+						if (!wrap) return false;
+						fixBranches[0].reportViolation(() => {
+							wrap();
+							for (const branch of fixBranches) remaining.delete(branch.reportViolation);
+							didFix = true;
+						});
+						return true;
+					};
+					if (!tryFix(-1)) prepends.push(() => tryFix(1));
 				});
 			});
 		});
@@ -213,4 +290,23 @@ export default createRule({
 
 	// Resolve queued checks with complete evidence, including later and ignored owner declarations.
 	pendingReports.forEach((reportViolation) => reportViolation());
+
+	// Start at each parent and work outwards so consecutive states retain their
+	// source order both when appended to an earlier parent and prepended to a later one.
+	const scssParents = isSass && scopes?.get(root);
+	if (scssParents) nestingContexts.forEach((context) => context.resolveFixes(scssParents));
+	fixes.forEach((fix) => fix());
+	prepends.reverse().forEach((prepend) => prepend());
+	if (isEmpty(remaining)) return;
+	// A wrapper can shift both the warning range and the owner line quoted in its message.
+	// Stylelint 18 already reparses the fixed stylesheet between passes.
+	const { syntax } = result.opts;
+	if (needsRecheck && didFix && syntax?.parse) {
+		const fixed = syntax.parse(root.toString(syntax), result.opts);
+		if (isRoot(fixed)) {
+			check(primary, { ...secondary, autofix: undefined }, { ...ruleContext, root: fixed });
+			return;
+		}
+	}
+	remaining.forEach((reportViolation) => reportViolation());
 });

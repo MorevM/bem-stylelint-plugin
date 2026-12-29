@@ -116,6 +116,18 @@ export const schema = {
 	secondary: v.optional(
 		v.object({
 			/**
+			 * Controls how Stylelint fixes detached local extensions in CSS and SCSS.
+			 */
+			autofix: v.optional(v.strictObject({
+				/**
+				 * Nest local extensions inside the full class in CSS or follow `nesting` in SCSS.
+				 *
+				 * @default false
+				 */
+				enabled: v.optional(v.boolean(), false),
+			})),
+
+			/**
 			 * Structural ownership policies for SCSS; omitted categories retain their defaults.
 			 * The first matching conditional parent is required; trailing strings are unconditional alternatives.
 			 * An empty array or no matching conditions and no alternatives leaves structural nesting unrestricted.
