@@ -6,7 +6,7 @@ import type { EntityType } from '../../types.ts';
  * Splits a resolved class name into BEM names with half-open ranges relative to the name (without its dot).
  *
  * @param   className    Class value from the selector parser.
- * @param   separators   Configured delimiters between BEM names.
+ * @param   separators   Separators between BEM name parts.
  *
  * @returns              Named parts with their positions, or `null` for an empty class.
  */

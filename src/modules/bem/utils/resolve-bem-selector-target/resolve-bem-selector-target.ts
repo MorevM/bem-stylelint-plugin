@@ -2,8 +2,7 @@ import { isEmpty } from '@morev/utils';
 import { resolveMostSpecificBemEntities } from '#modules/bem/utils/resolve-most-specific-bem-entities/resolve-most-specific-bem-entities';
 import { selectorNodesToString, splitSelectorCompounds } from '#modules/selectors';
 import type parser from 'postcss-selector-parser';
-import type { BemEntity } from '#modules/bem/types';
-import type { Separators } from '#modules/shared';
+import type { BemEntity, BemOptions } from '#modules/bem/types';
 
 /**
  * Distinguishes a known target, its absence, and selectors whose ownership cannot be determined.
@@ -47,13 +46,13 @@ type SelectorTarget<Node extends parser.Node> = {
  * `:not()` and `:has()` only constrain a target and never supply its BEM identity.
  *
  * @param   nodes        Nodes of one resolved selector branch.
- * @param   separators   Separators used to parse BEM entities.
+ * @param   bemOptions   BEM parsing settings.
  *
  * @returns              Target status, with its compound, context, entity, and original class node when resolved.
  */
 export const resolveBemSelectorTarget = <Node extends parser.Node>(
 	nodes: Node[],
-	separators: Separators,
+	bemOptions: BemOptions,
 ): SelectorTarget<Node> => {
 	// Unresolved Sass interpolation anywhere in the branch prevents reliable ownership checks.
 	if (selectorNodesToString(nodes).includes('#{')) return { status: 'unknown' };
@@ -63,7 +62,7 @@ export const resolveBemSelectorTarget = <Node extends parser.Node>(
 	// Missing selector content does not establish the absence of a BEM owner.
 	if (!compound) return { status: 'unknown' };
 
-	const directNodes = compound.filter((node) => node.type === 'class');
+	const directNodes = compound.filter((node) => node.type === 'class' && !bemOptions.isUtilityClass?.(node.value));
 	if (isEmpty(directNodes)) {
 		const hasIndirectTarget = compound.some((node) => {
 			return node.type === 'pseudo' && [':is', ':where'].includes(node.value.toLowerCase());
@@ -71,7 +70,7 @@ export const resolveBemSelectorTarget = <Node extends parser.Node>(
 		return { status: hasIndirectTarget ? 'unknown' : 'none' };
 	}
 
-	const entities = resolveMostSpecificBemEntities({ nodes: directNodes, separators });
+	const entities = resolveMostSpecificBemEntities({ nodes: directNodes, separators: bemOptions.separators });
 	if (entities.length !== 1) return { status: 'unknown' };
 
 	const [entity] = entities;

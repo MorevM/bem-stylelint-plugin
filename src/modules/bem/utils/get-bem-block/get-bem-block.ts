@@ -1,9 +1,9 @@
 import { isEmpty } from '@morev/utils';
 import { resolveBemEntities } from '#modules/bem/utils/resolve-bem-entities/resolve-bem-entities';
 import { hasAncestorRule, isAtRule } from '#modules/postcss';
-import { parseSelectors } from '#modules/selectors';
+import { parseSelectors, resolveNestedSelector } from '#modules/selectors';
 import type { Node, Root, Rule } from 'postcss';
-import type { Separators } from '#modules/shared';
+import type { BemOptions } from '#modules/bem/types';
 
 /**
  * Component block selected from a base declaration or an internal BEM entity.
@@ -61,13 +61,13 @@ const hasDisallowedAtRuleAncestor = (
  * If no base declaration exists, the first eligible element, modifier, or mixed selector list is used.
  *
  * @param   root         PostCSS `Root` object.
- * @param   separators   BEM separators used in the current config.
+ * @param   bemOptions   BEM parsing settings.
  *
  * @returns              Selected block with declaration metadata, or `null` when no candidate is found.
  */
 export const getBemBlock = (
 	root: Root,
-	separators: Separators,
+	bemOptions: BemOptions,
 ): BemBlock | null => {
 	let result: BemBlock | null = null;
 
@@ -77,8 +77,16 @@ export const getBemBlock = (
 
 		if (hasDisallowedAtRuleAncestor(rule, ['layer', 'media'])) return;
 
-		const blockCandidates = rule.selectors.map((selector) => {
-			const lastNode = parseSelectors(selector)[0]?.at(-1);
+		const { isUtilityClass } = bemOptions;
+		const selectors = isUtilityClass && rule.selector.includes('#{')
+			? resolveNestedSelector({ node: rule }).map(({ resolved }) => resolved)
+			: rule.selectors;
+		const blockCandidates = selectors.map((selector) => {
+			const nodes = parseSelectors(selector)[0];
+			// A trailing utility qualifies the preceding class in this compound only.
+			const lastNode = isUtilityClass
+				? nodes?.findLast((node) => node.type !== 'class' || !isUtilityClass(node.value))
+				: nodes?.at(-1);
 			if (lastNode?.type !== 'class' || isEmpty(lastNode.value)) return;
 
 			return lastNode.toString();
@@ -89,7 +97,7 @@ export const getBemBlock = (
 
 		const allBemEntities = blockCandidates
 			.filter(Boolean)
-			.map((source) => resolveBemEntities({ source, separators })[0]);
+			.map((source) => resolveBemEntities({ source, separators: bemOptions.separators })[0]);
 		if (allBemEntities.some((entity) => !entity)) return;
 
 		// `.foo-component, .foo-component--modifier {}`

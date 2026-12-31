@@ -51,6 +51,8 @@ type VSeparatorsSchema = v.OptionalSchema<v.StrictObjectSchema<typeof separatorE
 
 export const vStringOrRegExpSchema = v.union([v.string(), v.instance(RegExp)]);
 
+export const vUtilityClassesSchema = v.optional(v.array(vStringOrRegExpSchema), []);
+
 export const vSeparatorsSchema: VSeparatorsSchema = v.optional(v.strictObject(separatorEntries));
 
 export const vArrayable = <T extends VSchema>(type: T) => {

@@ -1,6 +1,6 @@
+export * from './create-bem-options/create-bem-options.ts';
 export * from './create-disabled-range-checker/create-disabled-range-checker.ts';
 export * from './create-rule/create-rule.ts';
-export * from './extract-separators/extract-separators.ts';
 export * from './has-stylelint-directive/has-stylelint-directive.ts';
 export * from './is-sass-syntax/is-sass-syntax.ts';
 export * from './is-stylelint-directive/is-stylelint-directive.ts';

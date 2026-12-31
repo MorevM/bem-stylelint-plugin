@@ -96,7 +96,7 @@ export type RulesSchema = {
 	'@morev/bem/order': RuleSetting<order.PrimaryOption, order.SecondaryOption>;
 
 	/**
-	 * Enforces naming patterns for BEM entities.
+	 * Enforces naming patterns for BEM entities and utility classes.
 	 *
 	 * @see https://morevm.github.io/bem-stylelint-plugin/rules/selector-pattern.html
 	 */

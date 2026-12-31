@@ -4,7 +4,7 @@ import { resolveBemEntities } from '#modules/bem/utils/resolve-bem-entities/reso
 import { getRuleContentMeta, isAtRule, isRule } from '#modules/postcss';
 import type { AtRule, Rule } from 'postcss';
 import type { BemEntity } from '#modules/bem';
-import type { Separators } from '#modules/shared';
+import type { BemOptions } from '#modules/bem/types';
 import type { BemChain } from './resolve-bem-chain.types.ts';
 
 /**
@@ -15,17 +15,17 @@ import type { BemChain } from './resolve-bem-chain.types.ts';
  * such as tracing a modifier back to its corresponding element or block.
  *
  * @param   rule         Current PostCSS rule or at-rule to start from.
- * @param   separators   BEM separators used to parse entity parts.
+ * @param   bemOptions   BEM parsing settings.
  *
  * @returns              An array of BEM entities from the first matching parent rule,
  *                       or `null` if none found.
  */
-const getParentBemEntities = (rule: Rule | AtRule, separators: Separators) => {
+const getParentBemEntities = (rule: Rule | AtRule, bemOptions: BemOptions) => {
 	let { parent } = rule;
 
 	while (parent) {
 		if (isRule(parent) || isAtRule(parent, ['nest', 'at-root'])) {
-			const entities = resolveBemEntities({ rule: parent, separators });
+			const entities = resolveBemEntities({ rule: parent, ...bemOptions });
 			if (!isEmpty(entities)) return entities;
 		}
 
@@ -83,15 +83,15 @@ const appearsInSource = (entity: BemEntity) => {
  * ```
  *
  * @param   rule         PostCSS rule or at-rule to analyze.
- * @param   separators   BEM separators used to parse entity parts.
+ * @param   bemOptions   BEM parsing settings.
  *
  * @returns              Array of BEM chains found under the given rule.
  */
 export const resolveBemChain = (
 	rule: Rule | AtRule,
-	separators: Separators,
+	bemOptions: BemOptions,
 ): BemChain[] => {
-	const currentEntities = resolveBemEntities({ rule, separators })
+	const currentEntities = resolveBemEntities({ rule, ...bemOptions })
 		.filter((bemEntity) => appearsInSource(bemEntity));
 	if (!currentEntities?.length) return [];
 
@@ -105,7 +105,7 @@ export const resolveBemChain = (
 				{ type, part, selector, rule: bemEntity.rule },
 			];
 
-			const parentBemEntities = (getParentBemEntities(bemEntity.rule, separators) ?? [])
+			const parentBemEntities = (getParentBemEntities(bemEntity.rule, bemOptions) ?? [])
 				.filter((parentEntity) => {
 					if (!selector.startsWith(parentEntity.bemSelector)) return false;
 

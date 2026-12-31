@@ -1,6 +1,6 @@
 import type { KeysOfUnion, ReadonlyDeep, Simplify } from 'type-fest';
 import type { PluginGlobals, RulesSchema } from '#modules/meta';
-import type { RuleWithSeparators } from './create-define-rules.ts';
+import type { RuleWithBemOptions } from './create-define-rules.ts';
 
 /**
  * Empty object shape used as a default when globals or rules are omitted.
@@ -8,17 +8,18 @@ import type { RuleWithSeparators } from './create-define-rules.ts';
 type EmptyInput = Record<never, never>;
 
 /**
- * Reads separators from each possible configuration, including configurations that omit the option.
+ * Reads an option from each configuration, including variants that omit it.
  */
-type ConfiguredSeparators<Options> = Options extends unknown
-	? 'separators' extends keyof Options ? Options['separators'] : undefined
+type ConfiguredOption<Options, Key extends keyof PluginGlobals> = Options extends unknown
+	? Key extends keyof Options ? Options[Key] : undefined
 	: never;
 
 /**
- * Rules whose naming convention can be supplied by this factory.
+ * Only options supplied by the factory are hidden on BEM rules.
  */
-type RulesWithGlobalSeparators<Globals> =
-	ConfiguredSeparators<Globals> extends undefined ? never : RuleWithSeparators;
+type SharedKeys<Globals> = {
+	[Key in keyof PluginGlobals]-?: ConfiguredOption<Globals, Key> extends undefined ? never : Key;
+}[keyof PluginGlobals];
 
 /**
  * Preserves named rule options alongside Stylelint's open string index signature.
@@ -51,7 +52,7 @@ type DefineRulesInput<Globals extends PluginGlobals = EmptyInput, Rules extends 
 	readonly [RuleName in keyof RulesSchema]?: RuleSettingForInput<
 		ReadonlyRuleSetting<
 			RulesSchema[RuleName],
-			RuleName extends RulesWithGlobalSeparators<Globals> ? 'separators' : never
+			RuleName extends RuleWithBemOptions ? SharedKeys<Globals> : never
 		>,
 		RuleName extends keyof Rules ? Rules[RuleName] : unknown
 	>;
@@ -69,13 +70,20 @@ type ExactPluginGlobals<Globals extends PluginGlobals> =
 type SecondaryOptionKeys<Rule> = Rule extends readonly [unknown, infer Secondary] ? KeysOfUnion<Secondary> : never;
 
 /**
- * Rejects unknown rules and local separators supplied alongside a factory convention.
+ * Names of local options that duplicate a factory setting in any tuple variant.
+ */
+type Conflicts<Globals, Rule> = Extract<SharedKeys<Globals>, SecondaryOptionKeys<Rule>>;
+
+/**
+ * Rejects unknown rules and local options supplied alongside a factory convention.
  * Checking inferred keys also catches conflicts in options passed through variables.
  */
 type ExactRulesInput<Rules extends object, Globals extends PluginGlobals> =
 	DefineRulesInput<Globals, Rules> & Rules & {
-		readonly [RuleName in keyof Rules]: RuleName extends RulesWithGlobalSeparators<Globals>
-			? 'separators' extends SecondaryOptionKeys<Rules[RuleName]> ? readonly [unknown, { separators: never }] : unknown
+		readonly [RuleName in keyof Rules]: RuleName extends RuleWithBemOptions
+			? Conflicts<Globals, Rules[RuleName]> extends never
+				? unknown
+				: readonly [unknown, Record<Conflicts<Globals, Rules[RuleName]>, never>]
 			: RuleName extends keyof RulesSchema ? unknown : never;
 	};
 
@@ -95,17 +103,14 @@ type PluginConfig<Globals extends PluginGlobals, Rules extends DefineRulesInput>
 };
 
 /**
- * Separator-aware rules retain their local convention unless the factory supplies one.
+ * Keep local settings and inject the exact values supplied by the factory.
+ * The normalized tuple always exposes the separators key.
  */
-type NormalizedRuleOptions<
-	RuleName,
-	Secondary,
-	Globals extends PluginGlobals,
-> = RuleName extends RuleWithSeparators
-	? Simplify<OmitRuleOptions<Secondary, 'separators'> & {
-		readonly separators: RuleName extends RulesWithGlobalSeparators<Globals>
-			? ConfiguredSeparators<Globals>
-			: ConfiguredSeparators<Secondary>;
+type NormalizedRuleOptions<RuleName, Secondary, Globals extends PluginGlobals> = RuleName extends RuleWithBemOptions
+	? Simplify<OmitRuleOptions<Secondary, 'separators' | SharedKeys<Globals>> & {
+		readonly [Key in 'separators' | SharedKeys<Globals>]: Key extends SharedKeys<Globals>
+			? ConfiguredOption<Globals, Key>
+			: ConfiguredOption<Secondary, Key>;
 	}>
 	: Secondary;
 
@@ -129,7 +134,7 @@ type NormalizeRuleSettingWithGlobals<
  * Exact normalized rule map returned from `defineRules`.
  *
  * The keys match the user-provided rule map, and values reflect the runtime
- * tuple normalization plus global separator injection.
+ * tuple normalization plus shared BEM options.
  */
 type DefineRulesResult<Rules extends object, Globals extends PluginGlobals> = {
 	-readonly [RuleName in keyof Rules]: NormalizeRuleSettingWithGlobals<Rules[RuleName], RuleName, Globals>;
