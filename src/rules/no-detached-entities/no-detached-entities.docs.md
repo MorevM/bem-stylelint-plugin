@@ -128,6 +128,12 @@ export default {
       },
       autofix: { enabled: true },
       ignore: [],
+      utilityClasses: [],
+      separators: {
+        element: '__',
+        modifier: '--',
+        modifierValue: '_',
+      },
     }],
   },
 };

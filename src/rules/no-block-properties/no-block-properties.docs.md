@@ -85,6 +85,7 @@ export default {
         },
       },
       ignoreBlocks: ['swiper-*', /.*legacy.*/],
+      utilityClasses: [],
       separators: {
         element: '__',
         modifier: '--',

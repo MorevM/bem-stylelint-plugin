@@ -66,6 +66,7 @@ export default {
   rules: {
     '@morev/bem/no-side-effects': [true, {
       ignore: ['.swiper-*', 'span'],
+      utilityClasses: [],
       separators: {
         element: '__',
         modifier: '--',

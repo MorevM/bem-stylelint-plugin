@@ -78,6 +78,7 @@ export default {
       interpolation: 'always',
       firstChild: true,
       replaceBlockName: true,
+      utilityClasses: [],
       separators: {
         element: '__',
         modifier: '--',

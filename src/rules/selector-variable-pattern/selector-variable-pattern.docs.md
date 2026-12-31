@@ -55,6 +55,7 @@ export default {
           selector.modifierValue,
         ].filter(Boolean).join('-');
       },
+      utilityClasses: [],
       separators: {
         element: '__',
         modifier: '--',

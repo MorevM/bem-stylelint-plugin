@@ -74,6 +74,7 @@ export default {
     '@morev/bem/match-file-name': [true, {
       caseSensitive: true,
       matchDirectory: false,
+      utilityClasses: [],
       separators: {
         element: '__',
         modifier: '--',

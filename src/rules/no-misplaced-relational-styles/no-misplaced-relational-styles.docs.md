@@ -190,6 +190,7 @@ export default {
   plugins: ['@morev/bem-stylelint-plugin'],
   rules: {
     '@morev/bem/no-misplaced-relational-styles': [true, {
+      utilityClasses: [],
       separators: {
         element: '__',
         modifier: '--',

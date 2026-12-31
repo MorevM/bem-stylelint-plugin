@@ -326,6 +326,8 @@ With no options, the rule uses the default sequences shown below.
     // Move each rule as a whole and keep comma-separated selectors as written.
     selectorList: false,
 
+    utilityClasses: [],
+
     separators: {
       // Separate a block from its element, as in `.card__title`.
       element: '__',

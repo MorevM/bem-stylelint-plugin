@@ -215,6 +215,7 @@ export default {
   plugins: ['@morev/bem-stylelint-plugin'],
   rules: {
     '@morev/bem/no-grouped-entities': [true, {
+      utilityClasses: [],
       separators: {
         element: '__',
         modifier: '--',

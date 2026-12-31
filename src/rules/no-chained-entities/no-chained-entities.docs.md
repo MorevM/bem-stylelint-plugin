@@ -119,6 +119,7 @@ export default {
   rules: {
     '@morev/bem/no-chained-entities': [true, {
       autofix: { enabled: true, removeEmptyParents: true },
+      utilityClasses: [],
       separators: {
         element: '__',
         modifier: '--',
