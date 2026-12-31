@@ -455,3 +455,28 @@ testRule({
 		},
 	],
 });
+
+testRule({
+	description: 'Utility classes qualify a block without becoming property owners',
+	config: [true, { utilityClasses: ['is-*'] }],
+	accept: [{
+		code: `
+			.is-active {
+				margin: 0;
+			}
+		`,
+	}],
+	reject: [{
+		code: `
+			.is-active.card {
+				&:hover {
+					margin: 0;
+				}
+			}
+		`,
+		warnings: [{
+			message: messages.unexpected('margin', '.card', 'block', 'EXTERNAL_GEOMETRY'),
+			line: 3, column: 3, endLine: 3, endColumn: 9,
+		}],
+	}],
+});

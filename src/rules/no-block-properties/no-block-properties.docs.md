@@ -224,6 +224,13 @@ export type NoBlockPropertiesOptions = {
   };
 
   /**
+   * Full class names excluded from BEM parsing.
+   *
+   * @default []
+   */
+  utilityClasses?: Array<string | RegExp>;
+
+  /**
    * Object that defines BEM separators used to distinguish blocks, elements, modifiers, and modifier values. \
    * This allows the rule to work correctly with non-standard BEM naming conventions.
    *
@@ -711,6 +718,12 @@ This is useful for:
 - Only block names are checked - the option does not affect elements, modifiers, or utilities directly.
 - Modifiers, elements, or utilities of ignored blocks are excluded along with their parent block.
 - Wildcard patterns (*) are converted to regular expressions internally - escaping is not required for simple use cases.
+
+---
+
+### `utilityClasses`
+
+<!-- @include: @/docs/_parts/utility-classes.md -->
 
 ---
 

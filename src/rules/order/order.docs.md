@@ -2106,6 +2106,15 @@ functions like `:is(...)` alone. \
 
 ---
 
+### `utilityClasses`
+
+<!-- @include: @/docs/_parts/utility-classes.md -->
+
+With BEM grouping enabled, `.card.is-active` belongs to the `card` family
+and matches `qualifiers:class`. With `grouping: false`, the rule uses authored selectors.
+
+---
+
 ### `separators`
 
 <!-- @include: @/docs/_parts/separators.md -->

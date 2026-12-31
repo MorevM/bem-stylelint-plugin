@@ -1,7 +1,7 @@
 import { isNullish, isString } from '@morev/utils';
 import { resolveBemEntities } from '#modules/bem';
 import { getSassVariableRenameFix } from '#modules/postcss';
-import { createRule, extractSeparators, isSassSyntax, mergeMessages } from '#modules/rule-utils';
+import { createBemOptions, createRule, isSassSyntax, mergeMessages } from '#modules/rule-utils';
 import { parseSelectors, resolveVariableDeclarations } from '#modules/selectors';
 import { toRegExp } from '#modules/shared';
 import { schema } from './selector-variable-pattern.schema.ts';
@@ -41,7 +41,7 @@ export default createRule({
 }, (primary, secondary, { root, result, report, messages: ruleMessages }) => {
 	if (!isSassSyntax(root, result)) return;
 
-	const separators = extractSeparators(secondary.separators);
+	const bemOptions = createBemOptions(secondary);
 	const messages = mergeMessages(ruleMessages, secondary.messages);
 
 	const checkDeclarations = (
@@ -56,7 +56,7 @@ export default createRule({
 
 			const entities = resolveBemEntities({
 				source: resolved.value,
-				separators,
+				...bemOptions,
 			});
 			if (entities.length !== 1) continue;
 
@@ -114,7 +114,7 @@ export default createRule({
 		if (!resolution?.owner) return;
 
 		const { declarations, owner } = resolution;
-		const ownerEntities = resolveBemEntities({ source: owner.selector, separators });
+		const ownerEntities = resolveBemEntities({ source: owner.selector, ...bemOptions });
 		const ownerEntity = ownerEntities.length === 1
 			? ownerEntities[0]
 			: null;

@@ -1,12 +1,12 @@
 import { isEmpty, isUndefined } from '@morev/utils';
 import { getBemBlock, resolveMostSpecificBemEntities } from '#modules/bem';
 import { isSelectorOwnerNode } from '#modules/postcss';
-import { createRule, extractSeparators, mergeMessages } from '#modules/rule-utils';
+import { createBemOptions, createRule, mergeMessages } from '#modules/rule-utils';
 import { getResolvedNodesSourceRange, resolveSelectorNodes, selectorNodesToString, splitSelectorCompounds } from '#modules/selectors';
 import { schema } from './no-misplaced-relational-styles.schema.ts';
 import type parser from 'postcss-selector-parser';
+import type { BemOptions } from '#modules/bem/types';
 import type { ResolvedNode } from '#modules/selectors';
-import type { Separators } from '#modules/shared';
 
 /**
  * Resolves the deepest direct BEM entities of the requested block in a compound.
@@ -18,16 +18,16 @@ import type { Separators } from '#modules/shared';
  *
  * @param   nodes        Nodes of one selector compound.
  * @param   blockName    BEM block whose entities may participate in ownership.
- * @param   separators   Separators used to parse BEM entities.
+ * @param   bemOptions   BEM parsing settings.
  *
  * @returns              Unique selectors at the greatest structural depth.
  */
 const getMostSpecificEntities = (
 	nodes: parser.Node[],
 	blockName: string,
-	separators: Separators,
+	bemOptions: BemOptions,
 ) => {
-	return resolveMostSpecificBemEntities({ blockName, nodes, separators })
+	return resolveMostSpecificBemEntities({ blockName, nodes, ...bemOptions })
 		.map((entity) => entity.bemSelector);
 };
 
@@ -87,8 +87,8 @@ export default createRule({
 	schema,
 }, (primary, secondary, { report, messages: ruleMessages, root }) => {
 	const messages = mergeMessages(ruleMessages, secondary.messages);
-	const separators = extractSeparators(secondary.separators);
-	const bemBlock = getBemBlock(root, separators);
+	const bemOptions = createBemOptions(secondary);
+	const bemBlock = getBemBlock(root, bemOptions);
 	if (!bemBlock) return;
 
 	const declarationLines = new Map<string, number>();
@@ -137,7 +137,7 @@ export default createRule({
 			const targetEntities = getMostSpecificEntities(
 				targetCompound,
 				bemBlock.blockName,
-				separators,
+				bemOptions,
 			);
 			// Selectors such as `:is(.block__label, .block__icon)` do not have one unambiguous target.
 			if (targetEntities.length !== 1) return;
@@ -153,7 +153,7 @@ export default createRule({
 				.flatMap((compound) => getMostSpecificEntities(
 					compound,
 					bemBlock.blockName,
-					separators,
+					bemOptions,
 				));
 			// `html .block` may define the root block without targeting another BEM entity.
 			// `.theme:hover .block__label` is different: the element is still a detached target.
@@ -172,7 +172,7 @@ export default createRule({
 				? getMostSpecificEntities(
 					splitSelectorCompounds(lexicalParent).at(-1)!,
 					bemBlock.blockName,
-					separators,
+					bemOptions,
 				)
 				: [];
 

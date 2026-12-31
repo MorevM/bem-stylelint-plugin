@@ -118,6 +118,13 @@ export type MatchFileNameOptions = {
   matchDirectory?: boolean;
 
   /**
+   * Full class names excluded from BEM parsing.
+   *
+   * @default []
+   */
+  utilityClasses?: Array<string | RegExp>;
+
+  /**
    * Object that defines BEM separators used to distinguish blocks, elements, modifiers, and modifier values. \
    * This allows the rule to work correctly with non-standard BEM naming conventions.
    */
@@ -265,6 +272,12 @@ type MatchDirectoryOption = boolean;
 - The `caseSensitive` option applies regardless of whether `matchDirectory` is enabled.
 - With `matchDirectory: true`, the same prefix check applies to the directory name.
 
+
+---
+
+### `utilityClasses`
+
+<!-- @include: @/docs/_parts/utility-classes.md -->
 
 ---
 

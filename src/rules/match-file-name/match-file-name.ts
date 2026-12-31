@@ -1,7 +1,7 @@
 import path from 'node:path';
 import { kebabCase } from '@morev/utils';
 import { getBemBlock } from '#modules/bem';
-import { createRule, extractSeparators, mergeMessages } from '#modules/rule-utils';
+import { createBemOptions, createRule, mergeMessages } from '#modules/rule-utils';
 import { schema } from './match-file-name.schema.ts';
 
 export default createRule({
@@ -28,8 +28,8 @@ export default createRule({
 		: path.parse(filePath).name;
 	if (!sourceName) return;
 
-	const separators = extractSeparators(secondary.separators);
-	const bemBlock = getBemBlock(root, separators);
+	const bemOptions = createBemOptions(secondary);
+	const bemBlock = getBemBlock(root, bemOptions);
 	if (!bemBlock) return;
 
 	const messages = mergeMessages(ruleMessages, secondary.messages);

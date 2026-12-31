@@ -4,17 +4,12 @@ import { isAtRule, isDeclaration, isRoot, isRule } from '#modules/postcss';
 import { isStylelintDirective } from '#modules/rule-utils';
 import { parseSelectors, selectorNodesToString } from '#modules/selectors';
 import type { AtRule, Rule } from 'postcss';
-import type { Separators } from '#modules/shared';
+import type { BemOptions } from '#modules/bem/types';
 
 /**
  * Conditions shared by all groups in one stylesheet.
  */
-type FixOptions = {
-	/**
-	 * Separators used to distinguish different elements of the same block.
-	 */
-	separators: Separators;
-
+type FixOptions = BemOptions & {
 	/**
 	 * Only SCSS can append a suffix directly to the parent selector.
 	 */
@@ -108,6 +103,7 @@ export const getGroupedEntityFix = (node: Rule | AtRule, selectors: Map<string, 
 
 		const move = findBemSibling(node, source, parent, {
 			separators: options.separators,
+			isUtilityClass: options.isUtilityClass,
 			canVisit: (sibling) => hasOnlyDeclarations(sibling) && !options.isDisabled(sibling),
 		});
 		if (!move) return;

@@ -80,6 +80,13 @@ type SelectorVariablePatternOptions = {
   ) => string | RegExp | null | undefined;
 
   /**
+   * Full class names excluded from BEM parsing.
+   *
+   * @default []
+   */
+  utilityClasses?: Array<string | RegExp>;
+
+  /**
    * Separators used to distinguish BEM elements, modifiers, and modifier values.
    */
   separators?: {
@@ -420,6 +427,12 @@ resolve: ({ selector, owner }) => {
   return selector.element;
 }
 ```
+
+---
+
+### `utilityClasses`
+
+<!-- @include: @/docs/_parts/utility-classes.md -->
 
 ---
 

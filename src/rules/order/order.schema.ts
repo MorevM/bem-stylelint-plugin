@@ -1,6 +1,6 @@
 import { arrayUnique, isArray, isFunction, isString, isUndefined, tsObject } from '@morev/utils';
 import * as v from 'valibot';
-import { vReadonly, vSeparatorsSchema, vStringOrRegExpSchema } from '#modules/rule-utils';
+import { vReadonly, vSeparatorsSchema, vStringOrRegExpSchema, vUtilityClassesSchema } from '#modules/rule-utils';
 import { hasDistinctMatches } from '#modules/shared';
 import { normalizeSelectorBranches } from './utils/matches-selector-set/matches-selector-set.ts';
 import { normalizeLocalSelector } from './utils/normalize-local-selector/normalize-local-selector.ts';
@@ -317,6 +317,7 @@ export const schema = {
 		groups: v.optional(vReadonly(v.record(v.string(), vGroupOrder))),
 		selectorList: v.optional(v.union([v.literal(false), vSelectorListOrder])),
 		separators: vSeparatorsSchema,
+		utilityClasses: vUtilityClassesSchema,
 	}), v.check((options) => [...(options.order ?? []), ...(options.root?.order ?? [])].flat().every((matcher) => {
 		return !isString(matcher) || !matcher.startsWith('group:')
 			|| Object.hasOwn(options.groups ?? {}, matcher.slice('group:'.length));

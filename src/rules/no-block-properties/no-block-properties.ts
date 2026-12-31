@@ -1,9 +1,9 @@
 import { isEmpty } from '@morev/utils';
 import { isDirectBemEntity, resolveBemEntities } from '#modules/bem';
 import { getRuleDeclarations, isPseudoElementNode } from '#modules/postcss';
-import { createRule, extractSeparators, mergeMessages } from '#modules/rule-utils';
+import { createBemOptions, createRule, mergeMessages } from '#modules/rule-utils';
 import { isSassDefinition } from '#modules/sass';
-import { parseSelectors, resolveNestedSelector } from '#modules/selectors';
+import { parseSelectors, resolveNestedSelector, selectorNodesToString } from '#modules/selectors';
 import { toRegExp } from '#modules/shared';
 import { schema } from './no-block-properties.schema.ts';
 import { createPropertiesRegistry, getPropertyKey } from './utils/index.ts';
@@ -42,7 +42,7 @@ export default createRule({
 	schema,
 }, (primary, secondary, { report, messages: ruleMessages, root }) => {
 	const messages = mergeMessages(ruleMessages, secondary.messages);
-	const separators = extractSeparators(secondary.separators);
+	const bemOptions = createBemOptions(secondary);
 
 	const {
 		disallowedProperties,
@@ -62,12 +62,21 @@ export default createRule({
 				// `.the-component::before` is allowed
 				if (isPseudoElementNode(selectorNodes.at(-1))) return;
 
+				// In `.card.is-active { &:hover {} }`, only `.card` supplies the parent name.
+				let parent = resolvedSelector.parent ?? '';
+				const { isUtilityClass } = bemOptions;
+				if (parent && isUtilityClass) {
+					const [nodes] = parseSelectors(parent);
+					if (!nodes) return;
+					parent = selectorNodesToString(nodes.filter((node) => node.type !== 'class' || !isUtilityClass(node.value)));
+				}
+
 				const selectorBemEntities = resolveBemEntities({
 					rule,
-					separators,
+					...bemOptions,
 					source: resolvedSelector.resolved,
 				}).filter((bemEntity) => {
-					return bemEntity.bemSelector.startsWith(resolvedSelector.parent ?? '')
+					return bemEntity.bemSelector.startsWith(parent)
 						&& isDirectBemEntity(bemEntity);
 				});
 

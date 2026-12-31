@@ -2,15 +2,15 @@ import { fileExtension, isEmpty } from '@morev/utils';
 import selectorParser from 'postcss-selector-parser';
 import { resolveBemSelectorTarget } from '#modules/bem';
 import { getRuleContentMeta, isAtRule, isNodeWithin, isRule, isSelectorOwnerNode } from '#modules/postcss';
-import { createDisabledRangeChecker, createRule, extractSeparators, isSassSyntax, mergeMessages } from '#modules/rule-utils';
+import { createBemOptions, createDisabledRangeChecker, createRule, isSassSyntax, mergeMessages } from '#modules/rule-utils';
 import { getResolvedNodesSourceRange, parseSelectors, resolveSelectorNodes, selectorNodesToString } from '#modules/selectors';
 import { schema } from './no-grouped-entities.schema.ts';
 import { getGroupedEntityFix } from './utils/get-grouped-entity-fix/get-grouped-entity-fix.ts';
 import { isAllowedGroup } from './utils/is-allowed-group/is-allowed-group.ts';
 import { normalizeAllowedBranch } from './utils/normalize-allowed-branch/normalize-allowed-branch.ts';
 import type { AtRule, Node, Rule } from 'postcss';
+import type { BemOptions } from '#modules/bem/types';
 import type { MappedSelector } from '#modules/selectors/resolve-selector-nodes/resolve-selector-nodes.types';
-import type { Separators } from '#modules/shared';
 import type { AllowedGroups } from './no-grouped-entities.schema.ts';
 
 const parser = selectorParser();
@@ -78,7 +78,7 @@ type SelectorListAnalysis = {
  *
  * @param   branch              Authored selector branch and its resolved nodes.
  * @param   selector            Fully resolved selector text.
- * @param   separators          BEM separators used in the current config.
+ * @param   bemOptions          BEM parsing settings.
  * @param   shouldMatchGroups   Whether local branch keys are needed for configured exceptions.
  *
  * @returns                     BEM identity, local variant owner and resolved selector, or `null`.
@@ -86,18 +86,19 @@ type SelectorListAnalysis = {
 const resolveBranchTarget = (
 	branch: Pick<MappedSelector, 'resolved' | 'source'>,
 	selector: string,
-	separators: Separators,
+	bemOptions: BemOptions,
 	shouldMatchGroups: boolean,
 ) => {
 	const { resolved, source } = branch;
-	const target = resolveBemSelectorTarget(resolved, separators);
+	const target = resolveBemSelectorTarget(resolved, bemOptions);
 	if (target.status !== 'resolved') return null;
 
 	const range = getResolvedNodesSourceRange([target.entityNode]);
 	if (!range) return null;
 
 	const { compound, entity, entityNode } = target;
-	const hasState = compound.some((part) => part.type === 'pseudo' || part.type === 'attribute');
+	const hasState = compound.some((part) => part.type === 'pseudo' || part.type === 'attribute'
+		|| (part.type === 'class' && bemOptions.isUtilityClass?.(part.value)));
 	const isLocalVariant = (entity.modifierName || hasState) && !source.some((part) => part.type === 'combinator');
 	const base = `${entity.block.selector}${entity.element?.selector ?? ''}`;
 	const variantBase = isLocalVariant ? base : null;
@@ -154,7 +155,7 @@ const getEnclosingBlocks = (scopes: BlockScopes, node: Rule | AtRule, selector: 
  * Parent selector-list expansions are collapsed back into their authored branches.
  *
  * @param   node          Selector-owning PostCSS node.
- * @param   separators    BEM separators used in the current config.
+ * @param   bemOptions    BEM parsing settings.
  * @param   scopes        Lexical block scopes shared with nested rules.
  * @param   allowGroups   Configured exceptions for local groups.
  * @param   isStrict      Whether to collect selectors for strict diagnostics.
@@ -163,7 +164,7 @@ const getEnclosingBlocks = (scopes: BlockScopes, node: Rule | AtRule, selector: 
  */
 const analyzeSelectorList = (
 	node: Rule | AtRule,
-	separators: Separators,
+	bemOptions: BemOptions,
 	scopes: BlockScopes,
 	allowGroups: AllowedGroups,
 	isStrict: boolean,
@@ -195,7 +196,7 @@ const analyzeSelectorList = (
 	scopes.set(node, blockScopes);
 	for (const branch of resolveSelectorNodes({ node }, ['source', 'lexicalParent'])) {
 		const selector = selectorNodesToString(branch.resolved);
-		const path = resolveBranchTarget(branch, selector, separators, Boolean(group));
+		const path = resolveBranchTarget(branch, selector, bemOptions, Boolean(group));
 		const enclosingBlocks = branch.lexicalParent
 			&& getEnclosingBlocks(scopes, node, selectorNodesToString(branch.lexicalParent));
 
@@ -313,7 +314,7 @@ export default createRule({
 	schema,
 }, (primary, secondary, { report, messages: ruleMessages, root, result }) => {
 	const messages = mergeMessages(ruleMessages, secondary.messages);
-	const separators = extractSeparators(secondary.separators);
+	const bemOptions = createBemOptions(secondary);
 	const analyses: SelectorListAnalysis[] = [];
 	const scopes: BlockScopes = new Map();
 	let canFix = secondary.autofix?.enabled && result.stylelint.config?.fix
@@ -328,7 +329,7 @@ export default createRule({
 		if (canFix && isAtRule(node, ['extend'])) canFix = false;
 		if (!isSelectorOwnerNode(node)) return;
 
-		const analysis = analyzeSelectorList(node, separators, scopes, secondary.allowGroups, secondary.strict);
+		const analysis = analyzeSelectorList(node, bemOptions, scopes, secondary.allowGroups, secondary.strict);
 		if (!analysis) return;
 		analyses.push(analysis);
 		// Even an unreachable declaration must prevent a duplicate rule in strict mode.
@@ -339,7 +340,7 @@ export default createRule({
 
 	const fixOptions = canFix
 		? {
-			separators,
+			...bemOptions,
 			standaloneSelectors,
 			isScss: isSassSyntax(root, result),
 			isDisabled: createDisabledRangeChecker(result.stylelint, '@morev/bem/no-grouped-entities'),

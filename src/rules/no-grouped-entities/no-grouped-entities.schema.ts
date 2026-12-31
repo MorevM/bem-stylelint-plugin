@@ -1,6 +1,6 @@
 import { isUndefined } from '@morev/utils';
 import * as v from 'valibot';
-import { vMessage, vReadonly, vSeparatorsSchema } from '#modules/rule-utils';
+import { vMessage, vReadonly, vSeparatorsSchema, vUtilityClassesSchema } from '#modules/rule-utils';
 import { normalizeAllowedBranch } from './utils/normalize-allowed-branch/normalize-allowed-branch.ts';
 
 const vRelativeBranch = v.pipe(
@@ -84,6 +84,14 @@ export const schema = {
 			 * @default { element: '__', modifier: '--', modifierValue: '_' }
 			 */
 			separators: vSeparatorsSchema,
+
+			/**
+			 * Exact names, wildcard strings and regular expressions for utility classes.
+			 * Matches the full resolved name without the dot, before BEM parsing.
+			 *
+			 * @default []
+			 */
+			utilityClasses: vUtilityClassesSchema,
 
 			/**
 			 * Custom message functions for rule violations.

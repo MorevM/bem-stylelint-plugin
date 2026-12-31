@@ -1,6 +1,6 @@
 import { isString } from '@morev/utils';
 import * as v from 'valibot';
-import { vMessage, vReadonly, vSeparatorsSchema, vStringOrRegExpSchema } from '#modules/rule-utils';
+import { vMessage, vReadonly, vSeparatorsSchema, vStringOrRegExpSchema, vUtilityClassesSchema } from '#modules/rule-utils';
 
 const conditionSchema = v.picklist(['exists', 'shared']);
 
@@ -141,6 +141,14 @@ export const schema = {
 			 * @default { element: '__', modifier: '--', modifierValue: '_' }
 			 */
 			separators: vSeparatorsSchema,
+
+			/**
+			 * Exact names, wildcard strings and regular expressions for utility classes.
+			 * Matches the full resolved name without the dot, before BEM parsing.
+			 *
+			 * @default []
+			 */
+			utilityClasses: vUtilityClassesSchema,
 
 			/**
 			 * Canonical BEM target selectors to ignore, including modifiers but excluding local extensions.

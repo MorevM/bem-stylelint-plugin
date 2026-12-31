@@ -211,6 +211,13 @@ export type NoChainedEntitiesSecondaryOption = {
   };
 
   /**
+   * Full class names excluded from BEM parsing.
+   *
+   * @default []
+   */
+  utilityClasses?: Array<string | RegExp>;
+
+  /**
    * Object that defines BEM separators used to distinguish blocks, elements, modifiers, and modifier values. \
    * This allows the rule to work correctly with non-standard BEM naming conventions.
    *
@@ -397,6 +404,12 @@ If you configure the rules manually, place `no-chained-entities` before
 
 [`defineRules()`](../guide/usage#definerules) handles this for you when you enable both rules in the same call.
 :::
+
+---
+
+### `utilityClasses`
+
+<!-- @include: @/docs/_parts/utility-classes.md -->
 
 ---
 

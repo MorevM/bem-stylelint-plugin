@@ -713,4 +713,12 @@ export type SecondaryOption = {
 	 * @default { element: '__', modifier: '--', modifierValue: '_' }
 	 */
 	separators?: Partial<Separators>;
+
+	/**
+	 * Exact names, wildcard strings and regular expressions for utility classes.
+	 * Matches the full resolved name without the dot, before BEM parsing.
+	 *
+	 * @default []
+	 */
+	utilityClasses?: ReadonlyArray<string | RegExp>;
 };

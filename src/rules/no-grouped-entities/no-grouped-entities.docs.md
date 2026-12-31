@@ -271,6 +271,13 @@ export type NoGroupedEntitiesOptions = {
   };
 
   /**
+   * Full class names excluded from BEM parsing.
+   *
+   * @default []
+   */
+  utilityClasses?: Array<string | RegExp>;
+
+  /**
    * Object that defines BEM separators used to distinguish blocks, elements, modifiers, and modifier values. \
    * This allows the rule to work correctly with non-standard BEM naming conventions.
    */
@@ -722,6 +729,12 @@ If any branch can't be fixed safely, the rule leaves the whole group unchanged a
   ```
 
 :::
+
+---
+
+### `utilityClasses`
+
+<!-- @include: @/docs/_parts/utility-classes.md -->
 
 ---
 

@@ -1,7 +1,7 @@
 import { fileExtension, isEmpty, isUndefined, quote, tsObject } from '@morev/utils';
 import { resolveBemSelectorTarget } from '#modules/bem';
 import { isAtRule, isRoot, isSelectorOwnerNode } from '#modules/postcss';
-import { createRule, extractSeparators, isSassSyntax, mergeMessages } from '#modules/rule-utils';
+import { createBemOptions, createRule, isSassSyntax, mergeMessages } from '#modules/rule-utils';
 import { getResolvedNodesSourceRange, resolveSelectorNodes, selectorNodesToString } from '#modules/selectors';
 import { createPatternMatcher, normalizeSelectorWhitespace } from '#modules/shared';
 import { schema } from './no-detached-entities.schema.ts';
@@ -97,7 +97,7 @@ export default createRule({
 	type DetachedMessage = (...args: Required<Parameters<typeof ruleMessages.detached>>) => string;
 
 	const messages = mergeMessages<{ detached: DetachedMessage }>(ruleMessages, secondary.messages);
-	const separators = extractSeparators(secondary.separators);
+	const bemOptions = createBemOptions(secondary);
 	const isIgnored = createPatternMatcher(secondary.ignore, normalizeSelectorWhitespace);
 
 	const isSass = isSassSyntax(root, result);
@@ -145,13 +145,15 @@ export default createRule({
 				if (authored.length === 1 && authored[0]?.type === 'nesting') return;
 			}
 
-			const target = resolveBemSelectorTarget(resolved, separators);
+			const target = resolveBemSelectorTarget(resolved, bemOptions);
 			if (target.status !== 'resolved') return;
 
 			const { compound, context, entity, entityNode } = target;
 			const declarationContext = getDeclarationContext(node, resolved.slice(0, resolved.indexOf(compound[0])));
 			if (!nestingContexts.has(declarationContext)) {
-				nestingContexts.set(declarationContext, createNestingContext(secondary.nesting, isIgnored, declarationContext));
+				nestingContexts.set(declarationContext, createNestingContext(
+					secondary.nesting, isIgnored, declarationContext, bemOptions.isUtilityClass,
+				));
 			}
 			// Structural siblings share one context; only declaration lookup can reach compatible outer contexts.
 			const nestingContext = nestingContexts.get(declarationContext)!;
@@ -174,8 +176,8 @@ export default createRule({
 			const localExtensions = compound.filter((compoundNode) => {
 				if (compoundNode === entityNode || compoundNode.type === 'comment') return false;
 
-				return compoundNode.type !== 'class'
-					|| !ancestorEntitySelectors.has(`.${compoundNode.value}`);
+				if (compoundNode.type !== 'class' || bemOptions.isUtilityClass?.(compoundNode.value)) return true;
+				return !ancestorEntitySelectors.has(`.${compoundNode.value}`);
 			});
 			const hasLocalExtension = !isEmpty(localExtensions);
 
@@ -201,7 +203,7 @@ export default createRule({
 			// Use the authored parent: `@at-root` can change emitted ancestry without changing lexical ownership.
 			let owner: string | undefined;
 			if (lexicalParent) {
-				const ownerTarget = resolveBemSelectorTarget(lexicalParent, separators);
+				const ownerTarget = resolveBemSelectorTarget(lexicalParent, bemOptions);
 				if (ownerTarget.status === 'unknown') return;
 
 				owner = ownerTarget.status === 'resolved' ? ownerTarget.entity.bemSelector : undefined;
@@ -273,7 +275,7 @@ export default createRule({
 					const fixPath = isSass ? candidates[0].path?.map((step) => step.selector) : [fixBranches[0].selector];
 					if (!fixPath) return;
 					const tryFix = (direction: -1 | 1) => {
-						const wrap = plan({ path: fixPath, reserved, separators, direction, hasExtend });
+						const wrap = plan({ path: fixPath, reserved, ...bemOptions, direction, hasExtend });
 						if (!wrap) return false;
 						fixBranches[0].reportViolation(() => {
 							wrap();

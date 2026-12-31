@@ -1,5 +1,5 @@
 import * as v from 'valibot';
-import { vMessage, vSeparatorsSchema } from '#modules/rule-utils';
+import { vMessage, vSeparatorsSchema, vUtilityClassesSchema } from '#modules/rule-utils';
 
 const vAllowed = v.array(v.string());
 const vContext = v.picklist(['root', 'nested']);
@@ -44,6 +44,14 @@ export const schema = {
 			 * @default { element: '__', modifier: '--', modifierValue: '_' }
 			 */
 			separators: vSeparatorsSchema,
+
+			/**
+			 * Exact names, wildcard strings and regular expressions for utility classes.
+			 * Matches the full resolved name without the dot, before BEM parsing.
+			 *
+			 * @default []
+			 */
+			utilityClasses: vUtilityClassesSchema,
 
 			/**
 			 * Custom message functions for rule violations.

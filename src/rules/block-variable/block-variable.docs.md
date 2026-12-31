@@ -128,6 +128,13 @@ type BlockVariableOptions = {
   replaceBlockName?: boolean;
 
   /**
+   * Full class names excluded from BEM parsing.
+   *
+   * @default []
+   */
+  utilityClasses?: Array<string | RegExp>;
+
+  /**
    * Object that defines BEM separators used to distinguish blocks, elements, modifiers, and modifier values. \
    * This allows the rule to work correctly with non-standard BEM naming conventions.
    */
@@ -476,6 +483,12 @@ This applies only to occurrences of the block name inside the current component'
 Ambiguous cases (e.g. root-level selectors without `&`, where both `&--mod` and `& &--mod` could be valid)
 are **reported only** and not auto-fixed.
 :::
+
+---
+
+### `utilityClasses`
+
+<!-- @include: @/docs/_parts/utility-classes.md -->
 
 ---
 

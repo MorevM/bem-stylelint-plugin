@@ -2,7 +2,7 @@ import { isError, isUndefined } from '@morev/utils';
 import { resolveMostSpecificBemEntities } from '#modules/bem';
 import { isAtRule } from '#modules/postcss';
 import {
-	createDisabledRangeChecker, createRule, extractSeparators, hasStylelintDirective, isStylelintDirective,
+	createBemOptions, createDisabledRangeChecker, createRule, hasStylelintDirective, isStylelintDirective,
 } from '#modules/rule-utils';
 import { resolveSelectorNodes, selectorNodesToString, splitSelectorCompounds } from '#modules/selectors';
 import { schema } from './order.schema.ts';
@@ -84,7 +84,7 @@ export default createRule({
 		return;
 	}
 
-	const separators = extractSeparators(secondary.separators);
+	const bemOptions = createBemOptions(secondary);
 	const hasContentInsertion = createContentInsertionChecker();
 	const knownTargets = new Set<string>();
 	const selectors = new Map<ChildNode, SelectorOrder | null | undefined>();
@@ -103,13 +103,13 @@ export default createRule({
 		const target = splitSelectorCompounds(branches[0].resolved).at(-1);
 		if (!target) return;
 
-		const entities = resolveMostSpecificBemEntities({ nodes: target, separators });
+		const entities = resolveMostSpecificBemEntities({ nodes: target, ...bemOptions });
 		if (entities.length === 1) knownTargets.add(entities[0].bemSelector);
 	});
 
 	// Lists with a shared owner participate as whole rules, including when their local priority is unspecified.
 	for (const [node, branches] of selectorBranches) {
-		const selector = resolveOrderSelector(node, separators, knownTargets, branches);
+		const selector = resolveOrderSelector(node, bemOptions, knownTargets, branches);
 		if (node.type === 'rule' || selector) selectors.set(node, selector);
 	}
 
@@ -242,7 +242,7 @@ export default createRule({
 
 		if (container.type === 'rule' && secondary.selectorList
 			&& !isDisabled(container) && !hasStylelintDirective(container)) {
-			const change = sortSelectorList(container, secondary.selectorList, config, separators, knownTargets);
+			const change = sortSelectorList(container, secondary.selectorList, config, bemOptions, knownTargets);
 			if (change) {
 				pendingReports.push(() => report({
 					node: container, message: messages.selectorList, messageArgs: [change.description],
