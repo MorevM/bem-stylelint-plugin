@@ -1,0 +1,21 @@
+.base-image {
+	$accent: navy;
+
+	&--preloader:not(.is-loaded) {
+		background-image: url("preloader.svg");
+	}
+
+	&__caption {
+		&--active[hidden]:hover { color: $accent; }
+	}
+
+	&--compact { width: 100%; }
+	&--compact:hover { color: $accent; }
+
+	&__credit:hover { color: $accent; }
+	&__date { color: gray; }
+	&__credit { color: black; }
+
+	&__icon--large:hover { fill: $accent; }
+	&__label:hover, &__title:hover { color: $accent; }
+}

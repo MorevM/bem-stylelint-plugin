@@ -69,7 +69,14 @@ export function measurement(row: Workload, revision: Revision, fixtures: string)
 			assert.ok('results' in result);
 			const { results, code: output } = result;
 			assert.deepEqual(diagnostics(results), expectedDiagnostics);
-			if (!shouldFix) return;
+			if (!shouldFix) {
+				if (row.expectUnchanged) {
+					const fixed = await stylelint.lint({ ...options, fix: true });
+					assert.equal(fixed.code, code);
+					assert.deepEqual(diagnostics(fixed.results), expectedDiagnostics);
+				}
+				return;
+			}
 			assert.equal(output, expected);
 			const repeated = await stylelint.lint({ ...options, code: output });
 			assert.equal(repeated.code, output, 'Second fix changed the stylesheet');

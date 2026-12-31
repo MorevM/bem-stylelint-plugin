@@ -1,0 +1,33 @@
+.breadcrumbs__item {
+	&::before {
+		content: "/";
+	}
+}
+
+.breadcrumbs__link {
+	color: navy;
+
+	&:hover {
+		color: teal;
+	}
+}
+
+.breadcrumbs__separator {
+	color: gray;
+}
+
+.muted {
+	color: silver;
+}
+
+.breadcrumbs__link:focus {
+	color: blue;
+}
+
+@media print {
+	.breadcrumbs__link {
+		&[href]::after {
+			content: attr(href);
+		}
+	}
+}

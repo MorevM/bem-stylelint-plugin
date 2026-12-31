@@ -36,6 +36,15 @@ describe('Configured benchmark workloads', () => {
 		verifyCoverage(workloads, { rules, fixable });
 	});
 
+	it('Requires a real fix even when a rule has unchanged scenarios', () => {
+		const ruleName = '@morev/bem/no-detached-entities';
+		const unchanged = workloads.filter((row) => row.rule === 'no-detached-entities'
+			&& row.mode === 'lint' && row.expectUnchanged);
+
+		expect(() => verifyCoverage(unchanged, { rules: [ruleName], fixable: [ruleName] }))
+			.toThrow(`Missing autofix fixture for ${ruleName}`);
+	});
+
 	it('Applies shared separators exactly to the rules that declare them', () => {
 		const separators = { element: '__' };
 		const defineRules = createDefineRules({ separators });

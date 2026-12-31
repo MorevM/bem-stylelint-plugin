@@ -1,0 +1,78 @@
+.panel {
+	$accent: navy;
+
+	&__item-0 {
+		&--active:not(.is-muted) { color: $accent; }
+		&--active:focus-visible { outline-color: $accent; }
+		&--compact[hidden] { display: none; }
+	}
+
+	&__item-1 {
+		&--active:not(.is-muted) { color: $accent; }
+		&--active:focus-visible { outline-color: $accent; }
+		&--compact[hidden] { display: none; }
+	}
+
+	&__item-2 {
+		&--active:not(.is-muted) { color: $accent; }
+		&--active:focus-visible { outline-color: $accent; }
+		&--compact[hidden] { display: none; }
+	}
+
+	&__item-3 {
+		&--active:not(.is-muted) { color: $accent; }
+		&--active:focus-visible { outline-color: $accent; }
+		&--compact[hidden] { display: none; }
+	}
+
+	&__item-4 {
+		&--active:not(.is-muted) { color: $accent; }
+		&--active:focus-visible { outline-color: $accent; }
+		&--compact[hidden] { display: none; }
+	}
+
+	&__item-5 {
+		&--active:not(.is-muted) { color: $accent; }
+		&--active:focus-visible { outline-color: $accent; }
+		&--compact[hidden] { display: none; }
+	}
+
+	&__item-6 {
+		&--active:not(.is-muted) { color: $accent; }
+		&--active:focus-visible { outline-color: $accent; }
+		&--compact[hidden] { display: none; }
+	}
+
+	&__item-7 {
+		&--active:not(.is-muted) { color: $accent; }
+		&--active:focus-visible { outline-color: $accent; }
+		&--compact[hidden] { display: none; }
+	}
+
+	&__item-8 {
+		&--active:not(.is-muted) { color: $accent; }
+		&--active:focus-visible { outline-color: $accent; }
+		&--compact[hidden] { display: none; }
+	}
+
+	&__item-9 {
+		&--active:not(.is-muted) { color: $accent; }
+		&--active:focus-visible { outline-color: $accent; }
+		&--compact[hidden] { display: none; }
+	}
+
+	&__item-10 {
+		&--active:not(.is-muted) { color: $accent; }
+		&--active:focus-visible { outline-color: $accent; }
+		&--compact[hidden] { display: none; }
+	}
+
+	&__item-11 {
+		&--active:not(.is-muted) { color: $accent; }
+		&--active:focus-visible { outline-color: $accent; }
+		&--compact[hidden] { display: none; }
+	}
+
+	&__footer { color: gray; }
+	&__footer:hover { color: $accent; }
+}
