@@ -1,0 +1,73 @@
+{
+	"representative": {
+		"input": "representative.scss",
+		"fixed": "representative.fixed.scss",
+		"warnings": [
+			"4:14-4:30 Expected \":not(.is-loaded)\" to be nested inside \"&--preloader\". (@morev/bem/no-detached-entities)",
+			"9:12-9:26 Expected \"[hidden]:hover\" to be nested inside \"&--active\". (@morev/bem/no-detached-entities)",
+			"13:12-13:18 Expected \":hover\" to be nested inside \"&--compact\" (line 12). (@morev/bem/no-detached-entities)",
+			"15:11-15:17 Expected \":hover\" to be nested inside \"&__credit\" (line 17). (@morev/bem/no-detached-entities)",
+			"19:2-19:22 Expected nesting: \"&__icon\" → \"&--large\" → \"&:hover\". (@morev/bem/no-detached-entities)",
+			"20:10-20:16 Expected \":hover\" to be nested inside \"&__label\". (@morev/bem/no-detached-entities)",
+			"20:26-20:32 Expected \":hover\" to be nested inside \"&__title\". (@morev/bem/no-detached-entities)"
+		],
+		"fixedWarnings": []
+	},
+	"stress": {
+		"input": "stress.scss",
+		"fixed": "stress.fixed.scss",
+		"warnings": [
+			"5:12-5:27 Expected \":not(.is-muted)\" to be nested inside \"&--active\". (@morev/bem/no-detached-entities)",
+			"6:12-6:26 Expected \":focus-visible\" to be nested inside \"&--active\". (@morev/bem/no-detached-entities)",
+			"7:13-7:21 Expected \"[hidden]\" to be nested inside \"&--compact\". (@morev/bem/no-detached-entities)",
+			"11:12-11:27 Expected \":not(.is-muted)\" to be nested inside \"&--active\". (@morev/bem/no-detached-entities)",
+			"12:12-12:26 Expected \":focus-visible\" to be nested inside \"&--active\". (@morev/bem/no-detached-entities)",
+			"13:13-13:21 Expected \"[hidden]\" to be nested inside \"&--compact\". (@morev/bem/no-detached-entities)",
+			"17:12-17:27 Expected \":not(.is-muted)\" to be nested inside \"&--active\". (@morev/bem/no-detached-entities)",
+			"18:12-18:26 Expected \":focus-visible\" to be nested inside \"&--active\". (@morev/bem/no-detached-entities)",
+			"19:13-19:21 Expected \"[hidden]\" to be nested inside \"&--compact\". (@morev/bem/no-detached-entities)",
+			"23:12-23:27 Expected \":not(.is-muted)\" to be nested inside \"&--active\". (@morev/bem/no-detached-entities)",
+			"24:12-24:26 Expected \":focus-visible\" to be nested inside \"&--active\". (@morev/bem/no-detached-entities)",
+			"25:13-25:21 Expected \"[hidden]\" to be nested inside \"&--compact\". (@morev/bem/no-detached-entities)",
+			"29:12-29:27 Expected \":not(.is-muted)\" to be nested inside \"&--active\". (@morev/bem/no-detached-entities)",
+			"30:12-30:26 Expected \":focus-visible\" to be nested inside \"&--active\". (@morev/bem/no-detached-entities)",
+			"31:13-31:21 Expected \"[hidden]\" to be nested inside \"&--compact\". (@morev/bem/no-detached-entities)",
+			"35:12-35:27 Expected \":not(.is-muted)\" to be nested inside \"&--active\". (@morev/bem/no-detached-entities)",
+			"36:12-36:26 Expected \":focus-visible\" to be nested inside \"&--active\". (@morev/bem/no-detached-entities)",
+			"37:13-37:21 Expected \"[hidden]\" to be nested inside \"&--compact\". (@morev/bem/no-detached-entities)",
+			"41:12-41:27 Expected \":not(.is-muted)\" to be nested inside \"&--active\". (@morev/bem/no-detached-entities)",
+			"42:12-42:26 Expected \":focus-visible\" to be nested inside \"&--active\". (@morev/bem/no-detached-entities)",
+			"43:13-43:21 Expected \"[hidden]\" to be nested inside \"&--compact\". (@morev/bem/no-detached-entities)",
+			"47:12-47:27 Expected \":not(.is-muted)\" to be nested inside \"&--active\". (@morev/bem/no-detached-entities)",
+			"48:12-48:26 Expected \":focus-visible\" to be nested inside \"&--active\". (@morev/bem/no-detached-entities)",
+			"49:13-49:21 Expected \"[hidden]\" to be nested inside \"&--compact\". (@morev/bem/no-detached-entities)",
+			"53:12-53:27 Expected \":not(.is-muted)\" to be nested inside \"&--active\". (@morev/bem/no-detached-entities)",
+			"54:12-54:26 Expected \":focus-visible\" to be nested inside \"&--active\". (@morev/bem/no-detached-entities)",
+			"55:13-55:21 Expected \"[hidden]\" to be nested inside \"&--compact\". (@morev/bem/no-detached-entities)",
+			"59:12-59:27 Expected \":not(.is-muted)\" to be nested inside \"&--active\". (@morev/bem/no-detached-entities)",
+			"60:12-60:26 Expected \":focus-visible\" to be nested inside \"&--active\". (@morev/bem/no-detached-entities)",
+			"61:13-61:21 Expected \"[hidden]\" to be nested inside \"&--compact\". (@morev/bem/no-detached-entities)",
+			"65:12-65:27 Expected \":not(.is-muted)\" to be nested inside \"&--active\". (@morev/bem/no-detached-entities)",
+			"66:12-66:26 Expected \":focus-visible\" to be nested inside \"&--active\". (@morev/bem/no-detached-entities)",
+			"67:13-67:21 Expected \"[hidden]\" to be nested inside \"&--compact\". (@morev/bem/no-detached-entities)",
+			"71:12-71:27 Expected \":not(.is-muted)\" to be nested inside \"&--active\". (@morev/bem/no-detached-entities)",
+			"72:12-72:26 Expected \":focus-visible\" to be nested inside \"&--active\". (@morev/bem/no-detached-entities)",
+			"73:13-73:21 Expected \"[hidden]\" to be nested inside \"&--compact\". (@morev/bem/no-detached-entities)",
+			"77:11-77:17 Expected \":hover\" to be nested inside \"&__footer\" (line 76). (@morev/bem/no-detached-entities)"
+		],
+		"fixedWarnings": []
+	},
+	"native-css": {
+		"input": "representative.css",
+		"fixed": "representative.fixed.css",
+		"warnings": [
+			"1:19-1:27 Expected \"::before\" to be nested inside \".breadcrumbs__item\". (@morev/bem/no-detached-entities)",
+			"13:19-13:25 Expected \":hover\" to be nested inside \".breadcrumbs__link\" (line 5). (@morev/bem/no-detached-entities)",
+			"21:19-21:25 Expected \":focus\" to be nested inside \".breadcrumbs__link\" (line 5). (@morev/bem/no-detached-entities)",
+			"26:20-26:33 Expected \"[href]::after\" to be nested inside \".breadcrumbs__link\" (line 5). (@morev/bem/no-detached-entities)"
+		],
+		"fixedWarnings": [
+			"23:19-23:25 Expected \":focus\" to be nested inside \".breadcrumbs__link\" (line 7). (@morev/bem/no-detached-entities)"
+		]
+	}
+}

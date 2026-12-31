@@ -126,6 +126,7 @@ export default {
           'element',
         ],
       },
+      autofix: { enabled: true },
       ignore: [],
     }],
   },
@@ -189,6 +190,12 @@ type SecondaryOption = {
 
     /** Element modifier-value ownership. */
     elementModifierValue?: Policy<'block' | 'element' | 'elementModifier'>;
+  };
+
+  /** Nest local extensions inside the full class in CSS or follow `nesting` in SCSS. */
+  autofix?: {
+    /** @default false */
+    enabled?: boolean;
   };
 
   /**
@@ -637,6 +644,165 @@ nesting: {
 **Every recipe still requires local extensions to be nested inside their complete entity.**
 The map does not change native CSS behavior.
 
+### `autofix`
+
+By default, the rule reports detached selectors and leaves the source unchanged. \
+Set `autofix.enabled` to `true` to nest local extensions with `--fix` or fix on save. \
+The rule reuses existing parents and creates missing ones in a single pass.
+
+```js{3}
+const rules = {
+  '@morev/bem/no-detached-entities': [true, {
+    autofix: { enabled: true }
+  }],
+};
+```
+
+In [native CSS](#native-css), the full class name stays intact.
+
+::: code-group
+
+```css [Before]
+.breadcrumbs__item::before {
+  content: "/";
+}
+```
+
+```css [After]
+.breadcrumbs__item {
+  &::before {
+    content: "/";
+  }
+}
+```
+
+:::
+
+In SCSS, the rule follows [`nesting`](#nesting) to choose the required parents.
+
+::: code-group
+
+```scss [Before]
+.base-image {
+  &--preloader:not(.is-loaded) {
+    background-image: url("preloader.svg");
+  }
+  &--preloader.is-loaded {
+    background-image: none;
+  }
+}
+```
+
+```scss [After]
+.base-image {
+  &--preloader {
+    &:not(.is-loaded) {
+      background-image: url("preloader.svg");
+    }
+    &.is-loaded {
+      background-image: none;
+    }
+  }
+}
+```
+
+:::
+
+:::: details How autofix groups rules and when it skips them
+
+When every class in a selector list has the same condition, the rule nests it once.
+This also works for SCSS suffixes such as `&__slide:hover, &__caption:hover` under `.gallery`.
+
+::: code-group
+
+```css [Before]
+.gallery__slide:hover, .gallery__caption:hover {
+  color: navy;
+}
+```
+
+```css [After]
+.gallery__slide, .gallery__caption {
+  &:hover {
+    color: navy;
+  }
+}
+```
+
+:::
+
+Consecutive conditions keep their original order and share any parents they need.
+For example, `&__item--active:focus` inside `.menu` becomes `&__item` → `&--active` → `&:focus`.
+
+In SCSS, the rule checks `exists` and `shared` for the whole group.
+With the default settings, two values of the same modifier need a common parent.
+
+::: code-group
+
+```scss [Before]
+.button {
+  &--theme_dark:disabled { color: silver; }
+  &--theme_light:disabled { color: gray; }
+}
+```
+
+```scss [After]
+.button {
+  &--theme {
+    &_dark {
+      &:disabled { color: silver; }
+    }
+    &_light {
+      &:disabled { color: gray; }
+    }
+  }
+}
+```
+
+:::
+
+If a parent already exists, it stays in place.
+Conditions written before it go at the start of its body. Those written after it go at the end.
+The same order applies at each level. If a declaration blocks the move to a nested parent,
+the entire condition stays where it was.
+
+Like [`no-grouped-entities`](./no-grouped-entities#merging-existing-rules), the fix assumes that
+**different elements of the same BEM block never share an HTML element**.
+Here, `&__title:hover` can move past `&__caption` into `&__title`:
+
+```scss
+.card {
+  &__title { color: navy; }
+  &__caption { color: gray; }
+  &__title:hover { color: blue; } // [!code highlight]
+}
+```
+
+A utility class such as `.muted` can apply to the title itself.
+Moving the hover state above it could change the winning color from blue to gray:
+
+```scss
+.card {
+  &__title { color: navy; }
+  .muted { color: gray; }
+  &__title:hover { color: blue; } // [!code error]
+}
+```
+
+Declarations, comments, contextual selectors and modifiers of the same element also stop the move.
+If the stylesheet uses `@extend`, the fix only moves conditions into adjacent parents.
+
+These cases also require manual review:
+
+- CSS selectors with a qualifier before the class, such as `button.btn:hover`.
+- Indented Sass and SCSS selectors without a static parent suffix such as `&__item`.
+- Lists with different conditions, ignored selectors or branches that need additional nesting levels.
+- Interpolation, conditions with another `&`, nested rules or local Sass bindings.
+- Moves across at-rule boundaries or edits that would change the required parent of an existing declaration.
+- Edits that could change a Stylelint directive's scope. In Stylelint 16 and 17,
+  any disabled range prevents this fix throughout the file.
+
+::::
 
 ### `ignore`
 

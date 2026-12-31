@@ -4,6 +4,13 @@
 
 ### Features
 
+- **no-detached-entities** can now nest local extensions in CSS and SCSS.
+  Enable `autofix: { enabled: true }` to reuse existing parents and create missing levels in one pass. \
+  In native CSS, `.breadcrumbs__item::before` becomes `.breadcrumbs__item { &::before {} }`. \
+  In SCSS, `&__item--active:focus` becomes `&__item` → `&--active` → `&:focus`. \
+  Autofix is **off** by default.
+  ([#180](https://github.com/MorevM/bem-stylelint-plugin/issues/180))
+
 - **order** can sort rules independently across BEM families with `grouping: false`.
   This lets you use it in projects without BEM as a more flexible alternative to
   [`stylelint-order`](https://github.com/hudochenkov/stylelint-order).

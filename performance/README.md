@@ -39,4 +39,6 @@ Use `--trials 20` to repeat the identical-code control when evaluating the proto
 Each rule's representative and stress inputs live under `fixtures/<rule>/` alongside its config and
 `scenarios.json`. Record expected warnings and source ranges there, plus the expected output for
 fixable scenarios. The runner checks diagnostics, fixes and second-fix idempotence outside the timer.
+Use `"fixed": false` when a fixable rule must leave a scenario unchanged. The runner checks the
+source and warnings under `--fix` outside the timer. Each fixable rule still needs a real edit.
 The combined project inputs and their expected diagnostics live under `project/`.

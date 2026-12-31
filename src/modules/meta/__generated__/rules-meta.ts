@@ -57,7 +57,7 @@ export const rulesMeta = [
 		category: 'Entity structure',
 		categoryOrder: 2,
 		isScssOnly: false,
-		fixable: false,
+		fixable: true,
 		docsPath: 'src/rules/no-detached-entities/no-detached-entities.docs.md',
 		vitepressPath: '/rules/no-detached-entities.md',
 		vitepressLink: '/rules/no-detached-entities.html',

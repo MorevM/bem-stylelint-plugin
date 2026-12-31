@@ -1,6 +1,7 @@
 {
 	"representative": {
 		"input": "representative.scss",
+		"fixed": false,
 		"warnings": [
 			"13:3-13:9 Expected \"&__title-text\" to be nested inside \".card\" (line 1). (@morev/bem/no-detached-entities)",
 			"24:2-24:16 Expected \"&__BadName\" to be nested inside \".card\" (line 1). (@morev/bem/no-detached-entities)",
@@ -14,18 +15,21 @@
 	},
 	"representative-conditions": {
 		"input": "representative-conditions.scss",
+		"fixed": false,
 		"warnings": [
 			"6:11-6:29 Expected \":not(.is-disabled)\" to be nested inside \"&--active\" (line 2). (@morev/bem/no-detached-entities)"
 		]
 	},
 	"native-css": {
 		"input": "representative.css",
+		"fixed": false,
 		"warnings": [
 			"13:13-13:19 Expected \":hover\" to be nested inside \".card__title\" (line 5). (@morev/bem/no-detached-entities)"
 		]
 	},
 	"stress": {
 		"input": "stress.scss",
+		"fixed": false,
 		"warnings": [
 			"14:12-14:26 Expected \":focus-visible\" to be nested inside \"&__title-0\" (line 4). (@morev/bem/no-detached-entities)",
 			"14:40-14:54 Expected \":focus-visible\" to be nested inside \"&__caption-0\" (line 4). (@morev/bem/no-detached-entities)",
@@ -44,6 +48,7 @@
 	},
 	"stress-css": {
 		"input": "stress.css",
+		"fixed": false,
 		"warnings": [
 			"53:27-53:33 Expected \":hover\" to be nested inside \".panel__title-3--size_wide\" (line 49). (@morev/bem/no-detached-entities)",
 			"157:28-157:49 Expected \"[aria-current='true']\" to be nested inside \".panel__title-11--size_wide\" (line 153). (@morev/bem/no-detached-entities)",

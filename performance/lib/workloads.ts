@@ -25,9 +25,9 @@ type Scenario = {
 	warnings: string[];
 
 	/**
-	 * Expected output file for scenarios that support autofixing.
+	 * Expected output file, or false to verify that --fix leaves this input unchanged.
 	 */
-	fixed?: string;
+	fixed?: string | false;
 
 	/**
 	 * Diagnostics remaining after both the first and the repeated fix.
@@ -74,7 +74,14 @@ type RuleWorkload = Required<Pick<Scenario, 'input' | 'filename' | 'warnings'>> 
 	 */
 	rules?: never;
 } & (
-	| { mode: 'lint' }
+	| {
+		mode: 'lint';
+
+		/**
+		 * Verify an unchanged fix outside the timer for unsupported syntax or disabled fixes.
+		 */
+		expectUnchanged: boolean;
+	}
 	| {
 		/**
 		 * A successful fix must match the expected output and remain stable on the next pass.
@@ -162,7 +169,7 @@ export async function loadWorkloads(root: string, suiteDirectory = 'performance'
 				files: [`${suiteDirectory}/${inputPath}`, `${suiteDirectory}/${config}`],
 			};
 			const id = `${suite}/${name}`;
-			workloads.push({ ...scenario, id: `${id}/lint`, mode: 'lint', warnings });
+			workloads.push({ ...scenario, id: `${id}/lint`, mode: 'lint', warnings, expectUnchanged: fixed === false });
 			if (fixed) {
 				const fixedPath = posix.join(folder, fixed);
 				workloads.push({
@@ -199,10 +206,14 @@ export async function loadWorkloads(root: string, suiteDirectory = 'performance'
 export function verifyCoverage(workloads: Workload[], plugin: { rules: string[]; fixable: string[] }) {
 	const covered = new Set(workloads.filter(({ mode }) => mode === 'lint').map(({ rule }) => `@morev/bem/${rule}`));
 	assert.deepEqual(covered, new Set(plugin.rules), 'Every exported rule needs benchmark inputs');
-	const fixIds = new Set(workloads.filter(({ mode }) => mode === 'fix').map(({ id }) => id));
-	for (const { id, rule, mode } of workloads) {
-		if (mode !== 'lint' || !plugin.fixable.includes(`@morev/bem/${rule}`)) continue;
-		assert.ok(fixIds.has(id.replace(/\/lint$/u, '/fix')), `Missing autofix fixture for ${id}`);
+	const fixes = workloads.filter(({ mode }) => mode === 'fix');
+	const fixIds = new Set(fixes.map(({ id }) => id));
+	for (const name of plugin.fixable) {
+		assert.ok(fixes.some(({ rule }) => `@morev/bem/${rule}` === name), `Missing autofix fixture for ${name}`);
+	}
+	for (const row of workloads) {
+		if (row.mode !== 'lint' || row.expectUnchanged || !plugin.fixable.includes(`@morev/bem/${row.rule}`)) continue;
+		assert.ok(fixIds.has(row.id.replace(/\/lint$/u, '/fix')), `Missing autofix fixture for ${row.id}`);
 	}
 }
 
