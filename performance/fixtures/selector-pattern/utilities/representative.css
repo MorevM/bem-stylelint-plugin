@@ -1,0 +1,15 @@
+.Card__title.is-active {
+	color: teal;
+}
+
+.Card__title.visually-hidden {
+	position: absolute;
+}
+
+.Card__title.js-toggle {
+	cursor: pointer;
+}
+
+.Card__title.is-Active__icon {
+	color: navy;
+}

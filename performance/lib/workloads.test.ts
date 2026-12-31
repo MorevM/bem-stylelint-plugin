@@ -45,18 +45,23 @@ describe('Configured benchmark workloads', () => {
 			.toThrow(`Missing autofix fixture for ${ruleName}`);
 	});
 
-	it('Applies shared separators exactly to the rules that declare them', () => {
+	it('Applies shared BEM options exactly to the rules that declare them', () => {
 		const separators = { element: '__' };
-		const defineRules = createDefineRules({ separators });
+		const utilityClasses = ['is-*', /^js-/u];
+		const defineRules = createDefineRules({ separators, utilityClasses });
 		const inputs = tsObject.fromEntries(rulesMeta.map(({ id }) => [id, true] as const));
 		const settings = defineRules<Record<typeof rulesMeta[number]['id'], true>>(inputs);
 		for (const { id, name } of rulesMeta) {
 			const schema = schemas[`src/rules/${name}/${name}.schema.ts`];
 			const options = settings[id][1];
 
-			const expected = 'separators' in schema.secondary.wrapped.entries ? separators : undefined;
+			const { entries } = schema.secondary.wrapped;
+			const expected = {
+				...('separators' in entries && { separators }),
+				...('utilityClasses' in entries && { utilityClasses }),
+			};
 
-			expect({ [id]: 'separators' in options ? options.separators : undefined }).toStrictEqual({ [id]: expected });
+			expect({ [id]: options }).toStrictEqual({ [id]: expected });
 		}
 	});
 

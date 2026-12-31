@@ -1,0 +1,17 @@
+{
+	"representative": {
+		"input": "representative.css",
+		"warnings": [
+			"13:14-13:29 Unexpected utility is-Active__icon in .is-Active__icon. Allowed patterns are is-active, visually-hidden, /^js-[a-z]+$/u. (@morev/bem/selector-pattern)"
+		]
+	},
+	"stress": {
+		"input": "stress.css",
+		"warnings": [
+			"13:16-13:31 Unexpected utility is-Active__icon in .is-Active__icon. Allowed patterns are is-active, visually-hidden, /^js-[a-z]+$/u. (@morev/bem/selector-pattern)",
+			"205:17-205:32 Unexpected utility is-Active__icon in .is-Active__icon. Allowed patterns are is-active, visually-hidden, /^js-[a-z]+$/u. (@morev/bem/selector-pattern)",
+			"397:17-397:32 Unexpected utility is-Active__icon in .is-Active__icon. Allowed patterns are is-active, visually-hidden, /^js-[a-z]+$/u. (@morev/bem/selector-pattern)",
+			"589:17-589:32 Unexpected utility is-Active__icon in .is-Active__icon. Allowed patterns are is-active, visually-hidden, /^js-[a-z]+$/u. (@morev/bem/selector-pattern)"
+		]
+	}
+}

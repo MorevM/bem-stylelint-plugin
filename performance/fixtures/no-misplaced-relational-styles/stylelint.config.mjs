@@ -3,6 +3,7 @@ export default {
 	overrides: [{ files: ['**/*.scss'], customSyntax: 'postcss-scss' }],
 	rules: {
 		'@morev/bem/no-misplaced-relational-styles': [true, {
+			utilityClasses: ['is-*', /^js-/u],
 			separators: { element: '__' },
 			messages: {
 				misplaced: (target, owner, targetLine) => {

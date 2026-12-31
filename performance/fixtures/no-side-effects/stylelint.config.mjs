@@ -3,6 +3,7 @@ export default {
 	overrides: [{ files: ['**/*.scss'], customSyntax: 'postcss-scss' }],
 	rules: {
 		'@morev/bem/no-side-effects': [true, {
+			utilityClasses: ['vendor-*', /^widget-/u],
 			separators: { element: '__' },
 			ignore: [
 				'> span',

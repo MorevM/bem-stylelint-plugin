@@ -8,6 +8,7 @@ export default {
 	rules: {
 		[ruleName]: [true, {
 			ignore: ['.panel__legacy-*', '.card__legacy-*'],
+			utilityClasses: ['is-*', 'has-*'],
 			separators: { modifierValue: '_' },
 			nesting: {
 				element: ['block'],
