@@ -1,7 +1,7 @@
-import { toArray } from '@morev/utils';
+import { isUndefined, toArray } from '@morev/utils';
 import { BEM_ENTITIES, parseBemClassName } from '#modules/bem';
 import { getRuleContentMeta } from '#modules/postcss';
-import { createRule, extractSeparators, isSassSyntax, mergeMessages } from '#modules/rule-utils';
+import { createBemOptions, createRule, isSassSyntax, mergeMessages } from '#modules/rule-utils';
 import { getPartSourceRange, getRawClassRange, parseSelectors, resolveNestedSelector } from '#modules/selectors';
 import { toRegExp } from '#modules/shared';
 import { schema } from './selector-pattern.schema.ts';
@@ -22,11 +22,13 @@ export default createRule({
 		category: 'Naming',
 		categoryOrder: 1,
 		isScssOnly: false,
-		description: 'Enforces naming patterns for BEM entities.',
+		description: 'Enforces naming patterns for BEM entities and utility classes.',
 		deprecated: false,
 		fixable: false,
 	},
 	messages: {
+		utility: (name: string, fullSelector: string, patterns: ProcessedPattern[]) =>
+			createMessage('utility', name, fullSelector, patterns),
 		block: (entityValue: string, fullSelector: string, patterns: ProcessedPattern[]) =>
 			createMessage('block', entityValue, fullSelector, patterns),
 		element: (entityValue: string, fullSelector: string, patterns: ProcessedPattern[]) =>
@@ -45,6 +47,9 @@ export default createRule({
 }, (primary, secondary, { report, messages: ruleMessages, root, result }) => {
 	// Normalize all configured patterns to internal RegExp format,
 	// resolve string wildcards and keywords like 'KEBAB_CASE'.
+	const utilityPatterns = isUndefined(secondary.patterns.utility)
+		? undefined
+		: normalizePattern(secondary.patterns.utility);
 	const patterns = {
 		block: normalizePattern(secondary.patterns.block),
 		element: normalizePattern(secondary.patterns.element),
@@ -52,7 +57,7 @@ export default createRule({
 		modifierValue: normalizePattern(secondary.patterns.modifierValue),
 	};
 
-	const separators = extractSeparators(secondary.separators);
+	const bemOptions = createBemOptions(secondary);
 	const messages = mergeMessages(ruleMessages, secondary.messages);
 
 	// Precompile ignore list for block names
@@ -60,6 +65,7 @@ export default createRule({
 		.map((entry) => toRegExp(entry, { allowWildcard: true }));
 
 	const { violations, hasParentViolation } = createViolationsRegistry();
+	const utilityRanges = new WeakMap<Rule | AtRule | Declaration, Set<number>>();
 
 	const checkClass = (
 		node: Rule | AtRule | Declaration,
@@ -67,13 +73,37 @@ export default createRule({
 		getRange: (start: number, end: number) => [number, number] | undefined,
 	) => {
 		if (classNode.value.includes('#{')) return;
-		const parts = parseBemClassName(classNode.value, separators);
-		const block = parts?.block;
-		if (!parts || !block || ignoredBlocks.some((pattern) => block.value.search(pattern) !== -1)) return;
-
 		const selector = `.${classNode.value}`;
 		const nameStart = classNode.sourceIndex + 1;
 		const rawName = classNode.toString().trimStart().slice(1);
+		if (bemOptions.isUtilityClass?.(classNode.value)) {
+			if (!utilityPatterns || utilityPatterns.some(({ regexp }) => classNode.value.search(regexp) !== -1)) return;
+			const end = rawName.includes('\\')
+				? getRawClassRange(rawName, 0, classNode.value.length)[1]
+				: classNode.value.length;
+			const range = getRange(nameStart, nameStart + end);
+			if (!range) return;
+
+			// A single authored class can appear in the expansion of every parent selector.
+			const reported = utilityRanges.get(node) ?? new Set<number>();
+			if (reported.has(range[0])) return;
+			reported.add(range[0]);
+			utilityRanges.set(node, reported);
+
+			report({
+				node,
+				index: range[0],
+				endIndex: range[1],
+				message: messages.utility(classNode.value, selector, utilityPatterns),
+				messageArgs: ['utility', classNode.value, selector, utilityPatterns],
+			});
+			return;
+		}
+
+		const parts = parseBemClassName(classNode.value, bemOptions.separators);
+		const block = parts?.block;
+		if (!parts || !block || ignoredBlocks.some((pattern) => block.value.search(pattern) !== -1)) return;
+
 		for (const type of BEM_ENTITIES) {
 			const part = parts[type];
 			if (!part) continue;
