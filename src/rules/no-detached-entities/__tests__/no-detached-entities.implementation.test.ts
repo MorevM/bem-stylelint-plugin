@@ -1002,9 +1002,13 @@ testCssRule({
 				.layout .block {
 					&:hover {}
 					&.block__title:hover {}
+					&.block--wide:hover {}
 				}
 			`,
-			message: messages.detached('.block.block__title:hover', [{ selector: '.block__title' }], []),
+			warnings: [{
+				message: messages.detached('.block.block--wide:hover', [{ selector: '.block--wide' }], []),
+				line: 4, column: 15, endLine: 4, endColumn: 21,
+			}],
 		},
 		{
 			description: 'References compatible CSS owners without borrowing declarations from sibling layers or scopes',

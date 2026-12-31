@@ -174,6 +174,7 @@ export default {
         '@morev/bem/no-detached-entities': true,
         '@morev/bem/no-grouped-entities': true,
         '@morev/bem/no-misplaced-relational-styles': true,
+        '@morev/bem/no-mixed-entities': true,
         '@morev/bem/no-selectors-in-at-rules': true,
         '@morev/bem/no-side-effects': true,
         '@morev/bem/order': true,

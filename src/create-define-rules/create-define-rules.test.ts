@@ -531,6 +531,25 @@ describe(createDefineRules, () => {
 			expect(completions).toStrictEqual(expect.arrayContaining(['rejected']));
 		}, autocompleteTestTimeoutMs);
 
+		it('Suggests and documents the mixed entity message callback', () => {
+			const source = `
+				import { defineRules } from './src/create-define-rules/index.ts';
+
+				defineRules({
+					'@morev/bem/no-mixed-entities': [true, {
+						messages: { ${typeScriptCompletionMarker} },
+					}],
+				});
+			`;
+
+			expect(getTypeScriptCompletionNames(source)).toContain('mixed');
+
+			const info = getTypeScriptQuickInfo(source.replace(typeScriptCompletionMarker,
+				() => `${typeScriptCompletionMarker}mixed: (classes) => classes.join(', ')`));
+
+			expect(ts.displayPartsToString(info?.documentation)).toContain('different BEM entities on the same DOM node');
+		}, autocompleteTestTimeoutMs);
+
 		it('Shows schema documentation when hovering over a configured option', () => {
 			const info = getTypeScriptQuickInfo(`
 				import { createDefineRules } from './src/create-define-rules/index.ts';

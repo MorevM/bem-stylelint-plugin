@@ -87,6 +87,18 @@ export const rulesMeta = [
 		vitepressLink: '/rules/no-misplaced-relational-styles.html',
 	},
 	{
+		id: '@morev/bem/no-mixed-entities',
+		name: 'no-mixed-entities',
+		description: 'Disallows different BEM blocks or elements on the same DOM node.',
+		category: 'Entity structure',
+		categoryOrder: 5,
+		isScssOnly: false,
+		fixable: false,
+		docsPath: 'src/rules/no-mixed-entities/no-mixed-entities.docs.md',
+		vitepressPath: '/rules/no-mixed-entities.md',
+		vitepressLink: '/rules/no-mixed-entities.html',
+	},
+	{
 		id: '@morev/bem/no-selectors-in-at-rules',
 		name: 'no-selectors-in-at-rules',
 		description: 'Disallows placing rules (selectors) inside at-rules.',

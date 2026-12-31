@@ -4,6 +4,11 @@
 
 ### Features
 
+- **no-mixed-entities** reports different BEM blocks or elements on the same DOM node in CSS and SCSS.
+  Enable `'@morev/bem/no-mixed-entities': true` to flag `.card.modal` while allowing `.card.card--wide`.
+  Use `utilityClasses` to exclude state classes and hooks.
+  ([#177](https://github.com/MorevM/bem-stylelint-plugin/issues/177))
+
 - **BEM rules** can now distinguish blocks from utility classes, state classes and JavaScript hooks. \
   With `utilityClasses: ['is-*']`, the rules recognize `card` as the block in both `.card.is-active` and `.is-active.card`. \
   Set `utilityClasses` on an individual rule or share it across rules with `createDefineRules`. \
@@ -97,6 +102,11 @@
   ([#181](https://github.com/MorevM/bem-stylelint-plugin/pull/181))
 
 ### Bug fixes
+
+- **no-detached-entities** skips ambiguous nesting suggestions and fixes for combinations such as
+  `.order-modal.modal-base__panel--wide` and `.card--wide.card--theme_dark`.
+  This applies independently of whether you enable **no-mixed-entities**.
+  ([#177](https://github.com/MorevM/bem-stylelint-plugin/issues/177))
 
 - **selector-pattern** now checks BEM names built with Sass interpolation.
   ([#149](https://github.com/MorevM/bem-stylelint-plugin/pull/149))

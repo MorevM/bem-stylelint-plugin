@@ -1,0 +1,17 @@
+.card.clearfix {
+	&.is-open > .card__title.js-toggle {
+		color: navy;
+	}
+
+	&.panel__body--wide {
+		width: 100%;
+
+		&:hover {
+			color: blue;
+		}
+	}
+}
+
+.card.card--wide > .card__title.badge {
+	font-weight: bold;
+}

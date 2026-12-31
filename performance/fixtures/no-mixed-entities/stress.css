@@ -1,0 +1,559 @@
+.orders-panel,
+.orders-panel--compact {
+	&.clearfix.is-open.js-toggle > .orders-panel__item.orders-panel__item--selected {
+		color: navy;
+	}
+
+	&.dialog__body--wide {
+		max-width: 720px;
+
+		&:hover,
+		&:focus-visible,
+		&::before {
+			opacity: 0.9;
+		}
+
+		&.is-open.js-toggle > .badge.badge--new {
+			display: block;
+		}
+
+		&.overlay {
+			position: fixed;
+		}
+	}
+
+	.orders-panel__title.is-open {
+		&.orders-panel__link.js-toggle {
+			text-decoration: underline;
+		}
+	}
+
+	&.toolbar > .button.clearfix.button--primary.icon {
+		color: blue;
+	}
+}
+
+.catalog-panel,
+.catalog-panel--compact {
+	&.clearfix.is-open.js-toggle > .catalog-panel__item.catalog-panel__item--selected {
+		color: navy;
+	}
+
+	&.dialog__body--wide {
+		max-width: 720px;
+
+		&:hover,
+		&:focus-visible,
+		&::before {
+			opacity: 0.9;
+		}
+
+		&.is-open.js-toggle > .badge.badge--new {
+			display: block;
+		}
+
+		&.overlay {
+			position: fixed;
+		}
+	}
+
+	.catalog-panel__title.is-open {
+		&.catalog-panel__link.js-toggle {
+			text-decoration: underline;
+		}
+	}
+
+	&.toolbar > .button.clearfix.button--primary.icon {
+		color: blue;
+	}
+}
+
+.cart-panel,
+.cart-panel--compact {
+	&.clearfix.is-open.js-toggle > .cart-panel__item.cart-panel__item--selected {
+		color: navy;
+	}
+
+	&.dialog__body--wide {
+		max-width: 720px;
+
+		&:hover,
+		&:focus-visible,
+		&::before {
+			opacity: 0.9;
+		}
+
+		&.is-open.js-toggle > .badge.badge--new {
+			display: block;
+		}
+
+		&.overlay {
+			position: fixed;
+		}
+	}
+
+	.cart-panel__title.is-open {
+		&.cart-panel__link.js-toggle {
+			text-decoration: underline;
+		}
+	}
+
+	&.toolbar > .button.clearfix.button--primary.icon {
+		color: blue;
+	}
+}
+
+.profile-panel,
+.profile-panel--compact {
+	&.clearfix.is-open.js-toggle > .profile-panel__item.profile-panel__item--selected {
+		color: navy;
+	}
+
+	&.dialog__body--wide {
+		max-width: 720px;
+
+		&:hover,
+		&:focus-visible,
+		&::before {
+			opacity: 0.9;
+		}
+
+		&.is-open.js-toggle > .badge.badge--new {
+			display: block;
+		}
+
+		&.overlay {
+			position: fixed;
+		}
+	}
+
+	.profile-panel__title.is-open {
+		&.profile-panel__link.js-toggle {
+			text-decoration: underline;
+		}
+	}
+
+	&.toolbar > .button.clearfix.button--primary.icon {
+		color: blue;
+	}
+}
+
+.shipping-panel,
+.shipping-panel--compact {
+	&.clearfix.is-open.js-toggle > .shipping-panel__item.shipping-panel__item--selected {
+		color: navy;
+	}
+
+	&.dialog__body--wide {
+		max-width: 720px;
+
+		&:hover,
+		&:focus-visible,
+		&::before {
+			opacity: 0.9;
+		}
+
+		&.is-open.js-toggle > .badge.badge--new {
+			display: block;
+		}
+
+		&.overlay {
+			position: fixed;
+		}
+	}
+
+	.shipping-panel__title.is-open {
+		&.shipping-panel__link.js-toggle {
+			text-decoration: underline;
+		}
+	}
+
+	&.toolbar > .button.clearfix.button--primary.icon {
+		color: blue;
+	}
+}
+
+.billing-panel,
+.billing-panel--compact {
+	&.clearfix.is-open.js-toggle > .billing-panel__item.billing-panel__item--selected {
+		color: navy;
+	}
+
+	&.dialog__body--wide {
+		max-width: 720px;
+
+		&:hover,
+		&:focus-visible,
+		&::before {
+			opacity: 0.9;
+		}
+
+		&.is-open.js-toggle > .badge.badge--new {
+			display: block;
+		}
+
+		&.overlay {
+			position: fixed;
+		}
+	}
+
+	.billing-panel__title.is-open {
+		&.billing-panel__link.js-toggle {
+			text-decoration: underline;
+		}
+	}
+
+	&.toolbar > .button.clearfix.button--primary.icon {
+		color: blue;
+	}
+}
+
+.payment-panel,
+.payment-panel--compact {
+	&.clearfix.is-open.js-toggle > .payment-panel__item.payment-panel__item--selected {
+		color: navy;
+	}
+
+	&.dialog__body--wide {
+		max-width: 720px;
+
+		&:hover,
+		&:focus-visible,
+		&::before {
+			opacity: 0.9;
+		}
+
+		&.is-open.js-toggle > .badge.badge--new {
+			display: block;
+		}
+
+		&.overlay {
+			position: fixed;
+		}
+	}
+
+	.payment-panel__title.is-open {
+		&.payment-panel__link.js-toggle {
+			text-decoration: underline;
+		}
+	}
+
+	&.toolbar > .button.clearfix.button--primary.icon {
+		color: blue;
+	}
+}
+
+.returns-panel,
+.returns-panel--compact {
+	&.clearfix.is-open.js-toggle > .returns-panel__item.returns-panel__item--selected {
+		color: navy;
+	}
+
+	&.dialog__body--wide {
+		max-width: 720px;
+
+		&:hover,
+		&:focus-visible,
+		&::before {
+			opacity: 0.9;
+		}
+
+		&.is-open.js-toggle > .badge.badge--new {
+			display: block;
+		}
+
+		&.overlay {
+			position: fixed;
+		}
+	}
+
+	.returns-panel__title.is-open {
+		&.returns-panel__link.js-toggle {
+			text-decoration: underline;
+		}
+	}
+
+	&.toolbar > .button.clearfix.button--primary.icon {
+		color: blue;
+	}
+}
+
+.reviews-panel,
+.reviews-panel--compact {
+	&.clearfix.is-open.js-toggle > .reviews-panel__item.reviews-panel__item--selected {
+		color: navy;
+	}
+
+	&.dialog__body--wide {
+		max-width: 720px;
+
+		&:hover,
+		&:focus-visible,
+		&::before {
+			opacity: 0.9;
+		}
+
+		&.is-open.js-toggle > .badge.badge--new {
+			display: block;
+		}
+
+		&.overlay {
+			position: fixed;
+		}
+	}
+
+	.reviews-panel__title.is-open {
+		&.reviews-panel__link.js-toggle {
+			text-decoration: underline;
+		}
+	}
+
+	&.toolbar > .button.clearfix.button--primary.icon {
+		color: blue;
+	}
+}
+
+.support-panel,
+.support-panel--compact {
+	&.clearfix.is-open.js-toggle > .support-panel__item.support-panel__item--selected {
+		color: navy;
+	}
+
+	&.dialog__body--wide {
+		max-width: 720px;
+
+		&:hover,
+		&:focus-visible,
+		&::before {
+			opacity: 0.9;
+		}
+
+		&.is-open.js-toggle > .badge.badge--new {
+			display: block;
+		}
+
+		&.overlay {
+			position: fixed;
+		}
+	}
+
+	.support-panel__title.is-open {
+		&.support-panel__link.js-toggle {
+			text-decoration: underline;
+		}
+	}
+
+	&.toolbar > .button.clearfix.button--primary.icon {
+		color: blue;
+	}
+}
+
+.offers-panel,
+.offers-panel--compact {
+	&.clearfix.is-open.js-toggle > .offers-panel__item.offers-panel__item--selected {
+		color: navy;
+	}
+
+	&.dialog__body--wide {
+		max-width: 720px;
+
+		&:hover,
+		&:focus-visible,
+		&::before {
+			opacity: 0.9;
+		}
+
+		&.is-open.js-toggle > .badge.badge--new {
+			display: block;
+		}
+
+		&.overlay {
+			position: fixed;
+		}
+	}
+
+	.offers-panel__title.is-open {
+		&.offers-panel__link.js-toggle {
+			text-decoration: underline;
+		}
+	}
+
+	&.toolbar > .button.clearfix.button--primary.icon {
+		color: blue;
+	}
+}
+
+.history-panel,
+.history-panel--compact {
+	&.clearfix.is-open.js-toggle > .history-panel__item.history-panel__item--selected {
+		color: navy;
+	}
+
+	&.dialog__body--wide {
+		max-width: 720px;
+
+		&:hover,
+		&:focus-visible,
+		&::before {
+			opacity: 0.9;
+		}
+
+		&.is-open.js-toggle > .badge.badge--new {
+			display: block;
+		}
+
+		&.overlay {
+			position: fixed;
+		}
+	}
+
+	.history-panel__title.is-open {
+		&.history-panel__link.js-toggle {
+			text-decoration: underline;
+		}
+	}
+
+	&.toolbar > .button.clearfix.button--primary.icon {
+		color: blue;
+	}
+}
+
+.settings-panel,
+.settings-panel--compact {
+	&.clearfix.is-open.js-toggle > .settings-panel__item.settings-panel__item--selected {
+		color: navy;
+	}
+
+	&.dialog__body--wide {
+		max-width: 720px;
+
+		&:hover,
+		&:focus-visible,
+		&::before {
+			opacity: 0.9;
+		}
+
+		&.is-open.js-toggle > .badge.badge--new {
+			display: block;
+		}
+
+		&.overlay {
+			position: fixed;
+		}
+	}
+
+	.settings-panel__title.is-open {
+		&.settings-panel__link.js-toggle {
+			text-decoration: underline;
+		}
+	}
+
+	&.toolbar > .button.clearfix.button--primary.icon {
+		color: blue;
+	}
+}
+
+.search-panel,
+.search-panel--compact {
+	&.clearfix.is-open.js-toggle > .search-panel__item.search-panel__item--selected {
+		color: navy;
+	}
+
+	&.dialog__body--wide {
+		max-width: 720px;
+
+		&:hover,
+		&:focus-visible,
+		&::before {
+			opacity: 0.9;
+		}
+
+		&.is-open.js-toggle > .badge.badge--new {
+			display: block;
+		}
+
+		&.overlay {
+			position: fixed;
+		}
+	}
+
+	.search-panel__title.is-open {
+		&.search-panel__link.js-toggle {
+			text-decoration: underline;
+		}
+	}
+
+	&.toolbar > .button.clearfix.button--primary.icon {
+		color: blue;
+	}
+}
+
+.checkout-panel,
+.checkout-panel--compact {
+	&.clearfix.is-open.js-toggle > .checkout-panel__item.checkout-panel__item--selected {
+		color: navy;
+	}
+
+	&.dialog__body--wide {
+		max-width: 720px;
+
+		&:hover,
+		&:focus-visible,
+		&::before {
+			opacity: 0.9;
+		}
+
+		&.is-open.js-toggle > .badge.badge--new {
+			display: block;
+		}
+
+		&.overlay {
+			position: fixed;
+		}
+	}
+
+	.checkout-panel__title.is-open {
+		&.checkout-panel__link.js-toggle {
+			text-decoration: underline;
+		}
+	}
+
+	&.toolbar > .button.clearfix.button--primary.icon {
+		color: blue;
+	}
+}
+
+.summary-panel,
+.summary-panel--compact {
+	&.clearfix.is-open.js-toggle > .summary-panel__item.summary-panel__item--selected {
+		color: navy;
+	}
+
+	&.dialog__body--wide {
+		max-width: 720px;
+
+		&:hover,
+		&:focus-visible,
+		&::before {
+			opacity: 0.9;
+		}
+
+		&.is-open.js-toggle > .badge.badge--new {
+			display: block;
+		}
+
+		&.overlay {
+			position: fixed;
+		}
+	}
+
+	.summary-panel__title.is-open {
+		&.summary-panel__link.js-toggle {
+			text-decoration: underline;
+		}
+	}
+
+	&.toolbar > .button.clearfix.button--primary.icon {
+		color: blue;
+	}
+}

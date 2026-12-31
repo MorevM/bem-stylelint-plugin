@@ -5,6 +5,7 @@ export { default as noChainedEntities } from './no-chained-entities/no-chained-e
 export { default as noDetachedEntities } from './no-detached-entities/no-detached-entities.ts';
 export { default as noGroupedEntities } from './no-grouped-entities/no-grouped-entities.ts';
 export { default as noMisplacedRelationalStyles } from './no-misplaced-relational-styles/no-misplaced-relational-styles.ts';
+export { default as noMixedEntities } from './no-mixed-entities/no-mixed-entities.ts';
 export { default as noSelectorsInAtRules } from './no-selectors-in-at-rules/no-selectors-in-at-rules.ts';
 export { default as noSideEffects } from './no-side-effects/no-side-effects.ts';
 export { default as noUnusedVariables } from './no-unused-variables/no-unused-variables.ts';

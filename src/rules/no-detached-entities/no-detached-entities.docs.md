@@ -74,6 +74,34 @@ Each entity gives its related styles one predictable location.
 You can read its modifiers and states alongside the base styles, find a block’s elements within that block,
 and update or remove them together without leaving detached selectors behind.
 
+## Selectors with several classes
+
+The rule checks nesting only when it can identify a single owner.
+A base class and its modifier form a chain, as in `.card.card--wide`.
+Different blocks, a block and its element, or independent modifiers have no unique owner.
+Adding a value to one modifier does not give it precedence over another.
+
+```scss
+.order-modal {
+  &.modal-base__panel--wide {} // Only no-mixed-entities reports this combination.
+}
+
+.card {
+  &--wide {
+    &.card--theme_dark {} // Both rules allow independent modifiers.
+  }
+
+  &--wide:hover {} // Nest &:hover inside &--wide. [!code error]
+  &__title.is-active {} // With is-* configured as a utility, nest &.is-active inside &__title. [!code error]
+}
+```
+
+The first example keeps the parent class through `&`. In the last two selectors,
+the suffix creates a new modifier or element, which owns the following condition.
+Configure [utilityClasses](#utilityclasses) to distinguish states from other blocks.
+Enable [no-mixed-entities](/rules/no-mixed-entities) separately to report different blocks
+or elements on one DOM node. It has no effect on nesting checks or fixes.
+
 ## Native CSS
 
 Native CSS nesting cannot concatenate `&__title` or `&--large`.

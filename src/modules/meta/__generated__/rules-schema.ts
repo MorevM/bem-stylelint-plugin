@@ -9,6 +9,7 @@ import type * as noChainedEntities from '#rules/no-chained-entities/no-chained-e
 import type * as noDetachedEntities from '#rules/no-detached-entities/no-detached-entities.types';
 import type * as noGroupedEntities from '#rules/no-grouped-entities/no-grouped-entities.types';
 import type * as noMisplacedRelationalStyles from '#rules/no-misplaced-relational-styles/no-misplaced-relational-styles.types';
+import type * as noMixedEntities from '#rules/no-mixed-entities/no-mixed-entities.types';
 import type * as noSelectorsInAtRules from '#rules/no-selectors-in-at-rules/no-selectors-in-at-rules.types';
 import type * as noSideEffects from '#rules/no-side-effects/no-side-effects.types';
 import type * as noUnusedVariables from '#rules/no-unused-variables/no-unused-variables.types';
@@ -66,6 +67,13 @@ export type RulesSchema = {
 	 * @see https://morevm.github.io/bem-stylelint-plugin/rules/no-misplaced-relational-styles.html
 	 */
 	'@morev/bem/no-misplaced-relational-styles': RuleSetting<noMisplacedRelationalStyles.PrimaryOption, noMisplacedRelationalStyles.SecondaryOption>;
+
+	/**
+	 * Disallows different BEM blocks or elements on the same DOM node.
+	 *
+	 * @see https://morevm.github.io/bem-stylelint-plugin/rules/no-mixed-entities.html
+	 */
+	'@morev/bem/no-mixed-entities': RuleSetting<noMixedEntities.PrimaryOption, noMixedEntities.SecondaryOption>;
 
 	/**
 	 * Disallows placing rules (selectors) inside at-rules.

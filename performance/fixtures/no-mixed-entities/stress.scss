@@ -1,0 +1,591 @@
+.orders-panel,
+.orders-panel--compact {
+	$b: #{&};
+
+	&.clearfix.is-open.js-toggle > .orders-panel__item.orders-panel__item--selected {
+		color: navy;
+	}
+
+	&.dialog__body--wide {
+		max-width: 720px;
+
+		&:hover,
+		&:focus-visible,
+		&::before {
+			opacity: 0.9;
+		}
+
+		&.is-open.js-toggle > .badge.badge--new {
+			display: block;
+		}
+
+		&.overlay {
+			position: fixed;
+		}
+	}
+
+	&__title.is-open {
+		&#{$b}__link.js-toggle {
+			text-decoration: underline;
+		}
+	}
+
+	&.toolbar > .button.clearfix.button--primary.icon {
+		color: blue;
+	}
+}
+
+.catalog-panel,
+.catalog-panel--compact {
+	$b: #{&};
+
+	&.clearfix.is-open.js-toggle > .catalog-panel__item.catalog-panel__item--selected {
+		color: navy;
+	}
+
+	&.dialog__body--wide {
+		max-width: 720px;
+
+		&:hover,
+		&:focus-visible,
+		&::before {
+			opacity: 0.9;
+		}
+
+		&.is-open.js-toggle > .badge.badge--new {
+			display: block;
+		}
+
+		&.overlay {
+			position: fixed;
+		}
+	}
+
+	&__title.is-open {
+		&#{$b}__link.js-toggle {
+			text-decoration: underline;
+		}
+	}
+
+	&.toolbar > .button.clearfix.button--primary.icon {
+		color: blue;
+	}
+}
+
+.cart-panel,
+.cart-panel--compact {
+	$b: #{&};
+
+	&.clearfix.is-open.js-toggle > .cart-panel__item.cart-panel__item--selected {
+		color: navy;
+	}
+
+	&.dialog__body--wide {
+		max-width: 720px;
+
+		&:hover,
+		&:focus-visible,
+		&::before {
+			opacity: 0.9;
+		}
+
+		&.is-open.js-toggle > .badge.badge--new {
+			display: block;
+		}
+
+		&.overlay {
+			position: fixed;
+		}
+	}
+
+	&__title.is-open {
+		&#{$b}__link.js-toggle {
+			text-decoration: underline;
+		}
+	}
+
+	&.toolbar > .button.clearfix.button--primary.icon {
+		color: blue;
+	}
+}
+
+.profile-panel,
+.profile-panel--compact {
+	$b: #{&};
+
+	&.clearfix.is-open.js-toggle > .profile-panel__item.profile-panel__item--selected {
+		color: navy;
+	}
+
+	&.dialog__body--wide {
+		max-width: 720px;
+
+		&:hover,
+		&:focus-visible,
+		&::before {
+			opacity: 0.9;
+		}
+
+		&.is-open.js-toggle > .badge.badge--new {
+			display: block;
+		}
+
+		&.overlay {
+			position: fixed;
+		}
+	}
+
+	&__title.is-open {
+		&#{$b}__link.js-toggle {
+			text-decoration: underline;
+		}
+	}
+
+	&.toolbar > .button.clearfix.button--primary.icon {
+		color: blue;
+	}
+}
+
+.shipping-panel,
+.shipping-panel--compact {
+	$b: #{&};
+
+	&.clearfix.is-open.js-toggle > .shipping-panel__item.shipping-panel__item--selected {
+		color: navy;
+	}
+
+	&.dialog__body--wide {
+		max-width: 720px;
+
+		&:hover,
+		&:focus-visible,
+		&::before {
+			opacity: 0.9;
+		}
+
+		&.is-open.js-toggle > .badge.badge--new {
+			display: block;
+		}
+
+		&.overlay {
+			position: fixed;
+		}
+	}
+
+	&__title.is-open {
+		&#{$b}__link.js-toggle {
+			text-decoration: underline;
+		}
+	}
+
+	&.toolbar > .button.clearfix.button--primary.icon {
+		color: blue;
+	}
+}
+
+.billing-panel,
+.billing-panel--compact {
+	$b: #{&};
+
+	&.clearfix.is-open.js-toggle > .billing-panel__item.billing-panel__item--selected {
+		color: navy;
+	}
+
+	&.dialog__body--wide {
+		max-width: 720px;
+
+		&:hover,
+		&:focus-visible,
+		&::before {
+			opacity: 0.9;
+		}
+
+		&.is-open.js-toggle > .badge.badge--new {
+			display: block;
+		}
+
+		&.overlay {
+			position: fixed;
+		}
+	}
+
+	&__title.is-open {
+		&#{$b}__link.js-toggle {
+			text-decoration: underline;
+		}
+	}
+
+	&.toolbar > .button.clearfix.button--primary.icon {
+		color: blue;
+	}
+}
+
+.payment-panel,
+.payment-panel--compact {
+	$b: #{&};
+
+	&.clearfix.is-open.js-toggle > .payment-panel__item.payment-panel__item--selected {
+		color: navy;
+	}
+
+	&.dialog__body--wide {
+		max-width: 720px;
+
+		&:hover,
+		&:focus-visible,
+		&::before {
+			opacity: 0.9;
+		}
+
+		&.is-open.js-toggle > .badge.badge--new {
+			display: block;
+		}
+
+		&.overlay {
+			position: fixed;
+		}
+	}
+
+	&__title.is-open {
+		&#{$b}__link.js-toggle {
+			text-decoration: underline;
+		}
+	}
+
+	&.toolbar > .button.clearfix.button--primary.icon {
+		color: blue;
+	}
+}
+
+.returns-panel,
+.returns-panel--compact {
+	$b: #{&};
+
+	&.clearfix.is-open.js-toggle > .returns-panel__item.returns-panel__item--selected {
+		color: navy;
+	}
+
+	&.dialog__body--wide {
+		max-width: 720px;
+
+		&:hover,
+		&:focus-visible,
+		&::before {
+			opacity: 0.9;
+		}
+
+		&.is-open.js-toggle > .badge.badge--new {
+			display: block;
+		}
+
+		&.overlay {
+			position: fixed;
+		}
+	}
+
+	&__title.is-open {
+		&#{$b}__link.js-toggle {
+			text-decoration: underline;
+		}
+	}
+
+	&.toolbar > .button.clearfix.button--primary.icon {
+		color: blue;
+	}
+}
+
+.reviews-panel,
+.reviews-panel--compact {
+	$b: #{&};
+
+	&.clearfix.is-open.js-toggle > .reviews-panel__item.reviews-panel__item--selected {
+		color: navy;
+	}
+
+	&.dialog__body--wide {
+		max-width: 720px;
+
+		&:hover,
+		&:focus-visible,
+		&::before {
+			opacity: 0.9;
+		}
+
+		&.is-open.js-toggle > .badge.badge--new {
+			display: block;
+		}
+
+		&.overlay {
+			position: fixed;
+		}
+	}
+
+	&__title.is-open {
+		&#{$b}__link.js-toggle {
+			text-decoration: underline;
+		}
+	}
+
+	&.toolbar > .button.clearfix.button--primary.icon {
+		color: blue;
+	}
+}
+
+.support-panel,
+.support-panel--compact {
+	$b: #{&};
+
+	&.clearfix.is-open.js-toggle > .support-panel__item.support-panel__item--selected {
+		color: navy;
+	}
+
+	&.dialog__body--wide {
+		max-width: 720px;
+
+		&:hover,
+		&:focus-visible,
+		&::before {
+			opacity: 0.9;
+		}
+
+		&.is-open.js-toggle > .badge.badge--new {
+			display: block;
+		}
+
+		&.overlay {
+			position: fixed;
+		}
+	}
+
+	&__title.is-open {
+		&#{$b}__link.js-toggle {
+			text-decoration: underline;
+		}
+	}
+
+	&.toolbar > .button.clearfix.button--primary.icon {
+		color: blue;
+	}
+}
+
+.offers-panel,
+.offers-panel--compact {
+	$b: #{&};
+
+	&.clearfix.is-open.js-toggle > .offers-panel__item.offers-panel__item--selected {
+		color: navy;
+	}
+
+	&.dialog__body--wide {
+		max-width: 720px;
+
+		&:hover,
+		&:focus-visible,
+		&::before {
+			opacity: 0.9;
+		}
+
+		&.is-open.js-toggle > .badge.badge--new {
+			display: block;
+		}
+
+		&.overlay {
+			position: fixed;
+		}
+	}
+
+	&__title.is-open {
+		&#{$b}__link.js-toggle {
+			text-decoration: underline;
+		}
+	}
+
+	&.toolbar > .button.clearfix.button--primary.icon {
+		color: blue;
+	}
+}
+
+.history-panel,
+.history-panel--compact {
+	$b: #{&};
+
+	&.clearfix.is-open.js-toggle > .history-panel__item.history-panel__item--selected {
+		color: navy;
+	}
+
+	&.dialog__body--wide {
+		max-width: 720px;
+
+		&:hover,
+		&:focus-visible,
+		&::before {
+			opacity: 0.9;
+		}
+
+		&.is-open.js-toggle > .badge.badge--new {
+			display: block;
+		}
+
+		&.overlay {
+			position: fixed;
+		}
+	}
+
+	&__title.is-open {
+		&#{$b}__link.js-toggle {
+			text-decoration: underline;
+		}
+	}
+
+	&.toolbar > .button.clearfix.button--primary.icon {
+		color: blue;
+	}
+}
+
+.settings-panel,
+.settings-panel--compact {
+	$b: #{&};
+
+	&.clearfix.is-open.js-toggle > .settings-panel__item.settings-panel__item--selected {
+		color: navy;
+	}
+
+	&.dialog__body--wide {
+		max-width: 720px;
+
+		&:hover,
+		&:focus-visible,
+		&::before {
+			opacity: 0.9;
+		}
+
+		&.is-open.js-toggle > .badge.badge--new {
+			display: block;
+		}
+
+		&.overlay {
+			position: fixed;
+		}
+	}
+
+	&__title.is-open {
+		&#{$b}__link.js-toggle {
+			text-decoration: underline;
+		}
+	}
+
+	&.toolbar > .button.clearfix.button--primary.icon {
+		color: blue;
+	}
+}
+
+.search-panel,
+.search-panel--compact {
+	$b: #{&};
+
+	&.clearfix.is-open.js-toggle > .search-panel__item.search-panel__item--selected {
+		color: navy;
+	}
+
+	&.dialog__body--wide {
+		max-width: 720px;
+
+		&:hover,
+		&:focus-visible,
+		&::before {
+			opacity: 0.9;
+		}
+
+		&.is-open.js-toggle > .badge.badge--new {
+			display: block;
+		}
+
+		&.overlay {
+			position: fixed;
+		}
+	}
+
+	&__title.is-open {
+		&#{$b}__link.js-toggle {
+			text-decoration: underline;
+		}
+	}
+
+	&.toolbar > .button.clearfix.button--primary.icon {
+		color: blue;
+	}
+}
+
+.checkout-panel,
+.checkout-panel--compact {
+	$b: #{&};
+
+	&.clearfix.is-open.js-toggle > .checkout-panel__item.checkout-panel__item--selected {
+		color: navy;
+	}
+
+	&.dialog__body--wide {
+		max-width: 720px;
+
+		&:hover,
+		&:focus-visible,
+		&::before {
+			opacity: 0.9;
+		}
+
+		&.is-open.js-toggle > .badge.badge--new {
+			display: block;
+		}
+
+		&.overlay {
+			position: fixed;
+		}
+	}
+
+	&__title.is-open {
+		&#{$b}__link.js-toggle {
+			text-decoration: underline;
+		}
+	}
+
+	&.toolbar > .button.clearfix.button--primary.icon {
+		color: blue;
+	}
+}
+
+.summary-panel,
+.summary-panel--compact {
+	$b: #{&};
+
+	&.clearfix.is-open.js-toggle > .summary-panel__item.summary-panel__item--selected {
+		color: navy;
+	}
+
+	&.dialog__body--wide {
+		max-width: 720px;
+
+		&:hover,
+		&:focus-visible,
+		&::before {
+			opacity: 0.9;
+		}
+
+		&.is-open.js-toggle > .badge.badge--new {
+			display: block;
+		}
+
+		&.overlay {
+			position: fixed;
+		}
+	}
+
+	&__title.is-open {
+		&#{$b}__link.js-toggle {
+			text-decoration: underline;
+		}
+	}
+
+	&.toolbar > .button.clearfix.button--primary.icon {
+		color: blue;
+	}
+}

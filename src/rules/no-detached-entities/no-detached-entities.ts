@@ -1,5 +1,4 @@
 import { fileExtension, isEmpty, isUndefined, quote, tsObject } from '@morev/utils';
-import { resolveBemSelectorTarget } from '#modules/bem';
 import { isAtRule, isRoot, isSelectorOwnerNode } from '#modules/postcss';
 import { createBemOptions, createRule, isSassSyntax, mergeMessages } from '#modules/rule-utils';
 import { getResolvedNodesSourceRange, resolveSelectorNodes, selectorNodesToString } from '#modules/selectors';
@@ -9,8 +8,8 @@ import { createDeclarationContexts } from './utils/create-declaration-contexts.t
 import { createNestingContext } from './utils/create-nesting-context.ts';
 import { createNestingSuggestion } from './utils/create-nesting-suggestion/create-nesting-suggestion.ts';
 import { getDetachedEntityFix } from './utils/get-detached-entity-fix/get-detached-entity-fix.ts';
+import { resolveNestingTarget } from './utils/resolve-nesting-target/resolve-nesting-target.ts';
 import type { Node } from 'postcss';
-import type { BemEntity } from '#modules/bem';
 import type { NestingSuggestion } from './no-detached-entities.schema.ts';
 import type { Owner } from './no-detached-entities.types.ts';
 import type { DeclarationContext } from './utils/create-declaration-contexts.ts';
@@ -24,28 +23,6 @@ type FixBranch = DetachedBranch & {
 	 * Reports the original range and its ownership information.
 	 */
 	reportViolation: (fix?: () => void) => void;
-};
-
-/**
- * Returns the block or element extended by a modifier.
- *
- * @param   entity   BEM modifier or modifier value.
- *
- * @returns          Selector of its base block or element.
- */
-const getBaseEntitySelector = (entity: BemEntity) => {
-	return `${entity.block.selector}${entity.element?.selector ?? ''}`;
-};
-
-/**
- * Returns the modifier-name selector extended by a modifier value.
- *
- * @param   entity   BEM modifier value.
- *
- * @returns          Selector of its modifier name.
- */
-const getModifierNameSelector = (entity: BemEntity) => {
-	return `${getBaseEntitySelector(entity)}${entity.modifierName?.selector ?? ''}`;
 };
 
 /**
@@ -145,10 +122,10 @@ export default createRule({
 				if (authored.length === 1 && authored[0]?.type === 'nesting') return;
 			}
 
-			const target = resolveBemSelectorTarget(resolved, bemOptions);
+			const target = resolveNestingTarget(resolved, bemOptions);
 			if (target.status !== 'resolved') return;
 
-			const { compound, context, entity, entityNode } = target;
+			const { ancestorEntitySelectors, compound, context, entity, entityNode } = target;
 			const declarationContext = getDeclarationContext(node, resolved.slice(0, resolved.indexOf(compound[0])));
 			if (!nestingContexts.has(declarationContext)) {
 				nestingContexts.set(declarationContext, createNestingContext(
@@ -167,19 +144,21 @@ export default createRule({
 				});
 			});
 
-			// Base and modifier classes can describe one entity in the same compound.
-			// Exclude those classes when detecting extra states and qualifiers.
-			const ancestorEntitySelectors = new Set<string>();
-			if (entity.modifierName) ancestorEntitySelectors.add(getBaseEntitySelector(entity));
-			if (entity.modifierValue) ancestorEntitySelectors.add(getModifierNameSelector(entity));
-
 			const localExtensions = compound.filter((compoundNode) => {
 				if (compoundNode === entityNode || compoundNode.type === 'comment') return false;
 
-				if (compoundNode.type !== 'class' || bemOptions.isUtilityClass?.(compoundNode.value)) return true;
-				return !ancestorEntitySelectors.has(`.${compoundNode.value}`);
+				return compoundNode.type !== 'class' || Boolean(bemOptions.isUtilityClass?.(compoundNode.value));
 			});
 			const hasLocalExtension = !isEmpty(localExtensions);
+
+			// A repeated class can be the last occurrence selected as the target.
+			// Check every occurrence for an unchanged & before registering a new declaration.
+			// A suffix such as &--wide has its own source match in addition to &.
+			if (!hasLocalExtension && lexicalParent && compound.some((part) => {
+				if (part.type !== 'class' || part.value !== entityNode.value) return false;
+				const { sourceMatches } = part.meta;
+				return sourceMatches.length === 1 && sourceMatches[0].value === '&';
+			})) return;
 
 			if (reserved && !hasLocalExtension) {
 				reserved.add(entity.bemSelector);
@@ -203,7 +182,7 @@ export default createRule({
 			// Use the authored parent: `@at-root` can change emitted ancestry without changing lexical ownership.
 			let owner: string | undefined;
 			if (lexicalParent) {
-				const ownerTarget = resolveBemSelectorTarget(lexicalParent, bemOptions);
+				const ownerTarget = resolveNestingTarget(lexicalParent, bemOptions);
 				if (ownerTarget.status === 'unknown') return;
 
 				owner = ownerTarget.status === 'resolved' ? ownerTarget.entity.bemSelector : undefined;

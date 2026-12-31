@@ -18,6 +18,7 @@ const rulesWithBemOptions = [
 	'@morev/bem/no-detached-entities',
 	'@morev/bem/no-grouped-entities',
 	'@morev/bem/no-misplaced-relational-styles',
+	'@morev/bem/no-mixed-entities',
 	'@morev/bem/no-side-effects',
 	'@morev/bem/order',
 	'@morev/bem/selector-pattern',
