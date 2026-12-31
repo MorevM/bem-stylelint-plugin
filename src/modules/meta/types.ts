@@ -192,4 +192,12 @@ export type PluginGlobals = {
 	separators?: Partial<Separators>;
 	// Note about this: ↑
 	// `Partial` is required to enable autocompletion for some reason.
+
+	/**
+	 * Exact names, wildcard strings and regular expressions for utility classes.
+	 * Matches the full resolved name without the dot, before BEM parsing.
+	 *
+	 * @default []
+	 */
+	utilityClasses?: ReadonlyArray<string | RegExp>;
 };

@@ -1,0 +1,527 @@
+.card-1 {
+	$open: '.is-open';
+	$toggle: '.js-toggle';
+	$title-1: '#{&}__title-1.is-open';
+
+	&__button {
+		&#{$toggle} { cursor: pointer; }
+		#{$open} #{$title-1} + & { color: teal; }
+	}
+}
+
+.card-2 {
+	$open: '.is-open';
+	$toggle: '.js-toggle';
+	$title-2: '#{&}__title-2.is-open';
+
+	&__button {
+		&#{$toggle} { cursor: pointer; }
+		#{$open} #{$title-2} + & { color: teal; }
+	}
+}
+
+.card-3 {
+	$open: '.is-open';
+	$toggle: '.js-toggle';
+	$title-3: '#{&}__title-3.is-open';
+
+	&__button {
+		&#{$toggle} { cursor: pointer; }
+		#{$open} #{$title-3} + & { color: teal; }
+	}
+}
+
+.card-4 {
+	$open: '.is-open';
+	$toggle: '.js-toggle';
+	$title-4: '#{&}__title-4.is-open';
+
+	&__button {
+		&#{$toggle} { cursor: pointer; }
+		#{$open} #{$title-4} + & { color: teal; }
+	}
+}
+
+.card-5 {
+	$open: '.is-open';
+	$toggle: '.js-toggle';
+	$title-5: '#{&}__title-5.is-open';
+
+	&__button {
+		&#{$toggle} { cursor: pointer; }
+		#{$open} #{$title-5} + & { color: teal; }
+	}
+}
+
+.card-6 {
+	$open: '.is-open';
+	$toggle: '.js-toggle';
+	$title-6: '#{&}__title-6.is-open';
+
+	&__button {
+		&#{$toggle} { cursor: pointer; }
+		#{$open} #{$title-6} + & { color: teal; }
+	}
+}
+
+.card-7 {
+	$open: '.is-open';
+	$toggle: '.js-toggle';
+	$title-7: '#{&}__title-7.is-open';
+
+	&__button {
+		&#{$toggle} { cursor: pointer; }
+		#{$open} #{$title-7} + & { color: teal; }
+	}
+}
+
+.card-8 {
+	$open: '.is-open';
+	$toggle: '.js-toggle';
+	$title-8: '#{&}__title-8.is-open';
+
+	&__button {
+		&#{$toggle} { cursor: pointer; }
+		#{$open} #{$title-8} + & { color: teal; }
+	}
+}
+
+.card-9 {
+	$open: '.is-open';
+	$toggle: '.js-toggle';
+	$title-9: '#{&}__title-9.is-open';
+
+	&__button {
+		&#{$toggle} { cursor: pointer; }
+		#{$open} #{$title-9} + & { color: teal; }
+	}
+}
+
+.card-10 {
+	$open: '.is-open';
+	$toggle: '.js-toggle';
+	$title-10: '#{&}__title-10.is-open';
+
+	&__button {
+		&#{$toggle} { cursor: pointer; }
+		#{$open} #{$title-10} + & { color: teal; }
+	}
+}
+
+.card-11 {
+	$open: '.is-open';
+	$toggle: '.js-toggle';
+	$title-11: '#{&}__title-11.is-open';
+
+	&__button {
+		&#{$toggle} { cursor: pointer; }
+		#{$open} #{$title-11} + & { color: teal; }
+	}
+}
+
+.card-12 {
+	$open: '.is-open';
+	$toggle: '.js-toggle';
+	$title-12: '#{&}__title-12.is-open';
+
+	&__button {
+		&#{$toggle} { cursor: pointer; }
+		#{$open} #{$title-12} + & { color: teal; }
+	}
+}
+
+.card-13 {
+	$open: '.is-open';
+	$toggle: '.js-toggle';
+	$title-13: '#{&}__title-13.is-open';
+
+	&__button {
+		&#{$toggle} { cursor: pointer; }
+		#{$open} #{$title-13} + & { color: teal; }
+	}
+}
+
+.card-14 {
+	$open: '.is-open';
+	$toggle: '.js-toggle';
+	$title-14: '#{&}__title-14.is-open';
+
+	&__button {
+		&#{$toggle} { cursor: pointer; }
+		#{$open} #{$title-14} + & { color: teal; }
+	}
+}
+
+.card-15 {
+	$open: '.is-open';
+	$toggle: '.js-toggle';
+	$title-15: '#{&}__title-15.is-open';
+
+	&__button {
+		&#{$toggle} { cursor: pointer; }
+		#{$open} #{$title-15} + & { color: teal; }
+	}
+}
+
+.card-16 {
+	$open: '.is-open';
+	$toggle: '.js-toggle';
+	$title-16: '#{&}__title-16.is-open';
+
+	&__button {
+		&#{$toggle} { cursor: pointer; }
+		#{$open} #{$title-16} + & { color: teal; }
+	}
+}
+
+.card-17 {
+	$open: '.is-open';
+	$toggle: '.js-toggle';
+	$title-17: '#{&}__title-17.is-open';
+
+	&__button {
+		&#{$toggle} { cursor: pointer; }
+		#{$open} #{$title-17} + & { color: teal; }
+	}
+}
+
+.card-18 {
+	$open: '.is-open';
+	$toggle: '.js-toggle';
+	$title-18: '#{&}__title-18.is-open';
+
+	&__button {
+		&#{$toggle} { cursor: pointer; }
+		#{$open} #{$title-18} + & { color: teal; }
+	}
+}
+
+.card-19 {
+	$open: '.is-open';
+	$toggle: '.js-toggle';
+	$title-19: '#{&}__title-19.is-open';
+
+	&__button {
+		&#{$toggle} { cursor: pointer; }
+		#{$open} #{$title-19} + & { color: teal; }
+	}
+}
+
+.card-20 {
+	$open: '.is-open';
+	$toggle: '.js-toggle';
+	$title-20: '#{&}__title-20.is-open';
+
+	&__button {
+		&#{$toggle} { cursor: pointer; }
+		#{$open} #{$title-20} + & { color: teal; }
+	}
+}
+
+.card-21 {
+	$open: '.is-open';
+	$toggle: '.js-toggle';
+	$title-21: '#{&}__title-21.is-open';
+
+	&__button {
+		&#{$toggle} { cursor: pointer; }
+		#{$open} #{$title-21} + & { color: teal; }
+	}
+}
+
+.card-22 {
+	$open: '.is-open';
+	$toggle: '.js-toggle';
+	$title-22: '#{&}__title-22.is-open';
+
+	&__button {
+		&#{$toggle} { cursor: pointer; }
+		#{$open} #{$title-22} + & { color: teal; }
+	}
+}
+
+.card-23 {
+	$open: '.is-open';
+	$toggle: '.js-toggle';
+	$title-23: '#{&}__title-23.is-open';
+
+	&__button {
+		&#{$toggle} { cursor: pointer; }
+		#{$open} #{$title-23} + & { color: teal; }
+	}
+}
+
+.card-24 {
+	$open: '.is-open';
+	$toggle: '.js-toggle';
+	$title-24: '#{&}__title-24.is-open';
+
+	&__button {
+		&#{$toggle} { cursor: pointer; }
+		#{$open} #{$title-24} + & { color: teal; }
+	}
+}
+
+.card-25 {
+	$open: '.is-open';
+	$toggle: '.js-toggle';
+	$title-25: '#{&}__title-25.is-open';
+
+	&__button {
+		&#{$toggle} { cursor: pointer; }
+		#{$open} #{$title-25} + & { color: teal; }
+	}
+}
+
+.card-26 {
+	$open: '.is-open';
+	$toggle: '.js-toggle';
+	$title-26: '#{&}__title-26.is-open';
+
+	&__button {
+		&#{$toggle} { cursor: pointer; }
+		#{$open} #{$title-26} + & { color: teal; }
+	}
+}
+
+.card-27 {
+	$open: '.is-open';
+	$toggle: '.js-toggle';
+	$title-27: '#{&}__title-27.is-open';
+
+	&__button {
+		&#{$toggle} { cursor: pointer; }
+		#{$open} #{$title-27} + & { color: teal; }
+	}
+}
+
+.card-28 {
+	$open: '.is-open';
+	$toggle: '.js-toggle';
+	$title-28: '#{&}__title-28.is-open';
+
+	&__button {
+		&#{$toggle} { cursor: pointer; }
+		#{$open} #{$title-28} + & { color: teal; }
+	}
+}
+
+.card-29 {
+	$open: '.is-open';
+	$toggle: '.js-toggle';
+	$title-29: '#{&}__title-29.is-open';
+
+	&__button {
+		&#{$toggle} { cursor: pointer; }
+		#{$open} #{$title-29} + & { color: teal; }
+	}
+}
+
+.card-30 {
+	$open: '.is-open';
+	$toggle: '.js-toggle';
+	$title-30: '#{&}__title-30.is-open';
+
+	&__button {
+		&#{$toggle} { cursor: pointer; }
+		#{$open} #{$title-30} + & { color: teal; }
+	}
+}
+
+.card-31 {
+	$open: '.is-open';
+	$toggle: '.js-toggle';
+	$title-31: '#{&}__title-31.is-open';
+
+	&__button {
+		&#{$toggle} { cursor: pointer; }
+		#{$open} #{$title-31} + & { color: teal; }
+	}
+}
+
+.card-32 {
+	$open: '.is-open';
+	$toggle: '.js-toggle';
+	$title-32: '#{&}__title-32.is-open';
+
+	&__button {
+		&#{$toggle} { cursor: pointer; }
+		#{$open} #{$title-32} + & { color: teal; }
+	}
+}
+
+.card-33 {
+	$open: '.is-open';
+	$toggle: '.js-toggle';
+	$title-33: '#{&}__title-33.is-open';
+
+	&__button {
+		&#{$toggle} { cursor: pointer; }
+		#{$open} #{$title-33} + & { color: teal; }
+	}
+}
+
+.card-34 {
+	$open: '.is-open';
+	$toggle: '.js-toggle';
+	$title-34: '#{&}__title-34.is-open';
+
+	&__button {
+		&#{$toggle} { cursor: pointer; }
+		#{$open} #{$title-34} + & { color: teal; }
+	}
+}
+
+.card-35 {
+	$open: '.is-open';
+	$toggle: '.js-toggle';
+	$title-35: '#{&}__title-35.is-open';
+
+	&__button {
+		&#{$toggle} { cursor: pointer; }
+		#{$open} #{$title-35} + & { color: teal; }
+	}
+}
+
+.card-36 {
+	$open: '.is-open';
+	$toggle: '.js-toggle';
+	$title-36: '#{&}__title-36.is-open';
+
+	&__button {
+		&#{$toggle} { cursor: pointer; }
+		#{$open} #{$title-36} + & { color: teal; }
+	}
+}
+
+.card-37 {
+	$open: '.is-open';
+	$toggle: '.js-toggle';
+	$title-37: '#{&}__title-37.is-open';
+
+	&__button {
+		&#{$toggle} { cursor: pointer; }
+		#{$open} #{$title-37} + & { color: teal; }
+	}
+}
+
+.card-38 {
+	$open: '.is-open';
+	$toggle: '.js-toggle';
+	$title-38: '#{&}__title-38.is-open';
+
+	&__button {
+		&#{$toggle} { cursor: pointer; }
+		#{$open} #{$title-38} + & { color: teal; }
+	}
+}
+
+.card-39 {
+	$open: '.is-open';
+	$toggle: '.js-toggle';
+	$title-39: '#{&}__title-39.is-open';
+
+	&__button {
+		&#{$toggle} { cursor: pointer; }
+		#{$open} #{$title-39} + & { color: teal; }
+	}
+}
+
+.card-40 {
+	$open: '.is-open';
+	$toggle: '.js-toggle';
+	$title-40: '#{&}__title-40.is-open';
+
+	&__button {
+		&#{$toggle} { cursor: pointer; }
+		#{$open} #{$title-40} + & { color: teal; }
+	}
+}
+
+.card-41 {
+	$open: '.is-open';
+	$toggle: '.js-toggle';
+	$title-41: '#{&}__title-41.is-open';
+
+	&__button {
+		&#{$toggle} { cursor: pointer; }
+		#{$open} #{$title-41} + & { color: teal; }
+	}
+}
+
+.card-42 {
+	$open: '.is-open';
+	$toggle: '.js-toggle';
+	$title-42: '#{&}__title-42.is-open';
+
+	&__button {
+		&#{$toggle} { cursor: pointer; }
+		#{$open} #{$title-42} + & { color: teal; }
+	}
+}
+
+.card-43 {
+	$open: '.is-open';
+	$toggle: '.js-toggle';
+	$title-43: '#{&}__title-43.is-open';
+
+	&__button {
+		&#{$toggle} { cursor: pointer; }
+		#{$open} #{$title-43} + & { color: teal; }
+	}
+}
+
+.card-44 {
+	$open: '.is-open';
+	$toggle: '.js-toggle';
+	$title-44: '#{&}__title-44.is-open';
+
+	&__button {
+		&#{$toggle} { cursor: pointer; }
+		#{$open} #{$title-44} + & { color: teal; }
+	}
+}
+
+.card-45 {
+	$open: '.is-open';
+	$toggle: '.js-toggle';
+	$title-45: '#{&}__title-45.is-open';
+
+	&__button {
+		&#{$toggle} { cursor: pointer; }
+		#{$open} #{$title-45} + & { color: teal; }
+	}
+}
+
+.card-46 {
+	$open: '.is-open';
+	$toggle: '.js-toggle';
+	$title-46: '#{&}__title-46.is-open';
+
+	&__button {
+		&#{$toggle} { cursor: pointer; }
+		#{$open} #{$title-46} + & { color: teal; }
+	}
+}
+
+.card-47 {
+	$open: '.is-open';
+	$toggle: '.js-toggle';
+	$title-47: '#{&}__title-47.is-open';
+
+	&__button {
+		&#{$toggle} { cursor: pointer; }
+		#{$open} #{$title-47} + & { color: teal; }
+	}
+}
+
+.card-48 {
+	$open: '.is-open';
+	$toggle: '.js-toggle';
+	$title-48: '#{&}__title-48.is-open';
+
+	&__button {
+		&#{$toggle} { cursor: pointer; }
+		#{$open} #{$title-48} + & { color: teal; }
+	}
+}

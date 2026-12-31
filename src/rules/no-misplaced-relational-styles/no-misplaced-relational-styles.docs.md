@@ -190,6 +190,7 @@ export default {
   plugins: ['@morev/bem-stylelint-plugin'],
   rules: {
     '@morev/bem/no-misplaced-relational-styles': [true, {
+      utilityClasses: [],
       separators: {
         element: '__',
         modifier: '--',
@@ -210,6 +211,13 @@ export default {
 
 ```ts
 export type NoMisplacedRelationalStylesOptions = {
+  /**
+   * Full class names excluded from BEM parsing.
+   *
+   * @default []
+   */
+  utilityClasses?: Array<string | RegExp>;
+
   /**
    * Object that defines BEM separators used to distinguish blocks, elements, modifiers, and modifier values. \
    * This allows the rule to work correctly with non-standard BEM naming conventions.
@@ -259,6 +267,12 @@ export type NoMisplacedRelationalStylesOptions = {
 :::
 
 <!-- @include: @/docs/_parts/stylelint-wide-options.md -->
+
+---
+
+### `utilityClasses`
+
+<!-- @include: @/docs/_parts/utility-classes.md -->
 
 ---
 

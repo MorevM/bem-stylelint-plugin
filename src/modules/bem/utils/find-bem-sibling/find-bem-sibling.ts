@@ -2,17 +2,12 @@ import { isRule } from '#modules/postcss/is-rule/is-rule';
 import { isStylelintDirective } from '#modules/rule-utils/is-stylelint-directive/is-stylelint-directive';
 import { parseBemClassName } from '../parse-bem-class-name/parse-bem-class-name.ts';
 import type { Rule } from 'postcss';
-import type { Separators } from '#modules/shared';
+import type { BemOptions } from '#modules/bem/types';
 
 /**
  * Restrictions on moving styles to another rule in the same container.
  */
-type Options = {
-	/**
-	 * BEM delimiters used to compare element names.
-	 */
-	separators: Separators;
-
+type Options = BemOptions & {
 	/**
 	 * Whether a sibling can be crossed or used as the destination.
 	 */
@@ -51,6 +46,7 @@ export const findBemSibling = (
 ) => {
 	if (!source.parent) return;
 	const resolved = resolveSimpleClass(selector, parent);
+	if (resolved && options.isUtilityClass?.(resolved.slice(1))) return;
 	const target = resolved ? parseBemClassName(resolved.slice(1), options.separators) : undefined;
 	const siblings = source.parent.nodes;
 	const start = siblings.indexOf(source);
@@ -66,7 +62,7 @@ export const findBemSibling = (
 
 			// Only simple classes can justify crossing an intervening rule.
 			const otherSelector = resolveSimpleClass(sibling.selector, parent);
-			if (!target?.element || !otherSelector) return;
+			if (!target?.element || !otherSelector || options.isUtilityClass?.(otherSelector.slice(1))) return;
 			const other = parseBemClassName(otherSelector.slice(1), options.separators);
 			if (!other?.element || other.block?.value !== target.block?.value
 				|| other.element.value === target.element.value) return;

@@ -326,6 +326,8 @@ With no options, the rule uses the default sequences shown below.
     // Move each rule as a whole and keep comma-separated selectors as written.
     selectorList: false,
 
+    utilityClasses: [],
+
     separators: {
       // Separate a block from its element, as in `.card__title`.
       element: '__',
@@ -2103,6 +2105,15 @@ Only complete branches move. Comments, duplicate selectors, and the spacing
 of the list are preserved. The rule leaves compounds and commas inside
 functions like `:is(...)` alone. \
 [Selector sets][selector-sets] control where the whole rule goes.
+
+---
+
+### `utilityClasses`
+
+<!-- @include: @/docs/_parts/utility-classes.md -->
+
+With BEM grouping enabled, `.card.is-active` belongs to the `card` family
+and matches `qualifiers:class`. With `grouping: false`, the rule uses authored selectors.
 
 ---
 

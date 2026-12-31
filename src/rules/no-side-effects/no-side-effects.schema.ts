@@ -1,5 +1,5 @@
 import * as v from 'valibot';
-import { vMessage, vSeparatorsSchema, vStringOrRegExpSchema } from '#modules/rule-utils';
+import { vMessage, vSeparatorsSchema, vStringOrRegExpSchema, vUtilityClassesSchema } from '#modules/rule-utils';
 
 export const schema = {
 	primary: v.literal(true),
@@ -20,6 +20,14 @@ export const schema = {
 			 * @default { element: '__', modifier: '--', modifierValue: '_' }
 			 */
 			separators: vSeparatorsSchema,
+
+			/**
+			 * Exact names, wildcard strings and regular expressions for utility classes.
+			 * Matches the full resolved name without the dot, before BEM parsing.
+			 *
+			 * @default []
+			 */
+			utilityClasses: vUtilityClassesSchema,
 
 			/**
 			 * Custom message functions for rule violations.

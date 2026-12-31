@@ -1,11 +1,11 @@
 import { fileExtension, isEmpty, tsObject } from '@morev/utils';
 import { resolveBemChain } from '#modules/bem';
 import { getRuleContentMeta, isAtRule, isRule } from '#modules/postcss';
-import { createRule, extractSeparators, isSassSyntax, mergeMessages } from '#modules/rule-utils';
+import { createBemOptions, createRule, isSassSyntax, mergeMessages } from '#modules/rule-utils';
 import { schema } from './no-chained-entities.schema.ts';
 import { getChainedEntityFix } from './utils/get-chained-entity-fix/get-chained-entity-fix.ts';
 import type { Root } from 'postcss';
-import type { Separators } from '#modules/shared';
+import type { BemOptions } from '#modules/bem/types';
 import type { RepeatingGroup, RepeatingGroupItem, Violation } from './no-chained-entities.types.ts';
 
 /**
@@ -25,13 +25,13 @@ const createMessage = (type: string, actual: string, expected: string) =>
  * that are chained using `&` (e.g., `&__element { &-item {} }`,).
  *
  * @param   root         PostCSS root node.
- * @param   separators   BEM separators used in the current config.
+ * @param   bemOptions   BEM parsing settings.
  *
  * @returns              List of repeating BEM entity groups.
  */
 const collectRepeatingGroups = (
 	root: Root,
-	separators: Separators,
+	bemOptions: BemOptions,
 ): RepeatingGroup[] => {
 	const repeatingGroups: RepeatingGroup[] = [];
 
@@ -42,7 +42,7 @@ const collectRepeatingGroups = (
 		const { source } = getRuleContentMeta(rule);
 		if (!source.includes('&')) return;
 
-		const chains = resolveBemChain(rule, separators);
+		const chains = resolveBemChain(rule, bemOptions);
 
 		chains.forEach((chain) => {
 			// Known interpolations are already substituted by `resolveBemChain`.
@@ -93,13 +93,13 @@ const collectRepeatingGroups = (
  * Groups diagnostics by the authored rule so every parent branch shares one move.
  *
  * @param   groups       Repeating groups collected from BEM chains.
- * @param   separators   BEM separators used in the current config.
+ * @param   bemOptions   BEM parsing settings.
  *
  * @returns              Distinct diagnostics for each rule in source order.
  */
-const getViolationsByRule = (groups: RepeatingGroup[], separators: Separators) => {
+const getViolationsByRule = (groups: RepeatingGroup[], bemOptions: BemOptions) => {
 	const violations = new Map<Violation['node'], Map<string, Violation>>();
-	const nestedSeparators = tsObject.values(separators).map((separator) => `&${separator}`);
+	const nestedSeparators = tsObject.values(bemOptions.separators).map((separator) => `&${separator}`);
 
 	for (const group of groups) {
 		const { repeating: [deepestEntity], ownerSelector, bemSelector } = group;
@@ -153,9 +153,9 @@ export default createRule({
 	if (!isSassSyntax(root, result)) return;
 
 	const messages = mergeMessages(ruleMessages, secondary.messages);
-	const separators = extractSeparators(secondary.separators);
-	const repeatingGroups = collectRepeatingGroups(root, separators);
-	const violations = getViolationsByRule(repeatingGroups, separators);
+	const bemOptions = createBemOptions(secondary);
+	const repeatingGroups = collectRepeatingGroups(root, bemOptions);
+	const violations = getViolationsByRule(repeatingGroups, bemOptions);
 	if (isEmpty(violations)) return;
 
 	const { autofix } = secondary;

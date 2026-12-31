@@ -10,7 +10,7 @@ import type {
 	PluginConfig,
 } from './create-define-rules.types.ts';
 
-const rulesWithSeparators = [
+const rulesWithBemOptions = [
 	'@morev/bem/block-variable',
 	'@morev/bem/match-file-name',
 	'@morev/bem/no-block-properties',
@@ -24,7 +24,7 @@ const rulesWithSeparators = [
 	'@morev/bem/selector-variable-pattern',
 ] as const satisfies ReadonlyArray<keyof RulesSchema>;
 
-type RuleWithSeparators = (typeof rulesWithSeparators)[number];
+type RuleWithBemOptions = (typeof rulesWithBemOptions)[number];
 
 const normalizeRules = <
 	const Globals extends PluginGlobals = EmptyInput,
@@ -50,13 +50,20 @@ const normalizeRules = <
 			const [primary, secondary] = toArray(rules[ruleName]) as [unknown, Record<string, unknown>?];
 			const options = { ...secondary };
 
-			if (rulesWithSeparators.includes(ruleName)) {
-				const globalSeparators = schema.globals?.separators;
-				if (!isUndefined(globalSeparators) && 'separators' in options) {
-					throw new TypeError(`Remove "separators" from "${ruleName}". It is already set in createDefineRules().`);
+			if (rulesWithBemOptions.includes(ruleName)) {
+				// Existing callers receive a separators key even when no convention is configured.
+				const { globals } = schema;
+				for (const key of ['separators', 'utilityClasses'] as const) {
+					const value = globals?.[key];
+					if (isUndefined(value)) {
+						if (key === 'separators' && !(key in options)) options.separators = undefined;
+						continue;
+					}
+					if (key in options) {
+						throw new TypeError(`Remove "${key}" from "${ruleName}". It is already set in createDefineRules().`);
+					}
+					options[key] = value;
 				}
-
-				options.separators = globalSeparators ?? options.separators;
 			}
 
 			return [ruleName, [primary, options]];
@@ -105,10 +112,10 @@ const createDefineRules = (<const Globals extends PluginGlobals = EmptyInput>(gl
 }) as CreateDefineRules;
 
 /**
- * Defines type-safe Stylelint rules with optional per-rule BEM separators.
+ * Defines type-safe Stylelint rules with per-rule BEM options.
  */
 const defineRules = createDefineRules();
 
 export { createDefineRules, defineRules };
 
-export type { RuleWithSeparators };
+export type { RuleWithBemOptions };

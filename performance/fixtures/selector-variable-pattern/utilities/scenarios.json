@@ -1,0 +1,63 @@
+{
+	"representative": {
+		"input": "representative.scss",
+		"fixed": "representative.fixed.scss",
+		"warnings": [
+			"4:2-4:10 Expected variable \"$heading\" to be named \"$title\" for BEM selector \".card__title\". (@morev/bem/selector-variable-pattern)"
+		]
+	},
+	"stress": {
+		"input": "stress.scss",
+		"fixed": "stress.fixed.scss",
+		"warnings": [
+			"4:2-4:12 Expected variable \"$heading-1\" to be named \"$title-1\" for BEM selector \".card-1__title-1\". (@morev/bem/selector-variable-pattern)",
+			"15:2-15:12 Expected variable \"$heading-2\" to be named \"$title-2\" for BEM selector \".card-2__title-2\". (@morev/bem/selector-variable-pattern)",
+			"26:2-26:12 Expected variable \"$heading-3\" to be named \"$title-3\" for BEM selector \".card-3__title-3\". (@morev/bem/selector-variable-pattern)",
+			"37:2-37:12 Expected variable \"$heading-4\" to be named \"$title-4\" for BEM selector \".card-4__title-4\". (@morev/bem/selector-variable-pattern)",
+			"48:2-48:12 Expected variable \"$heading-5\" to be named \"$title-5\" for BEM selector \".card-5__title-5\". (@morev/bem/selector-variable-pattern)",
+			"59:2-59:12 Expected variable \"$heading-6\" to be named \"$title-6\" for BEM selector \".card-6__title-6\". (@morev/bem/selector-variable-pattern)",
+			"70:2-70:12 Expected variable \"$heading-7\" to be named \"$title-7\" for BEM selector \".card-7__title-7\". (@morev/bem/selector-variable-pattern)",
+			"81:2-81:12 Expected variable \"$heading-8\" to be named \"$title-8\" for BEM selector \".card-8__title-8\". (@morev/bem/selector-variable-pattern)",
+			"92:2-92:12 Expected variable \"$heading-9\" to be named \"$title-9\" for BEM selector \".card-9__title-9\". (@morev/bem/selector-variable-pattern)",
+			"103:2-103:13 Expected variable \"$heading-10\" to be named \"$title-10\" for BEM selector \".card-10__title-10\". (@morev/bem/selector-variable-pattern)",
+			"114:2-114:13 Expected variable \"$heading-11\" to be named \"$title-11\" for BEM selector \".card-11__title-11\". (@morev/bem/selector-variable-pattern)",
+			"125:2-125:13 Expected variable \"$heading-12\" to be named \"$title-12\" for BEM selector \".card-12__title-12\". (@morev/bem/selector-variable-pattern)",
+			"136:2-136:13 Expected variable \"$heading-13\" to be named \"$title-13\" for BEM selector \".card-13__title-13\". (@morev/bem/selector-variable-pattern)",
+			"147:2-147:13 Expected variable \"$heading-14\" to be named \"$title-14\" for BEM selector \".card-14__title-14\". (@morev/bem/selector-variable-pattern)",
+			"158:2-158:13 Expected variable \"$heading-15\" to be named \"$title-15\" for BEM selector \".card-15__title-15\". (@morev/bem/selector-variable-pattern)",
+			"169:2-169:13 Expected variable \"$heading-16\" to be named \"$title-16\" for BEM selector \".card-16__title-16\". (@morev/bem/selector-variable-pattern)",
+			"180:2-180:13 Expected variable \"$heading-17\" to be named \"$title-17\" for BEM selector \".card-17__title-17\". (@morev/bem/selector-variable-pattern)",
+			"191:2-191:13 Expected variable \"$heading-18\" to be named \"$title-18\" for BEM selector \".card-18__title-18\". (@morev/bem/selector-variable-pattern)",
+			"202:2-202:13 Expected variable \"$heading-19\" to be named \"$title-19\" for BEM selector \".card-19__title-19\". (@morev/bem/selector-variable-pattern)",
+			"213:2-213:13 Expected variable \"$heading-20\" to be named \"$title-20\" for BEM selector \".card-20__title-20\". (@morev/bem/selector-variable-pattern)",
+			"224:2-224:13 Expected variable \"$heading-21\" to be named \"$title-21\" for BEM selector \".card-21__title-21\". (@morev/bem/selector-variable-pattern)",
+			"235:2-235:13 Expected variable \"$heading-22\" to be named \"$title-22\" for BEM selector \".card-22__title-22\". (@morev/bem/selector-variable-pattern)",
+			"246:2-246:13 Expected variable \"$heading-23\" to be named \"$title-23\" for BEM selector \".card-23__title-23\". (@morev/bem/selector-variable-pattern)",
+			"257:2-257:13 Expected variable \"$heading-24\" to be named \"$title-24\" for BEM selector \".card-24__title-24\". (@morev/bem/selector-variable-pattern)",
+			"268:2-268:13 Expected variable \"$heading-25\" to be named \"$title-25\" for BEM selector \".card-25__title-25\". (@morev/bem/selector-variable-pattern)",
+			"279:2-279:13 Expected variable \"$heading-26\" to be named \"$title-26\" for BEM selector \".card-26__title-26\". (@morev/bem/selector-variable-pattern)",
+			"290:2-290:13 Expected variable \"$heading-27\" to be named \"$title-27\" for BEM selector \".card-27__title-27\". (@morev/bem/selector-variable-pattern)",
+			"301:2-301:13 Expected variable \"$heading-28\" to be named \"$title-28\" for BEM selector \".card-28__title-28\". (@morev/bem/selector-variable-pattern)",
+			"312:2-312:13 Expected variable \"$heading-29\" to be named \"$title-29\" for BEM selector \".card-29__title-29\". (@morev/bem/selector-variable-pattern)",
+			"323:2-323:13 Expected variable \"$heading-30\" to be named \"$title-30\" for BEM selector \".card-30__title-30\". (@morev/bem/selector-variable-pattern)",
+			"334:2-334:13 Expected variable \"$heading-31\" to be named \"$title-31\" for BEM selector \".card-31__title-31\". (@morev/bem/selector-variable-pattern)",
+			"345:2-345:13 Expected variable \"$heading-32\" to be named \"$title-32\" for BEM selector \".card-32__title-32\". (@morev/bem/selector-variable-pattern)",
+			"356:2-356:13 Expected variable \"$heading-33\" to be named \"$title-33\" for BEM selector \".card-33__title-33\". (@morev/bem/selector-variable-pattern)",
+			"367:2-367:13 Expected variable \"$heading-34\" to be named \"$title-34\" for BEM selector \".card-34__title-34\". (@morev/bem/selector-variable-pattern)",
+			"378:2-378:13 Expected variable \"$heading-35\" to be named \"$title-35\" for BEM selector \".card-35__title-35\". (@morev/bem/selector-variable-pattern)",
+			"389:2-389:13 Expected variable \"$heading-36\" to be named \"$title-36\" for BEM selector \".card-36__title-36\". (@morev/bem/selector-variable-pattern)",
+			"400:2-400:13 Expected variable \"$heading-37\" to be named \"$title-37\" for BEM selector \".card-37__title-37\". (@morev/bem/selector-variable-pattern)",
+			"411:2-411:13 Expected variable \"$heading-38\" to be named \"$title-38\" for BEM selector \".card-38__title-38\". (@morev/bem/selector-variable-pattern)",
+			"422:2-422:13 Expected variable \"$heading-39\" to be named \"$title-39\" for BEM selector \".card-39__title-39\". (@morev/bem/selector-variable-pattern)",
+			"433:2-433:13 Expected variable \"$heading-40\" to be named \"$title-40\" for BEM selector \".card-40__title-40\". (@morev/bem/selector-variable-pattern)",
+			"444:2-444:13 Expected variable \"$heading-41\" to be named \"$title-41\" for BEM selector \".card-41__title-41\". (@morev/bem/selector-variable-pattern)",
+			"455:2-455:13 Expected variable \"$heading-42\" to be named \"$title-42\" for BEM selector \".card-42__title-42\". (@morev/bem/selector-variable-pattern)",
+			"466:2-466:13 Expected variable \"$heading-43\" to be named \"$title-43\" for BEM selector \".card-43__title-43\". (@morev/bem/selector-variable-pattern)",
+			"477:2-477:13 Expected variable \"$heading-44\" to be named \"$title-44\" for BEM selector \".card-44__title-44\". (@morev/bem/selector-variable-pattern)",
+			"488:2-488:13 Expected variable \"$heading-45\" to be named \"$title-45\" for BEM selector \".card-45__title-45\". (@morev/bem/selector-variable-pattern)",
+			"499:2-499:13 Expected variable \"$heading-46\" to be named \"$title-46\" for BEM selector \".card-46__title-46\". (@morev/bem/selector-variable-pattern)",
+			"510:2-510:13 Expected variable \"$heading-47\" to be named \"$title-47\" for BEM selector \".card-47__title-47\". (@morev/bem/selector-variable-pattern)",
+			"521:2-521:13 Expected variable \"$heading-48\" to be named \"$title-48\" for BEM selector \".card-48__title-48\". (@morev/bem/selector-variable-pattern)"
+		]
+	}
+}

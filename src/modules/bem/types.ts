@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-use-before-define -- Cross dependencies */
 import type { AtRule, Rule } from 'postcss';
 import type parser from 'postcss-selector-parser';
+import type { Separators } from '#modules/shared';
 
 /**
  * Represents a class found within a BEM segment, associated with the current BEM entity.
@@ -197,4 +198,19 @@ export type BemEntity = {
 			modifiers: BemEntityClassContext[];
 		};
 	};
+};
+
+/**
+ * Shared class parsing settings for a single rule invocation.
+ */
+export type BemOptions = {
+	/**
+	 * BEM separators with defaults applied for omitted values.
+	 */
+	separators: Separators;
+
+	/**
+	 * Checks the full resolved name before splitting it into BEM parts.
+	 */
+	isUtilityClass?: (name: string) => boolean;
 };

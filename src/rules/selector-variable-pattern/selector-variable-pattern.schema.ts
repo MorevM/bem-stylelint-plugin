@@ -1,6 +1,8 @@
 import { escapeRegExp } from '@morev/utils';
 import * as v from 'valibot';
-import { vFunction, vMessage, vReadonly, vSeparatorsSchema, vStringOrRegExpSchema } from '#modules/rule-utils';
+import {
+	vFunction, vMessage, vReadonly, vSeparatorsSchema, vStringOrRegExpSchema, vUtilityClassesSchema,
+} from '#modules/rule-utils';
 import type { SelectorVariablePatternResolver } from './selector-variable-pattern.types.ts';
 
 const vNullableString = v.nullable(v.string());
@@ -142,6 +144,14 @@ export const schema = {
 		 * Custom BEM separators.
 		 */
 		separators: vSeparatorsSchema,
+
+		/**
+		 * Exact names, wildcard strings and regular expressions for utility classes.
+		 * Matches the full resolved name without the dot, before BEM parsing.
+		 *
+		 * @default []
+		 */
+		utilityClasses: vUtilityClassesSchema,
 
 		/**
 		 * Custom message functions.

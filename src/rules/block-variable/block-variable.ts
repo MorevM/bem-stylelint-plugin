@@ -6,7 +6,7 @@ import {
 	getIndentStep, getRuleContentMeta, getRuleDeclarations, getSassVariableRenameFix,
 	isAtRule, isNodeWithin, isRule, isSelectorOwnerNode,
 } from '#modules/postcss';
-import { createRule, extractSeparators, isSassSyntax, mergeMessages } from '#modules/rule-utils';
+import { createBemOptions, createRule, isSassSyntax, mergeMessages } from '#modules/rule-utils';
 import { parseSelectors } from '#modules/selectors';
 import { schema } from './block-variable.schema.ts';
 import type { AtRule, Rule } from 'postcss';
@@ -173,8 +173,8 @@ export default createRule({
 	// The rule only applicable to SASS files.
 	if (!isSassSyntax(root, result)) return;
 
-	const separators = extractSeparators(secondary.separators);
-	const bemBlock = getBemBlock(root, separators);
+	const bemOptions = createBemOptions(secondary);
+	const bemBlock = getBemBlock(root, bemOptions);
 	if (!bemBlock?.isBaseDeclaration) return;
 
 	const messages = mergeMessages(ruleMessages, secondary.messages);
@@ -304,12 +304,13 @@ export default createRule({
 					hasNesting: selectorNodes.some((node) => node.type === 'nesting'),
 					nodesToReport: nodes
 						.filter((node) => node.type === 'class')
-						.filter((node) => node.toString().trim().startsWith(bemBlock.selector))
+						.filter((node) => !bemOptions.isUtilityClass?.(node.value)
+							&& node.toString().trim().startsWith(bemBlock.selector))
 						.filter((node: parser.ClassName) => {
 							const nonBlockValue = node.value.slice(bemBlock.blockName.length);
-							return nonBlockValue.startsWith(separators.element)
-								|| nonBlockValue.startsWith(separators.modifier)
-								|| nonBlockValue.startsWith(separators.modifierValue);
+							return nonBlockValue.startsWith(bemOptions.separators.element)
+								|| nonBlockValue.startsWith(bemOptions.separators.modifier)
+								|| nonBlockValue.startsWith(bemOptions.separators.modifierValue);
 						}),
 				};
 			});

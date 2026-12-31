@@ -63,16 +63,18 @@ type FixCandidate = {
  * Collects declaration evidence and resolves configured owners without reparsing selectors.
  * Registration finishes before ownership queries so later declarations participate equally.
  *
- * @param   nesting     Structural policies with defaults applied.
- * @param   isIgnored   Whether a canonical entity is exempt from ownership requirements.
- * @param   context     Local declarations and compatible outer declaration lookup.
+ * @param   nesting          Structural policies with defaults applied.
+ * @param   isIgnored        Whether a canonical entity is exempt from ownership requirements.
+ * @param   context          Local declarations and compatible outer declaration lookup.
+ * @param   isUtilityClass   Excludes implicit parents that cannot supply a BEM owner.
  *
- * @returns             Declaration registration, owner lookup, and missing-owner diagnostics.
+ * @returns                  Declaration registration, owner lookup, and missing-owner diagnostics.
  */
 export const createNestingContext = (
 	nesting: Nesting,
 	isIgnored: (selector: string) => boolean,
 	context: DeclarationContext,
+	isUtilityClass?: (name: string) => boolean,
 ) => {
 	const entities = new Map<string, EntityNode>();
 	const branchCounts = new Map<EntityNode, number>();
@@ -170,11 +172,12 @@ export const createNestingContext = (
 
 		const fallback: string[] = [];
 		for (const entry of policy) {
+			const parent = getParent(entity, isString(entry) ? entry : entry.parent);
+			if (isUtilityClass?.(parent.selector.slice(1))) continue;
 			if (isString(entry)) {
-				fallback.push(getParent(entity, entry).selector);
+				fallback.push(parent.selector);
 				continue;
 			}
-			const parent = getParent(entity, entry.parent);
 			const conditions = toArray(entry.when);
 			if (conditions.includes('exists') && (context.hasDeclaration(parent.selector) || projected?.assumed.has(parent))) {
 				return [parent.selector];
@@ -208,7 +211,8 @@ export const createNestingContext = (
 		const parents = new Set<EntityNode>();
 		for (const entry of policy) {
 			const kind = isString(entry) ? entry : entry.parent;
-			parents.add(getParent(entity, kind));
+			const parent = getParent(entity, kind);
+			if (!isUtilityClass?.(parent.selector.slice(1))) parents.add(parent);
 		}
 		for (const parent of parents) {
 			if (enclosing && (parent.selector === enclosing || !parent.selector.startsWith(enclosing))) continue;

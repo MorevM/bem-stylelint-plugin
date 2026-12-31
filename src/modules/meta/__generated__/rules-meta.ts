@@ -137,7 +137,7 @@ export const rulesMeta = [
 	{
 		id: '@morev/bem/selector-pattern',
 		name: 'selector-pattern',
-		description: 'Enforces naming patterns for BEM entities.',
+		description: 'Enforces naming patterns for BEM entities and utility classes.',
 		category: 'Naming',
 		categoryOrder: 1,
 		isScssOnly: false,

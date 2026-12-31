@@ -3,10 +3,9 @@ import { isDirectBemEntity } from '#modules/bem/utils/is-direct-bem-entity/is-di
 import { resolveBemEntities } from '#modules/bem/utils/resolve-bem-entities/resolve-bem-entities';
 import { selectorNodesToString } from '#modules/selectors';
 import type parser from 'postcss-selector-parser';
-import type { BemEntity } from '#modules/bem/types';
-import type { Separators } from '#modules/shared';
+import type { BemEntity, BemOptions } from '#modules/bem/types';
 
-type Options = {
+type Options = BemOptions & {
 	/**
 	 * Optional block whose entities may participate in the result.
 	 */
@@ -16,11 +15,6 @@ type Options = {
 	 * Nodes of one selector compound.
 	 */
 	nodes: parser.Node[];
-
-	/**
-	 * Separators used to parse BEM entities.
-	 */
-	separators: Separators;
 };
 
 /**
@@ -47,7 +41,7 @@ export const resolveMostSpecificBemEntities = (options: Options) => {
 	const { blockName, nodes, separators } = options;
 	const entities = resolveBemEntities({
 		source: selectorNodesToString(nodes),
-		separators,
+		separators, isUtilityClass: options.isUtilityClass,
 	}).filter(isDirectBemEntity)
 		.filter((entity) => blockName === undefined || entity.block.value === blockName);
 

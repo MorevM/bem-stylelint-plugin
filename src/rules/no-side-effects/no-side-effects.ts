@@ -1,7 +1,7 @@
 import { isEmpty } from '@morev/utils';
 import { getBemBlock, resolveBemEntities } from '#modules/bem';
 import { isSelectorOwnerNode } from '#modules/postcss';
-import { createRule, extractSeparators, mergeMessages } from '#modules/rule-utils';
+import { createBemOptions, createRule, mergeMessages } from '#modules/rule-utils';
 import { resolveSelectorNodes } from '#modules/selectors';
 import { createPatternMatcher, normalizeSelectorWhitespace } from '#modules/shared';
 import { schema } from './no-side-effects.schema.ts';
@@ -25,8 +25,8 @@ export default createRule({
 }, (primary, secondary, { report, messages: ruleMessages, root }) => {
 	// Identify the root BEM block for the current file.
 	// If not found, this file is not considered a component — skip the rule.
-	const separators = extractSeparators(secondary.separators);
-	const bemBlock = getBemBlock(root, separators);
+	const bemOptions = createBemOptions(secondary);
+	const bemBlock = getBemBlock(root, bemOptions);
 	if (!bemBlock) return;
 
 	const messages = mergeMessages(ruleMessages, secondary.messages);
@@ -51,7 +51,7 @@ export default createRule({
 
 				const [bemEntity] = resolveBemEntities({
 					source: resolvedNode.toString(),
-					separators,
+					...bemOptions,
 				});
 
 				return bemEntity?.block.value === bemBlock.blockName;

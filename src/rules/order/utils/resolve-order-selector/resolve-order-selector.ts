@@ -5,7 +5,7 @@ import { isPseudoElementNode } from '#modules/postcss';
 import { resolveSelectorNodes, selectorNodesToString, splitSelectorCompounds } from '#modules/selectors';
 import { normalizeLocalSelector } from '../normalize-local-selector/normalize-local-selector.ts';
 import type { AtRule, Rule } from 'postcss';
-import type { Separators } from '#modules/shared';
+import type { BemOptions } from '#modules/bem/types';
 import type { Family, SelectorOrder } from '../../order.internal-types.ts';
 import type { OrderCategory } from '../../order.types.ts';
 
@@ -40,21 +40,21 @@ const hasSassPlaceholder = (nodes: parser.Node[]) => nodes.some((node) => {
  * `null` marks unsafe selectors; `undefined` leaves non-BEM rules to authored matchers.
  *
  * @param   resolved       One resolved branch without a selector-list separator.
- * @param   separators     Configured BEM separators.
+ * @param   bemOptions     BEM parsing settings.
  * @param   knownTargets   Unambiguous targets declared elsewhere in the stylesheet.
  *
  * @returns                Semantic family path, an unsafe boundary, or a generic rule.
  */
 const resolveBranch = (
 	resolved: parser.Node[],
-	separators: Separators,
+	bemOptions: BemOptions,
 	knownTargets: Set<string>,
 ): SelectorOrder | null | undefined => {
 	const compounds = splitSelectorCompounds(resolved);
 	const target = compounds.at(-1);
 	if (!target) return null;
 
-	const candidates = resolveMostSpecificBemEntities({ nodes: target, separators });
+	const candidates = resolveMostSpecificBemEntities({ nodes: target, ...bemOptions });
 	if (!candidates.length) return undefined;
 
 	const owners = candidates.length === 1
@@ -72,13 +72,14 @@ const resolveBranch = (
 		path.push({ name: part.value, key: entity, category });
 	}
 
-	const subjectClasses = new Set(path.map((family) => family.key.slice(1)));
+	const subjectClasses = new Set(path.map((family) => family.key.slice(1))
+		.filter((name) => !bemOptions.isUtilityClass?.(name)));
 	const targetIndex = resolved.indexOf(target[0]);
 	const context = resolved.slice(0, targetIndex);
 	if (!isEmpty(context)) {
 		const isInternal = compounds.slice(0, -1).every((compound) => {
 			const entities = compound.flatMap((part) => (part.type === 'class'
-				? resolveMostSpecificBemEntities({ nodes: [part], separators })
+				? resolveMostSpecificBemEntities({ nodes: [part], ...bemOptions })
 				: []));
 
 			// Additional classes qualify an ancestor already identified as part of the owning block.
@@ -137,7 +138,7 @@ const resolveBranch = (
  * Keeps a selector list atomic within a shared BEM family, preferring categories common to every branch.
  *
  * @param   node           Authored selector rule or selector-form Sass `@at-root`.
- * @param   separators     Configured BEM separators.
+ * @param   bemOptions     BEM parsing settings.
  * @param   knownTargets   Unambiguous targets declared elsewhere in the stylesheet.
  * @param   input          A single authored branch or the branches already resolved for the whole node.
  *
@@ -145,7 +146,7 @@ const resolveBranch = (
  */
 const resolveOrderSelector = (
 	node: Rule | AtRule,
-	separators: Separators,
+	bemOptions: BemOptions,
 	knownTargets: Set<string>,
 	input?: string | ReturnType<typeof resolveSelectorNodes<'source'>>,
 ): SelectorOrder | null | undefined => {
@@ -169,7 +170,7 @@ const resolveOrderSelector = (
 		}
 	}
 
-	const selectors = branches.map(({ resolved }) => resolveBranch(resolved, separators, knownTargets));
+	const selectors = branches.map(({ resolved }) => resolveBranch(resolved, bemOptions, knownTargets));
 	// Hoisted lists can move as qualifiers only if every branch qualifies a known BEM subject.
 	if (node.type === 'atrule' && selectors.some((selector) => !selector?.categories.includes('qualifiers'))) return null;
 	if (selectors.length === 1) return selectors[0];

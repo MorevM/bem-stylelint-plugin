@@ -3,7 +3,7 @@ import parser from 'postcss-selector-parser';
 import { findOrderRank, isCategoryMatch } from '../create-order-config/create-order-config.ts';
 import { resolveOrderSelector } from '../resolve-order-selector/resolve-order-selector.ts';
 import type { Rule } from 'postcss';
-import type { Separators } from '#modules/shared';
+import type { BemOptions } from '#modules/bem/types';
 import type { OrderItem } from '../../order.internal-types.ts';
 import type { CategorySequence, OrderCategory, SelectorListOrder } from '../../order.types.ts';
 import type { createOrderConfig } from '../create-order-config/create-order-config.ts';
@@ -15,7 +15,7 @@ import type { createOrderConfig } from '../create-order-config/create-order-conf
  * @param   node           Original rule retaining its lexical nesting context.
  * @param   options        Opt-in branch priorities and tie breaking.
  * @param   config         Shared category priorities used by inherited ordering.
- * @param   separators     Configured BEM separators.
+ * @param   bemOptions     BEM parsing settings.
  * @param   knownTargets   Unambiguous BEM subjects elsewhere in the stylesheet.
  *
  * @returns                Reordered source and its diagnostic text when branches move.
@@ -24,7 +24,7 @@ export const sortSelectorList = (
 	node: Rule,
 	options: SelectorListOrder,
 	config: ReturnType<typeof createOrderConfig>,
-	separators: Separators,
+	bemOptions: BemOptions,
 	knownTargets: Set<string>,
 ) => {
 	if (node.selector.includes('#{')) return undefined;
@@ -39,7 +39,7 @@ export const sortSelectorList = (
 		clean.walkComments((comment) => { comment.remove(); });
 		const text = raw.trim();
 		const name = parser().processSync(clean.toString(), { lossless: false });
-		const selector = resolveOrderSelector(node, separators, knownTargets, name);
+		const selector = resolveOrderSelector(node, bemOptions, knownTargets, name);
 		const item: OrderItem = { node: node.clone({ selector: name }), nodes: [node], selector: selector ?? undefined };
 
 		return { text, name, item, selector, before: /^\s*/u.exec(raw)![0], after: /\s*$/u.exec(raw)![0] };

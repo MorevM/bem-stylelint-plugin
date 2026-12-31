@@ -135,6 +135,30 @@ describe(createDefineRules, () => {
 		]>();
 	});
 
+	it('Shares utilities independently of local separators and preserves literal names', () => {
+		const utilityClasses = ['is-*', /^js-/u] as const;
+		const rules = createDefineRules({ utilityClasses })({
+			'@morev/bem/order': [true, { separators: { modifier: '_' } }],
+		});
+		const [, options] = rules['@morev/bem/order'];
+
+		expect(options).toStrictEqual({ utilityClasses, separators: { modifier: '_' } });
+
+		expectTypeOf(options.utilityClasses).toEqualTypeOf<typeof utilityClasses>();
+		expectTypeOf(options.separators.modifier).toEqualTypeOf<'_'>();
+	});
+
+	it('Preserves local utilities when separators are shared', () => {
+		const rules = createDefineRules({ separators: { modifier: '_' } })({
+			'@morev/bem/no-side-effects': [true, { utilityClasses: ['is-*'] }],
+		});
+		const [, options] = rules['@morev/bem/no-side-effects'];
+
+		expect(options).toStrictEqual({ utilityClasses: ['is-*'], separators: { modifier: '_' } });
+
+		expectTypeOf(options.utilityClasses).toEqualTypeOf<readonly ['is-*']>();
+	});
+
 	it('Accepts partial global separators', () => {
 		const defineRules = createDefineRules({
 			separators: {
@@ -311,6 +335,13 @@ describe(createDefineRules, () => {
 		expect(defineRules({
 			'@morev/bem/selector-pattern': [true, {
 				messages: {
+					utility: (name, fullSelector, patterns) => {
+						expectTypeOf(name).toEqualTypeOf<string>();
+						expectTypeOf(fullSelector).toEqualTypeOf<string>();
+						expectTypeOf(patterns).toEqualTypeOf<ProcessedPattern[]>();
+
+						return fullSelector;
+					},
 					block: (name, fullSelector, patterns) => {
 						expectTypeOf(name).toEqualTypeOf<string>();
 						expectTypeOf(fullSelector).toEqualTypeOf<string>();
@@ -359,6 +390,30 @@ describe(createDefineRules, () => {
 	});
 
 	describe('Diagnostics', () => {
+		it('Rejects duplicate utility lists even when the shared list is empty', () => {
+			const defineRules = createDefineRules({ utilityClasses: [] });
+			const options = { utilityClasses: ['is-*'] };
+
+			expect(() => defineRules({
+				// @ts-expect-error The factory already defines utility classes for this rule.
+				'@morev/bem/selector-pattern': [true, options],
+			})).toThrow('Remove "utilityClasses" from "@morev/bem/selector-pattern"');
+		});
+
+		it('Rejects invalid utility lists and naming patterns', () => {
+			// @ts-expect-error Shared utility entries must be class names or regular expressions.
+			const invalid = createDefineRules({ utilityClasses: [42] });
+
+			expect(invalid).toBeTypeOf('function');
+
+			definePluginRules({
+				// @ts-expect-error Local utilities require an array.
+				'@morev/bem/no-side-effects': [true, { utilityClasses: 'is-*' }],
+				// @ts-expect-error Only modifier values support false.
+				'@morev/bem/selector-pattern': [true, { patterns: { utility: false } }],
+			});
+		});
+
 		it('Rejects local separators when the factory supplies a convention', () => {
 			const defineRules = createDefineRules({ separators: {} });
 			const options = { separators: { modifier: '_' } };
@@ -445,7 +500,15 @@ describe(createDefineRules, () => {
 		it('Suggests schema-derived secondary options', () => {
 			const completions = getTypeScriptCompletionNames(createSideEffectsSource(typeScriptCompletionMarker));
 
-			expect(completions).toStrictEqual(expect.arrayContaining(['ignore', 'separators', 'messages']));
+			expect(completions).toStrictEqual(expect.arrayContaining(['ignore', 'separators', 'utilityClasses', 'messages']));
+		}, autocompleteTestTimeoutMs);
+
+		it('Hides only the supplied utility option', () => {
+			const source = createSideEffectsSource(typeScriptCompletionMarker, "{ utilityClasses: ['is-*'] }");
+			const completions = getTypeScriptCompletionNames(source);
+
+			expect(completions).toContain('separators');
+			expect(completions).not.toContain('utilityClasses');
 		}, autocompleteTestTimeoutMs);
 
 		it('Hides local separators when the factory supplies a convention', () => {
@@ -588,7 +651,7 @@ describe(createDefineRules, () => {
 				createDefineRules({ ${typeScriptCompletionMarker} });
 			`);
 
-			expect(completions).toContain('separators');
+			expect(completions).toStrictEqual(expect.arrayContaining(['separators', 'utilityClasses']));
 		}, autocompleteTestTimeoutMs);
 
 		it('Suggests separator options', () => {

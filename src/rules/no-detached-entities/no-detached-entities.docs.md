@@ -128,6 +128,12 @@ export default {
       },
       autofix: { enabled: true },
       ignore: [],
+      utilityClasses: [],
+      separators: {
+        element: '__',
+        modifier: '--',
+        modifierValue: '_',
+      },
     }],
   },
 };
@@ -197,6 +203,13 @@ type SecondaryOption = {
     /** @default false */
     enabled?: boolean;
   };
+
+  /**
+   * Full class names excluded from BEM parsing.
+   *
+   * @default []
+   */
+  utilityClasses?: Array<string | RegExp>;
 
   /**
    * BEM separators, also configurable through createDefineRules globals.
@@ -833,6 +846,12 @@ Use `.card__legacy*` to ignore the element and all its modifiers.
 You can also use regular expressions, such as `/^\.vendor-/` or the string `'/vendor/i'`.
 
 Ignoring an entity does not disable checks for everything nested inside it.
+
+### `utilityClasses`
+
+<!-- @include: @/docs/_parts/utility-classes.md -->
+
+---
 
 ### `separators`
 

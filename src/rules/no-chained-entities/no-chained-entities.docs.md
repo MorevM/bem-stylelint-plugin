@@ -119,6 +119,7 @@ export default {
   rules: {
     '@morev/bem/no-chained-entities': [true, {
       autofix: { enabled: true, removeEmptyParents: true },
+      utilityClasses: [],
       separators: {
         element: '__',
         modifier: '--',
@@ -209,6 +210,13 @@ export type NoChainedEntitiesSecondaryOption = {
      */
     modifierValue?: (actual: string, expected: string) => string;
   };
+
+  /**
+   * Full class names excluded from BEM parsing.
+   *
+   * @default []
+   */
+  utilityClasses?: Array<string | RegExp>;
 
   /**
    * Object that defines BEM separators used to distinguish blocks, elements, modifiers, and modifier values. \
@@ -397,6 +405,12 @@ If you configure the rules manually, place `no-chained-entities` before
 
 [`defineRules()`](../guide/usage#definerules) handles this for you when you enable both rules in the same call.
 :::
+
+---
+
+### `utilityClasses`
+
+<!-- @include: @/docs/_parts/utility-classes.md -->
 
 ---
 

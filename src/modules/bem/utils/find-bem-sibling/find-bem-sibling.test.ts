@@ -27,6 +27,21 @@ describe(findBemSibling, () => {
 		expect(later?.shouldPrepend).toBe(true);
 	});
 
+	it('Does not move declarations past a utility that resembles a different element', () => {
+		const root = postcssScss.parse(stripIndent(`
+			.invoice__total {}
+			.invoice__muted {}
+			.invoice__total:hover {}
+		`));
+		const result = findBemSibling(root.last as Rule, '.invoice__total', '', {
+			separators: DEFAULT_SEPARATORS,
+			isUtilityClass: (name) => name === 'invoice__muted',
+			canVisit: () => true,
+		});
+
+		expect(result).toBeUndefined();
+	});
+
 	it.each(['.muted', '.panel__line', '.invoice__total--due', '.invoice__line .invoice__total'])(
 		'Stops at %s because it can apply to the total',
 		(selector) => {

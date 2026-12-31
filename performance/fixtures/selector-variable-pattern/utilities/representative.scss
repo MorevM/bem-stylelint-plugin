@@ -1,0 +1,10 @@
+.card {
+	$open: '.is-open';
+	$toggle: '.js-toggle';
+	$heading: '#{&}__title.is-open';
+
+	&__button {
+		&#{$toggle} { cursor: pointer; }
+		#{$open} #{$heading} + & { color: teal; }
+	}
+}

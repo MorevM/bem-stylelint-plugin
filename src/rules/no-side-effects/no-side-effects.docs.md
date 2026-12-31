@@ -66,6 +66,7 @@ export default {
   rules: {
     '@morev/bem/no-side-effects': [true, {
       ignore: ['.swiper-*', 'span'],
+      utilityClasses: [],
       separators: {
         element: '__',
         modifier: '--',
@@ -94,6 +95,12 @@ export type NoSideEffectsOptions = {
    */
   ignore?: Array<string | RegExp>;
 
+  /**
+   * Full class names excluded from BEM parsing.
+   *
+   * @default []
+   */
+  utilityClasses?: Array<string | RegExp>;
 
   /**
    * Object that defines BEM separators used to distinguish blocks, elements, modifiers, and modifier values. \
@@ -249,6 +256,12 @@ export default {
 - You can mix plain strings, wildcards, and regular expressions in the same list.
 - Plain strings ignore insignificant selector whitespace (`'> span'` also matches `>span`). Regular expressions use the original spacing.
 - In strings, `*` is a wildcard and `\\*` matches a literal asterisk, as in `'> \\*'`.
+
+---
+
+### `utilityClasses`
+
+<!-- @include: @/docs/_parts/utility-classes.md -->
 
 ---
 

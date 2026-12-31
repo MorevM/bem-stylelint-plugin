@@ -44,6 +44,19 @@ testRuleConfig({
 	],
 });
 
+testRuleConfig({
+	description: 'Utility classes',
+	accept: [
+		{ config: [true, { utilityClasses: ['is-*', /^js-/u], patterns: { utility: ['KEBAB_CASE', /^js-/u] } }] },
+	],
+	reject: [
+		{ config: [true, { utilityClasses: 'is-*' }] },
+		{ config: [true, { utilityClasses: [false] }] },
+		{ config: [true, { patterns: { utility: false } }] },
+		{ config: [true, { messages: { utility: 'invalid' } }] },
+	],
+});
+
 // Secondary option > patterns
 testRuleConfig({
 	description: 'Secondary option > separators',

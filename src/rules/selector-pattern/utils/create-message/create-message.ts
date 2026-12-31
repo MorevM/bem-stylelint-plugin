@@ -15,6 +15,8 @@ export const createMessage = (
 		? `to match pattern ${patternsString}`
 		: `to match one of the following [${patternsString}]`;
 
+	if (bemEntity === 'utility') return `Expected utility class \`${entityValue}\` ${suffix}.`;
+
 	return stripIndent(`
 		Expected BEM ${bemEntity} \`${entityValue}\` ${suffix}.
 		Full selector: \`${fullSelector}\`

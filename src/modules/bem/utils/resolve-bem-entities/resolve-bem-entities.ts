@@ -156,7 +156,7 @@ const extractNestedBemEntities = (bemEntity: BemEntity) => {
  * @returns           A deduplicated flat list of all extracted BEM entities.
  */
 export const resolveBemEntities = (options: Options) => {
-	const { separators } = options;
+	const { separators, isUtilityClass } = options;
 	// If no rule is provided (selector-only mode),
 	// create a dummy `Rule` node for parsing context.
 	const rule = 'rule' in options ? options.rule : new Rule();
@@ -215,6 +215,7 @@ export const resolveBemEntities = (options: Options) => {
 					[parentPseudo, parentBemEntity] = pseudoStore.getParents(node, processedBemEntities);
 
 					if (node.type === 'class') {
+						if (isUtilityClass?.(node.value)) continue;
 						const maybeBemEntity = parseBemEntities({
 							node, rule, separators, replacements, offset: headerOffset + offset,
 						});

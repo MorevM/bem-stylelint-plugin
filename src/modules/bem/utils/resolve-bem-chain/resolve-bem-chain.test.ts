@@ -22,7 +22,7 @@ describe(resolveBemChain, () => {
 			span {}
 		`, 'span');
 
-		const result = resolveBemChain(rule, separators);
+		const result = resolveBemChain(rule, { separators });
 
 		expect(result).toStrictEqual([]);
 	});
@@ -32,7 +32,7 @@ describe(resolveBemChain, () => {
 			.block {}
 		`, '.block');
 
-		const result = resolveBemChain(rule, separators);
+		const result = resolveBemChain(rule, { separators });
 
 		expect(simplifyChains(result)).toStrictEqual([
 			[
@@ -52,7 +52,7 @@ describe(resolveBemChain, () => {
 			}
 		`, '&_modifier-value');
 
-		const result = resolveBemChain(rule, separators);
+		const result = resolveBemChain(rule, { separators });
 
 		expect(simplifyChains(result)).toStrictEqual([
 			[
@@ -83,7 +83,7 @@ describe(resolveBemChain, () => {
 			}
 		`, '&-bar');
 
-		const result = resolveBemChain(rule, separators);
+		const result = resolveBemChain(rule, { separators });
 
 		expect(simplifyChains(result)).toStrictEqual([
 			[
@@ -106,7 +106,7 @@ describe(resolveBemChain, () => {
 			}
 		`, '&-bar, .foo-bar');
 
-		const result = resolveBemChain(rule, separators);
+		const result = resolveBemChain(rule, { separators });
 
 		expect(simplifyChains(result)).toStrictEqual([
 			[
@@ -126,7 +126,7 @@ describe(resolveBemChain, () => {
 			}
 		`, '&-header');
 
-		const result = resolveBemChain(rule, separators);
+		const result = resolveBemChain(rule, { separators });
 
 		expect(simplifyChains(result)).toStrictEqual([
 			[
@@ -151,7 +151,7 @@ describe(resolveBemChain, () => {
 			}
 		`, '&-text');
 
-		const result = resolveBemChain(rule, separators);
+		const result = resolveBemChain(rule, { separators });
 
 		expect(simplifyChains(result)).toStrictEqual([
 			[
@@ -172,7 +172,7 @@ describe(resolveBemChain, () => {
 			}
 		`, '&_value, &_foo');
 
-		const result = resolveBemChain(rule, separators);
+		const result = resolveBemChain(rule, { separators });
 
 		expect(simplifyChains(result)).toStrictEqual([
 			[
@@ -201,7 +201,7 @@ describe(resolveBemChain, () => {
 			}
 		`, '&_value, &_foo');
 
-		const result = resolveBemChain(rule, separators);
+		const result = resolveBemChain(rule, { separators });
 
 		expect(simplifyChains(result)).toStrictEqual([
 			[
@@ -240,7 +240,7 @@ describe(resolveBemChain, () => {
 			}
 		`, '&--value');
 
-		const result = resolveBemChain(rule, { ...separators, modifierValue: '--' });
+		const result = resolveBemChain(rule, { separators: { ...separators, modifierValue: '--' } });
 
 		expect(simplifyChains(result)).toStrictEqual([
 			[
@@ -265,7 +265,7 @@ describe(resolveBemChain, () => {
 			}
 		`, '&--bar');
 
-		const result = resolveBemChain(rule, separators);
+		const result = resolveBemChain(rule, { separators });
 
 		expect(simplifyChains(result)).toStrictEqual([
 			[
@@ -293,7 +293,7 @@ describe(resolveBemChain, () => {
 			}
 		`, '&-val');
 
-		const result = resolveBemChain(rule, separators);
+		const result = resolveBemChain(rule, { separators });
 
 		expect(simplifyChains(result)).toStrictEqual([
 			[
@@ -318,7 +318,7 @@ describe(resolveBemChain, () => {
 			}
 		`, '&--mod');
 
-		const result = resolveBemChain(rule, separators);
+		const result = resolveBemChain(rule, { separators });
 
 		expect(simplifyChains(result)).toStrictEqual([
 			[
@@ -348,7 +348,7 @@ describe(resolveBemChain, () => {
 			}
 		`, '&-baz');
 
-		const result = resolveBemChain(rule, separators);
+		const result = resolveBemChain(rule, { separators });
 
 		expect(simplifyChains(result)).toStrictEqual([
 			[
@@ -372,7 +372,7 @@ describe(resolveBemChain, () => {
 			}
 		`, '&.swiper-button-prev');
 
-		const result = resolveBemChain(rule, separators);
+		const result = resolveBemChain(rule, { separators });
 
 		expect(simplifyChains(result)).toStrictEqual([
 			[
@@ -388,7 +388,7 @@ describe(resolveBemChain, () => {
 			}
 		`, '&__el.swiper-button-prev');
 
-		const result = resolveBemChain(rule, separators);
+		const result = resolveBemChain(rule, { separators });
 
 		expect(simplifyChains(result)).toStrictEqual([
 			[
@@ -410,7 +410,7 @@ describe(resolveBemChain, () => {
 			}
 		`, '&--mod');
 
-		const result = resolveBemChain(rule, separators);
+		const result = resolveBemChain(rule, { separators });
 
 		expect(simplifyChains(result)).toStrictEqual([
 			[

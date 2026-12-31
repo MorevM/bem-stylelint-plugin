@@ -1,17 +1,18 @@
 # @morev/bem/selector-pattern
 
-Enforces naming patterns for BEM entities.
+Enforces naming patterns for BEM entities and utility classes.
 
 ---
 
 **You can define specific patterns for:**
 
-| Entity             | Example                               |
-| ------------------ | ------------------------------------- |
-| BEM block          | .`the-component`__element--theme_dark |
-| BEM element        | .the-component__`element`--theme_dark |
-| BEM modifier name  | .the-component__element--`theme`_dark |
-| BEM modifier value | .the-component__element--theme_`dark` |
+| Entity             | Example                                         |
+| ------------------ | ----------------------------------------------- |
+| BEM block          | .`the-component`__element--theme_dark           |
+| BEM element        | .the-component__`element`--theme_dark           |
+| BEM modifier name  | .the-component__element--`theme`_dark           |
+| BEM modifier value | .the-component__element--theme_`dark`           |
+| Utility class      | .the-component__element--theme_dark.`is-active` |
 
 ::: info The rule also supports:
 ✅ Predefined keywords for common naming styles (`'KEBAB_CASE'`, `'PASCAL_CASE'`, etc.) \
@@ -51,7 +52,9 @@ export default {
         element: /^[a-z][0-9a-z]*(?:-[0-9a-z]+)*$/,
         modifierName: 'KEBAB_CASE',
         modifierValue: 'KEBAB_CASE_NUMERIC',
+        utility: 'KEBAB_CASE',
       },
+      utilityClasses: ['is-*', 'has-*', 'visually-hidden', /^js-/],
       ignoreBlocks: ['swiper-*', 'u-*'],
       separators: {
         element: '__',
@@ -61,6 +64,9 @@ export default {
       messages: {
         block: (name, fullSelector, patterns) => {
           return `Unexpected block name ${name}`;
+        },
+        utility: (name, fullSelector, patterns) => {
+          return `Unexpected utility class ${name}`;
         },
       },
     }],
@@ -75,9 +81,14 @@ export default {
 ```ts
 type BemPatternOptions = {
   /**
-   * Object containing allowed patterns for different BEM entities.
+   * Allowed patterns for BEM names and utility classes.
    */
   patterns?: {
+    /**
+     * Optional naming convention for the entire utility name.
+     */
+    utility?: string | RegExp | Array<string | RegExp>;
+
     /**
      * Allowed pattern(s) for BEM block names.
      *
@@ -121,6 +132,13 @@ type BemPatternOptions = {
   };
 
   /**
+   * Full class names excluded from BEM parsing.
+   *
+   * @default []
+   */
+  utilityClasses?: Array<string | RegExp>;
+
+  /**
    * Object that defines BEM separators used to distinguish blocks, elements, modifiers, and modifier values. \
    * This allows the rule to work correctly with non-standard BEM naming conventions.
    */
@@ -161,6 +179,17 @@ type BemPatternOptions = {
    * If provided, overrides the default error messages.
    */
   messages?: {
+    /**
+     * Custom message for a utility naming violation.
+     *
+     * @param   name           Full resolved class name without the dot.
+     * @param   fullSelector   Class selector including the dot.
+     * @param   patterns       Allowed utility patterns.
+     *
+     * @returns                Error message.
+     */
+    utility?: (name: string, fullSelector: string, patterns: ProcessedPattern[]) => string;
+
     /**
      * Custom message for BEM block violations.
      *
@@ -238,7 +267,9 @@ export default {
         block: 'component-*', // [!code focus]
         element: 'KEBAB_CASE_NUMERIC', // [!code focus]
         modifierName: 'is-*', // [!code focus]
+        utility: 'KEBAB_CASE', // [!code focus]
       },
+      utilityClasses: ['has-*'], // [!code focus]
     }],
   },
 }
@@ -248,12 +279,12 @@ export default {
 
 ```scss
 // ✅ Block name matches the pattern `'component-*'`
-// ✅ Element name matches the pattern `KEBAB_CASE`
+// ✅ Element name matches the pattern `KEBAB_CASE_NUMERIC`
 // ✅ Modifier name matches the pattern `is-*`
 .component-foo__some-element--is-active {}
 
-// ❌ Block name does not match the pattern ``'component-*'`
-// ✅ Element name matches the pattern `KEBAB_CASE`
+// ❌ Block name does not match the pattern `'component-*'`
+// ✅ Element name matches the pattern `KEBAB_CASE_NUMERIC`
 // ✅ Modifier name matches the pattern `is-*`
 .the-component__element--is-active {}
 
@@ -263,9 +294,15 @@ export default {
 .component-foo--active {}
 
 // ✅ Block name matches the pattern `'component-*'`
-// ❌ The element does not match the pattern `KEBAB_CASE`
+// ❌ The element does not match the pattern `KEBAB_CASE_NUMERIC`
 // ✅ Modifier name is absent and not validated
 .component-foo__FooElement {}
+
+// ✅ Utility class name matches the pattern `KEBAB_CASE`
+.component-foo.has-focus {}
+
+// ❌ Utility class name does not match the pattern `KEBAB_CASE`
+.component-foo.has-Focus {}
 ```
 
 #### Available string keywords
@@ -444,6 +481,52 @@ and validated against `patterns.modifierName`.
 // ❌ Invalid: separate modifier name + value
 .block--theme_dark {}
 ```
+
+#### `patterns.utility` {#patterns-utility}
+
+By default, the rule skips naming checks for classes matched by [`utilityClasses`](#utilityclasses). \
+Set `patterns.utility` to check each of these names in full, including any BEM separators.
+An empty array rejects every utility class.
+
+```js [Example config]
+export default {
+  plugins: ['@morev/bem-stylelint-plugin'],
+  rules: {
+    '@morev/bem/selector-pattern': [true, {
+      utilityClasses: ['is-*', 'has-*', 'visually-hidden', /^js-/], // [!code focus]
+      patterns: {
+        utility: 'KEBAB_CASE', // [!code focus]
+      },
+    }],
+  },
+}
+```
+
+---
+
+```scss
+// ✅ Utility class name `is-active` matches the pattern `KEBAB_CASE`
+.ui-card.is-active {}
+
+// ❌ The uppercase `A` in `is-Active` violates `KEBAB_CASE`
+.ui-card.is-Active {}
+
+// ❌ One warning for the full name `is-active__icon`
+.ui-card.is-active__icon {}
+```
+
+::: info
+Use [`ignoreBlocks`](#ignoreblocks) to skip checks for a BEM block and its entities.
+It has no effect on utility names.
+:::
+
+---
+
+### `utilityClasses`
+
+<!-- @include: @/docs/_parts/utility-classes.md -->
+
+Use [`patterns.utility`](#patterns-utility) to enforce a naming convention for these classes.
 
 ---
 
@@ -639,7 +722,7 @@ export default {
 #### Notes
 
 - The rule matches `ignoreBlocks` **only** against the block part of the selector.
-- If the block name matches, the entire selector is excluded from validation.
+- If the block name matches, the rule skips that BEM class. Other classes in the selector are still checked.
 - You can mix plain strings, wildcards, and regular expressions in the same list.
 
 ---
@@ -648,8 +731,7 @@ export default {
 
 <!-- @include: @/docs/_parts/custom-messages.md#header -->
 
-Each message function receives the detected entity name, full resolved BEM selector
-and the list of expected patterns.
+Each message function receives the name, the resolved class selector and the expected patterns.
 
 #### Example
 

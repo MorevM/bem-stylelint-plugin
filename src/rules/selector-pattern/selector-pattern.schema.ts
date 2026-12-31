@@ -1,5 +1,5 @@
 import * as v from 'valibot';
-import { vArrayable, vMessage, vSeparatorsSchema, vStringOrRegExpSchema } from '#modules/rule-utils';
+import { vArrayable, vMessage, vSeparatorsSchema, vStringOrRegExpSchema, vUtilityClassesSchema } from '#modules/rule-utils';
 import { KEBAB_CASE_NUMERIC_REGEXP, KEBAB_CASE_REGEXP } from '#modules/shared';
 
 const processedPatternEntries = {
@@ -28,10 +28,16 @@ export const schema = {
 	secondary: v.optional(
 		v.object({
 			/**
-			 * Object containing allowed patterns for different BEM entities.
+			 * Allowed patterns for BEM names and utility classes.
 			 */
 			patterns: v.optional(
 				v.strictObject({
+					/**
+					 * Allowed patterns for the full name of each class matched by `utilityClasses`.
+					 * Omit this option to skip naming checks for those classes.
+					 */
+					utility: v.optional(vArrayable(vStringOrRegExpSchema)),
+
 					/**
 					 * Allowed pattern(s) for BEM block names.
 					 *
@@ -121,10 +127,35 @@ export const schema = {
 			separators: vSeparatorsSchema,
 
 			/**
+			 * Exact names, wildcard strings and regular expressions for utility classes.
+			 * Matches the full resolved name without the dot, before BEM parsing.
+			 *
+			 * @default []
+			 */
+			utilityClasses: vUtilityClassesSchema,
+
+			/**
 			 * Custom message functions for each entity.
 			 * If provided, overrides the default error messages.
 			 */
 			messages: v.optional(v.strictObject({
+				/**
+				 * Custom message for a utility class that fails its naming pattern.
+				 *
+				 * @param   name           Full resolved class name without the dot.
+				 * @param   fullSelector   Class selector including the dot.
+				 * @param   patterns       Allowed utility patterns.
+				 *
+				 * @returns                Error message.
+				 */
+				utility: v.optional(vMessage(
+					[v.string(), v.string(), vPatterns] as [
+						name: v.StringSchema<undefined>,
+						fullSelector: v.StringSchema<undefined>,
+						patterns: typeof vPatterns,
+					],
+				)),
+
 				/**
 				 * Custom message for BEM block violations.
 				 *

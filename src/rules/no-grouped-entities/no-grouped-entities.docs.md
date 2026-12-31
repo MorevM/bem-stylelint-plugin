@@ -215,6 +215,7 @@ export default {
   plugins: ['@morev/bem-stylelint-plugin'],
   rules: {
     '@morev/bem/no-grouped-entities': [true, {
+      utilityClasses: [],
       separators: {
         element: '__',
         modifier: '--',
@@ -269,6 +270,13 @@ export type NoGroupedEntitiesOptions = {
      */
     enabled?: boolean;
   };
+
+  /**
+   * Full class names excluded from BEM parsing.
+   *
+   * @default []
+   */
+  utilityClasses?: Array<string | RegExp>;
 
   /**
    * Object that defines BEM separators used to distinguish blocks, elements, modifiers, and modifier values. \
@@ -722,6 +730,12 @@ If any branch can't be fixed safely, the rule leaves the whole group unchanged a
   ```
 
 :::
+
+---
+
+### `utilityClasses`
+
+<!-- @include: @/docs/_parts/utility-classes.md -->
 
 ---
 

@@ -5,7 +5,7 @@ import { getIndentStep, isAtRule, isComment, isDeclaration, isRoot, isRule } fro
 import { hasStylelintDirective, isStylelintDirective } from '#modules/rule-utils';
 import type { AtRule } from 'postcss';
 import type { DisabledRange } from 'stylelint';
-import type { Separators } from '#modules/shared';
+import type { BemOptions } from '#modules/bem/types';
 
 /**
  * A local condition mapped to its original selector branch.
@@ -30,7 +30,7 @@ type DetachedBranch = {
 /**
  * Context for finding or creating every parent of a detached state.
  */
-type Destination = {
+type Destination = BemOptions & {
 	/**
 	 * Full BEM selectors from the outermost wrapper down to the state owner.
 	 */
@@ -40,11 +40,6 @@ type Destination = {
 	 * Existing selectors and ancestors whose creation would affect another declaration.
 	 */
 	reserved: Set<string>;
-
-	/**
-	 * Delimiters for distinguishing elements of the same block.
-	 */
-	separators: Separators;
 
 	/**
 	 * Earlier parents receive appended states and later ones receive prepended states.
@@ -129,7 +124,7 @@ export const getDetachedEntityFix = (
 
 	if (!hasStaticBody(node) || hasStylelintDirective(node) || hasDisabledLines(node, disabledRanges)) return;
 
-	return ({ path, reserved, separators, direction, hasExtend }: Destination) => {
+	return ({ path, reserved, separators, isUtilityClass, direction, hasExtend }: Destination) => {
 		const selectors = path.length === 1
 			? [wrapper]
 			: path.map((selector, index) => `&${selector.slice((path[index - 1] ?? enclosing).length)}`);
@@ -141,7 +136,7 @@ export const getDetachedEntityFix = (
 		if (isList ? branches.some(({ selector }) => reserved.has(selector)) : reserved.has(path[0])) {
 			if (isStylelintDirective(node.prev())) return;
 			const move = findBemSibling(node, selectors[0], enclosing, {
-				separators,
+				separators, isUtilityClass,
 				canVisit: (sibling, isDestination) => {
 					if (!isDestination && hasExtend) return false;
 					if (sibling.raws.selector || sibling.raws.between?.trim()) return false;

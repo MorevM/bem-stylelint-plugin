@@ -23,6 +23,7 @@ export default {
 	rules: {
 		'@morev/bem/order': [true, {
 			grouping: 'bem',
+			utilityClasses: ['is-current', 'is-*'],
 			separators: {
 				modifierValue: '_',
 			},
