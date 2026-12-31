@@ -4,6 +4,13 @@
 
 ### Features
 
+- **BEM rules** can now distinguish blocks from utility classes, state classes and JavaScript hooks. \
+  With `utilityClasses: ['is-*']`, the rules recognize `card` as the block in both `.card.is-active` and `.is-active.card`. \
+  Set `utilityClasses` on an individual rule or share it across rules with `createDefineRules`. \
+  **selector-pattern** skips matching classes by default.
+  To check their names separately, set `patterns.utility` to a pattern such as `'KEBAB_CASE'`.
+  ([#176](https://github.com/MorevM/bem-stylelint-plugin/issues/176))
+
 - **no-detached-entities** can now nest local extensions in CSS and SCSS.
   Enable `autofix: { enabled: true }` to reuse existing parents and create missing levels in one pass. \
   In native CSS, `.breadcrumbs__item::before` becomes `.breadcrumbs__item { &::before {} }`. \

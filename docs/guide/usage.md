@@ -127,8 +127,12 @@ as well as to quickly jump to the documentation if needed.
 
 ### createDefineRules
 
-If your project uses a convention other than Two Dashes, repeating `separators` for each BEM rule can get tedious. \
-Pass `separators` to `createDefineRules` once to share the convention across those rules.
+Use `createDefineRules` to share `separators`, `utilityClasses` or both across rules that parse BEM names.
+
+For instance, `utilityClasses: ['is-*']` lets every rule identify `card` as the block in
+`.card.is-active`. The class `.is-active` still qualifies the component.
+
+You can also [check utility names](/rules/selector-pattern#patterns-utility) with `patterns.utility`.
 
 ```ts
 // 1. Import the factory from the plugin.
@@ -137,6 +141,7 @@ import type { Config } from 'stylelint';
 
 // 2. Set the naming convention once for all BEM rules below.
 const defineRules = createDefineRules({
+  utilityClasses: ['is-*', 'has-*', 'visually-hidden', /^js-/],
   separators: {
     element: '__',
     modifier: '--',
